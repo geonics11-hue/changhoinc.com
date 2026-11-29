@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<!-- 기계 배움터 · 안전 심화 4 · 자사몰 — 셸 = learn/safety-risk-3.html · 빌더 build_sr4_261128.py · 🚫 가격 0 · 그림 전부 직접 그림 -->
+<html lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>안전 심화 4 — 작업 전 점검표 | 창호종합기계</title>
+<meta content="일을 시작하기 전에 기계를 점검하도록 산업안전보건기준에 관한 규칙 제35조와 별표 3이 정한 것을 쉽게 정리했습니다. 프레스·전단기 같은 누르는 기계와 공기압축기에서 보는 일곱 가지씩의 점검 내용과 쉬운 풀이, 컨베이어 점검, 기계마다 점검표를 만드는 법, 이상을 보면 쓰지 않고 알리는 작업자의 할 일을 직접 그린 그림과 함께 담았습니다. 기계 배움터 안전 과목 심화 네 번째 글입니다." name="description"/>
+<style>
+/* ===== base ===== */
+:root{
+  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ink:#161a22;
+  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
+        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
+        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
+  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
+  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
+  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
+  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
+  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
+ background:#ffffff;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 2px 40px rgba(0,0,0,.10);}
+.sec{padding:64px 56px;}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+ color:var(--ac);margin-bottom:14px;}
+.h2{font-size:29px;font-weight:900;color:var(--ink);letter-spacing:-.5px;margin-bottom:8px;}
+.h2 em{color:var(--ac);font-style:normal;}
+.sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
+
+/* ===== top bar ===== */
+/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
+      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+.top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
+.top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
+ align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
+.top .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.top .co{color:#1c2733;font-size:15px;font-weight:800;letter-spacing:-.3px;}
+.top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
+.top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
+
+/* ===== hero ===== */
+.hero{background:#ffffff;
+ color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+ border-top:4px solid #268FCE;}
+.hero .ey{color:var(--ac);font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-.8px;color:var(--ink);}
+.hero h1 em{color:var(--ac);font-style:normal;}
+.hero .en{font-size:14px;color:#6b7684;margin-top:10px;font-weight:600;letter-spacing:.2px;}
+.hero .ld{font-size:17px;color:#4a5561;margin-top:18px;line-height:1.75;}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
+.pill{font-size:12px;font-weight:700;color:#fff;padding:6px 13px;border-radius:20px;}
+.pill.pd{background:#eef2f7;color:#37414d;} .pill.pr{background:#e8f3fb;color:#0f5f8c;}
+.pill.pb{background:#eef2f7;color:#5c6673;}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:var(--ac);
+ color:#fff;font-size:15px;font-weight:800;padding:14px 30px;border-radius:6px;text-decoration:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.14);}
+.hcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;
+ display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
+.hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
+
+/* ===== kpis ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
+.kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
+.kpi:last-child{border-right:none;}
+.kv{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-1px;}
+.kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
+.kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
+
+/* ===== features ===== */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
+ border-radius:7px;padding:22px 24px;}
+.feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== usp ===== */
+.usp-sec{background:#f6f8fb;}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
+.usp .un{font-size:15px;font-weight:900;color:#fff;background:var(--ac);width:38px;height:38px;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:15px;}
+.usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
+.usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
+
+/* ===== tech band ===== */
+.tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
+ gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
+.tech .ey{color:var(--ac);}
+.tech .tl{font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:var(--ink);}
+.tech .tl em{color:var(--ac);font-style:normal;}
+.tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
+
+/* ===== spec table ===== */
+.spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
+.spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
+ padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.spectbl td{padding:14px 20px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:none;}
+.spectbl tr:nth-child(even) th{background:#eaeef4;}
+.mats{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
+ padding:6px 14px;border-radius:20px;}
+
+/* ===== gallery (var) ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.gcell img{width:100%;height:190px;object-fit:cover;display:block;}
+.gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
+
+/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+.vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
+ background:#0d1117;max-width:720px;}
+.vfacade img{width:100%;display:block;opacity:.86;}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.62);display:flex;
+ align-items:center;justify-content:center;}
+.vfacade .vplay::after{content:"";border-style:solid;border-width:13px 0 13px 22px;
+ border-color:transparent transparent transparent #fff;margin-left:5px;}
+.vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
+ padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
+
+/* ===== lineup (core — ②의 차별점) ===== */
+.lineup-sec{background:#f6f8fb;}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
+.lu .lm{font-size:14px;font-weight:800;color:var(--ink);}
+.lu .ln{font-size:12px;color:#6b7684;margin-top:3px;}
+.lu.cur{background:var(--ink);border-color:var(--ink);}
+.lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
+
+/* ===== order (add) ===== */
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
+.ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
+.ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== channel (add) — 8칸 4열×2행 ===== */
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
+ text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;text-align:center;}
+.ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
+.ch.off{opacity:.42;pointer-events:none;}
+
+/* ===== cta / footer ===== */
+.foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
+.foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
+.foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
+.foot-cta .tels{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:17px;font-weight:800;color:var(--ac);}
+.foot-cta .tels span{opacity:.6;font-weight:400;color:#7c8698;}
+.footer{background:var(--ac);color:#e8eef7;padding:22px 56px;display:flex;align-items:center;gap:12px;font-size:12px;}
+.footer b{color:#fff;font-size:13px;}
+.footer .web{margin-left:auto;color:#fff;}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+ body{background:#fff;}
+ .wrap{box-shadow:none;max-width:100%;}
+ .kpi,.feat,.usp,.lu,.spectbl tr,.hcard,.mats,.tels,.gcell,.ord,.ch{break-inside:avoid;page-break-inside:avoid;}
+ .hero,.top,.foot-cta{break-inside:avoid;page-break-inside:avoid;}
+ .h2,.eyebrow{break-after:avoid;page-break-after:avoid;}
+ .sec{padding:32px 40px;}
+ .hero{padding:36px 40px;}
+ .hero .cta{box-shadow:none;}
+ .vfacade{display:none;}
+}
+@media(max-width:760px){
+ .sec{padding:44px 24px;} .top{padding:12px 24px;} .hero{padding:40px 24px;grid-template-columns:1fr;}
+ .hero h1{font-size:29px;} .kpis{grid-template-columns:1fr 1fr;}
+ .feats,.usps,.lineup,.gallery,.orders{grid-template-columns:1fr;} .tech{grid-template-columns:1fr;}
+ .chs{grid-template-columns:repeat(2,1fr);}
+ .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
+}
+
+/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+@media print{
+ .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
+}
+
+/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+.chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+.chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
+ border-color:#d7dfea;}
+.chs .ci{display:block;margin-bottom:2px;}
+@media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+
+/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+.sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
+.sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
+.sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.sizetbl tr:nth-child(even) td{background:#f7f8fa;}
+.sizetbl .sn{color:#9aa5b3;width:40px;}
+.sizetbl .sc{font-weight:800;color:var(--ink);font-family:'Consolas','Malgun Gothic',monospace;width:200px;}
+.sizetbl .ss{color:#37414d;}
+.sizetbl .st{color:#5a6672;}
+.sizetbl .sh{font-weight:800;color:var(--ac);}
+
+/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+.sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
+.sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.sysrow .simg img{width:100%;display:block;}
+.sysrow .sys{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sysrow .sysbox{text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:20px 10px;}
+.sysrow .sysbox .big{font-size:32px;font-weight:900;color:#ff8a80;}
+.sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
+@media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
+
+/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
+        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+.hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
+.hcard.photo-fill img{max-height:520px;}
+
+/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
+   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
+   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+.hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
+
+/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
+/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
+   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+.cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
+@media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
+
+/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
+
+/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
+   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
+   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
+   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
+   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+.qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
+.qcheck .qcap{padding:14px 18px;background:#fff;font-size:14px;color:#37414d;line-height:1.5;}
+.qcheck .qcap b{color:var(--ink);}
+@media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
+
+/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
+   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+.d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
+.d28grid .dcap{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;text-align:center;line-height:1.5;}
+.d28grid .dcap b{color:var(--ink);}
+@media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
+
+/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
+.detailgrid .dcap2{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.detailgrid .dcap2 b{color:var(--ink);}
+.optbadge{display:inline-block;background:var(--ac);color:#fff;font-size:10.5px;font-weight:800;
+  padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
+@media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
+
+/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
+   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
+   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+.procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
+.procgrid .pcap{padding:12px 18px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.procgrid .pcap b{color:var(--ink);}
+@media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
+
+/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+.lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
+.lead b{color:#00838f;}
+.scards{margin-top:26px;}
+.achcard{display:flex;gap:20px;align-items:center;border:1px solid #e7ecef;border-radius:14px;padding:16px;margin-top:14px;background:#fff;}
+.achcard .hph{flex:0 0 236px;height:196px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.achcard .hph img{max-width:100%;max-height:196px;object-fit:contain;}
+.achcard .hnm{font-size:34px;font-weight:800;color:#00838f;}
+.achcard .hnm .hq{font-size:23px;color:#607d8b;font-weight:700;margin-left:4px;}
+.achcard .huse{font-size:27px;font-weight:700;margin-top:8px;color:#263238;}
+.achcard .hadd{font-size:24px;color:#5a6672;line-height:1.6;margin-top:7px;}
+.subhd{font-size:30px;font-weight:800;color:#263238;margin-top:40px;padding-left:12px;border-left:5px solid #00838f;line-height:1.3;}
+.mtx{width:100%;border-collapse:collapse;margin-top:16px;font-size:20px;table-layout:auto;}
+.mtx thead th{background:#37474f;color:#fff;padding:11px 7px;font-size:19px;text-align:center;white-space:nowrap;}
+.mtx thead th.h-item{text-align:left;}
+.mtx thead th.h-spec{text-align:left;}
+.mtx tbody td{padding:8px 7px;border-bottom:1px solid #eceff1;text-align:center;}
+.mtx tbody tr:nth-child(even){background:#fafbfc;}
+.mtx .m-item{text-align:left;font-weight:700;color:#263238;line-height:1.28;white-space:nowrap;}
+.mtx .m-item .en{display:block;font-size:14px;color:#98a6b0;font-weight:500;white-space:nowrap;}
+.mtx .m-spec{text-align:left;color:#5a6672;white-space:nowrap;font-size:18px;}
+.mtx .q{font-weight:800;color:#00838f;}
+.mtx .z{color:#cfd8dc;}
+.mtx tfoot td{border-top:2px solid #37474f;font-weight:800;padding:10px 7px;text-align:center;background:#eef7f8;font-size:20px;}
+.mtx tfoot td.f-lb{text-align:right;color:#37474f;}
+.mtx tfoot .ft-pt{color:#596fa1;}
+.tnote{font-size:24px;color:#8a94a0;margin-top:14px;line-height:1.6;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+.setgal{margin-top:16px;}
+.setgal .acgc b{color:#00695c;}
+.acgcell{border:1px solid #e7ecef;border-radius:10px;overflow:hidden;background:#f7f9fa;}
+.acgcell .gph{aspect-ratio:4/3;overflow:hidden;}
+.acgcell img{width:100%;height:100%;object-fit:cover;}
+.acgcell .acgc{font-size:22px;color:#5a6672;padding:9px 11px;line-height:1.5;}
+.selg{background:#f7f9fa;border:1px solid #e7ecef;border-radius:12px;padding:14px 24px;margin-top:18px;}
+.selg .g{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:26px;padding:11px 0;border-bottom:1px dashed #dfe6e9;line-height:1.5;}
+.selg .g:last-child{border-bottom:none;}
+.selg .gq{color:#37474f;}
+.selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
+
+/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+.journey{background:#0f151c;border-bottom:1px solid #eceff1;}
+.journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
+.journey .eyebrow{color:var(--ac);}
+.journey .h2{color:#fff;}
+.journey .jlead{font-size:27px;color:#aeb6bf;line-height:1.7;margin-top:14px;max-width:680px;}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;}
+.step{background:#18212b;border:1px solid #263341;border-radius:12px;overflow:hidden;}
+.step .ph{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.step .ph img{width:100%;height:100%;object-fit:cover;}
+.step .bg{position:absolute;top:8px;left:8px;background:var(--ac);color:#fff;font-size:21px;font-weight:800;padding:3px 9px;border-radius:14px;letter-spacing:.5px;}
+.step .tx{padding:14px 14px 18px;}
+.step .tt{font-size:27px;font-weight:800;color:#fff;}
+.step .dd{font-size:22px;color:#9aa6b2;line-height:1.55;margin-top:7px;}
+.jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
+.jclose b{color:var(--ac);}
+
+/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+@media(max-width:680px){
+  .steps,.gal{grid-template-columns:1fr 1fr;}
+  .achcard{flex-direction:column;align-items:stretch;}
+  .achcard .hph{flex:none;width:100%;}
+}
+
+/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+.qcheck .qc img{height:260px;}
+
+
+/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
+   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
+   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+.eyebrow{font-size:13.5px;}
+.pill{font-size:13.5px;}
+.kl{font-size:14.5px;}
+.mat{font-size:14px;}
+.gcell .gc{font-size:15px;}
+.sysrow .sysbox .lb{font-size:14.5px;}
+.lu .lm{font-size:16px;}
+.lu .ln{font-size:14px;}
+.ord .oh{font-size:16px;}
+.ord .od{font-size:17px;}
+.feat .fh{font-size:17.5px;}
+.feat .fd{font-size:17px;}
+.sizetbl{font-size:16.5px;}
+.sizetbl thead th{font-size:16.5px;}
+.chs .ch{font-size:14.5px;}
+.chs .ch .cn{font-size:14px;}
+.footer{font-size:13.5px;}
+.footer b{font-size:14.5px;}
+
+/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
+   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+.gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
+
+/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+.sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
+.rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
+</style>
+<style>
+/* 2026-09-27 고를 수 있는 기종 썸네일 칸 — 정본 규칙 무수정, 뒤에 붙인다 (나나파파 추가 지시) */
+.pickhd{font-size:16px;font-weight:800;color:var(--ink);margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--ac);}
+.pickhd span{font-size:13.5px;font-weight:700;color:var(--ac);margin-left:4px;}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.pick .pk{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:8px 8px 10px;text-decoration:none;color:var(--ink);word-break:keep-all;}
+.pick .pk:hover{border-color:var(--ac);box-shadow:0 6px 16px rgba(22,26,34,.08);}
+.pick .pk img{width:100%;height:104px;object-fit:contain;background:#fff;display:block;}
+.pick .pn{font-size:16px;font-weight:800;margin-top:6px;color:var(--ac);}
+.pick .ps{font-size:16px;color:#5c6673;line-height:1.45;margin-top:2px;}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.pick{grid-template-columns:repeat(2,1fr);}}
+</style>
+<style>
+/* 2026-10-03 고객지원 사례 전용 — 셸 규칙 무수정, 뒤에 붙인다 */
+.crumb{padding:11px 56px;font-size:13px;color:#6b7684;background:#f6f8fb;border-bottom:1px solid #e6ebf2;}
+.crumb a{color:#455166;text-decoration:none;font-weight:700;}
+.crumb span{margin:0 7px;color:#aab3c0;}
+.hero.case h1{font-size:36px;word-break:keep-all;}
+.hero .cta.cta-sub{background:#fff;color:var(--ac);border:1px solid var(--ac);box-shadow:none;margin-left:8px;}
+.cphotos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px;}
+.cphotos figure{margin:0;background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.cphotos img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.cphotos figcaption{font-size:14.5px;color:#5c6673;padding:10px 14px 12px;line-height:1.55;word-break:keep-all;}
+.cphotos .wide{grid-column:1/-1;}
+.csec .sub{max-width:none;}
+.csec .h2,.hero.case h1{word-break:keep-all;}
+.hero.case.listhero{padding-bottom:12px;}
+.csec .orders{margin-bottom:22px;}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.ctag{font-size:12.5px;font-weight:700;color:#455166;background:#eef2f7;border-radius:20px;padding:5px 12px;text-decoration:none;}
+.backlist{display:inline-block;margin-top:18px;font-size:15px;font-weight:800;color:var(--ac);text-decoration:none;}
+/* 목록 */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.frow b{font-size:13.5px;color:#455166;width:78px;flex:none;}
+.fbtn{font-size:13.5px;font-weight:700;color:#455166;background:#fff;border:1px solid #d7dfea;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:inherit;}
+.fbtn.on{background:var(--ac);border-color:var(--ac);color:#fff;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);}
+a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.card .cb{padding:14px 16px 16px;}
+.card .cm{font-size:12.5px;color:#6b7684;font-weight:700;}
+.card .tt{font-size:17px;font-weight:800;line-height:1.45;margin-top:6px;word-break:keep-all;}
+.card .sm{font-size:14.5px;color:#5c6673;line-height:1.55;margin-top:6px;word-break:keep-all;}
+.card.soon{opacity:.55;}
+.card .soonb{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#7c8698;border-radius:4px;padding:2px 7px;margin-left:6px;}
+.frow input.rq{flex:1;min-width:200px;max-width:420px;font:inherit;font-size:15px;padding:8px 14px;border:1px solid #d7dfea;border-radius:20px;color:var(--ink);}
+.frow input.rq:focus{outline:none;border-color:var(--ac);}
+.empty{display:none;font-size:15px;color:#6b7684;padding:20px 0;}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:760px){.crumb{padding:10px 24px;} .hero.case h1{font-size:27px;} .cphotos{grid-template-columns:1fr;} .cards{grid-template-columns:1fr;} .frow b{width:100%;} .hero .cta.cta-sub{margin-left:0;margin-top:10px;} .hero.case .hcard{min-height:0;padding:12px;}}
+
+/* 2026-10-09 자가수리 안내 전용 — 셸·사례 규칙 무수정, 뒤에 붙인다 */
+.safety{background:#fff6ec;border:1px solid #f3c79a;border-left:6px solid #e8730c;border-radius:10px;padding:22px 26px;}
+.safety h3{margin:0 0 12px;font-size:19px;color:#a14a00;}
+.safety ol{margin:0;padding-left:22px;}
+.safety li{font-size:16px;line-height:1.7;color:#3b2a1a;margin-bottom:6px;word-break:keep-all;}
+.safety li b{color:#a14a00;}
+.rule{background:#eef5ff;border:1px solid #c9dcf6;border-radius:10px;padding:18px 24px;margin-top:22px;font-size:17px;line-height:1.7;font-weight:700;color:#1d3e6e;word-break:keep-all;}
+.rule small{display:block;font-weight:500;font-size:14px;color:#47607f;margin-top:4px;}
+.rsteps{counter-reset:s;display:flex;flex-direction:column;gap:22px;margin-top:6px;}
+.rstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:18px;}
+.rstep:nth-child(even) .rtx{order:2;}
+.rtx .rn{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:4px;padding:2px 9px;}
+.rtx .rh{font-size:19px;font-weight:800;margin-top:8px;line-height:1.45;word-break:keep-all;}
+.rtx .rd{font-size:15.5px;color:#4a5361;line-height:1.7;margin-top:6px;word-break:keep-all;}
+.rst img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#eef0f5;}
+.rst .ph{aspect-ratio:16/9;border:2px dashed #c3ccd8;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#7b8695;background:#f6f8fb;padding:10px;}
+.rst figcaption{font-size:13.5px;color:#6b7684;margin-top:6px;}
+.rst{margin:0;}
+.stuck{background:#f6f8fb;border:1px solid #e0e6ee;border-radius:10px;padding:20px 24px;font-size:16px;line-height:1.75;word-break:keep-all;}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.rel{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);}
+.rel .rk{font-size:12.5px;font-weight:800;color:var(--ac);}
+.rel .rt{font-size:16.5px;font-weight:800;margin-top:6px;line-height:1.45;word-break:keep-all;}
+.rel .rs{font-size:14px;color:#6b7684;margin-top:4px;line-height:1.55;}
+.rel.dim{opacity:.6;}
+.mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
+@media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
+</style>
+<link href="https://www.changhoinc.com/learn/safety-risk-4.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="창호종합기계" property="og:site_name"/>
+<meta content="안전 심화 4 — 작업 전 점검표 | 창호종합기계" property="og:title"/>
+<meta content="일을 시작하기 전에 기계를 점검하도록 산업안전보건기준에 관한 규칙 제35조와 별표 3이 정한 것을 쉽게 정리했습니다. 프레스·전단기 같은 누르는 기계와 공기압축기에서 보는 일곱 가지씩의 점검 내용과 쉬운 풀이, 컨베이어 점검, 기계마다 점검표를 만드는 법, 이상을 보면 쓰지 않고 알리는 작업자의 할 일을 직접 그린 그림과 함께 담았습니다. 기계 배움터 안전 과목 심화 네 번째 글입니다." property="og:description"/>
+<meta content="https://www.changhoinc.com/learn/safety-risk-4.html" property="og:url"/>
+<meta content="https://www.changhoinc.com/learn/img/safety-risk-4-check.png" property="og:image"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/safety-risk-4.html", "name": "안전 심화 4 — 작업 전 점검표 | 창호종합기계", "description": "일을 시작하기 전에 기계를 점검하도록 산업안전보건기준에 관한 규칙 제35조와 별표 3이 정한 것을 쉽게 정리했습니다. 프레스·전단기 같은 누르는 기계와 공기압축기에서 보는 일곱 가지씩의 점검 내용과 쉬운 풀이, 컨베이어 점검, 기계마다 점검표를 만드는 법, 이상을 보면 쓰지 않고 알리는 작업자의 할 일을 직접 그린 그림과 함께 담았습니다. 기계 배움터 안전 과목 심화 네 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<style id="chg-css">
+/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+html{scroll-padding-top:112px}
+.chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
+  font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-0.3px}
+.chg a{color:inherit;text-decoration:none}
+.chg ul{list-style:none;margin:0;padding:0}
+.chg-in{max-width:1240px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:16px}
+.chg-logo{background:#fff;border-radius:7px;padding:5px 9px;display:block;line-height:0;flex:none}
+.chg-logo img{height:26px;width:auto;display:block}
+.chg-s{flex:1;position:relative;max-width:420px}@media(max-width:1100px){.chg .chg-nav,.chg .chg-nav ul{gap:11px}}
+.chg-s input{width:100%;height:42px;border-radius:8px;border:2px solid transparent;padding:0 44px 0 15px;
+  font-size:15px;background:#fff;color:#1d1d1f;font-family:inherit}
+.chg-s input:focus{outline:0;border-color:#0066cc}
+.chg-s .mag{position:absolute;right:6px;top:5px;width:32px;height:32px;border-radius:6px;background:#0066cc;
+  color:#fff;font-size:15px;display:grid;place-items:center;pointer-events:none}
+.chg-sg{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid #d2d2d7;border-radius:10px;
+  box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;z-index:190}
+.chg-sg[hidden]{display:none}
+.chg-sg li{margin:0;list-style:none;line-height:1.5;padding:9px 14px;font-size:14px;color:#1d1d1f;display:flex;gap:9px;align-items:center;cursor:pointer}
+.chg-sg li:hover,.chg-sg li[aria-selected="true"]{background:#f5f5f7}
+.chg-sg .chg-k{font-size:10.5px;color:#fff;background:#9a9aa0;border-radius:4px;padding:2px 6px;flex:none}
+.chg-sg .chg-k.chg-k1{background:#0066cc}
+.chg-sg .chg-sub{color:#9a9aa0;display:inline}
+.chg-sg .chg-none{color:#6e6e73;cursor:default}
+.chg-nav{display:flex;align-items:center;gap:16px;flex:none}
+.chg-nav ul{display:flex;gap:16px;align-items:center}
+.chg-nav ul a{font-size:13.5px;color:#d7d7db;white-space:nowrap}
+.chg-nav ul a:hover{color:#fff}
+.chg-nav .cta{background:#0066cc;color:#fff;padding:6px 14px;border-radius:9999px;font-size:12px}
+.chg-nav .ln{display:none}
+.chg-hb{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px;
+  position:relative;z-index:200}
+.chg-hb span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .2s,opacity .2s}
+.chg-hb.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.chg-hb.open span:nth-child(2){opacity:0}
+.chg-hb.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.chg-cat{background:#000;border-top:1px solid #26262a;position:relative}
+.chg-cat::after{content:"";position:absolute;right:0;top:0;bottom:0;width:clamp(16px,5vw,44px);
+  background:linear-gradient(270deg,#000,rgba(0,0,0,0));pointer-events:none}
+.chg-cat-in{max-width:none;margin:0;padding:0 7px 0 max(7px,calc((100% - 1240px)/2 + 7px));display:flex;overflow-x:auto;scrollbar-width:none}
+.chg-cat-in::-webkit-scrollbar{display:none}
+.chg-cat a{padding:11px 13px;font-size:13.5px;color:#d7d7db;white-space:nowrap;flex:none}
+.chg-cat a:hover{color:#fff}
+.chg-cat a.all{font-weight:700;color:#fff}
+.chg-cat a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #0066cc}
+.chg-crumb{max-width:1040px;margin:0 auto;padding:12px 20px 0;font-size:13px;color:#6e6e73;
+  font-family:"Nanum Gothic","Noto Sans KR",system-ui,sans-serif}
+.chg-crumb a{color:#0066cc;text-decoration:none}
+.chg-crumb a:hover{text-decoration:underline}
+.chg-crumb span.sep{margin:0 7px;color:#b0b0b5}
+.wrap>.top{display:none}
+@media(max-width:834px){
+  html{scroll-padding-top:70px}
+  .chg-in{padding:8px 12px;gap:10px}
+  .chg-logo{padding:4px 7px}.chg-logo img{height:22px}
+  .chg-s input{height:38px;font-size:14px}
+  .chg-s .mag{top:4px;width:30px;height:30px}
+  .chg-sg{top:42px}
+  .chg-cat{display:none}
+  .chg-hb{display:flex}
+  .chg-nav ul:not(.open){display:none}
+  .chg-nav ul.open{display:flex;flex-direction:column;align-items:flex-start;position:fixed;
+    top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.97);padding:76px 28px 28px;gap:18px;
+    overflow-y:auto;z-index:150}
+  .chg-nav ul.open a{font-size:19px;font-weight:600;color:rgba(255,255,255,.9)}
+  .chg-nav ul.open .cta{font-size:19px;padding:10px 26px}
+  .chg-nav ul.open .ln{display:block}
+  .chg-nav ul.open .lnh{font-size:13px;color:#9a9aa0;margin-top:10px}
+  .chg-nav ul.open .ln a{font-size:16px;font-weight:400;color:#d7d7db}
+  .chg-nav ul.open .ln a[aria-current]{color:#fff;font-weight:700}
+  .chg-crumb{padding:10px 16px 0;font-size:12px}
+}
+@media print{.chg,.chg-crumb{display:none}.wrap>.top{display:flex}}
+</style>
+<style id="pd-css">
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.pd-grid img{width:100%;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.pd-p{font-size:16px;line-height:1.75;color:#333b48;margin:0 0 12px}
+.pd-t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+.pd-t th,.pd-t td{border-bottom:1px solid #e6ebf2;padding:7px 8px;text-align:center}
+.pd-t th{background:#f3f6fa;font-weight:700}
+.pd-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}
+.pd-dl a{display:block;text-decoration:none;color:#fff;background:#1e3a8a;border-radius:9px;padding:13px 15px;font-weight:800;font-size:15.5px}
+.pd-dl a span{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.pd-dl a.sub{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+.pd-dl a:hover{filter:brightness(1.1)}
+.pd-sum{cursor:pointer;color:#1e3a8a;font-weight:700;font-size:15px;margin-top:6px}
+.pd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.pd-jump a{padding:7px 15px;border:1px solid #c9d3e6;border-radius:20px;text-decoration:none;color:#1e3a8a;font-size:14.5px;background:#fff}
+.pd-note{font-size:14.5px;color:#4b5563;line-height:1.75;padding-left:20px;margin:6px 0 0}
+.pd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pd-card{display:block;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.pd-card img{width:100%;display:block;border-bottom:1px solid #eef1f6}
+.pd-card .b{padding:16px 18px}.pd-card .k{font-size:13px;color:#596fa1;font-weight:800}
+.pd-card .t{font-size:19px;font-weight:900;color:#161a22;margin:4px 0}.pd-card .s{font-size:14.5px;color:#4b5563;line-height:1.6}
+.pd-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 15px;background:#fff8e6;border:1px solid #f0d58c;border-radius:9px;font-size:15px;color:#3b3b3b}
+.pd-ask .tx{flex:1 1 100%}.pd-ask b{color:#161a22}.pd-ask a{display:inline-block;padding:7px 14px;border-radius:7px;text-decoration:none;font-weight:800;font-size:14.5px}
+.pd-ask a.k{background:#fee500;color:#191919}.pd-ask a.t{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+@media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
+</style>
+<style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
+</head>
+<body>
+<!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
+<header class="chg">
+<div class="chg-in">
+<a class="chg-logo" href="/"><img alt="창호종합기계 처음 화면" src="/images/CH_Logo_MD_700700_배경검은색.png"/></a>
+<div class="chg-s"><input aria-controls="chg-sg" aria-expanded="false" aria-label="제품 검색" autocomplete="off" id="chg-q" placeholder="기계 이름으로 찾기 (예: 탭핑기, 노칭)" role="combobox" type="search"/><span aria-hidden="true" class="mag">⌕</span><ul class="chg-sg" hidden="" id="chg-sg" role="listbox"></ul></div>
+<nav aria-label="주 메뉴" class="chg-nav"><ul id="chg-links"><li><a href="/about/">회사소개</a></li><li><a href="/import/">수입대행</a></li><li><a href="/#products">제품소개</a></li><li><a href="/#resources">기술자료</a></li><li><a href="/cases/">고객지원 사례</a></li><li><a href="/repair/">자가수리 안내</a></li><li><a href="/learn/">기계 배움터</a></li><li><a class="cta" href="/#contact">문의하기</a></li><li class="ln lnh">제품 라인</li><li class="ln"><a href="/products/111/">용접테이블 · D28 악세사리</a></li><li class="ln"><a href="/products/101/">알루미늄 절단기 · 원형절단기</a></li><li class="ln"><a href="/products/104/">탭핑기 · 서보탭핑기</a></li><li class="ln"><a href="/products/103/">유압 펀칭기 · 프레스</a></li><li class="ln"><a href="/products/109/">R노칭기 · 파이프 노칭기</a></li><li class="ln"><a href="/products/109/index-b.html">파이프 축관기 · 벤딩기</a></li><li class="ln"><a href="/products/107/">챔버 · 면취기 · 모따기</a></li><li class="ln"><a href="/products/100/">금속절단기 · 밴드쏘</a></li><li class="ln"><a href="/products/line-bend/">절곡·벤딩기 · 전선탈피기</a></li><li class="ln"><a href="/products/line-al/">알루미늄 창호기계</a></li><li class="ln"><a href="/products/line-pvc/">PVC 창호기계 · PVC 용접기</a></li><li class="ln"><a href="/products/400/">랩핑기 · 유리 가공기 · 창호 설비</a></li><li class="ln"><a href="/products/line-blade/">톱날 · 컷트날 · 열판</a></li></ul><button aria-expanded="false" aria-label="메뉴 열기" class="chg-hb" id="chg-hb" type="button"><span></span><span></span><span></span></button></nav>
+</div>
+<nav aria-label="제품 라인" class="chg-cat"><div class="chg-cat-in"><a class="all" href="/#products">☰ 전체 13개 라인</a><a href="/products/111/">용접테이블</a><a href="/products/101/">알루미늄 절단기</a><a href="/products/104/">탭핑기</a><a href="/products/103/">유압 펀칭기</a><a href="/products/109/">R노칭기</a><a href="/products/109/index-b.html">축관기 · 벤딩기</a><a href="/products/107/">챔버</a><a href="/products/100/">금속절단기</a><a href="/products/line-bend/">절곡·벤딩기</a><a href="/products/line-al/">알루미늄 창호기계</a><a href="/products/line-pvc/">PVC 창호기계</a><a href="/products/400/">랩핑기</a><a href="/products/line-blade/">톱날</a></div></nav>
+</header>
+<!-- ===== /공통 상단 메뉴 줄 ===== -->
+
+<div class="wrap">
+<div class="top">
+<a href="/" title="처음 화면으로" style="display:flex;align-items:center;gap:11px;text-decoration:none"><div class="lg"><img alt="창호종합기계" src="../products/102/img/e3b0b7c00681.png"/></div>
+<div class="co">창호종합기계<small>CHANGHO INC</small></div></a>
+<div class="rt">기계 배움터<br/>055-327-4112</div>
+</div>
+
+
+<div class="crumb"><a href="../">홈</a><span>›</span><a href="./">기계 배움터</a><span>›</span><a href="./#safety">안전</a><span>›</span>심화 4</div>
+<div class="hero case listhero" style="grid-template-columns:1fr;"><div>
+<div class="ey">기계 배움터 · 안전 · 심화 4</div><h1>안전 심화 4 — <em>작업 전 점검표</em></h1>
+<div class="ld">기계는 쓰는 동안 나사가 풀리고, 기름이 줄고, 안전장치가 제대로 움직이지 않게 될 수 있습니다. 이런 이상은 일을 시작하기 전에 찾으면 미리 고칠 수 있지만, 일하는 도중에 드러나면 사고로 이어질 수 있습니다. 이 글에서는 우리나라 법이 정한 작업 전 점검과, 누르는 기계(프레스·전단기)와 공기압축기에서 보는 것을 정리합니다. 이어서 우리 공장 점검표를 만드는 법과 작업자가 할 일을 봅니다. 법령 내용은 「산업안전보건기준에 관한 규칙」을 바탕으로 했습니다.</div>
+<div class="pd-jump"><a href="#sWhy">왜 일하기 전에 점검하나</a><a href="#sLaw">법이 정한 것</a><a href="#sPress">누르는 기계 7가지</a><a href="#sAir">공기압축기 7가지</a><a href="#sMake">점검표 만드는 법</a><a href="#sWorker">작업자가 할 일</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+</div></div>
+
+<div class="sec" id="sWhy">
+<div class="eyebrow">왜 일하기 전에 점검하나</div>
+<div class="h2">이상은 기계를 돌리기 전에 찾아 고칩니다</div>
+<p class="pd-p">작업 전 점검은 그날 기계를 쓰기 전에, 정해진 항목을 차례로 보고 이상이 없는지 확인하는 일입니다. 이상이 있으면 그 기계를 쓰지 않고 알린 뒤 고치고, 고친 다음 다시 봅니다. 이 흐름을 그림으로 그리면 아래와 같습니다. 그림에서 사업주의 수리 의무와 관리감독자의 점검만 법이 정한 것이고, 나머지 순서는 일반적인 안내입니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 980 425" role="img" aria-label="작업 전 점검의 흐름을 그린 그림이다. 일하기 전에 점검표 항목을 차례로 본다. 이상이 있는지 갈림에서, 없으면 결과를 점검표에 적고 작업을 시작한다. 이상이 있으면 그 기계를 쓰지 않고 멈추고 담당자에게 바로 알린다. 그다음 고치거나 필요한 조치를 하는데, 이것은 기준 규칙 제35조 제3항이 사업주에게 정한 의무다. 고친 뒤에는 다시 처음부터 본다(일반 안내). 아래 띠에는 점검은 관리감독자가 하도록 사업주가 정하며(제35조 제2항), 무엇을 볼지는 별표 3과 기계 설명서를 따른다고 적혀 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="sr4f1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="sr4f1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="980" height="425" fill="#fff"/>
+<rect x="30.0" y="60.0" width="190.0" height="90.0" rx="10" fill="#eef1f7" stroke="#161a22" stroke-width="2" /><text x="125.0" y="103.0" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">① 일하기 전에 본다</text><text x="125.0" y="127.0" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="600">점검표 항목을 차례로</text>
+<line x1="220.0" y1="105.0" x2="259.0" y2="105.0" stroke="#596fa1" stroke-width="3" /><polygon points="268.0,105.0 257.0,109.9 257.0,100.1" fill="#596fa1" stroke="#596fa1" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="360.0,45.0 450.0,105.0 360.0,165.0 270.0,105.0" fill="#fff" stroke="#596fa1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="360" y="101" font-size="16" fill="#596fa1" text-anchor="middle" font-weight="800">이상이</text><text x="360" y="122" font-size="16" fill="#596fa1" text-anchor="middle" font-weight="800">있나?</text>
+<line x1="450.0" y1="105.0" x2="631.0" y2="105.0" stroke="#2e7d4f" stroke-width="3" /><polygon points="640.0,105.0 629.0,109.9 629.0,100.1" fill="#2e7d4f" stroke="#2e7d4f" stroke-width="0" stroke-linejoin="round"/><text x="545" y="92" font-size="14" fill="#2e7d4f" text-anchor="middle" font-weight="800">없음</text>
+<rect x="650.0" y="60.0" width="300.0" height="90.0" rx="10" fill="#e3f1e8" stroke="#2e7d4f" stroke-width="2" />
+<circle cx="690.0" cy="105.0" r="15.0" fill="#fff" stroke="#2e7d4f" stroke-width="2.4" /><circle cx="690.0" cy="105.0" r="6.8" fill="none" stroke="#2e7d4f" stroke-width="2.6" /><text x="812" y="101" font-size="19" fill="#2e7d4f" text-anchor="middle" font-weight="800">작업 시작</text><text x="812" y="125" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="600">결과를 점검표에 적는다</text>
+<line x1="360.0" y1="165.0" x2="360.0" y2="219.0" stroke="#c0392b" stroke-width="3" /><polygon points="360.0,228.0 355.1,217.0 364.9,217.0" fill="#c0392b" stroke="#c0392b" stroke-width="0" stroke-linejoin="round"/><text x="376" y="205" font-size="14" fill="#c0392b" text-anchor="start" font-weight="800">있음</text>
+<rect x="240.0" y="236.0" width="240.0" height="92.0" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2" />
+<circle cx="272.0" cy="282.0" r="15.0" fill="#fff" stroke="#c0392b" stroke-width="2.4" /><line x1="264.5" y1="274.5" x2="279.5" y2="289.5" stroke="#c0392b" stroke-width="2.6" /><line x1="279.5" y1="274.5" x2="264.5" y2="289.5" stroke="#c0392b" stroke-width="2.6" /><text x="372" y="276" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="800">쓰지 않고 멈춘다</text><text x="372" y="302" font-size="13" fill="#161a22" text-anchor="middle" font-weight="700">담당자에게 바로 알린다</text>
+<line x1="480.0" y1="282.0" x2="551.0" y2="282.0" stroke="#161a22" stroke-width="3" /><polygon points="560.0,282.0 549.0,286.9 549.0,277.1" fill="#161a22" stroke="#161a22" stroke-width="0" stroke-linejoin="round"/>
+<rect x="570.0" y="236.0" width="250.0" height="92.0" rx="10" fill="#eef1f7" stroke="#161a22" stroke-width="2" />
+<text x="695" y="274" font-size="17" fill="#161a22" text-anchor="middle" font-weight="800">고친다 · 필요한 조치</text><text x="695" y="300" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="600">사업주 의무(제35조 제3항)</text>
+<path d="M820,282 L900,282 Q920,282 920,262 L920,190 Q920,175 900,175 L140,175 Q125,175 125,160 L125,156" fill="none" stroke="#596fa1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sr4f1b)"/>
+<text x="850" y="200" font-size="14" fill="#596fa1" text-anchor="middle" font-weight="800">다시 본다(일반 안내)</text>
+<rect x="30.0" y="360.0" width="920.0" height="50.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="50" y="391" font-size="14.5" fill="#161a22" text-anchor="start" font-weight="600">점검은 관리감독자가 하도록 사업주가 정한다(제35조 제2항) — 무엇을 볼지는 별표 3과 기계 설명서</text>
+</svg><figcaption>직접 그린 그림 1 · 작업 전 점검의 흐름입니다. 점검을 누가 하는지와 이상이 있을 때 고치는 의무는 아래 「법이 정한 것」에서 봅니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>매일 쓰는 기계일수록 달라진 것을 놓칠 수 있습니다</b> — 늘 보던 기계는 「어제와 같겠지」 하고 넘어가기 쉽습니다. 점검표가 있으면 기억에 기대지 않고 항목을 하나씩 짚을 수 있습니다.</li>
+<li><b>위험성 평가와 함께 쓰면 좋습니다</b> — 위험을 찾아 적고 줄이는 방법은 <a href="safety-risk-1.html">안전 심화 1 「위험 찾아 적기(위험성 평가) 입문」</a>에서 다뤘습니다. 두 제도는 따로 정해져 있지만, 위험성 평가에서 찾은 위험을 점검표 항목에 넣어 두면 그 위험이 오늘도 막혀 있는지 일하기 전에 확인할 수 있습니다. 이 문장은 일반적인 안내입니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sLaw">
+<div class="eyebrow">법이 정한 것</div>
+<div class="h2">사업주는 작업을 시작하기 전에 관리감독자가 점검하도록 해야 합니다</div>
+<p class="pd-p">「산업안전보건기준에 관한 규칙」(이하 기준 규칙) 제35조가 중심 조문입니다. 주어는 모두 사업주입니다.</p>
+<ul class="pd-note">
+<li><b>점검은 관리감독자가 합니다</b> — 제35조 제2항입니다. 사업주는 별표 3에서 정하는 바에 따라, 작업을 시작하기 전에 관리감독자로 하여금 필요한 사항을 점검하도록 해야 합니다. 관리감독자는 산업안전보건법 제16조가 정한 용어로, 사업장의 생산과 관련되는 업무와 그 소속 직원을 직접 지휘·감독하는 직위에 있는 사람을 말합니다.</li>
+<li><b>이상이 있으면 바로 고칩니다</b> — 제35조 제3항입니다. 사업주는 점검 결과 이상이 발견되면 즉시 수리하거나 그 밖에 필요한 조치를 해야 합니다.</li>
+<li><b>무엇을 볼지는 별표 3에 있습니다</b> — 별표 3 「작업시작 전 점검사항」은 작업의 종류마다 점검할 내용을 표로 정했습니다. 프레스등, 로봇, 공기압축기, 크레인, 이동식 크레인, 리프트, 곤돌라, 지게차, 구내운반차, 고소작업대, 컨베이어 같은 작업이 칸마다 나뉘어 있습니다.</li>
+<li><b>이 글에서 다루는 칸</b> — 창호 공장에서 흔히 쓰는 누르는 기계(프레스등)와 공기압축기 칸을 자세히 봅니다. 컨베이어는 쓰는 공장을 위해 네 가지 항목만 적었고, 크레인·로봇·지게차 같은 나머지 칸은 이 글에서 다루지 않습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sPress">
+<div class="eyebrow">누르는 기계 7가지</div>
+<div class="h2">프레스와 전단기는 작업 전에 일곱 가지를 봅니다</div>
+<p class="pd-p">기준 규칙 제103조는 프레스 또는 전단기(자르는 기계)를 묶어 「프레스등」이라고 부릅니다. 금형으로 눌러 구멍을 뚫거나 자르는 펀칭기·프레스 같은 기계가 여기에 들 수 있습니다. 작업장의 어떤 기계가 법의 「프레스등」에 드는지는 안전 담당자에게 확인합니다. 별표 3이 프레스등을 사용하는 작업에 정한 점검 내용은 아래 일곱 가지입니다. 굵은 글씨가 별표 3의 표현이고, 그 뒤는 쉬운 풀이입니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 990 630" role="img" aria-label="누르는 기계(프레스와 전단기)에서 작업 전에 보는 자리를 번호로 짚은 뼈대 그림이다. 특정 기계를 그린 것이 아니다. 1 클러치와 브레이크, 2 크랭크축·플라이휠·슬라이드·연결봉과 연결 나사의 풀림, 3 1행정 1정지기구·급정지장치·비상정지장치, 4 슬라이드나 칼날에 의한 위험을 막는 기구(그림은 금형 앞을 막는 그물 덮개), 5 금형과 고정볼트, 6 방호장치(그림은 두 손으로 함께 눌러야 움직이는 조작 단추), 7 전단기의 칼날과 테이블. 아래에는 유압으로 누르는 기계에는 크랭크축과 플라이휠이 없다고 적혀 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="sr4f2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="sr4f2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="990" height="630" fill="#fff"/>
+<line x1="40.0" y1="440.0" x2="560.0" y2="440.0" stroke="#161a22" stroke-width="2.4" />
+<path d="M120,440 L120,70 L420,70 L420,150 L330,150 L330,330 L440,330 L440,440 Z" fill="#dfe5ef" stroke="#161a22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="150.0" y="100.0" width="70.0" height="70.0" rx="35" fill="#fff" stroke="#161a22" stroke-width="2.2" />
+<circle cx="185.0" cy="135.0" r="30.0" fill="#fff" stroke="#161a22" stroke-width="2.2" /><circle cx="185.0" cy="135.0" r="6.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<rect x="240.0" y="115.0" width="60.0" height="36.0" rx="4" fill="#fff" stroke="#161a22" stroke-width="2.2" />
+<rect x="352.0" y="150.0" width="16.0" height="70.0" rx="3" fill="#fff" stroke="#161a22" stroke-width="2.2" />
+<rect x="318.0" y="220.0" width="84.0" height="46.0" rx="3" fill="#b8c3d6" stroke="#161a22" stroke-width="2.4" />
+<rect x="334.0" y="266.0" width="52.0" height="22.0" rx="2" fill="#c9d3e2" stroke="#161a22" stroke-width="2.2" />
+<rect x="326.0" y="304.0" width="68.0" height="26.0" rx="2" fill="#c9d3e2" stroke="#161a22" stroke-width="2.2" />
+<rect x="330.0" y="314.0" width="8.0" height="8.0" rx="1" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<rect x="382.0" y="314.0" width="8.0" height="8.0" rx="1" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<rect x="300.0" y="262.0" width="120.0" height="44.0" rx="3" fill="none" stroke="#596fa1" stroke-width="2.4" />
+<line x1="315.0" y1="262.0" x2="315.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="330.0" y1="262.0" x2="330.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="345.0" y1="262.0" x2="345.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="360.0" y1="262.0" x2="360.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="375.0" y1="262.0" x2="375.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="390.0" y1="262.0" x2="390.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<line x1="405.0" y1="262.0" x2="405.0" y2="306.0" stroke="#596fa1" stroke-width="1.2" />
+<rect x="470.0" y="360.0" width="100.0" height="30.0" rx="6" fill="#fff" stroke="#161a22" stroke-width="2.2" /><circle cx="495.0" cy="375.0" r="8.0" fill="#3a7d44" stroke="#161a22" stroke-width="0" /><circle cx="545.0" cy="375.0" r="8.0" fill="#3a7d44" stroke="#161a22" stroke-width="0" />
+<circle cx="470.0" cy="250.0" r="16.0" fill="#ffd54f" stroke="#161a22" stroke-width="2" /><circle cx="470.0" cy="250.0" r="10.0" fill="#c0392b" stroke="#c0392b" stroke-width="0" />
+<line x1="470.0" y1="266.0" x2="470.0" y2="330.0" stroke="#161a22" stroke-width="2.4" /><line x1="450.0" y1="330.0" x2="490.0" y2="330.0" stroke="#161a22" stroke-width="2.4" />
+<rect x="40.0" y="470.0" width="210.0" height="120.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="145" y="492" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="700">전단기(자르는 기계)</text>
+<rect x="60.0" y="555.0" width="170.0" height="16.0" rx="2" fill="#dfe5ef" stroke="#161a22" stroke-width="2.2" />
+<polygon points="70.0,520.0 220.0,534.0 220.0,548.0 70.0,548.0" fill="#c9d3e2" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="70.0" y1="551.0" x2="220.0" y2="551.0" stroke="#161a22" stroke-width="2.6" />
+<line x1="255.0" y1="40.0" x2="255.0" y2="133.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="255.0" cy="133.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="255.0" cy="40.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="255.0" y="46.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">1</text>
+<line x1="175.0" y1="40.0" x2="185.0" y2="120.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="185.0" cy="120.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="175.0" cy="40.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="175.0" y="46.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">2</text>
+<line x1="520.0" y1="230.0" x2="470.0" y2="250.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="470.0" cy="250.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="520.0" cy="230.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="520.0" y="236.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">3</text>
+<line x1="520.0" y1="290.0" x2="420.0" y2="284.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="420.0" cy="284.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="520.0" cy="290.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="520.0" y="296.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">4</text>
+<line x1="470.0" y1="430.0" x2="386.0" y2="318.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="386.0" cy="318.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="470.0" cy="430.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="470.0" y="436.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">5</text>
+<line x1="580.0" y1="330.0" x2="520.0" y2="375.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="520.0" cy="375.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="580.0" cy="330.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="580.0" y="336.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">6</text>
+<line x1="290.0" y1="560.0" x2="160.0" y2="548.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="160.0" cy="548.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="290.0" cy="560.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="290.0" y="566.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">7</text>
+<text x="300" y="612" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="600">뼈대 그림입니다 · 유압으로 누르는 기계에는 크랭크축·플라이휠이 없습니다</text>
+<rect x="610.0" y="40.0" width="360.0" height="322.0" rx="10" fill="#eef1f7" stroke="#eef1f7" stroke-width="0" />
+<text x="630" y="72" font-size="16" fill="#161a22" text-anchor="start" font-weight="800">별표 3 「프레스등」 점검 7가지</text>
+<circle cx="646.0" cy="108.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="114.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">1</text><text x="668" y="114" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">클러치·브레이크</text><circle cx="646.0" cy="140.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="146.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="668" y="146" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">크랭크축·플라이휠·슬라이드·</text><text x="668" y="168" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">연결봉·연결 나사의 풀림</text><circle cx="646.0" cy="194.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="200.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="668" y="200" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">1행정 1정지·급정지·비상정지</text><circle cx="646.0" cy="226.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="232.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">4</text><text x="668" y="232" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">슬라이드·칼날 위험방지 기구</text><circle cx="646.0" cy="258.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="264.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">5</text><text x="668" y="264" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">금형과 고정볼트</text><circle cx="646.0" cy="290.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="296.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">6</text><text x="668" y="296" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">방호장치</text><circle cx="646.0" cy="322.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="646.0" y="328.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">7</text><text x="668" y="328" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">전단기 칼날과 테이블</text>
+</svg><figcaption>직접 그린 그림 2 · 누르는 기계에서 일곱 가지를 보는 자리를 번호로 짚은 뼈대 그림입니다. 특정 기계나 상품을 그린 것이 아니며, 장치의 모양과 자리는 기계마다 다릅니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>① 클러치 및 브레이크의 기능</b> — 기계식 프레스에서 클러치는 플라이휠의 회전을 슬라이드(위아래로 움직이며 누르는 부분)를 움직이는 축에 전하거나 끊는 장치이고, 브레이크는 슬라이드를 세우는 장치입니다. 조작한 대로 움직이고 멈추는지 봅니다.</li>
+<li><b>② 크랭크축·플라이휠·슬라이드·연결봉 및 연결 나사의 풀림 여부</b> — 힘을 전하는 축(크랭크축), 회전하는 힘을 모아 두는 무거운 바퀴(플라이휠), 슬라이드와 그것을 잇는 봉과 나사가 풀리지 않았는지 봅니다. 유압으로 누르는 기계에는 크랭크축과 플라이휠이 없으므로, 그 기계의 설명서가 정한 자리를 봅니다.</li>
+<li><b>③ 1행정 1정지기구·급정지장치 및 비상정지장치의 기능</b> — 1행정 1정지기구는 슬라이드가 한 번 내려갔다 올라오면 멈추고, 다시 조작해야 다음 동작을 하게 하는 장치입니다. 급정지장치는 동작 도중에 슬라이드를 바로 세우는 장치이고, 비상정지장치는 위급할 때 기계를 세우는 장치(보통 빨간 단추)입니다. 비상정지 단추가 하는 일은 <a href="safety-basics-5.html">안전 기초 5</a>에서 다뤘습니다.</li>
+<li><b>④ 슬라이드 또는 칼날에 의한 위험방지 기구의 기능</b> — 금형이나 칼날 쪽으로 손이나 몸이 들어가지 않게 막는 덮개 같은 기구가 제자리에 있고 제 역할을 하는지 봅니다.</li>
+<li><b>⑤ 프레스의 금형 및 고정볼트 상태</b> — 금형에 금이 가거나 이가 빠지지 않았는지, 금형을 붙잡는 볼트가 풀리지 않았는지 봅니다.</li>
+<li><b>⑥ 방호장치의 기능</b> — 두 손으로 함께 눌러야 움직이는 조작 장치(양수조작식)나 몸이 위험한 곳에 들어오면 이를 감지해 멈추는 장치(감응형)처럼, 기계에 달린 방호장치가 제대로 작동하는지 봅니다. 확인 방법은 기계 설명서를 따릅니다. 방호장치의 종류는 <a href="safety-risk-2.html">안전 심화 2 「방호 장치 종류」</a>에서 다뤘습니다.</li>
+<li><b>⑦ 전단기의 칼날 및 테이블의 상태</b> — 자르는 기계라면 칼날에 이가 빠지거나 무뎌지지 않았는지, 자재를 올리는 테이블에 이물이나 흠이 없는지 봅니다.</li>
+</ul>
+<p class="pd-p">기준 규칙 제103조 제3항은 행정의 전환스위치, 방호장치의 전환스위치 등을 부착한 프레스등에 대하여 사업주가 해당 전환스위치 등을 항상 제대로 작동하는 상태로 유지하도록 정합니다. 점검에서 방호장치가 꺼져 있거나 우회되어 있으면 그것도 이상으로 보고 알립니다. 이 문장은 일반적인 안내입니다.</p>
+</div>
+
+<div class="sec" id="sAir">
+<div class="eyebrow">공기압축기 7가지</div>
+<div class="h2">공기압축기는 가동하기 전에 일곱 가지를 봅니다</div>
+<p class="pd-p">공장의 많은 기계는 공기압축기가 만든 압축공기로 실린더를 움직입니다. 별표 3이 공기압축기를 가동할 때 정한 점검 내용은 아래 일곱 가지입니다. 압축공기 자체의 위험은 <a href="safety-basics-4.html">안전 기초 4 「압축공기·유압 안전」</a>에서 다뤘습니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 990 525" role="img" aria-label="공기압축기에서 작업 전에 보는 자리를 번호로 짚은 뼈대 그림이다. 특정 기계를 그린 것이 아니다. 아래에 가로로 누운 공기 탱크, 그 위에 모터와 압축기 몸통, 그 사이를 덮은 벨트 덮개가 있다. 1 공기 탱크(공기저장 압력용기)의 겉모습, 2 탱크 아래 물 빼는 밸브(드레인밸브)의 조작과 배수, 3 압력방출장치(안전밸브)의 기능, 4 언로드밸브의 기능, 5 윤활유 상태(기름 보는 창), 6 돌아가는 곳(벨트·풀리)의 덮개 또는 울, 7 호스 이음 같은 그 밖의 연결 부위" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="sr4f3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="sr4f3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="990" height="525" fill="#fff"/>
+<line x1="30.0" y1="420.0" x2="600.0" y2="420.0" stroke="#161a22" stroke-width="2.4" />
+<rect x="70.0" y="250.0" width="460.0" height="130.0" rx="65" fill="#dfe5ef" stroke="#161a22" stroke-width="2.6" />
+<line x1="110.0" y1="380.0" x2="100.0" y2="420.0" stroke="#161a22" stroke-width="3" /><line x1="490.0" y1="380.0" x2="500.0" y2="420.0" stroke="#161a22" stroke-width="3" />
+<rect x="300.0" y="150.0" width="120.0" height="100.0" rx="6" fill="#fff" stroke="#161a22" stroke-width="2.4" />
+<line x1="306.0" y1="162.0" x2="414.0" y2="162.0" stroke="#6b7684" stroke-width="1.4" />
+<line x1="306.0" y1="174.0" x2="414.0" y2="174.0" stroke="#6b7684" stroke-width="1.4" />
+<line x1="306.0" y1="186.0" x2="414.0" y2="186.0" stroke="#6b7684" stroke-width="1.4" />
+<line x1="306.0" y1="198.0" x2="414.0" y2="198.0" stroke="#6b7684" stroke-width="1.4" />
+<rect x="150.0" y="180.0" width="110.0" height="70.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2.4" />
+<path d="M140,150 L440,150 L440,128 Q440,118 430,118 L150,118 Q140,118 140,128 Z" fill="#f3d9b8" stroke="#161a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="412" y="140" font-size="12" fill="#6b7684" text-anchor="middle" font-weight="700">벨트 덮개</text>
+<circle cx="360.0" cy="232.0" r="8.0" fill="#fff" stroke="#161a22" stroke-width="2" /><line x1="352.0" y1="232.0" x2="368.0" y2="232.0" stroke="#d9822b" stroke-width="2" />
+<line x1="470.0" y1="250.0" x2="470.0" y2="214.0" stroke="#161a22" stroke-width="3" /><circle cx="470.0" cy="196.0" r="18.0" fill="#fff" stroke="#161a22" stroke-width="2.4" /><line x1="470.0" y1="196.0" x2="480.0" y2="186.0" stroke="#c0392b" stroke-width="2" />
+<line x1="280.0" y1="252.0" x2="280.0" y2="224.0" stroke="#161a22" stroke-width="3" /><rect x="270.0" y="206.0" width="20.0" height="18.0" rx="2" fill="#fff" stroke="#161a22" stroke-width="2.2" /><polygon points="273.0,206.0 287.0,206.0 280.0,196.0" fill="#fff" stroke="#161a22" stroke-width="2" stroke-linejoin="round"/>
+<line x1="430.0" y1="200.0" x2="452.0" y2="200.0" stroke="#161a22" stroke-width="3" />
+<rect x="426.0" y="160.0" width="26.0" height="24.0" rx="3" fill="#fff" stroke="#161a22" stroke-width="2.2" />
+<line x1="300.0" y1="380.0" x2="300.0" y2="398.0" stroke="#161a22" stroke-width="3" /><rect x="290.0" y="398.0" width="20.0" height="12.0" rx="2" fill="#fff" stroke="#161a22" stroke-width="2.2" />
+<circle cx="294.0" cy="414.0" r="2.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" />
+<circle cx="300.0" cy="416.0" r="2.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" />
+<circle cx="306.0" cy="418.0" r="2.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" />
+<line x1="530.0" y1="300.0" x2="580.0" y2="300.0" stroke="#161a22" stroke-width="4" /><rect x="560.0" y="292.0" width="14.0" height="16.0" rx="2" fill="#fff" stroke="#161a22" stroke-width="2" />
+<line x1="60.0" y1="470.0" x2="150.0" y2="330.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="150.0" cy="330.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="60.0" cy="470.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="60.0" y="476.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">1</text>
+<line x1="300.0" y1="470.0" x2="300.0" y2="404.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="300.0" cy="404.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="300.0" cy="470.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="300.0" y="476.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">2</text>
+<line x1="280.0" y1="80.0" x2="280.0" y2="200.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="280.0" cy="200.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="280.0" cy="80.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="280.0" y="86.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">3</text>
+<line x1="470.0" y1="80.0" x2="439.0" y2="172.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="439.0" cy="172.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="470.0" cy="80.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="470.0" y="86.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">4</text>
+<line x1="380.0" y1="80.0" x2="360.0" y2="232.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="360.0" cy="232.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="380.0" cy="80.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="380.0" y="86.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">5</text>
+<line x1="200.0" y1="80.0" x2="200.0" y2="130.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="200.0" cy="130.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="200.0" cy="80.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="200.0" y="86.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">6</text>
+<line x1="560.0" y1="470.0" x2="567.0" y2="300.0" stroke="#596fa1" stroke-width="1.6" /><circle cx="567.0" cy="300.0" r="3.2" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><circle cx="560.0" cy="470.0" r="14.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="560.0" y="476.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">7</text>
+<text x="315" y="505" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="600">뼈대 그림입니다 · 장치의 자리와 모양은 기계마다 다릅니다</text>
+<rect x="620.0" y="40.0" width="350.0" height="300.0" rx="10" fill="#eef1f7" stroke="#eef1f7" stroke-width="0" />
+<text x="640" y="72" font-size="16" fill="#161a22" text-anchor="start" font-weight="800">별표 3 「공기압축기」 점검 7가지</text>
+<circle cx="656.0" cy="108.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="114.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">1</text><text x="678" y="114" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">공기 탱크(압력용기) 겉모습</text><circle cx="656.0" cy="140.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="146.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="678" y="146" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">물 빼는 밸브(드레인) 열어 물 빼기</text><circle cx="656.0" cy="172.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="178.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="678" y="178" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">압력방출장치(안전밸브)</text><circle cx="656.0" cy="204.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="210.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">4</text><text x="678" y="210" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">언로드밸브</text><circle cx="656.0" cy="236.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="242.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">5</text><text x="678" y="242" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">윤활유</text><circle cx="656.0" cy="268.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="274.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">6</text><text x="678" y="274" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">돌아가는 곳의 덮개·울</text><circle cx="656.0" cy="300.0" r="13.0" fill="#596fa1" stroke="#596fa1" stroke-width="0" /><text x="656.0" y="306.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="800">7</text><text x="678" y="306" font-size="15" fill="#161a22" text-anchor="start" font-weight="700">그 밖의 연결 부위</text>
+</svg><figcaption>직접 그린 그림 3 · 공기압축기에서 일곱 가지를 보는 자리를 번호로 짚은 뼈대 그림입니다. 특정 기계나 상품을 그린 것이 아니며, 장치의 모양과 자리는 기계마다 다릅니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>① 공기저장 압력용기의 외관 상태</b> — 압축한 공기를 모아 두는 탱크에 녹, 찌그러짐, 금 간 곳, 새는 곳이 없는지 겉을 봅니다.</li>
+<li><b>② 드레인밸브의 조작 및 배수</b> — 공기를 압축하면 공기 속 물기가 물이 되어 탱크 바닥에 고입니다. 탱크 아래의 물 빼는 밸브(드레인밸브)를 열어 고인 물을 뺍니다. 압력이 걸린 상태에서는 물과 공기가 세게 나올 수 있으므로, 밸브 앞에 얼굴이나 몸을 두지 말고 천천히 열며, 설명서가 정한 방법과 보호구를 따릅니다. 이 주의는 일반적인 안내입니다.</li>
+<li><b>③ 압력방출장치의 기능</b> — 탱크 압력이 정해진 값보다 높아지면 공기를 내보내 압력을 낮추는 장치입니다. 흔히 안전밸브라고 부릅니다.</li>
+<li><b>④ 언로드밸브의 기능</b> — 탱크가 정해진 압력에 이르면 압축기가 공기를 더 밀어 넣지 않도록 부하를 덜어 주는 밸브입니다.</li>
+<li><b>⑤ 윤활유의 상태</b> — 기름을 쓰는 압축기라면 기름의 양과 더러워진 정도를 봅니다. 기름을 쓰지 않는 방식도 있으므로 설명서를 따릅니다.</li>
+<li><b>⑥ 회전부의 덮개 또는 울</b> — 모터와 압축기를 잇는 벨트·풀리처럼 돌아가는 부분을 막는 덮개나 울(둘러막는 칸막이)이 제자리에 있는지 봅니다. 기준 규칙 제87조 제11항은 압력용기 및 공기압축기 등에 딸린 원동기·축이음·벨트·풀리의 회전 부위 등 근로자가 위험에 처할 우려가 있는 부위에 덮개 또는 울 등을 설치하도록 사업주에게 정합니다.</li>
+<li><b>⑦ 그 밖의 연결 부위의 이상 유무</b> — 호스, 이음쇠, 배관 연결 부위에서 공기가 새거나 풀린 곳이 없는지 봅니다.</li>
+</ul>
+<p class="pd-p"><b>컨베이어를 쓰는 공장이라면</b> — 별표 3은 컨베이어 등을 사용하는 작업에 아래 네 가지를 정했습니다.</p>
+<ul class="pd-note">
+<li>원동기 및 풀리(pulley) 기능의 이상 유무</li>
+<li>이탈 등의 방지장치 기능의 이상 유무</li>
+<li>비상정지장치 기능의 이상 유무</li>
+<li>원동기·회전축·기어 및 풀리 등의 덮개 또는 울 등의 이상 유무</li>
+</ul>
+</div>
+
+<div class="sec" id="sMake">
+<div class="eyebrow">점검표 만드는 법</div>
+<div class="h2">별표 3 항목에 기계 설명서와 위험 찾기 결과를 더해 기계마다 한 장을 만듭니다</div>
+<p class="pd-p">별표 3은 작업의 종류마다 무엇을 점검할지를 표로 정한 것입니다. 아래 점검표 만드는 법은 법 조문이 아닌 일반적인 안내입니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 980 505" role="img" aria-label="작업 전 점검표의 보기 그림이다. 맨 위에 기계 이름, 날짜, 점검자를 적는 칸이 있고, 아래 표는 번호, 점검 항목, 보는 방법, 결과, 조치 다섯 칸이다. 보기로 1 클러치·브레이크를 빈 운전으로 멈춤 확인해 이상 없음, 2 비상정지 단추를 눌러서 멈춤 확인해 이상 없음, 3 금형 고정볼트의 풀림과 금 간 곳을 보아 이상 있음 표시와 쓰지 않음·알림 조치, 4 방호장치를 설명서에 정한 방법으로 작동 확인해 이상 없음, 5 기계 설명서의 일상 점검 항목을 이어 적는다. 아래에는 결과는 동그라미가 이상 없음, 가위표가 이상 있음이며 항목은 보기일 뿐 실제 항목은 별표 3과 기계 설명서, 위험성 평가 결과로 정한다고 적혀 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="sr4f4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="sr4f4b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="980" height="505" fill="#fff"/>
+<rect x="20.0" y="20.0" width="940.0" height="470.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<text x="44" y="58" font-size="20" fill="#161a22" text-anchor="start" font-weight="800">작업 전 점검표 (보기)</text>
+<text x="936" y="58" font-size="14" fill="#6b7684" text-anchor="end" font-weight="700">기계 이름 ______   날짜 ____   점검자 ____</text>
+<rect x="40.0" y="80.0" width="900.0" height="40.0" rx="0" fill="#eef1f7" stroke="#eef1f7" stroke-width="0" />
+<text x="70.0" y="106" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">번호</text>
+<text x="250.0" y="106" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">점검 항목</text>
+<text x="550.0" y="106" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">보는 방법</text>
+<text x="755.0" y="106" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">결과</text>
+<text x="875.0" y="106" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">조치</text>
+<line x1="40.0" y1="120.0" x2="940.0" y2="120.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="70" y="154" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">1</text>
+<text x="116" y="154" font-size="16" fill="#161a22" text-anchor="start" font-weight="700">클러치·브레이크</text>
+<text x="416" y="154" font-size="15" fill="#161a22" text-anchor="start" font-weight="500">빈 운전으로 멈춤 확인</text>
+<circle cx="755.0" cy="148.0" r="12.0" fill="#fff" stroke="#2e7d4f" stroke-width="2.4" /><circle cx="755.0" cy="148.0" r="5.4" fill="none" stroke="#2e7d4f" stroke-width="2.6" />
+<line x1="40.0" y1="176.0" x2="940.0" y2="176.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="70" y="210" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">2</text>
+<text x="116" y="210" font-size="16" fill="#161a22" text-anchor="start" font-weight="700">비상정지 단추</text>
+<text x="416" y="210" font-size="15" fill="#161a22" text-anchor="start" font-weight="500">눌러서 멈춤 확인</text>
+<circle cx="755.0" cy="204.0" r="12.0" fill="#fff" stroke="#2e7d4f" stroke-width="2.4" /><circle cx="755.0" cy="204.0" r="5.4" fill="none" stroke="#2e7d4f" stroke-width="2.6" />
+<line x1="40.0" y1="232.0" x2="940.0" y2="232.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="70" y="266" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">3</text>
+<text x="116" y="266" font-size="16" fill="#161a22" text-anchor="start" font-weight="700">금형 고정볼트</text>
+<text x="416" y="266" font-size="15" fill="#161a22" text-anchor="start" font-weight="500">풀림 · 금 간 곳</text>
+<circle cx="755.0" cy="260.0" r="12.0" fill="#fff" stroke="#c0392b" stroke-width="2.4" /><line x1="749.0" y1="254.0" x2="761.0" y2="266.0" stroke="#c0392b" stroke-width="2.6" /><line x1="761.0" y1="254.0" x2="749.0" y2="266.0" stroke="#c0392b" stroke-width="2.6" />
+<text x="822" y="266" font-size="13.5" fill="#c0392b" text-anchor="start" font-weight="800">쓰지 않음 · 알림</text>
+<line x1="40.0" y1="288.0" x2="940.0" y2="288.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="70" y="322" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">4</text>
+<text x="116" y="322" font-size="16" fill="#161a22" text-anchor="start" font-weight="700">방호장치</text>
+<text x="416" y="322" font-size="15" fill="#161a22" text-anchor="start" font-weight="500">설명서에 정한 방법으로 작동 확인</text>
+<circle cx="755.0" cy="316.0" r="12.0" fill="#fff" stroke="#2e7d4f" stroke-width="2.4" /><circle cx="755.0" cy="316.0" r="5.4" fill="none" stroke="#2e7d4f" stroke-width="2.6" />
+<line x1="40.0" y1="344.0" x2="940.0" y2="344.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="70" y="378" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">5</text>
+<text x="116" y="378" font-size="16" fill="#161a22" text-anchor="start" font-weight="700">…</text>
+<text x="416" y="378" font-size="15" fill="#161a22" text-anchor="start" font-weight="500">기계 설명서의 일상 점검</text>
+<line x1="40.0" y1="400.0" x2="940.0" y2="400.0" stroke="#161a22" stroke-width="1.6" />
+<line x1="100.0" y1="80.0" x2="100.0" y2="400.0" stroke="#c9d1dc" stroke-width="1.2" />
+<line x1="400.0" y1="80.0" x2="400.0" y2="400.0" stroke="#c9d1dc" stroke-width="1.2" />
+<line x1="700.0" y1="80.0" x2="700.0" y2="400.0" stroke="#c9d1dc" stroke-width="1.2" />
+<line x1="810.0" y1="80.0" x2="810.0" y2="400.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="44" y="436" font-size="14" fill="#161a22" text-anchor="start" font-weight="600">결과: ○ 이상 없음 · × 이상 있음 — 이상이 있으면 「조치」 칸에 무엇을 했는지 적는다</text>
+<text x="44" y="462" font-size="13" fill="#6b7684" text-anchor="start" font-weight="600">항목은 보기입니다. 실제 항목은 별표 3과 그 기계의 설명서, 위험성 평가 결과로 정합니다</text>
+</svg><figcaption>직접 그린 그림 4 · 작업 전 점검표의 보기입니다. 적힌 항목과 보는 방법은 예시이며, 실제 항목은 그 기계에 맞게 정합니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>기계마다 한 장을 만듭니다</b> — 위에는 기계 이름, 날짜, 점검자를 적고, 아래 표에는 점검 항목, 보는 방법, 결과, 조치 칸을 둡니다.</li>
+<li><b>항목은 세 곳에서 가져옵니다</b> — ① 별표 3에서 그 작업에 해당하는 칸 ② 기계 설명서의 일상 점검 항목 ③ 위험성 평가에서 찾아 둔 위험. 세 곳을 합치면 빠뜨리는 항목이 줄어듭니다.</li>
+<li><b>「보는 방법」을 한 줄로 적습니다</b> — 「브레이크 확인」보다 「금형 사이에 손과 물건이 없는 것을 확인하고, 자재 없이 한 번 작동시켜 멈추는지 본다」처럼 적으면 누가 점검해도 같은 방법으로 봅니다. 방호장치나 비상정지처럼 확인 방법이 정해진 장치는 설명서의 방법을 그대로 옮깁니다.</li>
+<li><b>결과와 조치를 적어 둡니다</b> — 이상이 없으면 이상 없음, 이상이 있으면 무엇을 했는지(쓰지 않음, 알림, 수리 요청)를 적습니다. 같은 이상이 되풀이되는지 나중에 알 수 있습니다.</li>
+<li><b>기계가 바뀌면 점검표도 고칩니다</b> — 기계를 새로 설치하거나 장치를 바꾸면 그 점검표도 함께 고칩니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sWorker">
+<div class="eyebrow">작업자가 할 일</div>
+<div class="h2">이상을 보면 쓰지 않고 바로 알립니다</div>
+<p class="pd-p">점검을 하도록 하는 의무와 이상을 고치는 의무는 사업주에게 있습니다. 아래는 법 조문이 아닌 일반적인 안내로, 그 기계를 쓰는 작업자가 지키면 좋은 것입니다. 작업장에 정해진 수칙이 있으면 그것을 먼저 따릅니다.</p>
+<ul class="pd-note">
+<li><b>점검이 끝났는지 확인하고 시작합니다</b> — 그날 점검표에 결과가 적혀 있는지 보고 기계를 사용합니다.</li>
+<li><b>이상을 보면 쓰지 않습니다</b> — 이상한 소리, 새는 공기나 기름, 풀린 볼트, 꺼진 방호장치를 보면 기계를 멈추고 담당자에게 바로 알립니다.</li>
+<li><b>정해진 사람이 아니면 고치지 않습니다</b> — 고치는 일은 정해진 사람이 정해진 방법으로 합니다. 고칠 때 전원을 끄고 표시하는 절차는 <a href="safety-basics-6.html">안전 기초 6</a>에서 다뤘습니다.</li>
+<li><b>방호장치를 끄고 쓰지 않습니다</b> — 일이 늦어진다는 이유로 방호장치를 끄거나 우회하지 않습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sTry">
+<div class="eyebrow">생각해 보기</div>
+<div class="h2">이런 때는 어떻게 해야 할까요</div>
+<p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요.</p>
+<details class="pd-p"><summary class="pd-sum">1. 아침에 프레스를 쓰기 전에 보니 금형을 붙잡는 볼트 하나가 헐거워 보입니다. 오늘 물량이 많은데 그냥 써도 될까요?</summary><p class="pd-p">쓰지 않습니다. 금형과 고정볼트 상태는 별표 3이 프레스등을 사용하는 작업에 정한 점검 내용입니다. 작업자는 기계를 쓰지 않고 담당자에게 알립니다(일반 안내). 점검에서 이상이 발견되면 사업주는 즉시 수리하거나 그 밖에 필요한 조치를 해야 합니다(기준 규칙 제35조 제3항).</p></details>
+<details class="pd-p"><summary class="pd-sum">2. 공기압축기 탱크의 물을 몇 주째 빼지 않았습니다. 별표 3과 관계가 있을까요?</summary><p class="pd-p">관계가 있습니다. 별표 3은 공기압축기를 가동할 때 드레인밸브의 조작 및 배수를 점검하도록 정했습니다. 탱크에 고인 물을 빼는 일은 설명서가 정한 방법대로 하고, 물을 뺀 것을 점검표에 적어 둡니다(일반 안내).</p></details>
+<details class="pd-p"><summary class="pd-sum">3. 우리 공장 점검표에는 별표 3의 해당 항목만 적으면 될까요?</summary><p class="pd-p">별표 3은 작업의 종류마다 점검할 내용을 정한 것입니다. 점검표를 만들 때는 별표 3 항목에 기계 설명서의 일상 점검 항목과 위험성 평가에서 찾은 위험을 더하면 빠뜨리는 것이 줄어듭니다. 이 답은 법 조문이 아닌 일반적인 안내입니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">4. 방호장치가 자주 기계를 세워서 일이 늦어진다며, 전환스위치로 꺼 두고 쓰자는 말이 나왔습니다. 어떻게 해야 할까요?</summary><p class="pd-p">방호장치를 끄고 쓰지 않는 것이 안전의 기본입니다. 기준 규칙 제103조 제3항은 방호장치의 전환스위치 등을 부착한 프레스등에 대하여 사업주가 그 전환스위치 등을 항상 제대로 작동하는 상태로 유지하도록 정하고, 방호장치의 기능은 별표 3의 점검 내용이기도 합니다. 방호장치가 자주 작동해 기계가 선다면 그 원인을 담당자에게 알려 살펴보게 합니다(일반 안내).</p></details>
+</div>
+
+<div class="sec" id="sSum">
+<div class="eyebrow">정리</div>
+<div class="h2">이번 글에서 배운 것</div>
+<ul class="pd-note">
+<li>사업주는 별표 3에 따라 작업을 시작하기 전에 관리감독자가 필요한 사항을 점검하도록 하고, 이상이 있으면 즉시 수리하거나 필요한 조치를 해야 합니다(기준 규칙 제35조 제2항·제3항).</li>
+<li>프레스등(프레스 또는 전단기)은 클러치·브레이크, 크랭크축 등의 풀림, 1행정 1정지기구·급정지·비상정지, 위험방지 기구, 금형과 고정볼트, 방호장치, 전단기 칼날과 테이블의 일곱 가지를 봅니다(별표 3).</li>
+<li>공기압축기는 탱크 겉모습, 드레인밸브 조작과 배수, 압력방출장치, 언로드밸브, 윤활유, 회전부 덮개 또는 울, 그 밖의 연결 부위의 일곱 가지를 봅니다(별표 3).</li>
+<li>점검표는 별표 3 항목에 기계 설명서와 위험성 평가 결과를 더해 기계마다 한 장으로 만들고, 결과와 조치를 적어 둡니다(일반 안내).</li>
+<li>작업자는 이상을 보면 쓰지 않고 바로 알리며, 방호장치를 끄고 쓰지 않습니다(일반 안내).</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">참고</div>
+<div class="h2">자료와 그림에 대하여</div>
+<ul class="pd-note">
+<li>이 글은 작업 전 점검의 기본을 정리한 교육 자료입니다. 실제 작업에서는 산업안전보건법령, 그 작업장의 안전 수칙, 기계 사용 설명서를 따르십시오.</li>
+<li>법령 내용은 「산업안전보건기준에 관한 규칙」 제35조·제87조·제103조와 별표 3 「작업시작 전 점검사항」을 쉬운 말로 옮겨 적었습니다. 기준 규칙은 2026년 3월 2일 시행본(고용노동부령 제450호)이고, 관리감독자의 뜻은 「산업안전보건법」 제16조를 따랐습니다. 조문과 별표는 법제처 국가법령정보센터 원문을 읽었습니다. 별표 3의 점검 내용은 원문 표현을 굵게 옮겨 적었고, 원문 괄호 속 한자와 영어는 뺐습니다.</li>
+<li>별표 3의 크레인·이동식 크레인·리프트·곤돌라·로봇·지게차·구내운반차·고소작업대 등 다른 칸과, 프레스나 공기압축기의 정기 검사는 이 글에서 다루지 않았습니다.</li>
+<li>각 장치가 하는 일의 풀이, 「점검표 만드는 법」, 「작업자가 할 일」, 생각해 보기 3번의 답은 법 조문이 아닌 일반적인 안내입니다.</li>
+<li>이 글의 그림 4장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계나 상품을 그린 것이 아닙니다.</li>
+<li><b>더 볼 자료</b> — 기준 규칙 전문과 별표 3은 법제처 <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EA%B8%B0%EC%A4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">국가법령정보센터 「산업안전보건기준에 관한 규칙」</a> 쪽에서 볼 수 있습니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">Channels</div>
+<div class="h2">채널 안내</div>
+<div class="chs">
+<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
+<a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
+<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
+<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
+<a class="ch" href="mailto:geonics@hanmail.net" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">geonics@hanmail.net</span></a>
+<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
+<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
+<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
+</div>
+</div>
+
+<div class="sec foot-cta" id="contact"><h3>기계 안전에 대해 궁금한 점이 있으신가요?</h3><p>궁금한 점을 남겨 주시면 다음 글을 쓸 때 참고하겠습니다.</p>
+<div class="tels"><div>055-327-4112 <span>대표</span></div><div>010-4465-4112 <span>휴대전화</span></div><div>geonics@hanmail.net <span>이메일</span></div></div></div></div>
+
+<!-- ══ 16 core ｜ footer ══ -->
+<div class="footer">
+<b>창호종합기계</b>
+<span>경남 김해시 상동면 상동로375번길 21</span>
+<span class="web">www.changhoinc.com</span>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
+el.addEventListener('click', function(){
+var id = el.getAttribute('data-yt');
+el.innerHTML = '';
+el.style.aspectRatio = '16 / 9';
+var f = document.createElement('iframe');
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+f.setAttribute('allowfullscreen','');
+el.appendChild(f);
+}, {once:true});
+});
+</script>
+<script id="chg-js">
+(function(){"use strict";
+var D=[{"l":"용접테이블 · D28 악세사리","b":"111","u":"/products/111/","s":["용접정반 흑착색","용접정반 질화","D28 악세사리 세트","D28 악세사리 단품"]},{"l":"알루미늄 절단기 · 원형절단기","b":"101 102","u":"/products/101/","s":["CNC 절단기","2헤드 절단기","1헤드 절단기","휴대용 절단기","롤러다이","작업다이 · 디지털 디스플레이"]},{"l":"탭핑기 · 서보탭핑기","b":"104","u":"/products/104/","s":["서보탭핑기 본체","절삭유 분사식 (미스트)","탭핑기 + 주철다이 세트","마그네틱척 · 정밀바이스","탭 콜렛척 · 악세사리"]},{"l":"유압 펀칭기 · 프레스","b":"103","u":"/products/103/","s":["유압 펀칭기","CNC 펀칭기","사각 노칭기","앵글 · 파이프 절단기","다구멍 펀칭기"]},{"l":"R노칭기 · 파이프 노칭기","b":"109","u":"/products/109/","s":["R노칭기","유압 R노칭기","모터식 R노칭기","수동식 R노칭기","홀소 노칭기","파이프 노칭"]},{"l":"파이프 축관기 · 벤딩기","b":"","u":"/products/109/index-b.html","s":["축관기","파이프 압착기","유압 파이프 벤더","파이프 벤딩기"]},{"l":"챔버 · 면취기 · 모따기","b":"107","u":"/products/107/","s":["직각 면취기","원형 챔버"]},{"l":"금속절단기 · 밴드쏘","b":"100","u":"/products/100/","s":["밴드쏘","원형톱기계","휴대용 밴드쏘"]},{"l":"절곡·벤딩기 · 전선탈피기","b":"105 106 108 110 199","u":"/products/line-bend/","s":["절곡 · 벤딩기","레이저 가공기","전선탈피기 · 차핑기","연마기 · 나사포장기 · 기타"]},{"l":"알루미늄 창호기계","b":"200 202 203 204 205 206 207 208","u":"/products/line-al/","s":["코너클램프기","카피루터기","엔드밀링기","AL 펀칭기 · 가공금형","드릴머신 · 피스체결기","단열 프로파일 롤러프레스기 · 널링기","단열 프로파일 CNC 라인","방충망 밀대"]},{"l":"PVC 창호기계 · PVC 용접기","b":"300 301 302 303 304 305 306 307","u":"/products/line-pvc/","s":["PVC 절단기","PVC 용접기","PVC 루터 · 드릴 · 피스체결기","PVC 펀칭기 · 가공금형","PVC 엔드밀링기","PVC 벤딩기","PVC 사상기 · 압착기","PVC 기타 가공기"]},{"l":"랩핑기 · 유리 가공기 · 창호 설비","b":"400 401 410","u":"/products/400/","s":["랩핑기","유리 가공기계","윈치 · 견인 회전장치","창호 시험 설비"]},{"l":"톱날 · 컷트날 · 열판","b":"501 502 503","u":"/products/line-blade/","s":["톱날","컷트날","열판","열판지"]}];
+var q=document.getElementById('chg-q'),sg=document.getElementById('chg-sg'),hb=document.getElementById('chg-hb'),nl=document.getElementById('chg-links'),items=[];
+function n(s){return(s||'').toLowerCase().replace(/[\s·¡¤]/g,'');}
+function esc(s){return s.replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function go(u){window.location.href=u;}
+function suggest(raw){var t=n(raw);items=[];
+ if(!t){sg.hidden=true;q.setAttribute('aria-expanded','false');return;}
+ D.forEach(function(k){if(n(k.l).indexOf(t)!==-1||n(k.b).indexOf(t)!==-1)items.push({k:'라인',x:k.l,u:k.u});});
+ D.forEach(function(k){k.s.forEach(function(s){if(n(s).indexOf(t)!==-1)items.push({k:'중분류',x:s,sub:k.l,u:k.u});});});
+ items=items.slice(0,8);
+ sg.innerHTML=items.length?items.map(function(o,i){return '<li role="option" data-i="'+i+'"><span class="chg-k'+(o.k==='라인'?' chg-k1':'')+'">'+o.k+'</span>'+esc(o.x)+(o.sub?' <span class="chg-sub">— '+esc(o.sub)+'</span>':'')+'</li>';}).join('')
+  :'<li class="chg-none">일치하는 라인이 없습니다 — <a href="/#contact" style="color:#0066cc">문의 주시면 찾아드립니다</a></li>';
+ sg.hidden=false;q.setAttribute('aria-expanded','true');}
+q.addEventListener('input',function(){suggest(q.value);});
+q.addEventListener('keydown',function(e){if(e.key==='Escape')sg.hidden=true;if(e.key==='Enter'&&items.length){e.preventDefault();go(items[0].u);}});
+sg.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)go(items[+li.dataset.i].u);});
+document.addEventListener('click',function(e){if(!e.target.closest('.chg-s'))sg.hidden=true;});
+function setMenu(o){nl.classList.toggle('open',o);hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+ hb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':'';}
+hb.addEventListener('click',function(){setMenu(!nl.classList.contains('open'));});
+nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+})();
+</script>
+<!-- ===== 사진 크게 보기 (zoom) ===== -->
+<style id="zoom-css">
+.hcard img.zm-on,.gallery img.zm-on{cursor:zoom-in}
+.lb-strip a.lb-go{display:block;line-height:0;border-radius:4px}
+.lb-strip a.lb-go:hover img{opacity:.75}
+.zm{position:fixed;inset:0;z-index:10000;background:rgba(10,12,16,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 20px}
+.zm[hidden]{display:none}
+.zm img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.zm .zm-cap{color:#e8eaee;font-size:15px;line-height:1.5;margin-top:12px;text-align:center;max-width:900px}
+.zm .zm-n{color:#9aa3ad;font-size:13px;margin-top:4px}
+.zm button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:48px;cursor:pointer;padding:0}
+.zm button:hover{background:rgba(255,255,255,.25)}
+.zm .zm-x{top:12px;right:14px}
+.zm .zm-p{left:10px;top:50%;margin-top:-24px}
+.zm .zm-q{right:10px;top:50%;margin-top:-24px}
+@media (max-width:640px){.zm{padding:56px 8px 16px}.zm .zm-p,.zm .zm-q{top:auto;bottom:14px;margin:0}.zm img{max-height:calc(100vh - 170px)}}
+@media print{.zm{display:none!important}}
+</style>
+<div class="zm" id="zm" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button type="button" class="zm-x" aria-label="닫기">&times;</button>
+<button type="button" class="zm-p" aria-label="이전 사진">&#8249;</button>
+<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div class="zm-cap"></div><div class="zm-n"></div>
+<button type="button" class="zm-q" aria-label="다음 사진">&#8250;</button>
+</div>
+<script id="zoom-js">
+(function(){var z=document.getElementById('zm');if(!z)return;
+var L=[].slice.call(document.querySelectorAll('.hcard img,.gallery img')).filter(function(i){return !i.closest('a')&&!i.closest('.vfacade')&&!i.closest('.zm');});
+if(!L.length)return;var im=z.querySelector('img'),cp=z.querySelector('.zm-cap'),nn=z.querySelector('.zm-n'),k=0,ov='';
+function cap(i){var c=i.closest('.gcell');var g=c&&c.querySelector('.gc');return (g&&g.textContent.trim())||i.alt||'';}
+function show(n){k=(n+L.length)%L.length;var i=L[k];im.src=i.currentSrc||i.src;im.alt=i.alt;cp.textContent=cap(i);nn.textContent=L.length>1?(k+1)+' / '+L.length:'';z.querySelector('.zm-p').style.display=z.querySelector('.zm-q').style.display=L.length>1?'':'none';}
+function open(n){show(n);z.hidden=false;ov=document.body.style.overflow;document.body.style.overflow='hidden';}
+function shut(){z.hidden=true;document.body.style.overflow=ov;}
+L.forEach(function(i,n){i.classList.add('zm-on');i.addEventListener('click',function(){open(n);});});
+z.querySelector('.zm-x').onclick=shut;z.querySelector('.zm-p').onclick=function(e){e.stopPropagation();show(k-1);};z.querySelector('.zm-q').onclick=function(e){e.stopPropagation();show(k+1);};
+z.addEventListener('click',function(e){if(e.target===z)shut();});
+document.addEventListener('keydown',function(e){if(z.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1);});
+var sx=null;z.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(d<0?k+1:k-1);});
+})();
+</script>
+<!-- ===== /사진 크게 보기 ===== -->
+</body></html>
