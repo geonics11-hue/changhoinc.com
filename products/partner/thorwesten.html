@@ -83,6 +83,16 @@
 .tw-card h4 small{font-size:13px;color:#6b7480;font-weight:600;margin-left:6px}
 .tw-card p{font-size:14.5px;line-height:1.65;color:#4a5568;margin:0}
 .tw-list{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.7;color:#4a5568}
+.vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;background:#0d1117;max-width:720px}
+.vfacade img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.86}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center}
+.vfacade .vplay::after{content:"";border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.vmore{max-width:720px;margin:18px 0 0;border-top:1px solid #e6ebf2}
+.vmore a{display:flex;gap:10px;align-items:baseline;padding:10px 2px;border-bottom:1px solid #f0f2f6;color:#1f2a37;text-decoration:none;font-size:14.5px;line-height:1.45}
+.vmore a::before{content:"\25B6";flex:none;color:#FF0000;font-size:11px}
+.vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594}
+.vmore a.vm-all{color:#0066cc;font-weight:700;border-bottom:0}
 @media (max-width:834px){.tw-cards{grid-template-columns:1fr}}
 </style>
 <style id="chg-css">
@@ -235,10 +245,16 @@ html{scroll-padding-top:112px}
 <p class="jg-src">사진 제공: THORWESTEN Maschinenbau GmbH</p>
 </div>
 
-<div class="jg-dl">
+<div class="jg-sec">
 <h3>기계가 움직이는 모습</h3>
-<p>토르베스텐 공식 유튜브 채널에서 기계가 작업하는 영상을 보실 수 있습니다.</p>
-<a href="https://www.youtube.com/channel/UCtCpFWXStrCdAs8vzoILmzA" rel="noopener" target="_blank">토르베스텐 공식 유튜브 보기</a>
+<p>토르베스텐 공식 유튜브 채널의 영상입니다. 누르면 이 쪽에서 바로 재생됩니다.</p>
+<div class="vfacade" data-yt="9vim-b5lrLY" style="margin-top:12px"><img alt="토르베스텐 MPZ 라인 영상" loading="lazy" src="/images/partner/thorwesten/tw_line_04.jpg"><div class="vplay"></div><div class="vt">MPZ 절단·가공 연결 라인과 철 보강재 자동 절단 — 토르베스텐 공식 영상</div></div>
+<div class="vmore">
+<a href="https://www.youtube.com/watch?v=BKeRUET7dWM" rel="noopener" target="_blank">자동 절단 센터 ASZ (영어판)<span class="vm-t">토르베스텐 공식</span></a>
+<a href="https://www.youtube.com/watch?v=nYCBgpPnNrM" rel="noopener" target="_blank">프로파일 가공 센터 PBZ (영어판)<span class="vm-t">토르베스텐 공식</span></a>
+<a href="https://www.youtube.com/watch?v=i4T1kmFUKvU" rel="noopener" target="_blank">띠톱 센터 BSZ — 철 보강재 절단<span class="vm-t">토르베스텐 공식</span></a>
+<a class="vm-all" href="https://www.youtube.com/channel/UCtCpFWXStrCdAs8vzoILmzA" rel="noopener" target="_blank">토르베스텐 공식 유튜브 전체 영상 보기 →</a>
+</div>
 </div>
 
 <div class="mf-info" style="margin-top:22px;text-align:left">
@@ -259,6 +275,21 @@ html{scroll-padding-top:112px}
 </div>
 </section>
 <footer class="mf-foot">창호종합기계 홈페이지에 소개한 해외 제조사 기계입니다. · <a href="/#partner">협력사 제품으로 돌아가기</a></footer>
+<script id="tw-video-js">
+document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
+el.addEventListener('click', function(){
+var id = el.getAttribute('data-yt');
+el.innerHTML = '';
+el.style.aspectRatio = '16 / 9';
+var f = document.createElement('iframe');
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+f.setAttribute('allowfullscreen','');
+el.appendChild(f);
+}, {once:true});
+});
+</script>
 <script id="chg-js">
 (function(){"use strict";
 var D=[{"l":"용접테이블 · D28 악세사리","b":"111","u":"/products/111/","s":["용접정반 흑착색","용접정반 질화","D28 악세사리 세트","D28 악세사리 단품"]},{"l":"알루미늄 절단기 · 원형절단기","b":"101 102","u":"/products/101/","s":["CNC 절단기","2헤드 절단기","1헤드 절단기","휴대용 절단기","롤러다이","작업다이 · 디지털 디스플레이"]},{"l":"탭핑기 · 서보탭핑기","b":"104","u":"/products/104/","s":["서보탭핑기 본체","절삭유 분사식 (미스트)","탭핑기 + 주철다이 세트","마그네틱척 · 정밀바이스","탭 콜렛척 · 악세사리"]},{"l":"유압 펀칭기 · 프레스","b":"103","u":"/products/103/","s":["유압 펀칭기","CNC 펀칭기","사각 노칭기","앵글 · 파이프 절단기","다구멍 펀칭기"]},{"l":"R노칭기 · 파이프 노칭기","b":"109","u":"/products/109/","s":["R노칭기","유압 R노칭기","모터식 R노칭기","수동식 R노칭기","홀소 노칭기","파이프 노칭"]},{"l":"파이프 축관기 · 벤딩기","b":"","u":"/products/109/index-b.html","s":["축관기","파이프 압착기","유압 파이프 벤더","파이프 벤딩기"]},{"l":"챔버 · 면취기 · 모따기","b":"107","u":"/products/107/","s":["직각 면취기","원형 챔버"]},{"l":"금속절단기 · 밴드쏘","b":"100","u":"/products/100/","s":["밴드쏘","원형톱기계","휴대용 밴드쏘"]},{"l":"절곡·벤딩기 · 전선탈피기","b":"105 106 108 110 199","u":"/products/line-bend/","s":["절곡 · 벤딩기","레이저 가공기","전선탈피기 · 차핑기","연마기 · 나사포장기 · 기타"]},{"l":"알루미늄 창호기계","b":"200 202 203 204 205 206 207 208","u":"/products/line-al/","s":["코너클램프기","카피루터기","엔드밀링기","AL 펀칭기 · 가공금형","드릴머신 · 피스체결기","단열 프로파일 롤러프레스기 · 널링기","단열 프로파일 CNC 라인","방충망 밀대"]},{"l":"PVC 창호기계 · PVC 용접기","b":"300 301 302 303 304 305 306 307","u":"/products/line-pvc/","s":["PVC 절단기","PVC 용접기","PVC 루터 · 드릴 · 피스체결기","PVC 펀칭기 · 가공금형","PVC 엔드밀링기","PVC 벤딩기","PVC 사상기 · 압착기","PVC 기타 가공기"]},{"l":"랩핑기 · 유리 가공기 · 창호 설비","b":"400 401 410","u":"/products/400/","s":["랩핑기","유리 가공기계","윈치 · 견인 회전장치","창호 시험 설비"]},{"l":"톱날 · 컷트날 · 열판","b":"501 502 503","u":"/products/line-blade/","s":["톱날","컷트날","열판","열판지"]}];
