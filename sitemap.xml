@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.changhoinc.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/about/</loc>
@@ -343,6 +343,10 @@
   <url>
     <loc>https://www.changhoinc.com/cases/cutter-meteor-ii-500-unboxing-trial-201117.html</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.changhoinc.com/cases/cutter-motor-replace-direct-drive-intake-repair-220420.html</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/cases/cutter-motor-replace-onsite-231101.html</loc>
@@ -3625,12 +3629,20 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
+    <loc>https://www.changhoinc.com/products/partner/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
     <loc>https://www.changhoinc.com/products/partner/jungang.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/products/partner/myeongfood.html</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.changhoinc.com/products/partner/thorwesten.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/repair/</loc>
