@@ -95,7 +95,7 @@
   if (window.__chNoticeLoader) return;
   window.__chNoticeLoader = true;
   var s = document.createElement('script');
-  s.src = '/js/ch-notice.js?v=20261205b';
+  s.src = '/js/ch-notice.js?v=20261205c';
   s.defer = true;
   document.head.appendChild(s);
 })();

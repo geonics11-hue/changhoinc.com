@@ -13,12 +13,12 @@
   var KEY_SESSION = 'chNoticeClosed';
 
   var TEXT = {
-    title: '창호종합기계 사칭·비슷한 상호에 주의하세요',
-    // 업체·사람 이름은 넣지 않는다 (2026-12-05 나나파파와 합의)
+    title: '창호종합기계를 사칭한 스팸·사기 메시지에 주의하세요',
+    // 2026-12-05 나나파파: 대문 알림은 「스팸 조심」 하나에 집중. 비슷한 상호·영업 중 안내는 약속 쪽에만 둔다
     items: [
-      '저희 이름으로 온 메일·문자가 입금이나 계좌 변경을 요청하면, 보내기 전에 꼭 <b>대표전화로 확인</b>해 주세요.',
-      '이름이 비슷한 다른 업체가 있습니다. 저희와 <b>관계없는 별도 회사</b>입니다.',
-      '창호종합기계는 2004년부터 지금까지 김해에서 <b>정상 영업 중</b>입니다. 문을 닫았다는 말은 사실이 아닙니다.'
+      '최근 저희 회사 이름으로 <b>문자나 이메일을 보내 부당한 요구</b>를 한 일이 있다는 제보를 받았습니다.',
+      '입금, 계좌 변경, 급한 송금, 링크·첨부파일 열기를 요청받으면 <b>절대 바로 따르지 마세요.</b>',
+      '거래 전에는 꼭 <b>대표전화로 저희 회사가 맞는지 확인</b>해 주세요.'
     ],
     tel: '055-327-4112',
     mail: 'info@changhoinc.com',
@@ -87,7 +87,7 @@
     box.id = 'ch-notice';
     box.className = 'chn';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', '사칭·비슷한 상호 주의 안내');
+    box.setAttribute('aria-label', '사칭 스팸 주의 안내');
     box.innerHTML =
       '<button type="button" class="chn-x" aria-label="안내 닫기">×</button>' +
       '<p class="chn-h"><i aria-hidden="true">⚠️</i><span>' + TEXT.title + '</span></p>' +
