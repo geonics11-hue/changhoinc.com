@@ -31,7 +31,8 @@ EXCLUDE_NAME_PATTERNS = [
     re.compile(r"^google.*\.html$"),  # 구글 소유 확인 파일
     re.compile(r"^index_"),        # 시안 파일 (index.html 자체는 제외 아님)
 ]
-NOINDEX_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
+# 속성 순서와 상관없이 잡는다 (name 먼저 / content 먼저 둘 다) — 2026-12-05
+NOINDEX_RE = re.compile(r'<meta(?=[^>]*name=["\']robots["\'])(?=[^>]*noindex)[^>]*>', re.I)
 
 
 def git(*args):
