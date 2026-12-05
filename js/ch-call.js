@@ -87,3 +87,15 @@
   // bubbling means anything that legitimately cancels the click wins first.
   document.addEventListener('click', handleClick, false);
 })();
+
+/* 창호종합기계 (2026-12-05): 사칭 업체 주의 알림 창을 불러온다.
+ * 이 파일이 이미 거의 모든 쪽에 들어가 있어서, html 1천여 개를 고치지 않고 여기서 한 번만 부른다.
+ * 알림 창을 내리려면 /js/ch-notice.js 안의 ON 을 false 로 바꾸거나 이 몇 줄을 지운다. */
+(function () {
+  if (window.__chNoticeLoader) return;
+  window.__chNoticeLoader = true;
+  var s = document.createElement('script');
+  s.src = '/js/ch-notice.js?v=20261205';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
