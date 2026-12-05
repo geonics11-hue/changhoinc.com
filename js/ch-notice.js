@@ -13,8 +13,13 @@
   var KEY_SESSION = 'chNoticeClosed';
 
   var TEXT = {
-    title: '창호종합기계를 사칭하는 업체가 있습니다',
-    body: '거래 전 반드시 대표전화 또는 공식 메일로 확인해 주세요. 창호종합기계는 2004년부터 지금까지 정상 영업 중입니다.',
+    title: '창호종합기계 사칭·비슷한 상호에 주의하세요',
+    // 업체·사람 이름은 넣지 않는다 (2026-12-05 나나파파와 합의)
+    items: [
+      '저희 이름으로 온 메일·문자가 입금이나 계좌 변경을 요청하면, 보내기 전에 꼭 <b>대표전화로 확인</b>해 주세요.',
+      '이름이 비슷한 다른 업체가 있습니다. 저희와 <b>관계없는 별도 회사</b>입니다.',
+      '창호종합기계는 2004년부터 지금까지 김해에서 <b>정상 영업 중</b>입니다. 문을 닫았다는 말은 사실이 아닙니다.'
+    ],
     tel: '055-327-4112',
     mail: 'info@changhoinc.com',
     more: '우리의 약속 보기',
@@ -53,7 +58,8 @@
     '.chn-x:hover{background:#f2f3f5;color:#1b1f24}' +
     '.chn-h{margin:0 30px 6px 0;font-size:16px;font-weight:700;display:flex;gap:7px;align-items:flex-start}' +
     '.chn-h i{font-style:normal;flex:none}' +
-    '.chn-p{margin:0 0 10px;font-size:14px;color:#3d454c}' +
+    '.chn-p{margin:0 0 10px;padding:0 0 0 18px;font-size:13.5px;color:#3d454c}' +
+    '.chn-p li{margin:0 0 4px}.chn-p b{color:#1b1f24}' +
     '.chn-c{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;font-size:14.5px}' +
     '.chn-c a{color:#1f6fa3;font-weight:700;text-decoration:none}' +
     '.chn-c a:hover{text-decoration:underline}' +
@@ -65,7 +71,7 @@
     '@media(max-width:700px){' +
     '.chn{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:14px 14px 0 0;padding:14px 16px 16px;' +
     'box-shadow:0 -6px 24px rgba(0,0,0,.22)}' +
-    '.chn-h{font-size:15px}.chn-p{font-size:13px;margin-bottom:8px}' +
+    '.chn-h{font-size:15px}.chn-p{font-size:12.5px;margin-bottom:8px}.chn-p li{margin-bottom:2px}' +
     '.chn-c{flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:10px}' +
     '.chn-c span{width:auto;margin-right:5px}}' +
     '@media print{.chn{display:none}}';
@@ -81,11 +87,11 @@
     box.id = 'ch-notice';
     box.className = 'chn';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', '사칭 업체 주의 안내');
+    box.setAttribute('aria-label', '사칭·비슷한 상호 주의 안내');
     box.innerHTML =
       '<button type="button" class="chn-x" aria-label="안내 닫기">×</button>' +
       '<p class="chn-h"><i aria-hidden="true">⚠️</i><span>' + TEXT.title + '</span></p>' +
-      '<p class="chn-p">' + TEXT.body + '</p>' +
+      '<ul class="chn-p">' + TEXT.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
       '<div class="chn-c">' +
       '<div><span>대표전화</span><a href="tel:' + TEXT.tel + '">' + TEXT.tel + '</a></div>' +
       '<div><span>공식 메일</span><a href="mailto:' + TEXT.mail + '">' + TEXT.mail + '</a></div>' +
