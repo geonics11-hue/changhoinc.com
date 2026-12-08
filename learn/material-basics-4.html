@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<!-- 기계 배움터 · 재료 기초 4 · 자사몰 — 셸 = learn/material-basics-3.html · 빌더 build_ma4_261208.py · 🚫 가격 0 · 그림 전부 직접 그림 -->
+<html lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>재료 기초 4 — 알루미늄 | 창호종합기계</title>
+<meta content="알루미늄이 가볍고 가공하기 쉬운 비철 금속이라는 것과, 알루미늄 합금을 섞는 원소(구리·마그네슘·규소·망가니즈·아연)와 열처리 합금·비열처리 합금의 두 기준으로 나눠 보는 법, 만드는 방법에 따른 전신재(형재·판·띠·후판)와 주물(다이캐스팅), 창호 틀에 쓰는 대표적인 압출용 합금 6063, 다룰 때 알아 둘 점과 철강·스테인리스와 견준 표를 담았습니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 정의와 갈래는 KS D 6759 · KS D 6701 · KS D 0004 · KS D 6006 · KS D 6008 원문에서 확인했습니다. 기계 배움터 재료 과목 네 번째 글입니다." name="description"/>
+<style>
+/* ===== base ===== */
+:root{
+  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ink:#161a22;
+  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
+        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
+        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
+  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
+  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
+  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
+  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
+  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
+ background:#ffffff;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 2px 40px rgba(0,0,0,.10);}
+.sec{padding:64px 56px;}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+ color:var(--ac);margin-bottom:14px;}
+.h2{font-size:29px;font-weight:900;color:var(--ink);letter-spacing:-.5px;margin-bottom:8px;}
+.h2 em{color:var(--ac);font-style:normal;}
+.sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
+
+/* ===== top bar ===== */
+/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
+      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+.top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
+.top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
+ align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
+.top .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.top .co{color:#1c2733;font-size:15px;font-weight:800;letter-spacing:-.3px;}
+.top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
+.top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
+
+/* ===== hero ===== */
+.hero{background:#ffffff;
+ color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+ border-top:4px solid #268FCE;}
+.hero .ey{color:var(--ac);font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-.8px;color:var(--ink);}
+.hero h1 em{color:var(--ac);font-style:normal;}
+.hero .en{font-size:14px;color:#6b7684;margin-top:10px;font-weight:600;letter-spacing:.2px;}
+.hero .ld{font-size:17px;color:#4a5561;margin-top:18px;line-height:1.75;}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
+.pill{font-size:12px;font-weight:700;color:#fff;padding:6px 13px;border-radius:20px;}
+.pill.pd{background:#eef2f7;color:#37414d;} .pill.pr{background:#e8f3fb;color:#0f5f8c;}
+.pill.pb{background:#eef2f7;color:#5c6673;}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:var(--ac);
+ color:#fff;font-size:15px;font-weight:800;padding:14px 30px;border-radius:6px;text-decoration:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.14);}
+.hcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;
+ display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
+.hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
+
+/* ===== kpis ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
+.kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
+.kpi:last-child{border-right:none;}
+.kv{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-1px;}
+.kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
+.kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
+
+/* ===== features ===== */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
+ border-radius:7px;padding:22px 24px;}
+.feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== usp ===== */
+.usp-sec{background:#f6f8fb;}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
+.usp .un{font-size:15px;font-weight:900;color:#fff;background:var(--ac);width:38px;height:38px;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:15px;}
+.usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
+.usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
+
+/* ===== tech band ===== */
+.tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
+ gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
+.tech .ey{color:var(--ac);}
+.tech .tl{font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:var(--ink);}
+.tech .tl em{color:var(--ac);font-style:normal;}
+.tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
+
+/* ===== spec table ===== */
+.spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
+.spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
+ padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.spectbl td{padding:14px 20px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:none;}
+.spectbl tr:nth-child(even) th{background:#eaeef4;}
+.mats{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
+ padding:6px 14px;border-radius:20px;}
+
+/* ===== gallery (var) ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.gcell img{width:100%;height:190px;object-fit:cover;display:block;}
+.gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
+
+/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+.vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
+ background:#0d1117;max-width:720px;}
+.vfacade img{width:100%;display:block;opacity:.86;}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.62);display:flex;
+ align-items:center;justify-content:center;}
+.vfacade .vplay::after{content:"";border-style:solid;border-width:13px 0 13px 22px;
+ border-color:transparent transparent transparent #fff;margin-left:5px;}
+.vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
+ padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
+
+/* ===== lineup (core — ②의 차별점) ===== */
+.lineup-sec{background:#f6f8fb;}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
+.lu .lm{font-size:14px;font-weight:800;color:var(--ink);}
+.lu .ln{font-size:12px;color:#6b7684;margin-top:3px;}
+.lu.cur{background:var(--ink);border-color:var(--ink);}
+.lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
+
+/* ===== order (add) ===== */
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
+.ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
+.ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== channel (add) — 8칸 4열×2행 ===== */
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
+ text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;text-align:center;}
+.ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
+.ch.off{opacity:.42;pointer-events:none;}
+
+/* ===== cta / footer ===== */
+.foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
+.foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
+.foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
+.foot-cta .tels{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:17px;font-weight:800;color:var(--ac);}
+.foot-cta .tels span{opacity:.6;font-weight:400;color:#7c8698;}
+.footer{background:var(--ac);color:#e8eef7;padding:22px 56px;display:flex;align-items:center;gap:12px;font-size:12px;}
+.footer b{color:#fff;font-size:13px;}
+.footer .web{margin-left:auto;color:#fff;}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+ body{background:#fff;}
+ .wrap{box-shadow:none;max-width:100%;}
+ .kpi,.feat,.usp,.lu,.spectbl tr,.hcard,.mats,.tels,.gcell,.ord,.ch{break-inside:avoid;page-break-inside:avoid;}
+ .hero,.top,.foot-cta{break-inside:avoid;page-break-inside:avoid;}
+ .h2,.eyebrow{break-after:avoid;page-break-after:avoid;}
+ .sec{padding:32px 40px;}
+ .hero{padding:36px 40px;}
+ .hero .cta{box-shadow:none;}
+ .vfacade{display:none;}
+}
+@media(max-width:760px){
+ .sec{padding:44px 24px;} .top{padding:12px 24px;} .hero{padding:40px 24px;grid-template-columns:1fr;}
+ .hero h1{font-size:29px;} .kpis{grid-template-columns:1fr 1fr;}
+ .feats,.usps,.lineup,.gallery,.orders{grid-template-columns:1fr;} .tech{grid-template-columns:1fr;}
+ .chs{grid-template-columns:repeat(2,1fr);}
+ .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
+}
+
+/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+@media print{
+ .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
+}
+
+/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+.chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+.chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
+ border-color:#d7dfea;}
+.chs .ci{display:block;margin-bottom:2px;}
+@media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+
+/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+.sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
+.sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
+.sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.sizetbl tr:nth-child(even) td{background:#f7f8fa;}
+.sizetbl .sn{color:#9aa5b3;width:40px;}
+.sizetbl .sc{font-weight:800;color:var(--ink);font-family:'Consolas','Malgun Gothic',monospace;width:200px;}
+.sizetbl .ss{color:#37414d;}
+.sizetbl .st{color:#5a6672;}
+.sizetbl .sh{font-weight:800;color:var(--ac);}
+
+/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+.sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
+.sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.sysrow .simg img{width:100%;display:block;}
+.sysrow .sys{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sysrow .sysbox{text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:20px 10px;}
+.sysrow .sysbox .big{font-size:32px;font-weight:900;color:#ff8a80;}
+.sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
+@media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
+
+/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
+        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+.hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
+.hcard.photo-fill img{max-height:520px;}
+
+/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
+   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
+   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+.hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
+
+/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
+/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
+   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+.cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
+@media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
+
+/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
+
+/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
+   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
+   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
+   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
+   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+.qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
+.qcheck .qcap{padding:14px 18px;background:#fff;font-size:14px;color:#37414d;line-height:1.5;}
+.qcheck .qcap b{color:var(--ink);}
+@media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
+
+/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
+   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+.d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
+.d28grid .dcap{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;text-align:center;line-height:1.5;}
+.d28grid .dcap b{color:var(--ink);}
+@media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
+
+/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
+.detailgrid .dcap2{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.detailgrid .dcap2 b{color:var(--ink);}
+.optbadge{display:inline-block;background:var(--ac);color:#fff;font-size:10.5px;font-weight:800;
+  padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
+@media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
+
+/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
+   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
+   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+.procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
+.procgrid .pcap{padding:12px 18px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.procgrid .pcap b{color:var(--ink);}
+@media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
+
+/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+.lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
+.lead b{color:#00838f;}
+.scards{margin-top:26px;}
+.achcard{display:flex;gap:20px;align-items:center;border:1px solid #e7ecef;border-radius:14px;padding:16px;margin-top:14px;background:#fff;}
+.achcard .hph{flex:0 0 236px;height:196px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.achcard .hph img{max-width:100%;max-height:196px;object-fit:contain;}
+.achcard .hnm{font-size:34px;font-weight:800;color:#00838f;}
+.achcard .hnm .hq{font-size:23px;color:#607d8b;font-weight:700;margin-left:4px;}
+.achcard .huse{font-size:27px;font-weight:700;margin-top:8px;color:#263238;}
+.achcard .hadd{font-size:24px;color:#5a6672;line-height:1.6;margin-top:7px;}
+.subhd{font-size:30px;font-weight:800;color:#263238;margin-top:40px;padding-left:12px;border-left:5px solid #00838f;line-height:1.3;}
+.mtx{width:100%;border-collapse:collapse;margin-top:16px;font-size:20px;table-layout:auto;}
+.mtx thead th{background:#37474f;color:#fff;padding:11px 7px;font-size:19px;text-align:center;white-space:nowrap;}
+.mtx thead th.h-item{text-align:left;}
+.mtx thead th.h-spec{text-align:left;}
+.mtx tbody td{padding:8px 7px;border-bottom:1px solid #eceff1;text-align:center;}
+.mtx tbody tr:nth-child(even){background:#fafbfc;}
+.mtx .m-item{text-align:left;font-weight:700;color:#263238;line-height:1.28;white-space:nowrap;}
+.mtx .m-item .en{display:block;font-size:14px;color:#98a6b0;font-weight:500;white-space:nowrap;}
+.mtx .m-spec{text-align:left;color:#5a6672;white-space:nowrap;font-size:18px;}
+.mtx .q{font-weight:800;color:#00838f;}
+.mtx .z{color:#cfd8dc;}
+.mtx tfoot td{border-top:2px solid #37474f;font-weight:800;padding:10px 7px;text-align:center;background:#eef7f8;font-size:20px;}
+.mtx tfoot td.f-lb{text-align:right;color:#37474f;}
+.mtx tfoot .ft-pt{color:#596fa1;}
+.tnote{font-size:24px;color:#8a94a0;margin-top:14px;line-height:1.6;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+.setgal{margin-top:16px;}
+.setgal .acgc b{color:#00695c;}
+.acgcell{border:1px solid #e7ecef;border-radius:10px;overflow:hidden;background:#f7f9fa;}
+.acgcell .gph{aspect-ratio:4/3;overflow:hidden;}
+.acgcell img{width:100%;height:100%;object-fit:cover;}
+.acgcell .acgc{font-size:22px;color:#5a6672;padding:9px 11px;line-height:1.5;}
+.selg{background:#f7f9fa;border:1px solid #e7ecef;border-radius:12px;padding:14px 24px;margin-top:18px;}
+.selg .g{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:26px;padding:11px 0;border-bottom:1px dashed #dfe6e9;line-height:1.5;}
+.selg .g:last-child{border-bottom:none;}
+.selg .gq{color:#37474f;}
+.selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
+
+/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+.journey{background:#0f151c;border-bottom:1px solid #eceff1;}
+.journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
+.journey .eyebrow{color:var(--ac);}
+.journey .h2{color:#fff;}
+.journey .jlead{font-size:27px;color:#aeb6bf;line-height:1.7;margin-top:14px;max-width:680px;}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;}
+.step{background:#18212b;border:1px solid #263341;border-radius:12px;overflow:hidden;}
+.step .ph{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.step .ph img{width:100%;height:100%;object-fit:cover;}
+.step .bg{position:absolute;top:8px;left:8px;background:var(--ac);color:#fff;font-size:21px;font-weight:800;padding:3px 9px;border-radius:14px;letter-spacing:.5px;}
+.step .tx{padding:14px 14px 18px;}
+.step .tt{font-size:27px;font-weight:800;color:#fff;}
+.step .dd{font-size:22px;color:#9aa6b2;line-height:1.55;margin-top:7px;}
+.jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
+.jclose b{color:var(--ac);}
+
+/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+@media(max-width:680px){
+  .steps,.gal{grid-template-columns:1fr 1fr;}
+  .achcard{flex-direction:column;align-items:stretch;}
+  .achcard .hph{flex:none;width:100%;}
+}
+
+/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+.qcheck .qc img{height:260px;}
+
+
+/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
+   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
+   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+.eyebrow{font-size:13.5px;}
+.pill{font-size:13.5px;}
+.kl{font-size:14.5px;}
+.mat{font-size:14px;}
+.gcell .gc{font-size:15px;}
+.sysrow .sysbox .lb{font-size:14.5px;}
+.lu .lm{font-size:16px;}
+.lu .ln{font-size:14px;}
+.ord .oh{font-size:16px;}
+.ord .od{font-size:17px;}
+.feat .fh{font-size:17.5px;}
+.feat .fd{font-size:17px;}
+.sizetbl{font-size:16.5px;}
+.sizetbl thead th{font-size:16.5px;}
+.chs .ch{font-size:14.5px;}
+.chs .ch .cn{font-size:14px;}
+.footer{font-size:13.5px;}
+.footer b{font-size:14.5px;}
+
+/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
+   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+.gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
+
+/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+.sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
+.rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
+</style>
+<style>
+/* 2026-09-27 고를 수 있는 기종 썸네일 칸 — 정본 규칙 무수정, 뒤에 붙인다 (나나파파 추가 지시) */
+.pickhd{font-size:16px;font-weight:800;color:var(--ink);margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--ac);}
+.pickhd span{font-size:13.5px;font-weight:700;color:var(--ac);margin-left:4px;}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.pick .pk{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:8px 8px 10px;text-decoration:none;color:var(--ink);word-break:keep-all;}
+.pick .pk:hover{border-color:var(--ac);box-shadow:0 6px 16px rgba(22,26,34,.08);}
+.pick .pk img{width:100%;height:104px;object-fit:contain;background:#fff;display:block;}
+.pick .pn{font-size:16px;font-weight:800;margin-top:6px;color:var(--ac);}
+.pick .ps{font-size:16px;color:#5c6673;line-height:1.45;margin-top:2px;}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.pick{grid-template-columns:repeat(2,1fr);}}
+</style>
+<style>
+/* 2026-10-03 고객지원 사례 전용 — 셸 규칙 무수정, 뒤에 붙인다 */
+.crumb{padding:11px 56px;font-size:13px;color:#6b7684;background:#f6f8fb;border-bottom:1px solid #e6ebf2;}
+.crumb a{color:#455166;text-decoration:none;font-weight:700;}
+.crumb span{margin:0 7px;color:#aab3c0;}
+.hero.case h1{font-size:36px;word-break:keep-all;}
+.hero .cta.cta-sub{background:#fff;color:var(--ac);border:1px solid var(--ac);box-shadow:none;margin-left:8px;}
+.cphotos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px;}
+.cphotos figure{margin:0;background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.cphotos img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.cphotos figcaption{font-size:14.5px;color:#5c6673;padding:10px 14px 12px;line-height:1.55;word-break:keep-all;}
+.cphotos .wide{grid-column:1/-1;}
+.csec .sub{max-width:none;}
+.csec .h2,.hero.case h1{word-break:keep-all;}
+.hero.case.listhero{padding-bottom:12px;}
+.csec .orders{margin-bottom:22px;}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.ctag{font-size:12.5px;font-weight:700;color:#455166;background:#eef2f7;border-radius:20px;padding:5px 12px;text-decoration:none;}
+.backlist{display:inline-block;margin-top:18px;font-size:15px;font-weight:800;color:var(--ac);text-decoration:none;}
+/* 목록 */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.frow b{font-size:13.5px;color:#455166;width:78px;flex:none;}
+.fbtn{font-size:13.5px;font-weight:700;color:#455166;background:#fff;border:1px solid #d7dfea;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:inherit;}
+.fbtn.on{background:var(--ac);border-color:var(--ac);color:#fff;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);}
+a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.card .cb{padding:14px 16px 16px;}
+.card .cm{font-size:12.5px;color:#6b7684;font-weight:700;}
+.card .tt{font-size:17px;font-weight:800;line-height:1.45;margin-top:6px;word-break:keep-all;}
+.card .sm{font-size:14.5px;color:#5c6673;line-height:1.55;margin-top:6px;word-break:keep-all;}
+.card.soon{opacity:.55;}
+.card .soonb{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#7c8698;border-radius:4px;padding:2px 7px;margin-left:6px;}
+.frow input.rq{flex:1;min-width:200px;max-width:420px;font:inherit;font-size:15px;padding:8px 14px;border:1px solid #d7dfea;border-radius:20px;color:var(--ink);}
+.frow input.rq:focus{outline:none;border-color:var(--ac);}
+.empty{display:none;font-size:15px;color:#6b7684;padding:20px 0;}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:760px){.crumb{padding:10px 24px;} .hero.case h1{font-size:27px;} .cphotos{grid-template-columns:1fr;} .cards{grid-template-columns:1fr;} .frow b{width:100%;} .hero .cta.cta-sub{margin-left:0;margin-top:10px;} .hero.case .hcard{min-height:0;padding:12px;}}
+
+/* 2026-10-09 자가수리 안내 전용 — 셸·사례 규칙 무수정, 뒤에 붙인다 */
+.safety{background:#fff6ec;border:1px solid #f3c79a;border-left:6px solid #e8730c;border-radius:10px;padding:22px 26px;}
+.safety h3{margin:0 0 12px;font-size:19px;color:#a14a00;}
+.safety ol{margin:0;padding-left:22px;}
+.safety li{font-size:16px;line-height:1.7;color:#3b2a1a;margin-bottom:6px;word-break:keep-all;}
+.safety li b{color:#a14a00;}
+.rule{background:#eef5ff;border:1px solid #c9dcf6;border-radius:10px;padding:18px 24px;margin-top:22px;font-size:17px;line-height:1.7;font-weight:700;color:#1d3e6e;word-break:keep-all;}
+.rule small{display:block;font-weight:500;font-size:14px;color:#47607f;margin-top:4px;}
+.rsteps{counter-reset:s;display:flex;flex-direction:column;gap:22px;margin-top:6px;}
+.rstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:18px;}
+.rstep:nth-child(even) .rtx{order:2;}
+.rtx .rn{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:4px;padding:2px 9px;}
+.rtx .rh{font-size:19px;font-weight:800;margin-top:8px;line-height:1.45;word-break:keep-all;}
+.rtx .rd{font-size:15.5px;color:#4a5361;line-height:1.7;margin-top:6px;word-break:keep-all;}
+.rst img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#eef0f5;}
+.rst .ph{aspect-ratio:16/9;border:2px dashed #c3ccd8;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#7b8695;background:#f6f8fb;padding:10px;}
+.rst figcaption{font-size:13.5px;color:#6b7684;margin-top:6px;}
+.rst{margin:0;}
+.stuck{background:#f6f8fb;border:1px solid #e0e6ee;border-radius:10px;padding:20px 24px;font-size:16px;line-height:1.75;word-break:keep-all;}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.rel{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);}
+.rel .rk{font-size:12.5px;font-weight:800;color:var(--ac);}
+.rel .rt{font-size:16.5px;font-weight:800;margin-top:6px;line-height:1.45;word-break:keep-all;}
+.rel .rs{font-size:14px;color:#6b7684;margin-top:4px;line-height:1.55;}
+.rel.dim{opacity:.6;}
+.mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
+@media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
+</style>
+<link href="https://www.changhoinc.com/learn/material-basics-4.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="창호종합기계" property="og:site_name"/>
+<meta content="재료 기초 4 — 알루미늄 | 창호종합기계" property="og:title"/>
+<meta content="알루미늄이 가볍고 가공하기 쉬운 비철 금속이라는 것과, 알루미늄 합금을 섞는 원소(구리·마그네슘·규소·망가니즈·아연)와 열처리 합금·비열처리 합금의 두 기준으로 나눠 보는 법, 만드는 방법에 따른 전신재(형재·판·띠·후판)와 주물(다이캐스팅), 창호 틀에 쓰는 대표적인 압출용 합금 6063, 다룰 때 알아 둘 점과 철강·스테인리스와 견준 표를 담았습니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 정의와 갈래는 KS D 6759 · KS D 6701 · KS D 0004 · KS D 6006 · KS D 6008 원문에서 확인했습니다. 기계 배움터 재료 과목 네 번째 글입니다." property="og:description"/>
+<meta content="https://www.changhoinc.com/learn/material-basics-4.html" property="og:url"/>
+<meta content="https://www.changhoinc.com/learn/img/material-basics-4-aluminium.png" property="og:image"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/material-basics-4.html", "name": "재료 기초 4 — 알루미늄 | 창호종합기계", "description": "알루미늄이 가볍고 가공하기 쉬운 비철 금속이라는 것과, 알루미늄 합금을 섞는 원소(구리·마그네슘·규소·망가니즈·아연)와 열처리 합금·비열처리 합금의 두 기준으로 나눠 보는 법, 만드는 방법에 따른 전신재(형재·판·띠·후판)와 주물(다이캐스팅), 창호 틀에 쓰는 대표적인 압출용 합금 6063, 다룰 때 알아 둘 점과 철강·스테인리스와 견준 표를 담았습니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 정의와 갈래는 KS D 6759 · KS D 6701 · KS D 0004 · KS D 6006 · KS D 6008 원문에서 확인했습니다. 기계 배움터 재료 과목 네 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<style id="chg-css">
+/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+html{scroll-padding-top:112px}
+.chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
+  font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-0.3px}
+.chg a{color:inherit;text-decoration:none}
+.chg ul{list-style:none;margin:0;padding:0}
+.chg-in{max-width:1240px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:16px}
+.chg-logo{background:#fff;border-radius:7px;padding:5px 9px;display:block;line-height:0;flex:none}
+.chg-logo img{height:26px;width:auto;display:block}
+.chg-s{flex:1;position:relative;max-width:420px}@media(max-width:1100px){.chg .chg-nav,.chg .chg-nav ul{gap:11px}}
+.chg-s input{width:100%;height:42px;border-radius:8px;border:2px solid transparent;padding:0 44px 0 15px;
+  font-size:15px;background:#fff;color:#1d1d1f;font-family:inherit}
+.chg-s input:focus{outline:0;border-color:#0066cc}
+.chg-s .mag{position:absolute;right:6px;top:5px;width:32px;height:32px;border-radius:6px;background:#0066cc;
+  color:#fff;font-size:15px;display:grid;place-items:center;pointer-events:none}
+.chg-sg{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid #d2d2d7;border-radius:10px;
+  box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;z-index:190}
+.chg-sg[hidden]{display:none}
+.chg-sg li{margin:0;list-style:none;line-height:1.5;padding:9px 14px;font-size:14px;color:#1d1d1f;display:flex;gap:9px;align-items:center;cursor:pointer}
+.chg-sg li:hover,.chg-sg li[aria-selected="true"]{background:#f5f5f7}
+.chg-sg .chg-k{font-size:10.5px;color:#fff;background:#9a9aa0;border-radius:4px;padding:2px 6px;flex:none}
+.chg-sg .chg-k.chg-k1{background:#0066cc}
+.chg-sg .chg-sub{color:#9a9aa0;display:inline}
+.chg-sg .chg-none{color:#6e6e73;cursor:default}
+.chg-nav{display:flex;align-items:center;gap:16px;flex:none}
+.chg-nav ul{display:flex;gap:16px;align-items:center}
+.chg-nav ul a{font-size:13.5px;color:#d7d7db;white-space:nowrap}
+.chg-nav ul a:hover{color:#fff}
+.chg-nav .cta{background:#0066cc;color:#fff;padding:6px 14px;border-radius:9999px;font-size:12px}
+.chg-nav .ln{display:none}
+.chg-hb{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px;
+  position:relative;z-index:200}
+.chg-hb span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .2s,opacity .2s}
+.chg-hb.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.chg-hb.open span:nth-child(2){opacity:0}
+.chg-hb.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.chg-cat{background:#000;border-top:1px solid #26262a;position:relative}
+.chg-cat::after{content:"";position:absolute;right:0;top:0;bottom:0;width:clamp(16px,5vw,44px);
+  background:linear-gradient(270deg,#000,rgba(0,0,0,0));pointer-events:none}
+.chg-cat-in{max-width:none;margin:0;padding:0 7px 0 max(7px,calc((100% - 1240px)/2 + 7px));display:flex;overflow-x:auto;scrollbar-width:none}
+.chg-cat-in::-webkit-scrollbar{display:none}
+.chg-cat a{padding:11px 13px;font-size:13.5px;color:#d7d7db;white-space:nowrap;flex:none}
+.chg-cat a:hover{color:#fff}
+.chg-cat a.all{font-weight:700;color:#fff}
+.chg-cat a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #0066cc}
+.chg-crumb{max-width:1040px;margin:0 auto;padding:12px 20px 0;font-size:13px;color:#6e6e73;
+  font-family:"Nanum Gothic","Noto Sans KR",system-ui,sans-serif}
+.chg-crumb a{color:#0066cc;text-decoration:none}
+.chg-crumb a:hover{text-decoration:underline}
+.chg-crumb span.sep{margin:0 7px;color:#b0b0b5}
+.wrap>.top{display:none}
+@media(max-width:834px){
+  html{scroll-padding-top:70px}
+  .chg-in{padding:8px 12px;gap:10px}
+  .chg-logo{padding:4px 7px}.chg-logo img{height:22px}
+  .chg-s input{height:38px;font-size:14px}
+  .chg-s .mag{top:4px;width:30px;height:30px}
+  .chg-sg{top:42px}
+  .chg-cat{display:none}
+  .chg-hb{display:flex}
+  .chg-nav ul:not(.open){display:none}
+  .chg-nav ul.open{display:flex;flex-direction:column;align-items:flex-start;position:fixed;
+    top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.97);padding:76px 28px 28px;gap:18px;
+    overflow-y:auto;z-index:150}
+  .chg-nav ul.open a{font-size:19px;font-weight:600;color:rgba(255,255,255,.9)}
+  .chg-nav ul.open .cta{font-size:19px;padding:10px 26px}
+  .chg-nav ul.open .ln{display:block}
+  .chg-nav ul.open .lnh{font-size:13px;color:#9a9aa0;margin-top:10px}
+  .chg-nav ul.open .ln a{font-size:16px;font-weight:400;color:#d7d7db}
+  .chg-nav ul.open .ln a[aria-current]{color:#fff;font-weight:700}
+  .chg-crumb{padding:10px 16px 0;font-size:12px}
+}
+@media print{.chg,.chg-crumb{display:none}.wrap>.top{display:flex}}
+
+.chg-cat a.ptn{margin-left:auto;border-left:1px solid #3a3a40;color:#8cc4ec}
+.chg-cat a.ptn:hover{color:#fff}
+</style>
+<style id="pd-css">
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.pd-grid img{width:100%;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.pd-p{font-size:16px;line-height:1.75;color:#333b48;margin:0 0 12px}
+.pd-t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+.pd-t th,.pd-t td{border-bottom:1px solid #e6ebf2;padding:7px 8px;text-align:center}
+.pd-t th{background:#f3f6fa;font-weight:700}
+.pd-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}
+.pd-dl a{display:block;text-decoration:none;color:#fff;background:#1e3a8a;border-radius:9px;padding:13px 15px;font-weight:800;font-size:15.5px}
+.pd-dl a span{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.pd-dl a.sub{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+.pd-dl a:hover{filter:brightness(1.1)}
+.pd-sum{cursor:pointer;color:#1e3a8a;font-weight:700;font-size:15px;margin-top:6px}
+.pd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.pd-jump a{padding:7px 15px;border:1px solid #c9d3e6;border-radius:20px;text-decoration:none;color:#1e3a8a;font-size:14.5px;background:#fff}
+.pd-note{font-size:14.5px;color:#4b5563;line-height:1.75;padding-left:20px;margin:6px 0 0}
+.pd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pd-card{display:block;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.pd-card img{width:100%;display:block;border-bottom:1px solid #eef1f6}
+.pd-card .b{padding:16px 18px}.pd-card .k{font-size:13px;color:#596fa1;font-weight:800}
+.pd-card .t{font-size:19px;font-weight:900;color:#161a22;margin:4px 0}.pd-card .s{font-size:14.5px;color:#4b5563;line-height:1.6}
+.pd-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 15px;background:#fff8e6;border:1px solid #f0d58c;border-radius:9px;font-size:15px;color:#3b3b3b}
+.pd-ask .tx{flex:1 1 100%}.pd-ask b{color:#161a22}.pd-ask a{display:inline-block;padding:7px 14px;border-radius:7px;text-decoration:none;font-weight:800;font-size:14.5px}
+.pd-ask a.k{background:#fee500;color:#191919}.pd-ask a.t{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+@media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
+</style>
+<style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
+</head>
+<body>
+<!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
+<header class="chg">
+<div class="chg-in">
+<a class="chg-logo" href="/"><img alt="창호종합기계 처음 화면" src="/images/CH_Logo_MD_700700_배경검은색.png"/></a>
+<div class="chg-s"><input aria-controls="chg-sg" aria-expanded="false" aria-label="제품 검색" autocomplete="off" id="chg-q" placeholder="기계 이름으로 찾기 (예: 탭핑기, 노칭)" role="combobox" type="search"/><span aria-hidden="true" class="mag">⌕</span><ul class="chg-sg" hidden="" id="chg-sg" role="listbox"></ul></div>
+<nav aria-label="주 메뉴" class="chg-nav"><ul id="chg-links"><li><a href="/about/">회사소개</a></li><li><a href="/import/">수입대행</a></li><li><a href="/#products">제품소개</a></li><li><a href="/#resources">기술자료</a></li><li><a href="/cases/">고객지원 사례</a></li><li><a href="/repair/">자가수리 안내</a></li><li><a href="/learn/">기계 배움터</a></li><li><a class="cta" href="/#contact">문의하기</a></li><li class="ln lnh">제품 라인</li><li class="ln"><a href="/products/111/">용접테이블 · D28 악세사리</a></li><li class="ln"><a href="/products/101/">알루미늄 절단기 · 원형절단기</a></li><li class="ln"><a href="/products/104/">탭핑기 · 서보탭핑기</a></li><li class="ln"><a href="/products/103/">유압 펀칭기 · 프레스</a></li><li class="ln"><a href="/products/109/">R노칭기 · 파이프 노칭기</a></li><li class="ln"><a href="/products/109/index-b.html">파이프 축관기 · 벤딩기</a></li><li class="ln"><a href="/products/107/">챔버 · 면취기 · 모따기</a></li><li class="ln"><a href="/products/100/">금속절단기 · 밴드쏘</a></li><li class="ln"><a href="/products/line-bend/">절곡·벤딩기 · 전선탈피기</a></li><li class="ln"><a href="/products/line-al/">알루미늄 창호기계</a></li><li class="ln"><a href="/products/line-pvc/">PVC 창호기계 · PVC 용접기</a></li><li class="ln"><a href="/products/400/">랩핑기 · 유리 가공기 · 창호 설비</a></li><li class="ln"><a href="/products/line-blade/">톱날 · 컷트날 · 열판</a></li><li class="ln lnh">협력사 제품</li><li class="ln"><a href="/products/partner/">중앙가네고 · 토르베스텐</a></li></ul><button aria-expanded="false" aria-label="메뉴 열기" class="chg-hb" id="chg-hb" type="button"><span></span><span></span><span></span></button></nav>
+</div>
+<nav aria-label="제품 라인" class="chg-cat"><div class="chg-cat-in"><a class="all" href="/#products">☰ 전체 13개 라인</a><a href="/products/111/">용접테이블</a><a href="/products/101/">알루미늄 절단기</a><a href="/products/104/">탭핑기</a><a href="/products/103/">유압 펀칭기</a><a href="/products/109/">R노칭기</a><a href="/products/109/index-b.html">축관기 · 벤딩기</a><a href="/products/107/">챔버</a><a href="/products/100/">금속절단기</a><a href="/products/line-bend/">절곡·벤딩기</a><a href="/products/line-al/">알루미늄 창호기계</a><a href="/products/line-pvc/">PVC 창호기계</a><a href="/products/400/">랩핑기</a><a href="/products/line-blade/">톱날</a><a class="ptn" href="/products/partner/">협력사 제품</a></div></nav>
+</header>
+<!-- ===== /공통 상단 메뉴 줄 ===== -->
+
+<div class="wrap">
+<div class="top">
+<a href="/" title="처음 화면으로" style="display:flex;align-items:center;gap:11px;text-decoration:none"><div class="lg"><img alt="창호종합기계" src="../products/102/img/e3b0b7c00681.png"/></div>
+<div class="co">창호종합기계<small>CHANGHO INC</small></div></a>
+<div class="rt">기계 배움터<br/>055-327-4112</div>
+</div>
+
+
+<div class="crumb"><a href="../">홈</a><span>›</span><a href="./">기계 배움터</a><span>›</span><a href="./#material">재료</a><span>›</span>기초 4</div>
+<div class="hero case listhero" style="grid-template-columns:1fr;"><div>
+<div class="ey">기계 배움터 · 재료 · 기초 4</div><h1>재료 기초 4 — <em>알루미늄</em></h1>
+<div class="ld">알루미늄은 가볍고 가공하기 쉬운 금속입니다. 창호 틀과 기계 부품처럼 여러 곳에 쓰이고, 판과 관 같은 여러 모양으로 만들어집니다. 이 글에서는 먼저 알루미늄이 어떤 금속인지와, 다른 원소를 섞은 알루미늄 합금이 어떻게 나뉘는지를 살펴봅니다. 이어서 만드는 방법에 따라 나뉘는 두 갈래인 전신재와 주물, 창호 틀과 대표적인 압출용 합금 6063, 다룰 때 알아 둘 점을 봅니다. 재료 기초 1에서 배운 성질 낱말과 재료 기초 2·3에서 배운 철강·스테인리스를 그대로 이어서 사용합니다. 6063 같은 합금 번호와 그 뒤에 붙는 기호를 읽는 법은 재료 기호 1에서, 겉면에 막을 입히는 것 같은 표면 처리는 재료 심화 2에서, 열처리 방법은 재료 심화 1에서, 녹이 생기는 원리는 재료 심화 5에서 따로 다룰 예정입니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 재료의 정의와 갈래는 한국산업표준(KS) 원문에서 확인했습니다. 어디까지가 사전과 표준의 내용인지는 맨 아래 「참고」에 적었고, 나머지는 일반적인 안내입니다.</div>
+<div class="pd-jump"><a href="#sWhat">알루미늄이란</a><a href="#sAlloy">알루미늄 합금</a><a href="#sMake">전신재와 주물</a><a href="#sWindow">창호 틀과 6063</a><a href="#sHandle">다룰 때 알아 둘 점</a><a href="#sCompare">철강·스테인리스와 견주기</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+</div></div>
+
+<div class="sec" id="sWhat">
+<div class="eyebrow">알루미늄이란</div>
+<div class="h2">알루미늄은 가볍고 가공하기 쉬운 은백색 금속입니다</div>
+<p class="pd-p">표준국어대사전은 알루미늄을 은백색의 가볍고 부드러운 금속 원소로 풀이합니다. 가공하기 쉽고 가벼우며 내식성(부식을 잘 견디는 성질)이 있고, 건축·화학·가정용 제품 따위에 널리 쓴다고 적었습니다. 원소 기호는 Al입니다(사전).</p>
+<ul class="pd-note">
+<li><b>가벼운 금속</b> — 사전은 다른 금속에 비하여 무게가 가벼운 금속을 「경금속」이라 하고, 그 보기로 알루미늄을 듭니다.</li>
+<li><b>녹는 온도</b> — 사전은 알루미늄의 녹는점을 660 ℃로 적었습니다. 녹여서 틀에 부어 만드는 방법은 아래 「전신재와 주물」에서 봅니다.</li>
+<li><b>철이 아닌 금속</b> — 사전은 철 이외의 금속을 통틀어 「비철 금속」이라고 부릅니다. 알루미늄도 비철 금속에 듭니다.</li>
+<li><b>녹이 「안 스는」 것이 아니라 「잘 견디는」 것</b> — 사전은 알루미늄에 내식성이 「있다」고 적었고, 아래에서 볼 KS 표에는 내식성이 좋은 합금과 떨어지는 합금이 함께 적혀 있습니다. 그래서 이 글은 「녹이 안 슨다」고 적지 않습니다. 녹이 생기는 원리는 재료 심화 5에서 다룰 예정입니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sAlloy">
+<div class="eyebrow">알루미늄 합금</div>
+<div class="h2">알루미늄 합금은 무엇을 섞었는지, 열처리로 강해지는지로 나눠 봅니다</div>
+<p class="pd-p">표준국어대사전은 합금을 한 금속에 성질이 다른 금속이나 비금속을 섞어 녹여 새로운 성질의 금속을 만드는 일로 풀이하고, 알루미늄 합금을 알루미늄을 주성분으로 하는 합금으로 풀이합니다. 용도에 따라 여러 종류가 있으며 가볍고 내식성과 내열성(열에 견디는 성질)이 뛰어나다고 적었습니다. 기준은 두 가지입니다. 하나는 무엇을 섞었는지이고, 다른 하나는 열처리로 강해지는지입니다. 아래 그림 1은 이 두 기준을 한 장에 모은 것입니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 670" role="img" aria-label="알루미늄을 나누는 두 기준. 기준 1 무엇을 섞었나: 순 알루미늄과 구리·마그네슘·규소·망가니즈를 섞은 알루미늄 합금, 합금계 이름 보기. 기준 2 열처리로 강도를 높이는가: 열처리 합금(보기 2014·2017)과 비열처리 합금(보기 5083)" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="ma4f1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="ma4f1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="1080" height="670" fill="#fff"/>
+<text x="540" y="38" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">알루미늄을 나누는 두 기준</text>
+<rect x="380.0" y="60.0" width="320.0" height="62.0" rx="10" fill="#eaf2fb" stroke="#596fa1" stroke-width="2" />
+<text x="540" y="90" font-size="21" fill="#161a22" text-anchor="middle" font-weight="800">알루미늄 (Al)</text>
+<text x="540" y="112" font-size="13.5" fill="#596fa1" text-anchor="middle" font-weight="800">가볍고 가공하기 쉬운 금속 (사전)</text>
+<text x="60" y="196" font-size="16" fill="#161a22" text-anchor="start" font-weight="800">기준 1 · 무엇을 섞었나</text>
+<path d="M540 122 L540 167.0 L210.0 167.0 L210.0 212" fill="none" stroke="#6b7684" stroke-width="1.8" stroke-linejoin="round" />
+<rect x="60.0" y="212.0" width="300.0" height="236.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<text x="210.0" y="248" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">순 알루미늄</text>
+<text x="210.0" y="274" font-size="13.5" fill="#6b7684" text-anchor="middle" font-weight="700">다른 원소를 거의 섞지 않음</text>
+<line x1="80.0" y1="294.0" x2="340.0" y2="294.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="210.0" y="324" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">강도는 낮지만</text>
+<text x="210.0" y="346" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">성형성·용접성·내식성 좋음</text>
+<text x="210.0" y="378" font-size="13.5" fill="#596fa1" text-anchor="middle" font-weight="800">보기 1085 · 1080 · 1070 · 1050</text>
+<text x="210.0" y="422" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">(KS D 6701 표 참고 칸)</text>
+<path d="M540 122 L540 167.0 L705.0 167.0 L705.0 212" fill="none" stroke="#6b7684" stroke-width="1.8" stroke-linejoin="round" />
+<rect x="390.0" y="212.0" width="630.0" height="236.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<text x="705.0" y="248" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">알루미늄 합금 — 섞는 원소</text>
+<rect x="413.0" y="268.0" width="140.0" height="62.0" rx="10" fill="#fff" stroke="#596fa1" stroke-width="1.6" />
+<text x="483" y="296" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">Cu</text>
+<text x="483" y="318" font-size="13.5" fill="#161a22" text-anchor="middle" font-weight="800">구리</text>
+<rect x="561.0" y="268.0" width="140.0" height="62.0" rx="10" fill="#fff" stroke="#596fa1" stroke-width="1.6" />
+<text x="631" y="296" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">Mg</text>
+<text x="631" y="318" font-size="13.5" fill="#161a22" text-anchor="middle" font-weight="800">마그네슘</text>
+<rect x="709.0" y="268.0" width="140.0" height="62.0" rx="10" fill="#fff" stroke="#596fa1" stroke-width="1.6" />
+<text x="779" y="296" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">Si</text>
+<text x="779" y="318" font-size="13.5" fill="#161a22" text-anchor="middle" font-weight="800">규소</text>
+<rect x="857.0" y="268.0" width="140.0" height="62.0" rx="10" fill="#fff" stroke="#596fa1" stroke-width="1.6" />
+<text x="927" y="296" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">Mn</text>
+<text x="927" y="318" font-size="13.5" fill="#161a22" text-anchor="middle" font-weight="800">망가니즈</text>
+<line x1="410.0" y1="352.0" x2="1000.0" y2="352.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="412" y="380" font-size="14" fill="#161a22" text-anchor="start" font-weight="800">합금계 이름 보기 — Al－Si계 · Al－Mg계 · Al－Si－Cu계</text>
+<text x="412" y="404" font-size="12.5" fill="#6b7684" text-anchor="start" font-weight="700">(KS D 6006 · KS D 6008)</text>
+<text x="412" y="432" font-size="13.5" fill="#161a22" text-anchor="start" font-weight="700">두랄루민: 구리·마그네슘·망가니즈를 섞음 · 실루민: 규소를 섞음 (사전)</text>
+<text x="60" y="504" font-size="16" fill="#161a22" text-anchor="start" font-weight="800">기준 2 · 열처리로 강도를 높이는가</text>
+<rect x="60.0" y="520.0" width="465.0" height="98.0" rx="10" fill="#fbfcfe" stroke="#596fa1" stroke-width="1.6" />
+<text x="292.5" y="550" font-size="17" fill="#596fa1" text-anchor="middle" font-weight="800">열처리 합금</text>
+<text x="292.5" y="576" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">보기 2014 · 2017</text>
+<text x="292.5" y="600" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="700">「열처리 합금으로 강도는 높다」 (2014 · KS D 6759)</text>
+<rect x="555.0" y="520.0" width="465.0" height="98.0" rx="10" fill="#fbfcfe" stroke="#6b7684" stroke-width="1.6" />
+<text x="787.5" y="550" font-size="17" fill="#6b7684" text-anchor="middle" font-weight="800">비열처리 합금</text>
+<text x="787.5" y="576" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">보기 5083</text>
+<text x="787.5" y="600" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="700">「비열처리형 합금 중에서 가장 강도가 높고」 (KS D 6759)</text>
+<text x="60" y="650" font-size="12.5" fill="#6b7684" text-anchor="start" font-weight="700">기준 2의 낱말과 보기는 KS D 6759 · KS D 6701 표의 참고 칸에서 옮김 · 상자의 크기와 놓은 순서에는 뜻이 없습니다</text>
+</svg><figcaption>직접 그린 그림 1 · 알루미늄과 알루미늄 합금을 나누는 두 기준입니다. 섞는 원소와 원소 기호, 「Al－Si계」 같은 합금계 이름은 표준국어대사전과 KS D 6006 · KS D 6008에서, 「열처리 합금」·「비열처리 합금」과 보기로 든 합금 번호의 특징은 KS D 6759 · KS D 6701 표의 참고 칸에서 옮겼습니다. 상자의 크기와 놓은 순서에는 뜻이 없습니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>순 알루미늄</b> — 다른 원소를 거의 섞지 않은 알루미늄을 이렇게 부릅니다. KS D 6701(판·띠 표준)의 표는 합금 번호 1085·1080·1070·1050을 순 알루미늄으로 묶어 「강도는 낮지만 성형성, 용접성 및 내식성이 좋다」고 적었습니다. 성형성은 모양을 만들기 쉬운 정도, 용접성은 용접하기 쉬운 정도입니다. KS D 6759(압출 형재)의 표는 같은 번호 1070·1050을 강도는 낮지만 열과 전기가 잘 통한다(열전도도·전기전도도가 높다)고 적었습니다.</li>
+<li><b>무엇을 섞었나</b> — 알루미늄에 섞는 원소로는 구리(Cu)·마그네슘(Mg)·규소(Si)·망가니즈(Mn) 같은 것이 있습니다. 사전은 알루미늄에 구리·마그네슘·망가니즈를 섞은 합금의 상품명으로 「두랄루민」을, 알루미늄과 규소를 섞은 합금으로 「실루민」을 듭니다. 주물과 다이캐스팅 표준(KS D 6008 · KS D 6006)은 합금마다 「Al－Si계」(알루미늄과 규소), 「Al－Mg계」(알루미늄과 마그네슘), 「Al－Si－Cu계」(알루미늄·규소·구리)처럼 섞은 원소의 기호를 이어 적은 이름을 붙여 두었습니다. 원소 기호는 사전에서 확인했습니다.</li>
+<li><b>섞는 것에 따라 성질이 달라집니다</b> — 사전은 두랄루민이 경도가 높고 기계적 성질이 우수하지만 구리가 섞여 있어 내식성이 떨어진다고 적었습니다. KS D 6006의 표도 다이캐스팅용 합금 가운데 Al－Mg계는 「내식성이 가장 양호」하지만 「주조성은 좋지 않다」고 적었습니다. 주조성은 녹여 부어 만들기 쉬운 정도입니다. 이처럼 표준의 표에는 합금마다 좋은 점과 아쉬운 점이 함께 적혀 있습니다.</li>
+<li><b>열처리로 강해지는가</b> — 열처리는 재료를 가열하고 식혀서 굳기 같은 기계적 성질을 바꾸는 일입니다(사전). KS D 6759의 표는 2014를 「열처리 합금으로 강도는 높다」고, KS D 6701의 표는 2017을 「열처리 합금으로 강도가 높고」라고 적었습니다. KS D 6759의 표는 5083을 「비열처리형 합금 중에서 가장 강도가 높고」라고 적었습니다. 알루미늄 합금에는 열처리 합금으로 불리는 갈래와 비열처리 합금으로 불리는 갈래가 있다는 뜻으로 읽을 수 있습니다.</li>
+<li><b>시간이 지나며 단단해지는 합금</b> — 사전은 금속이나 합금이 알맞은 온도에서 일정한 시간이 지나야 단단해지는 현상을 「시효 경화」라 하고, 알루미늄 합금처럼 상온(따로 데우거나 식히지 않은 보통의 온도)에서 단단해지는 것을 자연 시효라고 적었습니다. KS D 6759의 표도 2017을 「상온 시효에 따라 높은 강도를 얻을 수 있다」고 적었습니다. 시효 처리의 온도와 시간 같은 방법은 재료 심화 1에서 다룰 예정입니다.</li>
+<li><b>합금 번호</b> — 압출 형재와 판·띠 표준(KS D 6759 · KS D 6701)은 알루미늄 합금을 1070 · 5052 · 6063 같은 네 자리 합금 번호로 부릅니다. 번호를 읽는 법과 그 뒤에 붙는 기호는 재료 기호 1에서 다룰 예정입니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sMake">
+<div class="eyebrow">전신재와 주물</div>
+<div class="h2">만드는 방법에 따라 전신재와 주물로 나뉩니다</div>
+<p class="pd-p">알루미늄 제품은 만드는 방법에 따라 크게 두 갈래로 나뉩니다. 덩어리를 눌러 늘이거나 밀어 뽑아 모양을 만든 것을 「전신재」, 녹여서 틀에 부어 굳힌 것을 「주물」이라고 합니다. KS D 0004(질별 기호)는 알루미늄과 마그네슘, 그 합금의 「전신재 및 주물」을 적용 범위로 적어, 이 두 갈래를 따로 부릅니다. 전신재라는 말은 표준국어대사전에 올라 있지 않아서, 위의 풀이는 일반적인 안내입니다. 아래 그림 2는 두 갈래와 만드는 방법을 한 장에 모은 것입니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 516" role="img" aria-label="만드는 방법에 따른 두 갈래. 전신재: 압출로 만든 중공 형재와 중실 형재, 압연으로 만든 판·띠(두께 0.20~6 mm)와 후판(6 mm 초과), 봉·선·관. 주물: 거푸집에 부어 굳힌 금형 주물·사형 주물과 다이캐스팅" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="ma4f2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="ma4f2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker></defs><rect width="1080" height="516" fill="#fff"/>
+<text x="540" y="38" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">만드는 방법에 따른 두 갈래 — 전신재와 주물</text>
+<rect x="40.0" y="66.0" width="640.0" height="400.0" rx="12" fill="#fff" stroke="#596fa1" stroke-width="1.8" />
+<text x="360.0" y="102" font-size="18" fill="#596fa1" text-anchor="middle" font-weight="800">전신재 — 눌러 늘이거나 밀어 뽑아 만듦</text>
+<rect x="60.0" y="130.0" width="290.0" height="230.0" rx="8" fill="#fbfcfe" stroke="#c9d1dc" stroke-width="1.4" />
+<text x="205" y="158" font-size="17" fill="#161a22" text-anchor="middle" font-weight="800">압출</text>
+<text x="205" y="180" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">틀·좁은 구멍으로 눌러 밀어 냄 (사전)</text>
+<rect x="96.0" y="206.0" width="84.0" height="60.0" rx="2" fill="#dfe5ee" stroke="#161a22" stroke-width="2" />
+<rect x="106.0" y="216.0" width="28.0" height="40.0" rx="1" fill="#fff" stroke="#161a22" stroke-width="1.6" />
+<rect x="142.0" y="216.0" width="28.0" height="40.0" rx="1" fill="#fff" stroke="#161a22" stroke-width="1.6" />
+<path d="M230 206 L250 206 L250 248 L300 248 L300 266 L230 266 Z" fill="#dfe5ee" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<text x="138" y="290" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">중공 형재</text>
+<text x="138" y="310" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">속이 빔</text>
+<text x="265" y="290" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">중실 형재</text>
+<text x="265" y="310" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">속이 참</text>
+<text x="205" y="344" font-size="12.5" fill="#596fa1" text-anchor="middle" font-weight="800">형재 — 길이 전체가 같은 단면 (KS D 6759)</text>
+<rect x="370.0" y="130.0" width="290.0" height="230.0" rx="8" fill="#fbfcfe" stroke="#c9d1dc" stroke-width="1.4" />
+<text x="515" y="158" font-size="17" fill="#161a22" text-anchor="middle" font-weight="800">압연</text>
+<text x="515" y="180" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">롤 사이에 넣어 막대기·판 모양으로 (사전)</text>
+<circle cx="440.0" cy="222.0" r="22.0" fill="#dfe5ee" stroke="#161a22" stroke-width="2" />
+<circle cx="440.0" cy="274.0" r="22.0" fill="#dfe5ee" stroke="#161a22" stroke-width="2" />
+<rect x="390.0" y="244.0" width="40.0" height="8.0" rx="1" fill="#dfe5ee" stroke="#161a22" stroke-width="1.6" />
+<rect x="450.0" y="246.0" width="60.0" height="4.0" rx="1" fill="#dfe5ee" stroke="#161a22" stroke-width="1.6" />
+<text x="580" y="222" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">판 · 띠</text>
+<text x="580" y="244" font-size="13.5" fill="#596fa1" text-anchor="middle" font-weight="800">두께 0.20 ~ 6 mm</text>
+<text x="580" y="280" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">후판</text>
+<text x="580" y="302" font-size="13.5" fill="#596fa1" text-anchor="middle" font-weight="800">두께 6 mm 초과</text>
+<text x="515" y="344" font-size="12.5" fill="#596fa1" text-anchor="middle" font-weight="800">판은 곧게 자른 것, 띠는 감은 것 (KS D 6701)</text>
+<text x="360.0" y="402" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">봉 · 선 · 관도 전신재입니다</text>
+<text x="360.0" y="426" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">(KS D 6763 봉 및 선 · KS D 6761 이음매 없는 관 — 표준 이름만 확인)</text>
+<rect x="710.0" y="66.0" width="330.0" height="400.0" rx="12" fill="#fff" stroke="#6b7684" stroke-width="1.8" />
+<text x="875.0" y="102" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">주물 — 녹여 부어 만듦</text>
+<path d="M790 146 L960 146 L960 256 L790 256 Z" fill="#fff" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<path d="M820 176 L930 176 L930 226 L820 226 Z" fill="#dfe5ee" stroke="#161a22" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M865 116 L865 176 M885 116 L885 176" fill="none" stroke="#161a22" stroke-width="1.6" stroke-linejoin="round" />
+<text x="875.0" y="282" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="700">거푸집(틀)에 부어 굳힘 (사전)</text>
+<line x1="730.0" y1="304.0" x2="1020.0" y2="304.0" stroke="#c9d1dc" stroke-width="1.2" />
+<text x="875.0" y="336" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">금형 주물 · 사형 주물</text>
+<text x="875.0" y="358" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">(KS D 6008)</text>
+<text x="875.0" y="398" font-size="15" fill="#161a22" text-anchor="middle" font-weight="800">다이캐스팅</text>
+<text x="875.0" y="420" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">강철 거푸집에 눌러 넣는 정밀 주조 (사전)</text>
+<text x="875.0" y="440" font-size="12.5" fill="#6b7684" text-anchor="middle" font-weight="700">(KS D 6006)</text>
+<text x="540" y="496" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="700">단면과 틀은 모양만 그렸습니다 · 실제 제품의 치수나 구조가 아닙니다</text>
+</svg><figcaption>직접 그린 그림 2 · 만드는 방법에 따른 두 갈래입니다. 압출·압연·주조·다이캐스팅의 풀이는 표준국어대사전에서, 형재·판·띠·후판의 정의와 판 두께, 금형 주물·사형 주물은 KS D 6759 · KS D 6701 · KS D 6008에서 옮겼습니다. 단면 모양은 이해를 돕기 위해 모양만 그린 것이며 실제 제품의 치수가 아닙니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>압출로 만든 형재</b> — 압출은 틀이나 좁은 구멍으로 눌러서 밀어 내는 일입니다(사전). KS D 6759는 이렇게 만든 「형재」를 전체 길이에 걸쳐 같은 단면을 가진 전신재로 정의하고, 단면 속이 빈 것을 중공 형재, 속이 찬 것을 중실 형재로 나눕니다. 압출재의 면을 도면에서 어떻게 다루는지는 <a href="drawing-surface-1.html">도면 심화 1 「표면 거칠기」</a>에서 다뤘습니다.</li>
+<li><b>압연으로 만든 판과 띠</b> — 사전은 압연을 회전하는 압연기의 롤(물건을 눌러 펴는 둥근 통 모양의 것) 사이에 가열한 쇠붙이를 넣어 막대기 모양이나 판 모양으로 만드는 일로 풀이합니다. KS D 6701은 두께 0.20 mm 이상 6 mm 이하이고 단면이 직사각형인 압연재 가운데 곧게 자른 것을 「판」, 코일 모양으로 감은 것을 「띠」라고 부르고, 두께가 6 mm를 넘는 것은 「후판」이라고 부릅니다. 띠는 「코일」이라고도 부른다고 같은 표준은 적었습니다.</li>
+<li><b>봉·선·관</b> — 봉·선·관도 전신재입니다. 봉 및 선(KS D 6763), 이음매 없는 관(KS D 6761)처럼 모양마다 KS 제품 표준이 따로 있습니다(표준의 이름만 확인했습니다).</li>
+<li><b>녹여 부어 만든 주물</b> — 주물은 쇠붙이를 녹여 거푸집(만들 물건 모양대로 속이 빈 틀)에 부은 다음 굳혀서 만든 물건입니다(사전). KS D 6008은 금형(쇠로 만든 틀) 주물과 사형(모래로 만든 틀) 주물 같은 알루미늄 합금 주물을 다룹니다. 틀의 재료에 대한 괄호 풀이는 일반적인 안내입니다.</li>
+<li><b>다이캐스팅</b> — 사전은 다이캐스팅을 알루미늄 같은 금속을 녹여 강철로 만든 거푸집에 눌러 넣는 정밀 주조(정밀하게 만드는 주조) 방법으로 풀이하고, 대량 생산에 알맞아 자동차 부품 따위를 만들 때 널리 쓴다고 적었습니다. 다이캐스팅용 알루미늄 합금은 KS D 6006이 따로 정해 두었습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sWindow">
+<div class="eyebrow">창호 틀과 6063</div>
+<div class="h2">대표적인 압출용 합금 6063은 복잡한 단면을 얻을 수 있고 새시 등에 쓰입니다</div>
+<p class="pd-p">알루미늄 창호 틀에는 압출로 만든 형재가 많이 쓰입니다(일반적인 안내). KS D 6759의 표는 합금 번호 6063을 「대표적인 압출용 합금」으로 소개하고, 다음과 같이 적었습니다.</p>
+<ul class="pd-note">
+<li><b>복잡한 단면</b> — 6063은 압출성(밀어 뽑기 쉬운 정도)이 뛰어나 「복잡한 단면 모양의 형재를 얻을 수 있다」고 적었습니다. 창호 틀처럼 홈과 턱이 많은 단면도 한 번에 길게 뽑아낼 수 있다는 뜻으로 읽을 수 있습니다. 창틀 재료를 단면으로 그려 보이는 방법은 <a href="drawing-basics-4.html">도면 기초 4 「잘라서 보여 주는 그림(단면도)」</a>에서 다뤘습니다.</li>
+<li><b>내식성과 표면 처리</b> — 같은 표에 6063은 내식성과 표면 처리성(겉면을 처리하기 쉬운 정도)도 좋다고 적혀 있습니다. 표면 처리의 종류는 재료 심화 2에서 다룰 예정입니다.</li>
+<li><b>쓰이는 곳</b> — 같은 표는 6063의 쓰임 보기로 「새시 등의 건축용 재료」와 토목용 재료, 가구, 가전제품, 자동차용 재료를 듭니다. 새시는 창틀을 이르는 말입니다(일반적인 안내).</li>
+<li><b>강도는 합금마다</b> — 같은 표는 6063이 6061보다 강도는 낮다고 함께 적었습니다. 창호 틀에 쓰는 합금이 늘 가장 강한 합금은 아니라는 뜻입니다. 어떤 합금을 쓰는지는 그 제품의 도면과 시험 성적서(재료를 시험한 결과를 적은 서류)로 확인합니다(일반적인 안내).</li>
+</ul>
+</div>
+
+<div class="sec" id="sHandle">
+<div class="eyebrow">다룰 때 알아 둘 점</div>
+<div class="h2">같은 「알루미늄」이라도 합금과 만든 방법에 따라 다르게 다룹니다</div>
+<p class="pd-p">아래는 알루미늄을 재고, 잇고, 고를 때 알아 둘 점입니다. 출처를 밝힌 문장 말고는 일반적인 안내이며, 앞의 배움터 글에서 다룬 내용을 이어 붙였습니다.</p>
+<ul class="pd-note">
+<li><b>잴 때 — 온도</b> — <a href="measure-basics-2.html">측정 기초 2 「오차란 무엇인가」</a>에서 본 것처럼 알루미늄은 따뜻하면 늘어나고 차가우면 줄어드는 정도가 쇠보다 큽니다. 긴 알루미늄 자재의 중요한 치수는 같은 곳, 같은 때에 잽니다.</li>
+<li><b>이을 때 — 용접</b> — 알루미늄을 잇는 용접 방법을 도면에 적는 법은 <a href="drawing-welding-1.html">도면 심화 4 「용접 기호」</a>에서 다뤘습니다. KS D 6759의 표에는 용접성이 양호한 합금(5052 등)과 떨어지는 합금(2017 · 6061)이 함께 적혀 있습니다.</li>
+<li><b>자르고 깎을 때</b> — 자르거나 깎는 기계와 날은 그 재료에 맞는 것을 쓰고, 기계의 사용 설명서와 작업장의 안전 수칙을 따릅니다.</li>
+<li><b>고를 때</b> — 「알루미늄」이라는 이름만으로는 강도·내식성·용접성을 알 수 없습니다. 도면의 재료란에 적힌 합금 번호와 기호, 재료의 시험 성적서를 먼저 확인합니다. 기호를 읽는 법은 재료 기호 1에서 다룰 예정입니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sCompare">
+<div class="eyebrow">철강·스테인리스와 견주기</div>
+<div class="h2">재료 기초 2·3의 탄소강, 스테인리스강과 나란히 놓고 봅니다</div>
+<p class="pd-p">아래 표는 이 글과 재료 기초 2·3에서 본 내용을 한곳에 모은 것입니다. 출처가 사전이나 표준인 칸은 괄호에 적었습니다.</p>
+<table class="pd-t">
+<thead><tr><th>견주는 것</th><th>탄소강 · 스테인리스강</th><th>알루미늄</th></tr></thead>
+<tbody>
+<tr><td>바탕</td><td>철 + 탄소 / 철 + 크로뮴 약 11 % 이상 (KS D 0041)</td><td>알루미늄, 합금은 구리·마그네슘·규소 등을 섞음 (사전 · KS)</td></tr>
+<tr><td>녹에 대해</td><td>탄소강의 바탕인 철은 습기가 있는 곳에서 녹슬기 쉬움 (사전) / 스테인리스강은 내식성을 높이려고 만든 강 (KS D 0041)</td><td>내식성이 있음, 합금에 따라 다름 (사전 · KS)</td></tr>
+<tr><td>강하게 만드는 길</td><td>강철은 열처리로 성질을 크게 바꿀 수 있음 (사전) / 스테인리스강은 갈래에 따라 다름 (KS D 0041)</td><td>열처리 합금과 비열처리 합금이 있음 (KS)</td></tr>
+<tr><td>나누는 이름</td><td>저·중·고탄소강 / 스테인리스강 다섯 갈래 (KS D 0041)</td><td>순 알루미늄·알루미늄 합금 / 전신재·주물 (KS)</td></tr>
+</tbody></table>
+</div>
+
+<div class="sec" id="sTry">
+<div class="eyebrow">생각해 보기</div>
+<div class="h2">이 알루미늄은 무엇일까요</div>
+<p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요. 문제의 숫자는 이 글을 위해 지어낸 보기입니다.</p>
+<details class="pd-p"><summary class="pd-sum">1. 두께 8 mm인 알루미늄 압연재는 KS D 6701에서 「판」일까요, 「후판」일까요?</summary><p class="pd-p">후판입니다. KS D 6701은 두께 0.20 mm 이상 6 mm 이하인 것을 판(곧게 자른 것)과 띠(감은 것)로, 6 mm를 넘는 것을 후판으로 부릅니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">2. 그림 1과 KS D 6006 · KS D 6008의 표에 「Al－Si－Cu계」라고 적힌 합금에는 알루미늄 말고 무엇이 섞여 있을까요?</summary><p class="pd-p">규소(Si)와 구리(Cu)입니다. KS D 6006 · KS D 6008은 섞은 원소의 기호를 이어 적어 합금계 이름을 붙였습니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">3. 다이캐스팅으로 만든 부품은 전신재일까요, 주물일까요?</summary><p class="pd-p">주물 쪽입니다. 사전은 다이캐스팅을 녹인 금속을 강철로 만든 거푸집에 눌러 넣는 「정밀 주조 방법」으로 풀이하고, 주조를 녹인 쇠붙이를 거푸집에 부어 물건을 만드는 일로 풀이합니다. 녹인 금속을 틀에 넣어 굳히는 갈래입니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">4. KS D 6759의 표에서 「대표적인 압출용 합금」으로 소개한 합금 번호는 무엇이고, 쓰임 보기로 무엇을 먼저 들었을까요?</summary><p class="pd-p">6063입니다. 쓰임 보기로 「새시 등의 건축용 재료」를 먼저 들었고, 복잡한 단면 모양의 형재를 얻을 수 있다고 적었습니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">5. 「알루미늄은 녹이 슬지 않는다」고 말해도 될까요?</summary><p class="pd-p">그렇게 말할 수 없습니다. 사전은 알루미늄에 내식성이 「있다」고 적었고, 두랄루민처럼 구리가 섞여 내식성이 떨어지는 합금도 있다고 적었습니다. 녹이 생기는 원리는 재료 심화 5에서 다룰 예정입니다.</p></details>
+</div>
+
+<div class="sec" id="sSum">
+<div class="eyebrow">정리</div>
+<div class="h2">이번 글에서 배운 것</div>
+<ul class="pd-note">
+<li>알루미늄은 은백색의 가볍고 부드러운 금속으로, 가공하기 쉽고 내식성이 있으며 녹는점은 660 ℃입니다(사전). 철이 아닌 금속, 곧 비철 금속에 듭니다.</li>
+<li>알루미늄 합금은 무엇을 섞었는지(구리·마그네슘·규소·망가니즈 등)와, 열처리로 강해지는지(열처리 합금 · 비열처리 합금)로 나눠 볼 수 있습니다.</li>
+<li>눌러 늘이거나 밀어 뽑아 만든 전신재(형재·판·띠·봉·선·관)와, 녹여 틀에 부어 만든 주물(다이캐스팅 포함)로 나뉩니다. 판은 두께 0.20~6 mm, 6 mm를 넘으면 후판입니다(KS D 6701).</li>
+<li>KS D 6759는 6063을 대표적인 압출용 합금으로 소개하고, 복잡한 단면의 형재를 얻을 수 있으며 새시 등 건축용 재료에 쓴다고 적었습니다.</li>
+<li>같은 「알루미늄」이라도 합금마다 강도·내식성·용접성이 다르므로, 도면의 재료란과 시험 성적서를 먼저 확인합니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">참고</div>
+<div class="h2">자료와 그림에 대하여</div>
+<ul class="pd-note">
+<li>이 글은 알루미늄을 처음 배우는 분을 위해 정리한 교육 자료입니다. 재료를 고르거나 확인할 때는 그 재료의 표준과 시험 성적서, 도면의 부품표를 먼저 따릅니다.</li>
+<li>낱말의 뜻(알루미늄·알루미늄 합금·합금·두랄루민·실루민·경금속·비철 금속·내식성·열처리·시효 경화·압출·압연·롤·주물·주조·거푸집·다이캐스팅)과 원소 기호(Al·Cu·Mg·Si·Mn)는 국립국어원 표준국어대사전의 풀이를 쉬운 말로 옮겼습니다(2026년 12월 8일 확인). 표의 탄소강·스테인리스강 칸은 재료 기초 2·3에서 확인한 사전 풀이와 KS D 0041 정의입니다. 알루미늄이 쇠보다 열에 더 많이 늘어난다는 문장은 측정 기초 2의 내용입니다.</li>
+<li>KS 원문은 e-나라표준인증에서 읽었습니다(2026년 12월 8일). 형재·중공 형재·중실 형재의 정의와 6063 등 합금 번호의 특징·쓰임은 KS D 6759(알루미늄 압출 형재 · 최종 개정 확인 2022년 11월 24일) 표 1의 참고 칸에서 옮겼습니다. 판·띠·후판의 정의와 두께, 순 알루미늄의 특징은 KS D 6701(알루미늄 판·띠 · 최종 개정 확인 2023년 7월 12일)에서 옮겼습니다. 「전신재 및 주물」이라는 적용 범위는 KS D 0004(알루미늄 질별 기호 · 최종 개정 확인 2024년 8월 23일)에서 옮겼습니다. 합금계 이름과 특색은 KS D 6006 「다이캐스팅용 알루미늄합금」(최종 개정 확인 2024년 8월 23일)과 KS D 6008 「알루미늄 합금 주물」(최종 개정 확인 2022년 8월 16일)에서 옮겼습니다. 표의 「참고」 칸은 표준이 규정이 아닌 참고로 적은 내용입니다. 「전신재와 주물」에 적은 KS D 6763 · KS D 6761은 표준의 이름만 확인했고, 그 표준의 본문 내용은 이 글에 옮기지 않았습니다.</li>
+<li>사전은 알루미늄을 주성분으로 하는 합금을 「알루미늄 합금」, 「알루미늄 경합금」으로 적었고, KS 표준은 「알루미늄 합금」으로 적습니다. 이 글은 「알루미늄 합금」으로 적었습니다.</li>
+<li>다음은 사전과 표준의 내용이 아닌 일반적인 안내입니다. 알루미늄이 판과 관 같은 여러 모양으로 만들어진다는 문장, 알루미늄이 비철 금속에 든다는 문장(사전의 「철 이외의 금속」 풀이에서 이끈 것), 「순 알루미늄」과 「전신재」의 풀이, 열처리 합금·비열처리 합금이 있다는 뜻으로 읽는 문장, 알루미늄 창호 틀에 압출 형재가 많이 쓰인다는 문장, 복잡한 단면을 한 번에 길게 뽑아낼 수 있다는 풀이, 창호 틀에 쓰는 합금이 늘 가장 강한 합금은 아니라는 문장, 「새시」가 창틀을 이르는 말이라는 풀이, 금형·사형의 괄호 풀이, 「다룰 때 알아 둘 점」에서 출처를 밝히지 않은 문장, 재료를 도면의 재료란과 시험 성적서로 확인한다는 문장, 「내열성」·「성형성」·「용접성」·「주조성」·「상온」·「압출성」·「표면 처리성」·「열전도도·전기전도도」·「정밀 주조」·「시험 성적서」의 풀이가 여기에 해당합니다.</li>
+<li>이 글의 그림 2장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준의 그림을 따라 그리지 않았고, 그림 1의 상자 크기와 순서, 그림 2의 단면 모양은 모양만 보인 것입니다. 생각해 보기 1번의 숫자는 지어낸 보기이며 특정 재료나 기계의 값이 아닙니다.</li>
+<li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, KS 원문은 <a href="https://standard.go.kr/" target="_blank" rel="noopener">e-나라표준인증</a>에서 찾을 수 있습니다. 성질 낱말은 <a href="material-basics-1.html">재료 기초 1 「재료의 성질」</a>에서, 탄소강은 <a href="material-basics-2.html">재료 기초 2 「철강」</a>에서, 스테인리스강은 <a href="material-basics-3.html">재료 기초 3 「스테인리스」</a>에서 다뤘습니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">Channels</div>
+<div class="h2">채널 안내</div>
+<div class="chs">
+<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
+<a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
+<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
+<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
+<a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a>
+<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
+<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
+<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
+</div>
+</div>
+
+<div class="sec foot-cta" id="contact"><h3>재료에 대해 궁금한 점이 있으신가요?</h3><p>궁금한 점을 남겨 주시면 다음 글을 쓸 때 참고하겠습니다.</p>
+<div class="tels"><div>055-327-4112 <span>대표</span></div><div>010-4465-4112 <span>휴대전화</span></div><div>info@changhoinc.com <span>이메일</span></div></div></div></div>
+
+<!-- ══ 16 core ｜ footer ══ -->
+<div class="footer">
+<b>창호종합기계</b>
+<span>경남 김해시 상동면 상동로375번길 21</span>
+<span class="web">www.changhoinc.com</span>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
+el.addEventListener('click', function(){
+var id = el.getAttribute('data-yt');
+el.innerHTML = '';
+el.style.aspectRatio = '16 / 9';
+var f = document.createElement('iframe');
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+f.setAttribute('allowfullscreen','');
+el.appendChild(f);
+}, {once:true});
+});
+</script>
+<script id="chg-js">
+(function(){"use strict";
+var D=[{"l":"용접테이블 · D28 악세사리","b":"111","u":"/products/111/","s":["용접정반 흑착색","용접정반 질화","D28 악세사리 세트","D28 악세사리 단품"]},{"l":"알루미늄 절단기 · 원형절단기","b":"101 102","u":"/products/101/","s":["CNC 절단기","2헤드 절단기","1헤드 절단기","휴대용 절단기","롤러다이","작업다이 · 디지털 디스플레이"]},{"l":"탭핑기 · 서보탭핑기","b":"104","u":"/products/104/","s":["서보탭핑기 본체","절삭유 분사식 (미스트)","탭핑기 + 주철다이 세트","마그네틱척 · 정밀바이스","탭 콜렛척 · 악세사리"]},{"l":"유압 펀칭기 · 프레스","b":"103","u":"/products/103/","s":["유압 펀칭기","CNC 펀칭기","사각 노칭기","앵글 · 파이프 절단기","다구멍 펀칭기"]},{"l":"R노칭기 · 파이프 노칭기","b":"109","u":"/products/109/","s":["R노칭기","유압 R노칭기","모터식 R노칭기","수동식 R노칭기","홀소 노칭기","파이프 노칭"]},{"l":"파이프 축관기 · 벤딩기","b":"","u":"/products/109/index-b.html","s":["축관기","파이프 압착기","유압 파이프 벤더","파이프 벤딩기"]},{"l":"챔버 · 면취기 · 모따기","b":"107","u":"/products/107/","s":["직각 면취기","원형 챔버"]},{"l":"금속절단기 · 밴드쏘","b":"100","u":"/products/100/","s":["밴드쏘","원형톱기계","휴대용 밴드쏘"]},{"l":"절곡·벤딩기 · 전선탈피기","b":"105 106 108 110 199","u":"/products/line-bend/","s":["절곡 · 벤딩기","레이저 가공기","전선탈피기 · 차핑기","연마기 · 나사포장기 · 기타"]},{"l":"알루미늄 창호기계","b":"200 202 203 204 205 206 207 208","u":"/products/line-al/","s":["코너클램프기","카피루터기","엔드밀링기","AL 펀칭기 · 가공금형","드릴머신 · 피스체결기","단열 프로파일 롤러프레스기 · 널링기","단열 프로파일 CNC 라인","방충망 밀대"]},{"l":"PVC 창호기계 · PVC 용접기","b":"300 301 302 303 304 305 306 307","u":"/products/line-pvc/","s":["PVC 절단기","PVC 용접기","PVC 루터 · 드릴 · 피스체결기","PVC 펀칭기 · 가공금형","PVC 엔드밀링기","PVC 벤딩기","PVC 사상기 · 압착기","PVC 기타 가공기"]},{"l":"랩핑기 · 유리 가공기 · 창호 설비","b":"400 401 410","u":"/products/400/","s":["랩핑기","유리 가공기계","윈치 · 견인 회전장치","창호 시험 설비"]},{"l":"톱날 · 컷트날 · 열판","b":"501 502 503","u":"/products/line-blade/","s":["톱날","컷트날","열판","열판지"]},{"l":"협력사 제품 — 독일 토르베스텐","b":"협력사 토르베스텐 THORWESTEN 독일 해외 제조사 PVC 창호 자동 절단 가공 센터","u":"/products/partner/thorwesten.html","s":[]},{"l":"협력사 제품 — 중앙가네고","b":"협력사 중앙가네고 중앙경금속 가네고 코너피스 코너키","u":"/products/partner/jungang.html","s":[]}];
+var q=document.getElementById('chg-q'),sg=document.getElementById('chg-sg'),hb=document.getElementById('chg-hb'),nl=document.getElementById('chg-links'),items=[];
+function n(s){return(s||'').toLowerCase().replace(/[\s·¡¤]/g,'');}
+function esc(s){return s.replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function go(u){window.location.href=u;}
+function suggest(raw){var t=n(raw);items=[];
+ if(!t){sg.hidden=true;q.setAttribute('aria-expanded','false');return;}
+ D.forEach(function(k){if(n(k.l).indexOf(t)!==-1||n(k.b).indexOf(t)!==-1)items.push({k:'라인',x:k.l,u:k.u});});
+ D.forEach(function(k){k.s.forEach(function(s){if(n(s).indexOf(t)!==-1)items.push({k:'중분류',x:s,sub:k.l,u:k.u});});});
+ items=items.slice(0,8);
+ sg.innerHTML=items.length?items.map(function(o,i){return '<li role="option" data-i="'+i+'"><span class="chg-k'+(o.k==='라인'?' chg-k1':'')+'">'+o.k+'</span>'+esc(o.x)+(o.sub?' <span class="chg-sub">— '+esc(o.sub)+'</span>':'')+'</li>';}).join('')
+  :'<li class="chg-none">일치하는 라인이 없습니다 — <a href="/#contact" style="color:#0066cc">문의 주시면 찾아드립니다</a></li>';
+ sg.hidden=false;q.setAttribute('aria-expanded','true');}
+q.addEventListener('input',function(){suggest(q.value);});
+q.addEventListener('keydown',function(e){if(e.key==='Escape')sg.hidden=true;if(e.key==='Enter'&&items.length){e.preventDefault();go(items[0].u);}});
+sg.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)go(items[+li.dataset.i].u);});
+document.addEventListener('click',function(e){if(!e.target.closest('.chg-s'))sg.hidden=true;});
+function setMenu(o){nl.classList.toggle('open',o);hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+ hb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':'';}
+hb.addEventListener('click',function(){setMenu(!nl.classList.contains('open'));});
+nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+})();
+</script>
+<!-- ===== 사진 크게 보기 (zoom) ===== -->
+<style id="zoom-css">
+.hcard img.zm-on,.gallery img.zm-on{cursor:zoom-in}
+.lb-strip a.lb-go{display:block;line-height:0;border-radius:4px}
+.lb-strip a.lb-go:hover img{opacity:.75}
+.zm{position:fixed;inset:0;z-index:10000;background:rgba(10,12,16,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 20px}
+.zm[hidden]{display:none}
+.zm img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.zm .zm-cap{color:#e8eaee;font-size:15px;line-height:1.5;margin-top:12px;text-align:center;max-width:900px}
+.zm .zm-n{color:#9aa3ad;font-size:13px;margin-top:4px}
+.zm button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:48px;cursor:pointer;padding:0}
+.zm button:hover{background:rgba(255,255,255,.25)}
+.zm .zm-x{top:12px;right:14px}
+.zm .zm-p{left:10px;top:50%;margin-top:-24px}
+.zm .zm-q{right:10px;top:50%;margin-top:-24px}
+@media (max-width:640px){.zm{padding:56px 8px 16px}.zm .zm-p,.zm .zm-q{top:auto;bottom:14px;margin:0}.zm img{max-height:calc(100vh - 170px)}}
+@media print{.zm{display:none!important}}
+</style>
+<div class="zm" id="zm" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button type="button" class="zm-x" aria-label="닫기">&times;</button>
+<button type="button" class="zm-p" aria-label="이전 사진">&#8249;</button>
+<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div class="zm-cap"></div><div class="zm-n"></div>
+<button type="button" class="zm-q" aria-label="다음 사진">&#8250;</button>
+</div>
+<script id="zoom-js">
+(function(){var z=document.getElementById('zm');if(!z)return;
+var L=[].slice.call(document.querySelectorAll('.hcard img,.gallery img')).filter(function(i){return !i.closest('a')&&!i.closest('.vfacade')&&!i.closest('.zm');});
+if(!L.length)return;var im=z.querySelector('img'),cp=z.querySelector('.zm-cap'),nn=z.querySelector('.zm-n'),k=0,ov='';
+function cap(i){var c=i.closest('.gcell');var g=c&&c.querySelector('.gc');return (g&&g.textContent.trim())||i.alt||'';}
+function show(n){k=(n+L.length)%L.length;var i=L[k];im.src=i.currentSrc||i.src;im.alt=i.alt;cp.textContent=cap(i);nn.textContent=L.length>1?(k+1)+' / '+L.length:'';z.querySelector('.zm-p').style.display=z.querySelector('.zm-q').style.display=L.length>1?'':'none';}
+function open(n){show(n);z.hidden=false;ov=document.body.style.overflow;document.body.style.overflow='hidden';}
+function shut(){z.hidden=true;document.body.style.overflow=ov;}
+L.forEach(function(i,n){i.classList.add('zm-on');i.addEventListener('click',function(){open(n);});});
+z.querySelector('.zm-x').onclick=shut;z.querySelector('.zm-p').onclick=function(e){e.stopPropagation();show(k-1);};z.querySelector('.zm-q').onclick=function(e){e.stopPropagation();show(k+1);};
+z.addEventListener('click',function(e){if(e.target===z)shut();});
+document.addEventListener('keydown',function(e){if(z.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1);});
+var sx=null;z.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(d<0?k+1:k-1);});
+})();
+</script>
+<!-- ===== /사진 크게 보기 ===== -->
+</body></html>
