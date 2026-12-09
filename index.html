@@ -130,14 +130,14 @@ body{margin:0;background:#fff}
 /* 큰 문 3개 */
 .hm .doors{background:#fff;border-bottom:1px solid #e3e6e9}
 .hm .doors .wrap{padding-top:26px;padding-bottom:30px}
-.hm .dq{font-weight:700;font-size:16px;margin:0 0 12px}
+.hm .dhd{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.hm .dhd .ey2{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#5a636b;letter-spacing:.06em}.hm .dhd .ey2 i{width:28px;height:3px;background:#EF8943;display:inline-block}.hm .dhd h2{margin:8px 0;font-size:34px;line-height:1.25;font-weight:900;color:#15181c;letter-spacing:-.02em}.hm .dhd p{margin:0;font-size:16px;color:#4a535a}.hm .dtel{display:inline-flex;align-items:center;gap:10px;border:1px solid #c9d0d6;border-radius:10px;padding:10px 16px;color:#15181c !important}.hm .dtel span{font-size:13px;color:#5a636b}.hm .dtel b{font-size:18px}
 .hm .dg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:1100px){.hm .dg{grid-template-columns:repeat(2,1fr)}}
-.hm .door{border:1px solid #cfd5da;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.hm .door .n{font-size:12px;font-weight:700;color:#5a636b}
-.hm .door h3{margin:0;font-size:21px;line-height:1.4}
+.hm .door{border:1px solid #d5dbe0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;word-break:keep-all;background:#fff}.hm .door.d1{--dc:#1f6fa3}.hm .door.d2{--dc:#0f6b5e}.hm .door.d3{--dc:#6a3d9a}.hm .door.d4{--dc:#b8521a}.hm .door .ph3{position:relative;height:170px;background:#eef0f2}.hm .door .ph3 img{width:100%;height:100%;object-fit:cover;display:block}.hm .door .bar{height:4px;background:var(--dc)}.hm .door .bd3{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hm .door .n{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;background:var(--dc);color:#fff;border-radius:999px;padding:6px 12px 6px 10px;font-size:13px;font-weight:700}
+.hm .door h3{margin:0;font-size:20px;line-height:1.4;color:#15181c}
 .hm .door p{margin:0;font-size:14px;color:#4a535a;flex:1}
 .hm .btn{display:block;text-align:center;background:#1f6fa3;color:#fff !important;font-weight:700;padding:12px;border-radius:8px;font-size:15px}
-.hm .door .sm{font-size:13px;font-weight:700;text-align:center}
+.hm .door .btn{background:var(--dc);margin-top:6px}.hm .door .sm{font-size:13px;font-weight:700;text-align:center;color:var(--dc)}
 /* 비교표 */
 .hm table.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d6db;font-size:15px}
 .hm table.cmp th,.hm table.cmp td{padding:13px 18px;text-align:left;border-top:1px solid #e9ecee;vertical-align:top}
@@ -229,7 +229,7 @@ body{margin:0;background:#fff}
  .hm .hero .txt{flex:none}.hm .hero .ph{flex:none}.hm .hero .ph img{height:170px}
  .hm .nums b{font-size:21px}.hm .nums div{padding:0 14px}
  .hm .dg,.hm .wg,.hm .cg{grid-template-columns:1fr}.hm .lg{grid-template-columns:1fr 1fr}
- .hm .door{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px;gap:8px 12px}.hm .door .n,.hm .door p{display:none}
+ .hm .door{border-left:5px solid var(--dc)}.hm .door .ph3,.hm .door .bar,.hm .door p{display:none}.hm .door .bd3{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px;gap:8px 12px}.hm .dhd h2{font-size:26px}.hm .dhd{margin-bottom:14px}
  .hm .door h3{font-size:16px;flex:1 1 60%}.hm .door .btn{padding:9px 12px;font-size:13px}.hm .door .sm{flex:1 1 100%;text-align:left}
  .hm table.cmp{font-size:13px}.hm table.cmp th,.hm table.cmp td{padding:10px}
  .hm .ask{padding:20px 16px}
@@ -265,12 +265,12 @@ body{margin:0;background:#fff}
 </div></section>
 
 <section class="doors" aria-label="찾아오신 일"><div class="wrap">
-<p class="dq">어떤 일로 오셨나요?</p>
+<div class="dhd"><div><span class="ey2"><i></i>찾아오신 일</span><h2>어떤 일로 오셨나요?</h2><p>하시려는 일을 고르시면 바로 그곳으로 안내해 드립니다.</p></div><a class="dtel" href="tel:055-327-4112"><span>급하시면 전화</span><b>055-327-4112</b></a></div>
 <div class="dg">
-<div class="door"><span class="n">01 · 기계 찾기</span><h3>필요한 기계를 찾고 있습니다</h3><p>13개 라인 146품목 · 모델별 제원을 페이지에 그대로 공개합니다.</p><a class="btn" href="#products">기계 찾으러 가기</a></div>
-<div class="door"><span class="n">02 · 수입대행</span><h3>해외 기계를 수입하고 싶습니다</h3><p>터키 · 중국 · 유럽 제조사와 직접 거래하고, 통관과 운송까지 대신 처리합니다.</p><a class="btn" href="#contact" data-open-tab="import-req">수입대행 의뢰</a><a class="sm" href="/import/">진행 순서 · 비용 구성 보기 →</a></div>
-<div class="door"><span class="n">03 · 수리</span><h3>쓰던 기계가 고장 났습니다</h3><p>저희가 직접 점검하고 수리합니다. 작은 기계는 저희에게 보내 수리할 수 있고, 큰 기계는 수리 방법을 따로 안내합니다. 간단한 정비는 자가수리 안내를 보고 직접 하실 수 있습니다.</p><a class="btn" href="#contact" data-open-tab="as-req">수리 접수</a><a class="sm" href="/repair/">자가수리 안내 보기 →</a></div>
-<div class="door"><span class="n">04 · 중고</span><h3>중고 기계를 사거나 팔고 싶습니다</h3><p>쓰지 않는 기계는 사진만 보내 주시면 저희가 확인해서 올리고, 사려는 분과 연결해 드립니다. 회사 보유 기계 특가도 함께 올립니다.</p><a class="btn" href="/used/">중고 장터 가기</a><a class="sm" href="#contact" data-open-tab="used-req">내 기계 맡기기 →</a></div>
+<div class="door d1"><div class="ph3"><img src="/images/home/door-find-thorwesten.jpg" alt="창고 안에 길게 놓인 알루미늄 절단·가공 연결 라인" width="800" height="600" loading="lazy"/><span class="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>01 · 기계 찾기</span></div><div class="bar"></div><div class="bd3"><h3>필요한 기계를 찾고 있습니다</h3><p>13개 라인 146품목 · 모델별 제원을 페이지에 그대로 공개합니다.</p><a class="btn" href="#products">기계 찾으러 가기</a></div></div>
+<div class="door d2"><div class="ph3"><img src="/import/img/container.jpg" alt="수입 기계를 컨테이너에서 지게차로 내리는 모습" width="1400" height="788" loading="lazy"/><span class="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><rect x="6" y="8" width="5" height="7"/><rect x="11" y="8" width="5" height="7"/><path d="M12 8V4"/></svg>02 · 수입대행</span></div><div class="bar"></div><div class="bd3"><h3>해외 기계를 수입하고 싶습니다</h3><p>터키 · 중국 · 유럽 제조사와 직접 거래하고, 통관과 운송까지 대신 처리합니다.</p><a class="btn" href="#contact" data-open-tab="import-req">수입대행 의뢰</a><a class="sm" href="/import/">진행 순서 · 비용 구성 보기 →</a></div></div>
+<div class="door d3"><div class="ph3"><img src="/cases/img/220530-press-repair-06.jpg" alt="압력계를 보며 프레스 유압 밸브를 점검하는 모습" width="1000" height="563" loading="lazy"/><span class="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>03 · 수리</span></div><div class="bar"></div><div class="bd3"><h3>쓰던 기계가 고장 났습니다</h3><p>저희가 직접 점검하고 수리합니다. 작은 기계는 저희에게 보내 수리할 수 있고, 큰 기계는 수리 방법을 따로 안내합니다. 간단한 정비는 자가수리 안내를 보고 직접 하실 수 있습니다.</p><a class="btn" href="#contact" data-open-tab="as-req">수리 접수</a><a class="sm" href="/repair/">자가수리 안내 보기 →</a></div></div>
+<div class="door d4"><div class="ph3"><img src="/about/img/showroom.jpg" alt="창고에 비닐로 싸서 보관 중인 기계들" width="1400" height="788" loading="lazy"/><span class="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>04 · 중고</span></div><div class="bar"></div><div class="bd3"><h3>중고 기계를 사거나 팔고 싶습니다</h3><p>쓰지 않는 기계는 사진만 보내 주시면 저희가 확인해서 올리고, 사려는 분과 연결해 드립니다. 회사 보유 기계 특가도 함께 올립니다.</p><a class="btn" href="/used/">중고 장터 가기</a><a class="sm" href="#contact" data-open-tab="used-req">내 기계 맡기기 →</a></div></div>
 </div>
 </div></section>
 
