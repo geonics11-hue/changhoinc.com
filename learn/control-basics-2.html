@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<!-- 기계 배움터 · 자동제어 기초 2 · 자사몰 — 셸 = learn/control-basics-1.html · 빌더 build_ctb2.py · 🚫 가격 0 · 그림 전부 직접 그림 -->
+<html lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계</title>
+<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다." name="description"/>
+<style>
+/* ===== base ===== */
+:root{
+  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ink:#161a22;
+  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
+        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
+        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
+  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
+  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
+  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
+  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
+  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
+ background:#ffffff;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 2px 40px rgba(0,0,0,.10);}
+.sec{padding:64px 56px;}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+ color:var(--ac);margin-bottom:14px;}
+.h2{font-size:29px;font-weight:900;color:var(--ink);letter-spacing:-.5px;margin-bottom:8px;}
+.h2 em{color:var(--ac);font-style:normal;}
+.sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
+
+/* ===== top bar ===== */
+/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
+      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+.top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
+.top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
+ align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
+.top .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.top .co{color:#1c2733;font-size:15px;font-weight:800;letter-spacing:-.3px;}
+.top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
+.top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
+
+/* ===== hero ===== */
+.hero{background:#ffffff;
+ color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+ border-top:4px solid #268FCE;}
+.hero .ey{color:var(--ac);font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-.8px;color:var(--ink);}
+.hero h1 em{color:var(--ac);font-style:normal;}
+.hero .en{font-size:14px;color:#6b7684;margin-top:10px;font-weight:600;letter-spacing:.2px;}
+.hero .ld{font-size:17px;color:#4a5561;margin-top:18px;line-height:1.75;}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
+.pill{font-size:12px;font-weight:700;color:#fff;padding:6px 13px;border-radius:20px;}
+.pill.pd{background:#eef2f7;color:#37414d;} .pill.pr{background:#e8f3fb;color:#0f5f8c;}
+.pill.pb{background:#eef2f7;color:#5c6673;}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:var(--ac);
+ color:#fff;font-size:15px;font-weight:800;padding:14px 30px;border-radius:6px;text-decoration:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.14);}
+.hcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;
+ display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
+.hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
+
+/* ===== kpis ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
+.kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
+.kpi:last-child{border-right:none;}
+.kv{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-1px;}
+.kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
+.kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
+
+/* ===== features ===== */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
+ border-radius:7px;padding:22px 24px;}
+.feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== usp ===== */
+.usp-sec{background:#f6f8fb;}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
+.usp .un{font-size:15px;font-weight:900;color:#fff;background:var(--ac);width:38px;height:38px;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:15px;}
+.usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
+.usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
+
+/* ===== tech band ===== */
+.tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
+ gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
+.tech .ey{color:var(--ac);}
+.tech .tl{font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:var(--ink);}
+.tech .tl em{color:var(--ac);font-style:normal;}
+.tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
+
+/* ===== spec table ===== */
+.spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
+.spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
+ padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.spectbl td{padding:14px 20px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:none;}
+.spectbl tr:nth-child(even) th{background:#eaeef4;}
+.mats{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
+ padding:6px 14px;border-radius:20px;}
+
+/* ===== gallery (var) ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.gcell img{width:100%;height:190px;object-fit:cover;display:block;}
+.gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
+
+/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+.vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
+ background:#0d1117;max-width:720px;}
+.vfacade img{width:100%;display:block;opacity:.86;}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.62);display:flex;
+ align-items:center;justify-content:center;}
+.vfacade .vplay::after{content:"";border-style:solid;border-width:13px 0 13px 22px;
+ border-color:transparent transparent transparent #fff;margin-left:5px;}
+.vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
+ padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
+
+/* ===== lineup (core — ②의 차별점) ===== */
+.lineup-sec{background:#f6f8fb;}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
+.lu .lm{font-size:14px;font-weight:800;color:var(--ink);}
+.lu .ln{font-size:12px;color:#6b7684;margin-top:3px;}
+.lu.cur{background:var(--ink);border-color:var(--ink);}
+.lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
+
+/* ===== order (add) ===== */
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
+.ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
+.ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== channel (add) — 8칸 4열×2행 ===== */
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
+ text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;text-align:center;}
+.ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
+.ch.off{opacity:.42;pointer-events:none;}
+
+/* ===== cta / footer ===== */
+.foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
+.foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
+.foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
+.foot-cta .tels{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:17px;font-weight:800;color:var(--ac);}
+.foot-cta .tels span{opacity:.6;font-weight:400;color:#7c8698;}
+.footer{background:var(--ac);color:#e8eef7;padding:22px 56px;display:flex;align-items:center;gap:12px;font-size:12px;}
+.footer b{color:#fff;font-size:13px;}
+.footer .web{margin-left:auto;color:#fff;}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+ body{background:#fff;}
+ .wrap{box-shadow:none;max-width:100%;}
+ .kpi,.feat,.usp,.lu,.spectbl tr,.hcard,.mats,.tels,.gcell,.ord,.ch{break-inside:avoid;page-break-inside:avoid;}
+ .hero,.top,.foot-cta{break-inside:avoid;page-break-inside:avoid;}
+ .h2,.eyebrow{break-after:avoid;page-break-after:avoid;}
+ .sec{padding:32px 40px;}
+ .hero{padding:36px 40px;}
+ .hero .cta{box-shadow:none;}
+ .vfacade{display:none;}
+}
+@media(max-width:760px){
+ .sec{padding:44px 24px;} .top{padding:12px 24px;} .hero{padding:40px 24px;grid-template-columns:1fr;}
+ .hero h1{font-size:29px;} .kpis{grid-template-columns:1fr 1fr;}
+ .feats,.usps,.lineup,.gallery,.orders{grid-template-columns:1fr;} .tech{grid-template-columns:1fr;}
+ .chs{grid-template-columns:repeat(2,1fr);}
+ .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
+}
+
+/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+@media print{
+ .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
+}
+
+/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+.chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+.chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
+ border-color:#d7dfea;}
+.chs .ci{display:block;margin-bottom:2px;}
+@media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+
+/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+.sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
+.sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
+.sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.sizetbl tr:nth-child(even) td{background:#f7f8fa;}
+.sizetbl .sn{color:#9aa5b3;width:40px;}
+.sizetbl .sc{font-weight:800;color:var(--ink);font-family:'Consolas','Malgun Gothic',monospace;width:200px;}
+.sizetbl .ss{color:#37414d;}
+.sizetbl .st{color:#5a6672;}
+.sizetbl .sh{font-weight:800;color:var(--ac);}
+
+/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+.sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
+.sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.sysrow .simg img{width:100%;display:block;}
+.sysrow .sys{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sysrow .sysbox{text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:20px 10px;}
+.sysrow .sysbox .big{font-size:32px;font-weight:900;color:#ff8a80;}
+.sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
+@media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
+
+/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
+        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+.hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
+.hcard.photo-fill img{max-height:520px;}
+
+/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
+   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
+   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+.hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
+
+/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
+/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
+   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+.cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
+@media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
+
+/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
+
+/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
+   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
+   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
+   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
+   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+.qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
+.qcheck .qcap{padding:14px 18px;background:#fff;font-size:14px;color:#37414d;line-height:1.5;}
+.qcheck .qcap b{color:var(--ink);}
+@media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
+
+/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
+   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+.d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
+.d28grid .dcap{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;text-align:center;line-height:1.5;}
+.d28grid .dcap b{color:var(--ink);}
+@media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
+
+/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
+.detailgrid .dcap2{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.detailgrid .dcap2 b{color:var(--ink);}
+.optbadge{display:inline-block;background:var(--ac);color:#fff;font-size:10.5px;font-weight:800;
+  padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
+@media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
+
+/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
+   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
+   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+.procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
+.procgrid .pcap{padding:12px 18px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.procgrid .pcap b{color:var(--ink);}
+@media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
+
+/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+.lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
+.lead b{color:#00838f;}
+.scards{margin-top:26px;}
+.achcard{display:flex;gap:20px;align-items:center;border:1px solid #e7ecef;border-radius:14px;padding:16px;margin-top:14px;background:#fff;}
+.achcard .hph{flex:0 0 236px;height:196px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.achcard .hph img{max-width:100%;max-height:196px;object-fit:contain;}
+.achcard .hnm{font-size:34px;font-weight:800;color:#00838f;}
+.achcard .hnm .hq{font-size:23px;color:#607d8b;font-weight:700;margin-left:4px;}
+.achcard .huse{font-size:27px;font-weight:700;margin-top:8px;color:#263238;}
+.achcard .hadd{font-size:24px;color:#5a6672;line-height:1.6;margin-top:7px;}
+.subhd{font-size:30px;font-weight:800;color:#263238;margin-top:40px;padding-left:12px;border-left:5px solid #00838f;line-height:1.3;}
+.mtx{width:100%;border-collapse:collapse;margin-top:16px;font-size:20px;table-layout:auto;}
+.mtx thead th{background:#37474f;color:#fff;padding:11px 7px;font-size:19px;text-align:center;white-space:nowrap;}
+.mtx thead th.h-item{text-align:left;}
+.mtx thead th.h-spec{text-align:left;}
+.mtx tbody td{padding:8px 7px;border-bottom:1px solid #eceff1;text-align:center;}
+.mtx tbody tr:nth-child(even){background:#fafbfc;}
+.mtx .m-item{text-align:left;font-weight:700;color:#263238;line-height:1.28;white-space:nowrap;}
+.mtx .m-item .en{display:block;font-size:14px;color:#98a6b0;font-weight:500;white-space:nowrap;}
+.mtx .m-spec{text-align:left;color:#5a6672;white-space:nowrap;font-size:18px;}
+.mtx .q{font-weight:800;color:#00838f;}
+.mtx .z{color:#cfd8dc;}
+.mtx tfoot td{border-top:2px solid #37474f;font-weight:800;padding:10px 7px;text-align:center;background:#eef7f8;font-size:20px;}
+.mtx tfoot td.f-lb{text-align:right;color:#37474f;}
+.mtx tfoot .ft-pt{color:#596fa1;}
+.tnote{font-size:24px;color:#8a94a0;margin-top:14px;line-height:1.6;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+.setgal{margin-top:16px;}
+.setgal .acgc b{color:#00695c;}
+.acgcell{border:1px solid #e7ecef;border-radius:10px;overflow:hidden;background:#f7f9fa;}
+.acgcell .gph{aspect-ratio:4/3;overflow:hidden;}
+.acgcell img{width:100%;height:100%;object-fit:cover;}
+.acgcell .acgc{font-size:22px;color:#5a6672;padding:9px 11px;line-height:1.5;}
+.selg{background:#f7f9fa;border:1px solid #e7ecef;border-radius:12px;padding:14px 24px;margin-top:18px;}
+.selg .g{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:26px;padding:11px 0;border-bottom:1px dashed #dfe6e9;line-height:1.5;}
+.selg .g:last-child{border-bottom:none;}
+.selg .gq{color:#37474f;}
+.selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
+
+/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+.journey{background:#0f151c;border-bottom:1px solid #eceff1;}
+.journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
+.journey .eyebrow{color:var(--ac);}
+.journey .h2{color:#fff;}
+.journey .jlead{font-size:27px;color:#aeb6bf;line-height:1.7;margin-top:14px;max-width:680px;}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;}
+.step{background:#18212b;border:1px solid #263341;border-radius:12px;overflow:hidden;}
+.step .ph{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.step .ph img{width:100%;height:100%;object-fit:cover;}
+.step .bg{position:absolute;top:8px;left:8px;background:var(--ac);color:#fff;font-size:21px;font-weight:800;padding:3px 9px;border-radius:14px;letter-spacing:.5px;}
+.step .tx{padding:14px 14px 18px;}
+.step .tt{font-size:27px;font-weight:800;color:#fff;}
+.step .dd{font-size:22px;color:#9aa6b2;line-height:1.55;margin-top:7px;}
+.jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
+.jclose b{color:var(--ac);}
+
+/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+@media(max-width:680px){
+  .steps,.gal{grid-template-columns:1fr 1fr;}
+  .achcard{flex-direction:column;align-items:stretch;}
+  .achcard .hph{flex:none;width:100%;}
+}
+
+/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+.qcheck .qc img{height:260px;}
+
+
+/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
+   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
+   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+.eyebrow{font-size:13.5px;}
+.pill{font-size:13.5px;}
+.kl{font-size:14.5px;}
+.mat{font-size:14px;}
+.gcell .gc{font-size:15px;}
+.sysrow .sysbox .lb{font-size:14.5px;}
+.lu .lm{font-size:16px;}
+.lu .ln{font-size:14px;}
+.ord .oh{font-size:16px;}
+.ord .od{font-size:17px;}
+.feat .fh{font-size:17.5px;}
+.feat .fd{font-size:17px;}
+.sizetbl{font-size:16.5px;}
+.sizetbl thead th{font-size:16.5px;}
+.chs .ch{font-size:14.5px;}
+.chs .ch .cn{font-size:14px;}
+.footer{font-size:13.5px;}
+.footer b{font-size:14.5px;}
+
+/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
+   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+.gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
+
+/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+.sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
+.rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
+</style>
+<style>
+/* 2026-09-27 고를 수 있는 기종 썸네일 칸 — 정본 규칙 무수정, 뒤에 붙인다 (나나파파 추가 지시) */
+.pickhd{font-size:16px;font-weight:800;color:var(--ink);margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--ac);}
+.pickhd span{font-size:13.5px;font-weight:700;color:var(--ac);margin-left:4px;}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.pick .pk{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:8px 8px 10px;text-decoration:none;color:var(--ink);word-break:keep-all;}
+.pick .pk:hover{border-color:var(--ac);box-shadow:0 6px 16px rgba(22,26,34,.08);}
+.pick .pk img{width:100%;height:104px;object-fit:contain;background:#fff;display:block;}
+.pick .pn{font-size:16px;font-weight:800;margin-top:6px;color:var(--ac);}
+.pick .ps{font-size:16px;color:#5c6673;line-height:1.45;margin-top:2px;}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.pick{grid-template-columns:repeat(2,1fr);}}
+</style>
+<style>
+/* 2026-10-03 고객지원 사례 전용 — 셸 규칙 무수정, 뒤에 붙인다 */
+.crumb{padding:11px 56px;font-size:13px;color:#6b7684;background:#f6f8fb;border-bottom:1px solid #e6ebf2;}
+.crumb a{color:#455166;text-decoration:none;font-weight:700;}
+.crumb span{margin:0 7px;color:#aab3c0;}
+.hero.case h1{font-size:36px;word-break:keep-all;}
+.hero .cta.cta-sub{background:#fff;color:var(--ac);border:1px solid var(--ac);box-shadow:none;margin-left:8px;}
+.cphotos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px;}
+.cphotos figure{margin:0;background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.cphotos img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.cphotos figcaption{font-size:14.5px;color:#5c6673;padding:10px 14px 12px;line-height:1.55;word-break:keep-all;}
+.cphotos .wide{grid-column:1/-1;}
+.csec .sub{max-width:none;}
+.csec .h2,.hero.case h1{word-break:keep-all;}
+.hero.case.listhero{padding-bottom:12px;}
+.csec .orders{margin-bottom:22px;}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.ctag{font-size:12.5px;font-weight:700;color:#455166;background:#eef2f7;border-radius:20px;padding:5px 12px;text-decoration:none;}
+.backlist{display:inline-block;margin-top:18px;font-size:15px;font-weight:800;color:var(--ac);text-decoration:none;}
+/* 목록 */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.frow b{font-size:13.5px;color:#455166;width:78px;flex:none;}
+.fbtn{font-size:13.5px;font-weight:700;color:#455166;background:#fff;border:1px solid #d7dfea;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:inherit;}
+.fbtn.on{background:var(--ac);border-color:var(--ac);color:#fff;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);}
+a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.card .cb{padding:14px 16px 16px;}
+.card .cm{font-size:12.5px;color:#6b7684;font-weight:700;}
+.card .tt{font-size:17px;font-weight:800;line-height:1.45;margin-top:6px;word-break:keep-all;}
+.card .sm{font-size:14.5px;color:#5c6673;line-height:1.55;margin-top:6px;word-break:keep-all;}
+.card.soon{opacity:.55;}
+.card .soonb{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#7c8698;border-radius:4px;padding:2px 7px;margin-left:6px;}
+.frow input.rq{flex:1;min-width:200px;max-width:420px;font:inherit;font-size:15px;padding:8px 14px;border:1px solid #d7dfea;border-radius:20px;color:var(--ink);}
+.frow input.rq:focus{outline:none;border-color:var(--ac);}
+.empty{display:none;font-size:15px;color:#6b7684;padding:20px 0;}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:760px){.crumb{padding:10px 24px;} .hero.case h1{font-size:27px;} .cphotos{grid-template-columns:1fr;} .cards{grid-template-columns:1fr;} .frow b{width:100%;} .hero .cta.cta-sub{margin-left:0;margin-top:10px;} .hero.case .hcard{min-height:0;padding:12px;}}
+
+/* 2026-10-09 자가수리 안내 전용 — 셸·사례 규칙 무수정, 뒤에 붙인다 */
+.safety{background:#fff6ec;border:1px solid #f3c79a;border-left:6px solid #e8730c;border-radius:10px;padding:22px 26px;}
+.safety h3{margin:0 0 12px;font-size:19px;color:#a14a00;}
+.safety ol{margin:0;padding-left:22px;}
+.safety li{font-size:16px;line-height:1.7;color:#3b2a1a;margin-bottom:6px;word-break:keep-all;}
+.safety li b{color:#a14a00;}
+.rule{background:#eef5ff;border:1px solid #c9dcf6;border-radius:10px;padding:18px 24px;margin-top:22px;font-size:17px;line-height:1.7;font-weight:700;color:#1d3e6e;word-break:keep-all;}
+.rule small{display:block;font-weight:500;font-size:14px;color:#47607f;margin-top:4px;}
+.rsteps{counter-reset:s;display:flex;flex-direction:column;gap:22px;margin-top:6px;}
+.rstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:18px;}
+.rstep:nth-child(even) .rtx{order:2;}
+.rtx .rn{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:4px;padding:2px 9px;}
+.rtx .rh{font-size:19px;font-weight:800;margin-top:8px;line-height:1.45;word-break:keep-all;}
+.rtx .rd{font-size:15.5px;color:#4a5361;line-height:1.7;margin-top:6px;word-break:keep-all;}
+.rst img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#eef0f5;}
+.rst .ph{aspect-ratio:16/9;border:2px dashed #c3ccd8;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#7b8695;background:#f6f8fb;padding:10px;}
+.rst figcaption{font-size:13.5px;color:#6b7684;margin-top:6px;}
+.rst{margin:0;}
+.stuck{background:#f6f8fb;border:1px solid #e0e6ee;border-radius:10px;padding:20px 24px;font-size:16px;line-height:1.75;word-break:keep-all;}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.rel{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);}
+.rel .rk{font-size:12.5px;font-weight:800;color:var(--ac);}
+.rel .rt{font-size:16.5px;font-weight:800;margin-top:6px;line-height:1.45;word-break:keep-all;}
+.rel .rs{font-size:14px;color:#6b7684;margin-top:4px;line-height:1.55;}
+.rel.dim{opacity:.6;}
+.mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
+@media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
+</style>
+<link href="https://www.changhoinc.com/learn/control-basics-2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="창호종합기계" property="og:site_name"/>
+<meta content="자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계" property="og:title"/>
+<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다." property="og:description"/>
+<meta content="https://www.changhoinc.com/learn/control-basics-2.html" property="og:url"/>
+<meta content="https://www.changhoinc.com/learn/img/control-basics-2-feedback.png" property="og:image"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/control-basics-2.html", "name": "자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계", "description": "재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<style id="chg-css">
+/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+html{scroll-padding-top:112px}
+.chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
+  font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-0.3px}
+.chg a{color:inherit;text-decoration:none}
+.chg ul{list-style:none;margin:0;padding:0}
+.chg-in{max-width:1240px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:16px}
+.chg-logo{background:#fff;border-radius:7px;padding:5px 9px;display:block;line-height:0;flex:none}
+.chg-logo img{height:26px;width:auto;display:block}
+.chg-s{flex:1;position:relative;max-width:420px}@media(max-width:1100px){.chg .chg-nav,.chg .chg-nav ul{gap:11px}}
+.chg-s input{width:100%;height:42px;border-radius:8px;border:2px solid transparent;padding:0 44px 0 15px;
+  font-size:15px;background:#fff;color:#1d1d1f;font-family:inherit}
+.chg-s input:focus{outline:0;border-color:#0066cc}
+.chg-s .mag{position:absolute;right:6px;top:5px;width:32px;height:32px;border-radius:6px;background:#0066cc;
+  color:#fff;font-size:15px;display:grid;place-items:center;pointer-events:none}
+.chg-sg{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid #d2d2d7;border-radius:10px;
+  box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;z-index:190}
+.chg-sg[hidden]{display:none}
+.chg-sg li{margin:0;list-style:none;line-height:1.5;padding:9px 14px;font-size:14px;color:#1d1d1f;display:flex;gap:9px;align-items:center;cursor:pointer}
+.chg-sg li:hover,.chg-sg li[aria-selected="true"]{background:#f5f5f7}
+.chg-sg .chg-k{font-size:10.5px;color:#fff;background:#9a9aa0;border-radius:4px;padding:2px 6px;flex:none}
+.chg-sg .chg-k.chg-k1{background:#0066cc}
+.chg-sg .chg-sub{color:#9a9aa0;display:inline}
+.chg-sg .chg-none{color:#6e6e73;cursor:default}
+.chg-nav{display:flex;align-items:center;gap:16px;flex:none}
+.chg-nav ul{display:flex;gap:16px;align-items:center}
+.chg-nav ul a{font-size:13.5px;color:#d7d7db;white-space:nowrap}
+.chg-nav ul a:hover{color:#fff}
+.chg-nav .cta{background:#0066cc;color:#fff;padding:6px 14px;border-radius:9999px;font-size:12px}
+.chg-nav .ln{display:none}
+.chg-hb{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px;
+  position:relative;z-index:200}
+.chg-hb span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .2s,opacity .2s}
+.chg-hb.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.chg-hb.open span:nth-child(2){opacity:0}
+.chg-hb.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.chg-cat{background:#000;border-top:1px solid #26262a;position:relative}
+.chg-cat::after{content:"";position:absolute;right:0;top:0;bottom:0;width:clamp(16px,5vw,44px);
+  background:linear-gradient(270deg,#000,rgba(0,0,0,0));pointer-events:none}
+.chg-cat-in{max-width:none;margin:0;padding:0 7px 0 max(7px,calc((100% - 1240px)/2 + 7px));display:flex;overflow-x:auto;scrollbar-width:none}
+.chg-cat-in::-webkit-scrollbar{display:none}
+.chg-cat a{padding:11px 13px;font-size:13.5px;color:#d7d7db;white-space:nowrap;flex:none}
+.chg-cat a:hover{color:#fff}
+.chg-cat a.all{font-weight:700;color:#fff}
+.chg-cat a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #0066cc}
+.chg-crumb{max-width:1040px;margin:0 auto;padding:12px 20px 0;font-size:13px;color:#6e6e73;
+  font-family:"Nanum Gothic","Noto Sans KR",system-ui,sans-serif}
+.chg-crumb a{color:#0066cc;text-decoration:none}
+.chg-crumb a:hover{text-decoration:underline}
+.chg-crumb span.sep{margin:0 7px;color:#b0b0b5}
+.wrap>.top{display:none}
+@media(max-width:834px){
+  html{scroll-padding-top:70px}
+  .chg-in{padding:8px 12px;gap:10px}
+  .chg-logo{padding:4px 7px}.chg-logo img{height:22px}
+  .chg-s input{height:38px;font-size:14px}
+  .chg-s .mag{top:4px;width:30px;height:30px}
+  .chg-sg{top:42px}
+  .chg-cat{display:none}
+  .chg-hb{display:flex}
+  .chg-nav ul:not(.open){display:none}
+  .chg-nav ul.open{display:flex;flex-direction:column;align-items:flex-start;position:fixed;
+    top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.97);padding:76px 28px 28px;gap:18px;
+    overflow-y:auto;z-index:150}
+  .chg-nav ul.open a{font-size:19px;font-weight:600;color:rgba(255,255,255,.9)}
+  .chg-nav ul.open .cta{font-size:19px;padding:10px 26px}
+  .chg-nav ul.open .ln{display:block}
+  .chg-nav ul.open .lnh{font-size:13px;color:#9a9aa0;margin-top:10px}
+  .chg-nav ul.open .ln a{font-size:16px;font-weight:400;color:#d7d7db}
+  .chg-nav ul.open .ln a[aria-current]{color:#fff;font-weight:700}
+  .chg-crumb{padding:10px 16px 0;font-size:12px}
+}
+@media print{.chg,.chg-crumb{display:none}.wrap>.top{display:flex}}
+
+.chg-cat a.ptn{margin-left:auto;border-left:1px solid #3a3a40;color:#8cc4ec}
+.chg-cat a.ptn:hover{color:#fff}
+</style>
+<style id="pd-css">
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.pd-grid img{width:100%;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.pd-p{font-size:16px;line-height:1.75;color:#333b48;margin:0 0 12px}
+.pd-t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+.pd-t th,.pd-t td{border-bottom:1px solid #e6ebf2;padding:7px 8px;text-align:center}
+.pd-t th{background:#f3f6fa;font-weight:700}
+.pd-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}
+.pd-dl a{display:block;text-decoration:none;color:#fff;background:#1e3a8a;border-radius:9px;padding:13px 15px;font-weight:800;font-size:15.5px}
+.pd-dl a span{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.pd-dl a.sub{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+.pd-dl a:hover{filter:brightness(1.1)}
+.pd-sum{cursor:pointer;color:#1e3a8a;font-weight:700;font-size:15px;margin-top:6px}
+.pd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.pd-jump a{padding:7px 15px;border:1px solid #c9d3e6;border-radius:20px;text-decoration:none;color:#1e3a8a;font-size:14.5px;background:#fff}
+.pd-note{font-size:14.5px;color:#4b5563;line-height:1.75;padding-left:20px;margin:6px 0 0}
+.pd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pd-card{display:block;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.pd-card img{width:100%;display:block;border-bottom:1px solid #eef1f6}
+.pd-card .b{padding:16px 18px}.pd-card .k{font-size:13px;color:#596fa1;font-weight:800}
+.pd-card .t{font-size:19px;font-weight:900;color:#161a22;margin:4px 0}.pd-card .s{font-size:14.5px;color:#4b5563;line-height:1.6}
+.pd-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 15px;background:#fff8e6;border:1px solid #f0d58c;border-radius:9px;font-size:15px;color:#3b3b3b}
+.pd-ask .tx{flex:1 1 100%}.pd-ask b{color:#161a22}.pd-ask a{display:inline-block;padding:7px 14px;border-radius:7px;text-decoration:none;font-weight:800;font-size:14.5px}
+.pd-ask a.k{background:#fee500;color:#191919}.pd-ask a.t{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+@media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
+</style>
+<style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
+</head>
+<body>
+<!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
+<header class="chg">
+<div class="chg-in">
+<a class="chg-logo" href="/"><img alt="창호종합기계 처음 화면" src="/images/CH_Logo_MD_700700_배경검은색.png"/></a>
+<div class="chg-s"><input aria-controls="chg-sg" aria-expanded="false" aria-label="제품 검색" autocomplete="off" id="chg-q" placeholder="기계 이름으로 찾기 (예: 탭핑기, 노칭)" role="combobox" type="search"/><span aria-hidden="true" class="mag">⌕</span><ul class="chg-sg" hidden="" id="chg-sg" role="listbox"></ul></div>
+<nav aria-label="주 메뉴" class="chg-nav"><ul id="chg-links"><li><a href="/about/">회사소개</a></li><li><a href="/import/">수입대행</a></li><li><a href="/#products">제품소개</a></li><li><a href="/used/">중고 장터</a></li><li><a href="/#resources">기술자료</a></li><li><a href="/cases/">고객지원 사례</a></li><li><a href="/repair/">자가수리 안내</a></li><li><a href="/learn/">기계 배움터</a></li><li><a class="cta" href="/#contact">문의하기</a></li><li class="ln lnh">제품 라인</li><li class="ln"><a href="/products/111/">용접테이블 · D28 악세사리</a></li><li class="ln"><a href="/products/101/">알루미늄 절단기 · 원형절단기</a></li><li class="ln"><a href="/products/104/">탭핑기 · 서보탭핑기</a></li><li class="ln"><a href="/products/103/">유압 펀칭기 · 프레스</a></li><li class="ln"><a href="/products/109/">R노칭기 · 파이프 노칭기</a></li><li class="ln"><a href="/products/109/index-b.html">파이프 축관기 · 벤딩기</a></li><li class="ln"><a href="/products/107/">챔버 · 면취기 · 모따기</a></li><li class="ln"><a href="/products/100/">금속절단기 · 밴드쏘</a></li><li class="ln"><a href="/products/line-bend/">절곡·벤딩기 · 전선탈피기</a></li><li class="ln"><a href="/products/line-al/">알루미늄 창호기계</a></li><li class="ln"><a href="/products/line-pvc/">PVC 창호기계 · PVC 용접기</a></li><li class="ln"><a href="/products/400/">랩핑기 · 유리 가공기 · 창호 설비</a></li><li class="ln"><a href="/products/line-blade/">톱날 · 컷트날 · 열판</a></li><li class="ln lnh">협력사 제품</li><li class="ln"><a href="/products/partner/">중앙가네고 · 토르베스텐</a></li></ul><button aria-expanded="false" aria-label="메뉴 열기" class="chg-hb" id="chg-hb" type="button"><span></span><span></span><span></span></button></nav>
+</div>
+<nav aria-label="제품 라인" class="chg-cat"><div class="chg-cat-in"><a class="all" href="/#products">☰ 전체 13개 라인</a><a href="/products/111/">용접테이블</a><a href="/products/101/">알루미늄 절단기</a><a href="/products/104/">탭핑기</a><a href="/products/103/">유압 펀칭기</a><a href="/products/109/">R노칭기</a><a href="/products/109/index-b.html">축관기 · 벤딩기</a><a href="/products/107/">챔버</a><a href="/products/100/">금속절단기</a><a href="/products/line-bend/">절곡·벤딩기</a><a href="/products/line-al/">알루미늄 창호기계</a><a href="/products/line-pvc/">PVC 창호기계</a><a href="/products/400/">랩핑기</a><a href="/products/line-blade/">톱날</a><a class="ptn" href="/products/partner/">협력사 제품</a></div></nav>
+</header>
+<!-- ===== /공통 상단 메뉴 줄 ===== -->
+
+<div class="wrap">
+<div class="top">
+<a href="/" title="처음 화면으로" style="display:flex;align-items:center;gap:11px;text-decoration:none"><div class="lg"><img alt="창호종합기계" src="../products/102/img/e3b0b7c00681.png"/></div>
+<div class="co">창호종합기계<small>CHANGHO INC</small></div></a>
+<div class="rt">기계 배움터<br/>055-327-4112</div>
+</div>
+
+
+<div class="crumb"><a href="../">홈</a><span>›</span><a href="./">기계 배움터</a><span>›</span><a href="./#control">자동제어</a><span>›</span>기초 2</div>
+<div class="hero case listhero" style="grid-template-columns:1fr;"><div>
+<div class="ey">기계 배움터 · 자동제어 · 기초 2</div><h1>자동제어 기초 2 — <em>되먹임(피드백), 재면서 맞추는 원리</em></h1>
+<div class="ld">샤워기를 틀면 손을 대어 보고, 차가우면 더운물을 늘리고, 뜨거우면 줄입니다. 몇 번 되풀이하면 알맞은 온도가 됩니다. 기계도 같은 방법으로 온도와 위치를 맞춥니다. 이 글에서는 이 방법이 왜 필요한지, 어떻게 맞추는지, 왜 가끔 출렁이는지, 무엇을 조심해야 하는지를 알아봅니다. 낱말의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」에서 확인해 쉬운 말로 옮겼습니다. 어디에서 찾았는지 밝히지 않은 내용은 일반적인 안내입니다.</div>
+<div class="pd-jump"><a href="#sWhat">되먹임이란</a><a href="#sWith">있을 때와 없을 때</a><a href="#sHow">고치는 방법</a><a href="#sSwing">세게와 약하게</a><a href="#sSafe">조심할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+</div></div>
+
+<div class="sec" id="sWhat">
+<div class="eyebrow">되먹임이란</div>
+<div class="h2">결과를 재어 다시 앞으로 돌려보내는 일입니다</div>
+<p class="pd-p">샤워 물의 온도를 맞추는 일을 나눠 보면 그림 1과 같습니다. 손으로 물의 온도를 재고(①), 바라는 온도와 비교하고(②), 꼭지를 움직여 고칩니다(③). 고치면 물의 온도가 달라지므로 다시 잽니다. 이렇게 ①에서 시작해 화살표를 따라가면 ①로 돌아오는 고리가 됩니다. 그림의 「목표치」, 「제어량」, 「외란」은 아래 표에서 풀이합니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 392" role="img" aria-label="되먹임 고리. 바라는 온도와 손으로 잰 온도를 비교하고, 차이에 따라 꼭지를 움직여 고치면 물의 온도가 바뀐다. 그 온도를 다시 재어 비교하는 곳으로 되돌려 보낸다. 밖에서 방해가 들어올 수 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc1g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="392" fill="#fff"/>
+<rect x="20.0" y="90.0" width="200.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<rect x="20.0" y="90.0" width="200.0" height="8.0" rx="3" fill="#6b7684" stroke="#6b7684" stroke-width="0" />
+<text x="120.0" y="135" font-size="24" fill="#161a22" text-anchor="middle" font-weight="800">바라는 온도</text>
+<text x="120.0" y="168" font-size="20" fill="#6b7684" text-anchor="middle" font-weight="700">목표치</text>
+<rect x="290.0" y="90.0" width="220.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<rect x="290.0" y="90.0" width="220.0" height="8.0" rx="3" fill="#596fa1" stroke="#596fa1" stroke-width="0" />
+<text x="400.0" y="135" font-size="24" fill="#161a22" text-anchor="middle" font-weight="800">② 비교하기</text>
+<text x="400.0" y="168" font-size="20" fill="#6b7684" text-anchor="middle" font-weight="700">차이가 얼마인가</text>
+<rect x="580.0" y="90.0" width="220.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<rect x="580.0" y="90.0" width="220.0" height="8.0" rx="3" fill="#4c8a5f" stroke="#4c8a5f" stroke-width="0" />
+<text x="690.0" y="135" font-size="24" fill="#161a22" text-anchor="middle" font-weight="800">③ 고치기</text>
+<text x="690.0" y="168" font-size="20" fill="#6b7684" text-anchor="middle" font-weight="700">꼭지를 움직임</text>
+<rect x="870.0" y="90.0" width="190.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<rect x="870.0" y="90.0" width="190.0" height="8.0" rx="3" fill="#b3382c" stroke="#b3382c" stroke-width="0" />
+<text x="965.0" y="135" font-size="24" fill="#161a22" text-anchor="middle" font-weight="800">물의 온도</text>
+<text x="965.0" y="168" font-size="20" fill="#6b7684" text-anchor="middle" font-weight="700">제어량</text>
+<rect x="580.0" y="280.0" width="220.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
+<rect x="580.0" y="280.0" width="220.0" height="8.0" rx="3" fill="#b9822a" stroke="#b9822a" stroke-width="0" />
+<text x="690.0" y="325" font-size="24" fill="#161a22" text-anchor="middle" font-weight="800">① 재기</text>
+<text x="690.0" y="358" font-size="20" fill="#6b7684" text-anchor="middle" font-weight="700">손으로 느낌</text>
+<line x1="222.0" y1="138.0" x2="284.0" y2="138.0" stroke="#161a22" stroke-width="2.8" marker-end="url(#cc1)"/>
+<line x1="512.0" y1="138.0" x2="574.0" y2="138.0" stroke="#161a22" stroke-width="2.8" marker-end="url(#cc1)"/>
+<line x1="802.0" y1="138.0" x2="864.0" y2="138.0" stroke="#161a22" stroke-width="2.8" marker-end="url(#cc1)"/>
+<text x="543" y="122" font-size="20" fill="#161a22" text-anchor="middle" font-weight="800">차이</text>
+<text x="965" y="32" font-size="21" fill="#b3382c" text-anchor="middle" font-weight="800">방해(외란)</text>
+<line x1="965.0" y1="42.0" x2="965.0" y2="84.0" stroke="#161a22" stroke-width="2.8" marker-end="url(#cc1)"/>
+<path d="M965,188 V328 H816" fill="none" stroke="#596fa1" stroke-width="4" stroke-linejoin="round" />
+<line x1="820.0" y1="328.0" x2="804.0" y2="328.0" stroke="#596fa1" stroke-width="3" marker-end="url(#cc1b)"/>
+<path d="M578,328 H400 V206" fill="none" stroke="#596fa1" stroke-width="4" stroke-linejoin="round" />
+<line x1="400.0" y1="210.0" x2="400.0" y2="192.0" stroke="#596fa1" stroke-width="3" marker-end="url(#cc1b)"/>
+<text x="384" y="296" font-size="26" fill="#596fa1" text-anchor="end" font-weight="800">되먹임</text>
+<text x="384" y="328" font-size="20" fill="#596fa1" text-anchor="end" font-weight="700">결과를 되돌려 보냄</text>
+</svg><figcaption>직접 그린 그림 1 · 샤워 물의 온도를 맞추는 고리입니다. 파란 화살표가 되먹임입니다.</figcaption></figure>
+<p class="pd-p">고리에서 파란 화살표를 보십시오. 맨 끝의 결과인 물의 온도가 맨 앞의 비교하는 곳으로 되돌아옵니다. 이것이 되먹임입니다. KS A 3008에서는 피드백이라고 합니다. 샤워는 사람이 손으로 합니다. 같은 일을 장치가 저절로 하면 <a href="control-basics-1.html">자동제어 기초 1 「자동제어란」</a>에서 이름만 알아본 「재면서 맞추기(피드백 제어)」가 됩니다.</p>
+<table class="pd-t" style="table-layout:fixed;width:100%;">
+<thead><tr><th style="width:27%;white-space:normal!important;">표준의 이름</th><th>쉬운 뜻과 샤워의 보기</th></tr></thead>
+<tbody>
+<tr><td style="white-space:normal!important;word-break:keep-all;">목표치</td><td>바라는 값입니다. 「40 ℃면 좋겠다」가 목표치입니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">제어량</td><td>맞추려는 것의 실제 값입니다. 지금 나오는 물의 온도가 제어량입니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">제어 편차</td><td>목표치와 제어량의 차이입니다. 40 ℃를 바라는데 지금 36 ℃라면 제어 편차는 4 ℃입니다. 이 글에서는 쉽게 「차이」라고 부릅니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">외란</td><td>밖에서 들어오는 방해입니다. 옆에서 물을 틀어 갑자기 차가워지는 일이 외란입니다</td></tr>
+</tbody></table>
+<ul class="pd-note">
+<li><b>되먹임이 하는 일은 차이를 줄이는 것입니다</b> — 목표치와 제어량의 차이가 없어지는 쪽으로 고칩니다.</li>
+<li><b>한 번에 딱 맞지 않아도 됩니다</b> — 모자라게 고쳤더라도 한 번 더 재면 남은 차이를 알 수 있습니다. 그 차이를 또 고치면 됩니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sWith">
+<div class="eyebrow">있을 때와 없을 때</div>
+<div class="h2">되먹임이 있으면 방해가 생겨도 다시 맞춥니다</div>
+<p class="pd-p">전기난로 두 대를 생각해 봅시다. 하나는 정한 세기로 켜져 있기만 합니다. 다른 하나는 방의 온도를 재면서 세기를 바꿉니다. 두 방의 온도가 처음에는 똑같았습니다. 이때 창문을 조금 열고 그대로 두면 그림 2처럼 달라집니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 432" role="img" aria-label="두 방의 온도 그래프. 창문을 열면 재지 않는 난로의 방은 온도가 내려가 그대로 남고, 재면서 맞추는 난로의 방은 잠깐 내려갔다가 바라는 온도로 돌아온다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc2g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="432" fill="#fff"/>
+<rect x="20.0" y="16.0" width="510.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<rect x="20.0" y="16.0" width="510.0" height="8.0" rx="4" fill="#6b7684" stroke="#6b7684" stroke-width="0" />
+<text x="275.0" y="62" font-size="25" fill="#161a22" text-anchor="middle" font-weight="800">재지 않는 난로</text>
+<line x1="90.0" y1="350.0" x2="90.0" y2="90.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc2)"/>
+<line x1="90.0" y1="350.0" x2="500.0" y2="350.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc2)"/>
+<text x="82" y="98" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">온도</text>
+<text x="500" y="378" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">시간</text>
+<line x1="90.0" y1="170.0" x2="492.0" y2="170.0" stroke="#6b7684" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="100" y="158" font-size="19" fill="#6b7684" text-anchor="start" font-weight="700">바라는 온도</text>
+<line x1="250.0" y1="112.0" x2="250.0" y2="350.0" stroke="#b3382c" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="250" y="106" font-size="20" fill="#b3382c" text-anchor="middle" font-weight="800">창문을 엶</text>
+<path d="M90,170 H250 C290,172 300,285 370,288 L485,288" fill="none" stroke="#161a22" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="400" y="322" font-size="20" fill="#161a22" text-anchor="middle" font-weight="800">식은 채로 남음</text>
+<rect x="550.0" y="16.0" width="510.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<rect x="550.0" y="16.0" width="510.0" height="8.0" rx="4" fill="#596fa1" stroke="#596fa1" stroke-width="0" />
+<text x="805.0" y="62" font-size="25" fill="#161a22" text-anchor="middle" font-weight="800">재면서 맞추는 난로</text>
+<line x1="620.0" y1="350.0" x2="620.0" y2="90.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc2)"/>
+<line x1="620.0" y1="350.0" x2="1030.0" y2="350.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc2)"/>
+<text x="612" y="98" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">온도</text>
+<text x="1030" y="378" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">시간</text>
+<line x1="620.0" y1="170.0" x2="1022.0" y2="170.0" stroke="#6b7684" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="630" y="158" font-size="19" fill="#6b7684" text-anchor="start" font-weight="700">바라는 온도</text>
+<line x1="780.0" y1="112.0" x2="780.0" y2="350.0" stroke="#b3382c" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="780" y="106" font-size="20" fill="#b3382c" text-anchor="middle" font-weight="800">창문을 엶</text>
+<path d="M620,170 H780 C810,172 814,236 844,236 C880,236 884,172 930,171 L1015,170" fill="none" stroke="#596fa1" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="890" y="300" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">더 세게 데워 돌아옴</text>
+</svg><figcaption>직접 그린 그림 2 · 창문을 조금 열어 둔 두 방의 온도를 비교한 것입니다.</figcaption></figure>
+<p class="pd-p">왼쪽 난로는 방이 추워진 것을 모르므로 하던 대로만 합니다. 방은 식은 채로 남습니다. 오른쪽 난로는 온도가 내려간 것을 재고 더 세게 데웁니다. 창문이 열린 것은 모르지만, 온도가 내려간 것은 알기 때문입니다. 까닭을 몰라도 결과를 보고 고칠 수 있다는 것이 되먹임의 좋은 점입니다.</p>
+<table class="pd-t" style="table-layout:fixed;width:100%;">
+<thead><tr><th style="width:27%;white-space:normal!important;">방식</th><th>우리 둘레의 보기</th></tr></thead>
+<tbody>
+<tr><td style="white-space:normal!important;word-break:keep-all;">재지 않음</td><td>시간만 맞추는 토스터입니다. 같은 시간을 맞춰도 언 빵은 덜 구워집니다. 빵이 얼마나 구워졌는지 재지 않기 때문입니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">재면서 맞춤</td><td>냉장고입니다. 문을 열어 안이 따뜻해지면 그것을 재고 다시 차갑게 합니다</td></tr>
+</tbody></table>
+<ul class="pd-note">
+<li><b>되먹임은 차이가 생긴 다음에 고칩니다</b> — 그림 2의 오른쪽도 잠깐은 온도가 내려갔습니다. 미리 막는 것이 아니라 틀어진 것을 되돌리는 방법입니다.</li>
+<li><b>힘이 모자라면 맞추지 못합니다</b> — 창문을 활짝 열어 난로가 가장 세게 데워도 모자라면, 온도는 바라는 값까지 돌아오지 못합니다.</li>
+<li><b>재지 않는 방식이 나쁜 것은 아닙니다</b> — 방해가 적고 조금 틀려도 괜찮은 일에는 간단한 쪽이 낫습니다. 잴 것이 없어 부품이 적게 듭니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sHow">
+<div class="eyebrow">고치는 방법</div>
+<div class="h2">켜고 끄거나, 차이만큼 고칩니다</div>
+<p class="pd-p">차이를 알았으면 고쳐야 합니다. 고치는 방법 가운데 가장 간단한 두 가지를 알아봅니다.</p>
+<table class="pd-t" style="table-layout:fixed;width:100%;">
+<thead><tr><th style="width:27%;white-space:normal!important;">방법</th><th>이렇게 합니다</th></tr></thead>
+<tbody>
+<tr><td style="white-space:normal!important;word-break:keep-all;">켜고 끄기<br>(개폐 동작)</td><td>모자라면 켜고 넘치면 끕니다. 둘 가운데 하나만 고르므로 장치가 간단합니다. 그 대신 바라는 값을 사이에 두고 조금씩 오르내립니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">차이만큼 고치기<br>(비례 동작)</td><td>차이가 크면 많이 고치고 작으면 조금 고칩니다. 바라는 값에 가까워질수록 천천히 움직여 부드럽게 맞습니다</td></tr>
+</tbody></table>
+<p class="pd-p">괄호 안은 KS A 3008의 이름입니다. 개폐는 열고 닫는다는 말로, 여기서는 켜고 끄는 것을 가리킵니다. 비례는 차이가 커지는 만큼 고치는 힘도 커진다는 뜻입니다.</p>
+<ul class="pd-note">
+<li><b>켜는 값과 끄는 값을 조금 떨어뜨려 놓습니다</b> — 켜는 온도와 끄는 온도가 똑같으면, 온도가 아주 조금만 변해도 켜졌다 꺼졌다 합니다. 그러면 스위치 부품이 빨리 닳습니다. 그래서 흔히 바라는 온도보다 조금 낮을 때 켜고 조금 높을 때 끕니다.</li>
+<li><b>차이만큼만 고치면 조금 모자란 채 멈추기도 합니다</b> — 바라는 값에 가까워지면 고치는 힘도 작아집니다. 그 힘이 방해하는 힘과 같아지면 더 다가가지 못합니다. 이 남은 차이까지 없애는 방법을 더한 기계도 있습니다.</li>
+<li><b>우리 기계에서 찾아보기</b> — 열판이 켜고 끄며 온도를 유지하는 이야기는 <a href="electric-heater-1.html">전기 심화 5 「열판 원리」</a>에, 모터가 남은 거리에 따라 천천히 움직이는 이야기는 <a href="electric-servo-1.html">전기 심화 3 「서보 모터」</a>에 있습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sSwing">
+<div class="eyebrow">세게와 약하게</div>
+<div class="h2">너무 세게 고치면 출렁이고, 너무 약하게 고치면 늦습니다</div>
+<p class="pd-p">같은 차이를 보고도 세게 고칠 수도 있고 약하게 고칠 수도 있습니다. 샤워기의 꼭지를 크게 움직이는 사람과 조금씩 움직이는 사람이 있는 것과 같습니다. 같은 차이를 보고 얼마나 크게 고치는가를 이 글에서는 「고치는 세기」라고 부릅니다. 고치는 세기에 따라 온도는 그림 3처럼 다르게 변합니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 432" role="img" aria-label="고치는 세기에 따른 온도 그래프 세 개. 너무 약하면 바라는 온도에 늦게 닿고, 알맞으면 빨리 맞고 멈추며, 너무 세면 바라는 온도를 지나쳐 위아래로 출렁인다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="432" fill="#fff"/>
+<rect x="20.0" y="16.0" width="320.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<rect x="20.0" y="16.0" width="320.0" height="8.0" rx="4" fill="#6b7684" stroke="#6b7684" stroke-width="0" />
+<text x="180.0" y="62" font-size="25" fill="#161a22" text-anchor="middle" font-weight="800">너무 약함</text>
+<line x1="78.0" y1="340.0" x2="78.0" y2="90.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<line x1="78.0" y1="340.0" x2="318.0" y2="340.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<text x="70" y="98" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">온도</text>
+<text x="318" y="368" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">시간</text>
+<line x1="78.0" y1="200.0" x2="310.0" y2="200.0" stroke="#6b7684" stroke-width="2" stroke-dasharray="9 7"/>
+<path d="M78.0,305.0 L79.1,303.9 L80.2,302.8 L81.4,301.7 L82.5,300.7 L83.6,299.6 L84.8,298.6 L85.9,297.6 L87.0,296.5 L88.1,295.5 L89.2,294.5 L90.4,293.5 L91.5,292.6 L92.6,291.6 L93.8,290.6 L94.9,289.7 L96.0,288.8 L97.1,287.8 L98.2,286.9 L99.4,286.0 L100.5,285.1 L101.6,284.2 L102.8,283.3 L103.9,282.5 L105.0,281.6 L106.1,280.8 L107.2,279.9 L108.4,279.1 L109.5,278.3 L110.6,277.4 L111.8,276.6 L112.9,275.8 L114.0,275.0 L115.1,274.3 L116.2,273.5 L117.4,272.7 L118.5,271.9 L119.6,271.2 L120.8,270.5 L121.9,269.7 L123.0,269.0 L124.1,268.3 L125.2,267.6 L126.4,266.9 L127.5,266.2 L128.6,265.5 L129.8,264.8 L130.9,264.1 L132.0,263.4 L133.1,262.8 L134.2,262.1 L135.4,261.5 L136.5,260.8 L137.6,260.2 L138.8,259.6 L139.9,258.9 L141.0,258.3 L142.1,257.7 L143.2,257.1 L144.4,256.5 L145.5,255.9 L146.6,255.3 L147.8,254.8 L148.9,254.2 L150.0,253.6 L151.1,253.1 L152.2,252.5 L153.4,252.0 L154.5,251.4 L155.6,250.9 L156.8,250.3 L157.9,249.8 L159.0,249.3 L160.1,248.8 L161.2,248.3 L162.4,247.8 L163.5,247.3 L164.6,246.8 L165.8,246.3 L166.9,245.8 L168.0,245.3 L169.1,244.9 L170.2,244.4 L171.4,243.9 L172.5,243.5 L173.6,243.0 L174.8,242.6 L175.9,242.1 L177.0,241.7 L178.1,241.2 L179.2,240.8 L180.4,240.4 L181.5,240.0 L182.6,239.5 L183.8,239.1 L184.9,238.7 L186.0,238.3 L187.1,237.9 L188.2,237.5 L189.4,237.1 L190.5,236.7 L191.6,236.4 L192.8,236.0 L193.9,235.6 L195.0,235.2 L196.1,234.9 L197.2,234.5 L198.4,234.1 L199.5,233.8 L200.6,233.4 L201.8,233.1 L202.9,232.7 L204.0,232.4 L205.1,232.1 L206.2,231.7 L207.4,231.4 L208.5,231.1 L209.6,230.7 L210.8,230.4 L211.9,230.1 L213.0,229.8 L214.1,229.5 L215.2,229.2 L216.4,228.9 L217.5,228.6 L218.6,228.3 L219.8,228.0 L220.9,227.7 L222.0,227.4 L223.1,227.1 L224.2,226.8 L225.4,226.5 L226.5,226.3 L227.6,226.0 L228.8,225.7 L229.9,225.4 L231.0,225.2 L232.1,224.9 L233.2,224.7 L234.4,224.4 L235.5,224.1 L236.6,223.9 L237.8,223.6 L238.9,223.4 L240.0,223.1 L241.1,222.9 L242.2,222.7 L243.4,222.4 L244.5,222.2 L245.6,222.0 L246.8,221.7 L247.9,221.5 L249.0,221.3 L250.1,221.1 L251.2,220.8 L252.4,220.6 L253.5,220.4 L254.6,220.2 L255.8,220.0 L256.9,219.8 L258.0,219.6 L259.1,219.4 L260.2,219.2 L261.4,219.0 L262.5,218.8 L263.6,218.6 L264.8,218.4 L265.9,218.2 L267.0,218.0 L268.1,217.8 L269.2,217.6 L270.4,217.4 L271.5,217.3 L272.6,217.1 L273.8,216.9 L274.9,216.7 L276.0,216.5 L277.1,216.4 L278.2,216.2 L279.4,216.0 L280.5,215.9 L281.6,215.7 L282.8,215.5 L283.9,215.4 L285.0,215.2 L286.1,215.1 L287.2,214.9 L288.4,214.7 L289.5,214.6 L290.6,214.4 L291.8,214.3 L292.9,214.1 L294.0,214.0 L295.1,213.8 L296.2,213.7 L297.4,213.6 L298.5,213.4 L299.6,213.3 L300.8,213.1 L301.9,213.0 L303.0,212.9" fill="none" stroke="#6b7684" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180.0" y="396" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">늦게 닿습니다</text>
+<text x="88" y="188" font-size="19" fill="#6b7684" text-anchor="start" font-weight="700">바라는 온도</text>
+<rect x="380.0" y="16.0" width="320.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<rect x="380.0" y="16.0" width="320.0" height="8.0" rx="4" fill="#4c8a5f" stroke="#4c8a5f" stroke-width="0" />
+<text x="540.0" y="62" font-size="25" fill="#161a22" text-anchor="middle" font-weight="800">알맞음</text>
+<line x1="438.0" y1="340.0" x2="438.0" y2="90.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<line x1="438.0" y1="340.0" x2="678.0" y2="340.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<text x="430" y="98" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">온도</text>
+<text x="678" y="368" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">시간</text>
+<line x1="438.0" y1="200.0" x2="670.0" y2="200.0" stroke="#6b7684" stroke-width="2" stroke-dasharray="9 7"/>
+<path d="M438.0,305.0 L439.1,303.8 L440.2,302.4 L441.4,301.0 L442.5,299.5 L443.6,298.0 L444.8,296.4 L445.9,294.7 L447.0,293.0 L448.1,291.3 L449.2,289.5 L450.4,287.8 L451.5,286.0 L452.6,284.2 L453.8,282.3 L454.9,280.5 L456.0,278.7 L457.1,276.9 L458.2,275.1 L459.4,273.3 L460.5,271.5 L461.6,269.7 L462.8,268.0 L463.9,266.3 L465.0,264.5 L466.1,262.9 L467.2,261.2 L468.4,259.5 L469.5,257.9 L470.6,256.3 L471.8,254.8 L472.9,253.2 L474.0,251.7 L475.1,250.3 L476.2,248.8 L477.4,247.4 L478.5,246.0 L479.6,244.7 L480.8,243.3 L481.9,242.1 L483.0,240.8 L484.1,239.6 L485.2,238.3 L486.4,237.2 L487.5,236.0 L488.6,234.9 L489.8,233.8 L490.9,232.8 L492.0,231.7 L493.1,230.7 L494.2,229.7 L495.4,228.8 L496.5,227.9 L497.6,227.0 L498.8,226.1 L499.9,225.2 L501.0,224.4 L502.1,223.6 L503.2,222.8 L504.4,222.1 L505.5,221.3 L506.6,220.6 L507.8,219.9 L508.9,219.3 L510.0,218.6 L511.1,218.0 L512.2,217.4 L513.4,216.8 L514.5,216.2 L515.6,215.7 L516.8,215.1 L517.9,214.6 L519.0,214.1 L520.1,213.6 L521.2,213.1 L522.4,212.7 L523.5,212.2 L524.6,211.8 L525.8,211.4 L526.9,211.0 L528.0,210.6 L529.1,210.2 L530.2,209.9 L531.4,209.5 L532.5,209.2 L533.6,208.9 L534.8,208.5 L535.9,208.2 L537.0,207.9 L538.1,207.7 L539.2,207.4 L540.4,207.1 L541.5,206.9 L542.6,206.6 L543.8,206.4 L544.9,206.1 L546.0,205.9 L547.1,205.7 L548.2,205.5 L549.4,205.3 L550.5,205.1 L551.6,204.9 L552.8,204.7 L553.9,204.6 L555.0,204.4 L556.1,204.2 L557.2,204.1 L558.4,203.9 L559.5,203.8 L560.6,203.6 L561.8,203.5 L562.9,203.4 L564.0,203.2 L565.1,203.1 L566.2,203.0 L567.4,202.9 L568.5,202.8 L569.6,202.7 L570.8,202.6 L571.9,202.5 L573.0,202.4 L574.1,202.3 L575.2,202.2 L576.4,202.1 L577.5,202.1 L578.6,202.0 L579.8,201.9 L580.9,201.8 L582.0,201.8 L583.1,201.7 L584.2,201.6 L585.4,201.6 L586.5,201.5 L587.6,201.5 L588.8,201.4 L589.9,201.3 L591.0,201.3 L592.1,201.2 L593.2,201.2 L594.4,201.1 L595.5,201.1 L596.6,201.1 L597.8,201.0 L598.9,201.0 L600.0,200.9 L601.1,200.9 L602.2,200.9 L603.4,200.8 L604.5,200.8 L605.6,200.8 L606.8,200.7 L607.9,200.7 L609.0,200.7 L610.1,200.7 L611.2,200.6 L612.4,200.6 L613.5,200.6 L614.6,200.6 L615.8,200.5 L616.9,200.5 L618.0,200.5 L619.1,200.5 L620.2,200.5 L621.4,200.4 L622.5,200.4 L623.6,200.4 L624.8,200.4 L625.9,200.4 L627.0,200.4 L628.1,200.4 L629.2,200.3 L630.4,200.3 L631.5,200.3 L632.6,200.3 L633.8,200.3 L634.9,200.3 L636.0,200.3 L637.1,200.3 L638.2,200.2 L639.4,200.2 L640.5,200.2 L641.6,200.2 L642.8,200.2 L643.9,200.2 L645.0,200.2 L646.1,200.2 L647.2,200.2 L648.4,200.2 L649.5,200.2 L650.6,200.2 L651.8,200.2 L652.9,200.1 L654.0,200.1 L655.1,200.1 L656.2,200.1 L657.4,200.1 L658.5,200.1 L659.6,200.1 L660.8,200.1 L661.9,200.1 L663.0,200.1" fill="none" stroke="#4c8a5f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="540.0" y="396" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">빨리 맞고 멈춥니다</text>
+<rect x="740.0" y="16.0" width="320.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
+<rect x="740.0" y="16.0" width="320.0" height="8.0" rx="4" fill="#b3382c" stroke="#b3382c" stroke-width="0" />
+<text x="900.0" y="62" font-size="25" fill="#161a22" text-anchor="middle" font-weight="800">너무 셈</text>
+<line x1="798.0" y1="340.0" x2="798.0" y2="90.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<line x1="798.0" y1="340.0" x2="1038.0" y2="340.0" stroke="#161a22" stroke-width="2" marker-end="url(#cc3)"/>
+<text x="790" y="98" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">온도</text>
+<text x="1038" y="368" font-size="19" fill="#161a22" text-anchor="end" font-weight="700">시간</text>
+<line x1="798.0" y1="200.0" x2="1030.0" y2="200.0" stroke="#6b7684" stroke-width="2" stroke-dasharray="9 7"/>
+<path d="M798.0,305.0 L799.1,304.1 L800.2,302.2 L801.4,299.4 L802.5,295.7 L803.6,291.1 L804.8,285.6 L805.9,279.4 L807.0,272.5 L808.1,265.0 L809.2,256.8 L810.4,248.3 L811.5,239.3 L812.6,230.0 L813.8,220.5 L814.9,210.9 L816.0,201.2 L817.1,191.7 L818.2,182.2 L819.4,173.0 L820.5,164.1 L821.6,155.7 L822.8,147.7 L823.9,140.2 L825.0,133.4 L826.1,127.3 L827.2,121.9 L828.4,117.3 L829.5,113.5 L830.6,110.5 L831.8,108.4 L832.9,107.2 L834.0,106.9 L835.1,107.5 L836.2,108.9 L837.4,111.2 L838.5,114.3 L839.6,118.2 L840.8,122.8 L841.9,128.1 L843.0,134.1 L844.1,140.7 L845.2,147.7 L846.4,155.2 L847.5,163.1 L848.6,171.3 L849.8,179.6 L850.9,188.1 L852.0,196.7 L853.1,205.2 L854.2,213.6 L855.4,221.8 L856.5,229.8 L857.6,237.4 L858.8,244.6 L859.9,251.3 L861.0,257.5 L862.1,263.1 L863.2,268.0 L864.4,272.3 L865.5,275.9 L866.6,278.7 L867.8,280.7 L868.9,282.0 L870.0,282.5 L871.1,282.2 L872.2,281.1 L873.4,279.3 L874.5,276.7 L875.6,273.5 L876.8,269.5 L877.9,264.9 L879.0,259.8 L880.1,254.1 L881.2,248.0 L882.4,241.4 L883.5,234.5 L884.6,227.3 L885.8,220.0 L886.9,212.5 L888.0,204.9 L889.1,197.3 L890.2,189.8 L891.4,182.5 L892.5,175.4 L893.6,168.6 L894.8,162.1 L895.9,156.0 L897.0,150.4 L898.1,145.3 L899.2,140.8 L900.4,136.9 L901.5,133.5 L902.6,130.9 L903.8,128.9 L904.9,127.6 L906.0,127.0 L907.1,127.0 L908.2,127.8 L909.4,129.3 L910.5,131.4 L911.6,134.1 L912.8,137.5 L913.9,141.4 L915.0,145.8 L916.1,150.7 L917.2,156.1 L918.4,161.8 L919.5,167.8 L920.6,174.1 L921.8,180.6 L922.9,187.2 L924.0,193.9 L925.1,200.6 L926.2,207.3 L927.4,213.8 L928.5,220.2 L929.6,226.3 L930.8,232.1 L931.9,237.6 L933.0,242.7 L934.1,247.3 L935.2,251.5 L936.4,255.1 L937.5,258.2 L938.6,260.7 L939.8,262.6 L940.9,263.9 L942.0,264.6 L943.1,264.7 L944.2,264.2 L945.4,263.1 L946.5,261.4 L947.6,259.1 L948.8,256.2 L949.9,252.9 L951.0,249.1 L952.1,244.8 L953.2,240.2 L954.4,235.2 L955.5,229.9 L956.6,224.4 L957.8,218.7 L958.9,212.8 L960.0,206.9 L961.1,201.0 L962.2,195.0 L963.4,189.2 L964.5,183.5 L965.6,178.1 L966.8,172.8 L967.9,167.9 L969.0,163.3 L970.1,159.1 L971.2,155.3 L972.4,152.0 L973.5,149.1 L974.6,146.7 L975.8,144.9 L976.9,143.6 L978.0,142.8 L979.1,142.6 L980.2,142.9 L981.4,143.8 L982.5,145.2 L983.6,147.1 L984.8,149.5 L985.9,152.3 L987.0,155.6 L988.1,159.3 L989.2,163.3 L990.4,167.6 L991.5,172.3 L992.6,177.1 L993.8,182.1 L994.9,187.3 L996.0,192.5 L997.1,197.8 L998.2,203.0 L999.4,208.2 L1000.5,213.3 L1001.6,218.2 L1002.8,222.9 L1003.9,227.3 L1005.0,231.5 L1006.1,235.3 L1007.2,238.8 L1008.4,241.8 L1009.5,244.5 L1010.6,246.7 L1011.8,248.4 L1012.9,249.7 L1014.0,250.5 L1015.1,250.8 L1016.2,250.7 L1017.4,250.0 L1018.5,248.9 L1019.6,247.4 L1020.8,245.3 L1021.9,242.9 L1023.0,240.1" fill="none" stroke="#b3382c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="900.0" y="396" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">지나치고 출렁입니다</text>
+</svg><figcaption>직접 그린 그림 3 · 고치는 세기가 다를 때 온도가 변하는 모습입니다.</figcaption></figure>
+<table class="pd-t" style="table-layout:fixed;width:100%;">
+<thead><tr><th style="width:27%;white-space:normal!important;">고치는 세기</th><th>어떻게 되는가</th></tr></thead>
+<tbody>
+<tr><td style="white-space:normal!important;word-break:keep-all;">너무 약함</td><td>출렁이지는 않지만 바라는 값에 닿는 데 오래 걸립니다. 방해가 생겼을 때도 늦게 돌아옵니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">알맞음</td><td>빨리 다가가서 크게 지나치지 않고 멈춥니다</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">너무 셈</td><td>바라는 값을 지나칩니다. 되돌리려다 반대쪽으로 또 지나칩니다. 심하면 출렁임이 그치지 않습니다</td></tr>
+</tbody></table>
+<p class="pd-p">출렁이는 까닭은 하나 더 있습니다. 결과가 늦게 나타나는 것입니다. 샤워기의 꼭지를 움직여도 더운물이 관을 지나 나올 때까지 시간이 걸립니다. 그사이에 「아직 차갑네」 하고 더 움직이면, 잠시 뒤에 너무 뜨거운 물이 나옵니다. 놀라서 반대로 크게 움직이면 이번에는 너무 차가워집니다.</p>
+<ul class="pd-note">
+<li><b>늦게 나타나는 일일수록 조금씩 고칩니다</b> — 결과를 보기 전에 자꾸 고치면 지나치게 됩니다.</li>
+<li><b>출렁임에도 이름이 있습니다</b> — 안정되지 못해 제어량이 되풀이해서 오르내리는 좋지 못한 상태를 KS A 3008에서는 헌팅 또는 난조라고 합니다. 이 이름은 켜고 끄는 방식의 작은 오르내림이 아니라, 안정되지 못해 생기는 출렁임을 가리킵니다.</li>
+<li><b>작은 오르내림은 고장이 아닐 수 있습니다</b> — 켜고 끄는 방식은 원래 조금씩 오르내립니다. 평소보다 크게 출렁이거나 점점 커지면 담당자에게 알립니다. 고장인지는 혼자 정하지 않습니다.</li>
+<li><b>고치는 세기는 혼자 바꾸지 않습니다</b> — 기계를 만든 곳이나 담당자가 그 기계에 맞춰 정한 값입니다. 잘못 바꾸면 기계가 심하게 흔들리거나 생각하지 못한 움직임이 나올 수 있습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sSafe">
+<div class="eyebrow">조심할 점</div>
+<div class="h2">되먹임은 센서가 잰 값을 그대로 믿습니다</div>
+<p class="pd-p">되먹임을 하는 장치가 아는 것은 센서가 알려 준 값뿐입니다. 센서가 틀리면 틀린 값에 맞추려고 움직입니다.</p>
+<ul class="pd-note">
+<li><b>센서가 빠지면 멈추지 않을 수 있습니다</b> — 열판의 온도 센서가 빠져 실제보다 낮게 재면, 장치는 「아직 차갑다」고 알고 계속 데울 수 있습니다. 이상을 알아채고 스스로 멈추는 기계도 있지만, 모든 기계가 그렇지는 않습니다.</li>
+<li><b>화면의 숫자만 믿지 않습니다</b> — 화면에 나오는 것은 센서가 잰 값입니다. 숫자가 맞아도 냄새나 색, 제품의 상태가 이상하면 기계를 멈추고 담당자에게 알립니다.</li>
+<li><b>약해진 부품을 가릴 수 있습니다</b> — 부품이 조금 약해져도 되먹임이 더 세게 움직여 결과를 맞출 수 있습니다. 그래서 겉으로는 괜찮아 보이기도 합니다. 평소보다 데우는 시간이 길어지는 등 달라진 점이 있으면 적어 두고 알립니다.</li>
+<li><b>멈춰 있어도 밀거나 막지 않습니다</b> — 자리를 지키는 중일 수 있습니다. 밀면 기계가 되돌리려고 힘을 더 내어 손이 끼일 수 있습니다. <a href="safety-basics-6.html">안전 기초 6 「전원 끄고 표시하기」</a>에서 다룬 대로 전원을 끄고, 공기 압력처럼 남은 힘까지 빼고, 잠그고 표시한 다음에만 손을 넣습니다. 이 일은 방법을 배운 사람이 작업장의 규칙대로 합니다.</li>
+<li><b>안전을 지키는 장치를 대신하지 못합니다</b> — 되먹임은 값을 맞추는 일을 합니다. 덮개, 비상정지 단추, 너무 뜨거우면 전기를 끊는 장치가 하는 일은 되먹임과 다릅니다. 되먹임이 잘된다고 이런 장치를 떼거나 꺼 두지 않습니다. 비상정지 단추는 <a href="safety-basics-5.html">안전 기초 5 「비상정지 단추가 하는 일」</a>에서 다뤘습니다.</li>
+</ul>
+</div>
+
+<div class="sec" id="sTry">
+<div class="eyebrow">생각해 보기</div>
+<div class="h2">되먹임일까요, 왜 그럴까요</div>
+<p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요. 문제의 상황은 지어낸 것입니다.</p>
+<details class="pd-p"><summary class="pd-sum">1. 자전거를 타고 하얀 선을 따라 갑니다. 되먹임의 세 가지 일(재기, 비교하기, 고치기)을 찾아보세요.</summary><p class="pd-p">눈으로 자전거의 자리를 보고(재기), 선에서 얼마나 벗어났는지 알고(비교하기), 손잡이를 움직입니다(고치기). 안개가 짙어 선이 보이지 않으면 재지 못하므로 되먹임이 끊깁니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">2. 단추를 누르면 물이 30초 동안 나오고 저절로 멈추는 장치로 물통을 채웁니다. 재면서 맞추는 방식일까요?</summary><p class="pd-p">아닙니다. 정한 시간대로만 움직입니다. 물이 약하게 나오는 날에는 물통이 덜 차도 30초 뒤에 멈춥니다. 물이 얼마나 찼는지 재지 않기 때문입니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">3. 바라는 온도는 60 ℃이고 지금은 52 ℃입니다. 차이만큼 고치는 장치라면, 지금과 58 ℃가 되었을 때 가운데 언제 더 세게 데울까요?</summary><p class="pd-p">지금입니다. 차이가 8 ℃로, 58 ℃일 때의 2 ℃보다 큽니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">4. 샤워 물이 차가워 꼭지를 더운 쪽으로 크게 움직였더니 너무 뜨겁고, 되돌렸더니 너무 차갑습니다. 어떻게 하면 좋을까요?</summary><p class="pd-p">조금만 움직이고 잠시 기다립니다. 더운물이 나오기까지 시간이 걸리므로, 결과를 본 다음에 다시 조금 고칩니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">5. 열판의 화면 온도가 아무리 기다려도 올라가지 않는데, 열판 쪽에서 타는 냄새가 납니다. 온도를 더 높게 맞추면 될까요?</summary><p class="pd-p">안 됩니다. 센서가 빠져 실제보다 낮게 재고 있을 수 있습니다. 연기나 불이 보이면 가까이 가지 않습니다. 큰 소리로 알리고 몸을 피한 뒤 119에 신고합니다. 연기나 불이 보이지 않으면 열판에 손을 대지 말고 기계의 전원을 끄고 담당자에게 알립니다. 확인이 끝날 때까지 기계를 사용하지 않습니다.</p></details>
+</div>
+
+<div class="sec" id="sSum">
+<div class="eyebrow">정리</div>
+<div class="h2">이번 글에서 배운 것</div>
+<ul class="pd-note">
+<li>되먹임(피드백)은 결과를 재어 앞으로 되돌려 보내는 일입니다. 재고, 비교하고, 고치기를 되풀이합니다.</li>
+<li>되먹임이 있으면 까닭을 모르는 방해가 생겨도 다시 맞출 수 있습니다. 다만 차이가 생긴 다음에 고칩니다.</li>
+<li>고치는 간단한 방법은 켜고 끄기와 차이만큼 고치기입니다.</li>
+<li>너무 세게 고치면 출렁이고, 너무 약하게 고치면 늦습니다. 결과가 늦게 나타날수록 출렁이기 쉽습니다.</li>
+<li>되먹임은 센서를 그대로 믿습니다. 화면의 숫자가 맞아도 이상하면 멈추고 알립니다.</li>
+<li>다음은 기초 3 「스위치와 릴레이」(준비 중)입니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">참고</div>
+<div class="h2">자료와 그림에 대하여</div>
+<ul class="pd-note">
+<li>이 글은 기계를 처음 배우는 분을 위해 되먹임의 원리를 정리한 교육 자료입니다. 실제 작업에서는 그 기계의 설명서와 작업장에서 정한 규칙을 먼저 따릅니다.</li>
+<li>낱말의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」의 원문을 e나라 표준인증에서 읽고 쉬운 말로 옮겼습니다(2026년 12월 11일 확인). 확인한 낱말은 피드백·피드백 제어·목표치·제어량·제어 편차·외란·개폐 동작·비례 동작·헌팅(난조)입니다.</li>
+<li>어디에서 찾았는지 밝힌 곳 말고는 모두 일반적인 안내입니다. 온도 숫자는 설명을 위해 지어낸 것입니다.</li>
+<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 실제로 잰 값이 아니며, 특정 기계나 제품을 그린 것이 아닙니다.</li>
+<li><b>더 볼 자료</b> — 한국산업표준 원문은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">Channels</div>
+<div class="h2">채널 안내</div>
+<div class="chs">
+<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
+<a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
+<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
+<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
+<a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a>
+<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
+<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
+<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
+</div>
+</div>
+
+<div class="sec foot-cta" id="contact"><h3>자동제어에 대해 궁금한 점이 있으신가요?</h3><p>궁금한 점을 남겨 주시면 다음 글을 쓸 때 참고하겠습니다.</p>
+<div class="tels"><div>055-327-4112 <span>대표</span></div><div>010-4465-4112 <span>휴대전화</span></div><div>info@changhoinc.com <span>이메일</span></div></div></div></div>
+
+<!-- ══ 16 core ｜ footer ══ -->
+<div class="footer">
+<b>창호종합기계</b>
+<span>경남 김해시 상동면 상동로375번길 21</span>
+<span class="web">www.changhoinc.com</span>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
+el.addEventListener('click', function(){
+var id = el.getAttribute('data-yt');
+el.innerHTML = '';
+el.style.aspectRatio = '16 / 9';
+var f = document.createElement('iframe');
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+f.setAttribute('allowfullscreen','');
+el.appendChild(f);
+}, {once:true});
+});
+</script>
+<script id="chg-js">
+(function(){"use strict";
+var D=[{"l":"용접테이블 · D28 악세사리","b":"111","u":"/products/111/","s":["용접정반 흑착색","용접정반 질화","D28 악세사리 세트","D28 악세사리 단품"]},{"l":"알루미늄 절단기 · 원형절단기","b":"101 102","u":"/products/101/","s":["CNC 절단기","2헤드 절단기","1헤드 절단기","휴대용 절단기","롤러다이","작업다이 · 디지털 디스플레이"]},{"l":"탭핑기 · 서보탭핑기","b":"104","u":"/products/104/","s":["서보탭핑기 본체","절삭유 분사식 (미스트)","탭핑기 + 주철다이 세트","마그네틱척 · 정밀바이스","탭 콜렛척 · 악세사리"]},{"l":"유압 펀칭기 · 프레스","b":"103","u":"/products/103/","s":["유압 펀칭기","CNC 펀칭기","사각 노칭기","앵글 · 파이프 절단기","다구멍 펀칭기"]},{"l":"R노칭기 · 파이프 노칭기","b":"109","u":"/products/109/","s":["R노칭기","유압 R노칭기","모터식 R노칭기","수동식 R노칭기","홀소 노칭기","파이프 노칭"]},{"l":"파이프 축관기 · 벤딩기","b":"","u":"/products/109/index-b.html","s":["축관기","파이프 압착기","유압 파이프 벤더","파이프 벤딩기"]},{"l":"챔버 · 면취기 · 모따기","b":"107","u":"/products/107/","s":["직각 면취기","원형 챔버"]},{"l":"금속절단기 · 밴드쏘","b":"100","u":"/products/100/","s":["밴드쏘","원형톱기계","휴대용 밴드쏘"]},{"l":"절곡·벤딩기 · 전선탈피기","b":"105 106 108 110 199","u":"/products/line-bend/","s":["절곡 · 벤딩기","레이저 가공기","전선탈피기 · 차핑기","연마기 · 나사포장기 · 기타"]},{"l":"알루미늄 창호기계","b":"200 202 203 204 205 206 207 208","u":"/products/line-al/","s":["코너클램프기","카피루터기","엔드밀링기","AL 펀칭기 · 가공금형","드릴머신 · 피스체결기","단열 프로파일 롤러프레스기 · 널링기","단열 프로파일 CNC 라인","방충망 밀대"]},{"l":"PVC 창호기계 · PVC 용접기","b":"300 301 302 303 304 305 306 307","u":"/products/line-pvc/","s":["PVC 절단기","PVC 용접기","PVC 루터 · 드릴 · 피스체결기","PVC 펀칭기 · 가공금형","PVC 엔드밀링기","PVC 벤딩기","PVC 사상기 · 압착기","PVC 기타 가공기"]},{"l":"랩핑기 · 유리 가공기 · 창호 설비","b":"400 401 410","u":"/products/400/","s":["랩핑기","유리 가공기계","윈치 · 견인 회전장치","창호 시험 설비"]},{"l":"톱날 · 컷트날 · 열판","b":"501 502 503","u":"/products/line-blade/","s":["톱날","컷트날","열판","열판지"]},{"l":"협력사 제품 — 독일 토르베스텐","b":"협력사 토르베스텐 THORWESTEN 독일 해외 제조사 PVC 창호 자동 절단 가공 센터","u":"/products/partner/thorwesten.html","s":[]},{"l":"협력사 제품 — 중앙가네고","b":"협력사 중앙가네고 중앙경금속 가네고 코너피스 코너키","u":"/products/partner/jungang.html","s":[]}];
+var q=document.getElementById('chg-q'),sg=document.getElementById('chg-sg'),hb=document.getElementById('chg-hb'),nl=document.getElementById('chg-links'),items=[];
+function n(s){return(s||'').toLowerCase().replace(/[\s·¡¤]/g,'');}
+function esc(s){return s.replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function go(u){window.location.href=u;}
+function suggest(raw){var t=n(raw);items=[];
+ if(!t){sg.hidden=true;q.setAttribute('aria-expanded','false');return;}
+ D.forEach(function(k){if(n(k.l).indexOf(t)!==-1||n(k.b).indexOf(t)!==-1)items.push({k:'라인',x:k.l,u:k.u});});
+ D.forEach(function(k){k.s.forEach(function(s){if(n(s).indexOf(t)!==-1)items.push({k:'중분류',x:s,sub:k.l,u:k.u});});});
+ items=items.slice(0,8);
+ sg.innerHTML=items.length?items.map(function(o,i){return '<li role="option" data-i="'+i+'"><span class="chg-k'+(o.k==='라인'?' chg-k1':'')+'">'+o.k+'</span>'+esc(o.x)+(o.sub?' <span class="chg-sub">— '+esc(o.sub)+'</span>':'')+'</li>';}).join('')
+  :'<li class="chg-none">일치하는 라인이 없습니다 — <a href="/#contact" style="color:#0066cc">문의 주시면 찾아드립니다</a></li>';
+ sg.hidden=false;q.setAttribute('aria-expanded','true');}
+q.addEventListener('input',function(){suggest(q.value);});
+q.addEventListener('keydown',function(e){if(e.key==='Escape')sg.hidden=true;if(e.key==='Enter'&&items.length){e.preventDefault();go(items[0].u);}});
+sg.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)go(items[+li.dataset.i].u);});
+document.addEventListener('click',function(e){if(!e.target.closest('.chg-s'))sg.hidden=true;});
+function setMenu(o){nl.classList.toggle('open',o);hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+ hb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':'';}
+hb.addEventListener('click',function(){setMenu(!nl.classList.contains('open'));});
+nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+})();
+</script>
+<!-- ===== 사진 크게 보기 (zoom) ===== -->
+<style id="zoom-css">
+.hcard img.zm-on,.gallery img.zm-on{cursor:zoom-in}
+.lb-strip a.lb-go{display:block;line-height:0;border-radius:4px}
+.lb-strip a.lb-go:hover img{opacity:.75}
+.zm{position:fixed;inset:0;z-index:10000;background:rgba(10,12,16,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 20px}
+.zm[hidden]{display:none}
+.zm img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.zm .zm-cap{color:#e8eaee;font-size:15px;line-height:1.5;margin-top:12px;text-align:center;max-width:900px}
+.zm .zm-n{color:#9aa3ad;font-size:13px;margin-top:4px}
+.zm button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:48px;cursor:pointer;padding:0}
+.zm button:hover{background:rgba(255,255,255,.25)}
+.zm .zm-x{top:12px;right:14px}
+.zm .zm-p{left:10px;top:50%;margin-top:-24px}
+.zm .zm-q{right:10px;top:50%;margin-top:-24px}
+@media (max-width:640px){.zm{padding:56px 8px 16px}.zm .zm-p,.zm .zm-q{top:auto;bottom:14px;margin:0}.zm img{max-height:calc(100vh - 170px)}}
+@media print{.zm{display:none!important}}
+</style>
+<div class="zm" id="zm" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button type="button" class="zm-x" aria-label="닫기">&times;</button>
+<button type="button" class="zm-p" aria-label="이전 사진">&#8249;</button>
+<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div class="zm-cap"></div><div class="zm-n"></div>
+<button type="button" class="zm-q" aria-label="다음 사진">&#8250;</button>
+</div>
+<script id="zoom-js">
+(function(){var z=document.getElementById('zm');if(!z)return;
+var L=[].slice.call(document.querySelectorAll('.hcard img,.gallery img')).filter(function(i){return !i.closest('a')&&!i.closest('.vfacade')&&!i.closest('.zm');});
+if(!L.length)return;var im=z.querySelector('img'),cp=z.querySelector('.zm-cap'),nn=z.querySelector('.zm-n'),k=0,ov='';
+function cap(i){var c=i.closest('.gcell');var g=c&&c.querySelector('.gc');return (g&&g.textContent.trim())||i.alt||'';}
+function show(n){k=(n+L.length)%L.length;var i=L[k];im.src=i.currentSrc||i.src;im.alt=i.alt;cp.textContent=cap(i);nn.textContent=L.length>1?(k+1)+' / '+L.length:'';z.querySelector('.zm-p').style.display=z.querySelector('.zm-q').style.display=L.length>1?'':'none';}
+function open(n){show(n);z.hidden=false;ov=document.body.style.overflow;document.body.style.overflow='hidden';}
+function shut(){z.hidden=true;document.body.style.overflow=ov;}
+L.forEach(function(i,n){i.classList.add('zm-on');i.addEventListener('click',function(){open(n);});});
+z.querySelector('.zm-x').onclick=shut;z.querySelector('.zm-p').onclick=function(e){e.stopPropagation();show(k-1);};z.querySelector('.zm-q').onclick=function(e){e.stopPropagation();show(k+1);};
+z.addEventListener('click',function(e){if(e.target===z)shut();});
+document.addEventListener('keydown',function(e){if(z.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1);});
+var sx=null;z.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(d<0?k+1:k-1);});
+})();
+</script>
+<!-- ===== /사진 크게 보기 ===== -->
+</body></html>
