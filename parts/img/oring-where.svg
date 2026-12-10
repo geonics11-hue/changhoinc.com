@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif"><rect width="960" height="480" fill="#fff"/>
+<text x="24" y="34" font-size="19" font-weight="800" fill="#1f2937" text-anchor="start">오링이 들어가는 자리 — 홈을 파는 쪽이 두 가지입니다</text>
+<rect x="24" y="54" width="446" height="406" rx="10" fill="#fff" stroke="#e3e8f0" stroke-width="1.5"/>
+<rect x="490" y="54" width="446" height="406" rx="10" fill="#fff" stroke="#e3e8f0" stroke-width="1.5"/>
+<text x="40" y="84" font-size="16.5" font-weight="800" fill="#1f2937" text-anchor="start">① 축에 홈을 팔 때 (피스톤 둘레 등)</text>
+<rect x="104.0" y="126.8" width="170.0" height="30.0" fill="#dfe6f3" stroke="#596fa1" stroke-width="1.6"/>
+<rect x="104.0" y="339.2" width="170.0" height="30.0" fill="#dfe6f3" stroke="#596fa1" stroke-width="1.6"/>
+<path d="M76 157.60000000000002 H176.8 V172.0 H201.2 V157.60000000000002 H302 V338.4 H201.2 V324.0 H176.8 V338.4 H76 Z" fill="#f3f5f9" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="178.8" y="156.8" width="20.4" height="15.2" rx="7.6" fill="#EF8943" stroke="#b45f1c" stroke-width="1.4"/>
+<rect x="178.8" y="324.0" width="20.4" height="15.2" rx="7.6" fill="#EF8943" stroke="#b45f1c" stroke-width="1.4"/>
+<line x1="62.0" y1="248.0" x2="316.0" y2="248.0" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+<line x1="197.2" y1="164.4" x2="306.0" y2="138.0" stroke="#1f2937" stroke-width="1.3" />
+<line x1="306.0" y1="138.0" x2="342.0" y2="138.0" stroke="#1f2937" stroke-width="1.3" />
+<text x="346" y="143.0" font-size="15" font-weight="800" fill="#b45f1c" text-anchor="start">오링</text>
+<line x1="262.0" y1="353.2" x2="342.0" y2="353.2" stroke="#1f2937" stroke-width="1.3" />
+<text x="346" y="358.2" font-size="15" font-weight="600" fill="#4b5563" text-anchor="start">구멍 쪽 부품</text>
+<line x1="288.0" y1="282.0" x2="342.0" y2="282.0" stroke="#1f2937" stroke-width="1.3" />
+<text x="346" y="287" font-size="15" font-weight="600" fill="#4b5563" text-anchor="start">축</text>
+<line x1="90.0" y1="156.8" x2="90.0" y2="339.2" stroke="#b45f1c" stroke-width="1.4" />
+<path d="M90 156.8 l-4 9 h8 Z" fill="#b45f1c"/>
+<path d="M90 339.2 l-4 -9 h8 Z" fill="#b45f1c"/>
+<line x1="86.0" y1="156.8" x2="176.8" y2="156.8" stroke="#b45f1c" stroke-width="0.9" />
+<line x1="86.0" y1="339.2" x2="176.8" y2="339.2" stroke="#b45f1c" stroke-width="0.9" />
+<circle cx="90" cy="222" r="12" fill="#fff" stroke="#b45f1c" stroke-width="1.4"/>
+<text x="90" y="227" font-size="14" font-weight="800" fill="#b45f1c" text-anchor="middle">나</text>
+<line x1="134.0" y1="172.0" x2="134.0" y2="324.0" stroke="#b45f1c" stroke-width="1.4" />
+<path d="M134 172.0 l-4 9 h8 Z" fill="#b45f1c"/>
+<path d="M134 324.0 l-4 -9 h8 Z" fill="#b45f1c"/>
+<line x1="130.0" y1="172.0" x2="176.8" y2="172.0" stroke="#b45f1c" stroke-width="0.9" />
+<line x1="130.0" y1="324.0" x2="176.8" y2="324.0" stroke="#b45f1c" stroke-width="0.9" />
+<circle cx="134" cy="222" r="12" fill="#fff" stroke="#b45f1c" stroke-width="1.4"/>
+<text x="134" y="227" font-size="14" font-weight="800" fill="#b45f1c" text-anchor="middle">가</text>
+<text x="40" y="424" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">가 = 축에 판 홈의 바닥 지름</text>
+<text x="40" y="446" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">나 = 구멍 지름</text>
+<text x="506" y="84" font-size="16.5" font-weight="800" fill="#1f2937" text-anchor="start">② 구멍에 홈을 팔 때 (막대가 드나드는 구멍 등)</text>
+<path d="M570 171.2 H642.8 V156.8 H667.2 V171.2 H740 V126.80000000000001 H570 Z" fill="#dfe6f3" stroke="#596fa1" stroke-width="1.6"/>
+<path d="M570 324.8 H642.8 V339.2 H667.2 V324.8 H740 V369.2 H570 Z" fill="#dfe6f3" stroke="#596fa1" stroke-width="1.6"/>
+<rect x="542.0" y="172.0" width="226.0" height="152.0" fill="#f3f5f9" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="644.8" y="156.8" width="20.4" height="15.2" rx="7.6" fill="#EF8943" stroke="#b45f1c" stroke-width="1.4"/>
+<rect x="644.8" y="324.0" width="20.4" height="15.2" rx="7.6" fill="#EF8943" stroke="#b45f1c" stroke-width="1.4"/>
+<line x1="528.0" y1="248.0" x2="782.0" y2="248.0" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+<line x1="663.2" y1="164.4" x2="772.0" y2="138.0" stroke="#1f2937" stroke-width="1.3" />
+<line x1="772.0" y1="138.0" x2="808.0" y2="138.0" stroke="#1f2937" stroke-width="1.3" />
+<text x="812" y="143.0" font-size="15" font-weight="800" fill="#b45f1c" text-anchor="start">오링</text>
+<line x1="728.0" y1="353.2" x2="808.0" y2="353.2" stroke="#1f2937" stroke-width="1.3" />
+<text x="812" y="358.2" font-size="15" font-weight="600" fill="#4b5563" text-anchor="start">구멍 쪽 부품</text>
+<line x1="754.0" y1="282.0" x2="808.0" y2="282.0" stroke="#1f2937" stroke-width="1.3" />
+<text x="812" y="287" font-size="15" font-weight="600" fill="#4b5563" text-anchor="start">축</text>
+<line x1="556.0" y1="156.8" x2="556.0" y2="339.2" stroke="#b45f1c" stroke-width="1.4" />
+<path d="M556 156.8 l-4 9 h8 Z" fill="#b45f1c"/>
+<path d="M556 339.2 l-4 -9 h8 Z" fill="#b45f1c"/>
+<line x1="552.0" y1="156.8" x2="642.8" y2="156.8" stroke="#b45f1c" stroke-width="0.9" />
+<line x1="552.0" y1="339.2" x2="642.8" y2="339.2" stroke="#b45f1c" stroke-width="0.9" />
+<circle cx="556" cy="222" r="12" fill="#fff" stroke="#b45f1c" stroke-width="1.4"/>
+<text x="556" y="227" font-size="14" font-weight="800" fill="#b45f1c" text-anchor="middle">나</text>
+<line x1="600.0" y1="172.0" x2="600.0" y2="324.0" stroke="#b45f1c" stroke-width="1.4" />
+<path d="M600 172.0 l-4 9 h8 Z" fill="#b45f1c"/>
+<path d="M600 324.0 l-4 -9 h8 Z" fill="#b45f1c"/>
+<line x1="596.0" y1="172.0" x2="642.8" y2="172.0" stroke="#b45f1c" stroke-width="0.9" />
+<line x1="596.0" y1="324.0" x2="642.8" y2="324.0" stroke="#b45f1c" stroke-width="0.9" />
+<circle cx="600" cy="222" r="12" fill="#fff" stroke="#b45f1c" stroke-width="1.4"/>
+<text x="600" y="227" font-size="14" font-weight="800" fill="#b45f1c" text-anchor="middle">가</text>
+<text x="506" y="424" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">가 = 축 지름</text>
+<text x="506" y="446" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">나 = 구멍에 판 홈의 바닥 지름</text>
+</svg>
