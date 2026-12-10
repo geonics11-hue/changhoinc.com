@@ -113,7 +113,8 @@
     // 아래 고정 줄(전화 · 카톡)이 있으면 그 바로 위에 놓는다
     function place() {
       var bar = document.querySelector('.hm-bar,.ab-bar,.ch-bar');
-      var h = bar ? bar.offsetHeight : 0;
+      var h = bar ? Math.floor(bar.getBoundingClientRect().height) - 1 : 0;   // 1px 겹쳐 틈으로 뒤 글자가 비치지 않게
+      if (h < 0) h = 0;
       box.style.bottom = h ? (window.innerWidth <= 700 ? h : h + 12) + 'px' : '';
     }
     place();

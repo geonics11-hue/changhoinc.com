@@ -109,7 +109,7 @@
   if (window.__chNoticeLoader) return;
   window.__chNoticeLoader = true;
   var s = document.createElement('script');
-  s.src = '/js/ch-notice.js?v=20261210a';
+  s.src = '/js/ch-notice.js?v=20261211a';
   s.defer = true;
   document.head.appendChild(s);
   // 2026-12-10: 제품 쪽 휴대폰 아래 「전화하기 · 카카오톡 문의」 고정 줄
