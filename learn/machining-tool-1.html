@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<!-- 기계 배움터 · 가공 심화 2 · 자사몰 — 셸 = learn/machining-speed-1.html · 빌더 page12.py(mc12_261211) · 🚫 가격 0 · 그림 전부 직접 그림 -->
+<html lang="ko"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>가공 심화 2 — 공구 재질(하이스와 초경은 무엇이 다른가) | 창호종합기계</title>
+<meta content="깎는 날을 만드는 대표적인 재료인 하이스(고속도강)와 초경(초경합금)이 무엇이고 왜 다르게 쓰는지 배웁니다. 날에 필요한 세 가지 성질, 하이스와 초경을 만드는 방법, 나란히 비교한 표, 톱날 끝에만 초경을 붙이는 까닭, 다룰 때 주의할 점을 그림으로 정리했습니다. 기계 배움터 가공 심화 두 번째 글입니다." name="description"/>
+<style>
+/* ===== base ===== */
+:root{
+  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ink:#161a22;
+  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
+        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
+        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
+  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
+  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
+  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
+  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
+  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
+ background:#ffffff;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 2px 40px rgba(0,0,0,.10);}
+.sec{padding:64px 56px;}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+ color:var(--ac);margin-bottom:14px;}
+.h2{font-size:29px;font-weight:900;color:var(--ink);letter-spacing:-.5px;margin-bottom:8px;}
+.h2 em{color:var(--ac);font-style:normal;}
+.sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
+
+/* ===== top bar ===== */
+/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
+      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+.top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
+.top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
+ align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
+.top .lg img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.top .co{color:#1c2733;font-size:15px;font-weight:800;letter-spacing:-.3px;}
+.top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
+.top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
+
+/* ===== hero ===== */
+.hero{background:#ffffff;
+ color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+ border-top:4px solid #268FCE;}
+.hero .ey{color:var(--ac);font-size:12.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-.8px;color:var(--ink);}
+.hero h1 em{color:var(--ac);font-style:normal;}
+.hero .en{font-size:14px;color:#6b7684;margin-top:10px;font-weight:600;letter-spacing:.2px;}
+.hero .ld{font-size:17px;color:#4a5561;margin-top:18px;line-height:1.75;}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
+.pill{font-size:12px;font-weight:700;color:#fff;padding:6px 13px;border-radius:20px;}
+.pill.pd{background:#eef2f7;color:#37414d;} .pill.pr{background:#e8f3fb;color:#0f5f8c;}
+.pill.pb{background:#eef2f7;color:#5c6673;}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:var(--ac);
+ color:#fff;font-size:15px;font-weight:800;padding:14px 30px;border-radius:6px;text-decoration:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.14);}
+.hcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;
+ display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
+.hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
+
+/* ===== kpis ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
+.kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
+.kpi:last-child{border-right:none;}
+.kv{font-size:34px;font-weight:900;color:var(--ink);letter-spacing:-1px;}
+.kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
+.kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
+
+/* ===== features ===== */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
+ border-radius:7px;padding:22px 24px;}
+.feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== usp ===== */
+.usp-sec{background:#f6f8fb;}
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
+.usp .un{font-size:15px;font-weight:900;color:#fff;background:var(--ac);width:38px;height:38px;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:15px;}
+.usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
+.usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
+
+/* ===== tech band ===== */
+.tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
+ gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
+.tech .ey{color:var(--ac);}
+.tech .tl{font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:var(--ink);}
+.tech .tl em{color:var(--ac);font-style:normal;}
+.tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
+
+/* ===== spec table ===== */
+.spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
+.spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
+ padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+.spectbl td{padding:14px 20px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.spectbl tr:last-child th,.spectbl tr:last-child td{border-bottom:none;}
+.spectbl tr:nth-child(even) th{background:#eaeef4;}
+.mats{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
+ padding:6px 14px;border-radius:20px;}
+
+/* ===== gallery (var) ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.gcell img{width:100%;height:190px;object-fit:cover;display:block;}
+.gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
+
+/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+.vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
+ background:#0d1117;max-width:720px;}
+.vfacade img{width:100%;display:block;opacity:.86;}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.62);display:flex;
+ align-items:center;justify-content:center;}
+.vfacade .vplay::after{content:"";border-style:solid;border-width:13px 0 13px 22px;
+ border-color:transparent transparent transparent #fff;margin-left:5px;}
+.vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
+ padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
+
+/* ===== lineup (core — ②의 차별점) ===== */
+.lineup-sec{background:#f6f8fb;}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
+.lu .lm{font-size:14px;font-weight:800;color:var(--ink);}
+.lu .ln{font-size:12px;color:#6b7684;margin-top:3px;}
+.lu.cur{background:var(--ink);border-color:var(--ink);}
+.lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
+
+/* ===== order (add) ===== */
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
+.ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
+.ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
+
+/* ===== channel (add) — 8칸 4열×2행 ===== */
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
+ text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;text-align:center;}
+.ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
+.ch.off{opacity:.42;pointer-events:none;}
+
+/* ===== cta / footer ===== */
+.foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
+.foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
+.foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
+.foot-cta .tels{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:17px;font-weight:800;color:var(--ac);}
+.foot-cta .tels span{opacity:.6;font-weight:400;color:#7c8698;}
+.footer{background:var(--ac);color:#e8eef7;padding:22px 56px;display:flex;align-items:center;gap:12px;font-size:12px;}
+.footer b{color:#fff;font-size:13px;}
+.footer .web{margin-left:auto;color:#fff;}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+ body{background:#fff;}
+ .wrap{box-shadow:none;max-width:100%;}
+ .kpi,.feat,.usp,.lu,.spectbl tr,.hcard,.mats,.tels,.gcell,.ord,.ch{break-inside:avoid;page-break-inside:avoid;}
+ .hero,.top,.foot-cta{break-inside:avoid;page-break-inside:avoid;}
+ .h2,.eyebrow{break-after:avoid;page-break-after:avoid;}
+ .sec{padding:32px 40px;}
+ .hero{padding:36px 40px;}
+ .hero .cta{box-shadow:none;}
+ .vfacade{display:none;}
+}
+@media(max-width:760px){
+ .sec{padding:44px 24px;} .top{padding:12px 24px;} .hero{padding:40px 24px;grid-template-columns:1fr;}
+ .hero h1{font-size:29px;} .kpis{grid-template-columns:1fr 1fr;}
+ .feats,.usps,.lineup,.gallery,.orders{grid-template-columns:1fr;} .tech{grid-template-columns:1fr;}
+ .chs{grid-template-columns:repeat(2,1fr);}
+ .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
+}
+
+/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+@media print{
+ .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
+}
+
+/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+.chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
+.chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
+ border-color:#d7dfea;}
+.chs .ci{display:block;margin-bottom:2px;}
+@media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+
+/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+.sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
+.sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
+.sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
+.sizetbl tr:nth-child(even) td{background:#f7f8fa;}
+.sizetbl .sn{color:#9aa5b3;width:40px;}
+.sizetbl .sc{font-weight:800;color:var(--ink);font-family:'Consolas','Malgun Gothic',monospace;width:200px;}
+.sizetbl .ss{color:#37414d;}
+.sizetbl .st{color:#5a6672;}
+.sizetbl .sh{font-weight:800;color:var(--ac);}
+
+/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+.sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
+.sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.sysrow .simg img{width:100%;display:block;}
+.sysrow .sys{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sysrow .sysbox{text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:20px 10px;}
+.sysrow .sysbox .big{font-size:32px;font-weight:900;color:#ff8a80;}
+.sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
+@media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
+
+/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
+        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+.hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
+.hcard.photo-fill img{max-height:520px;}
+
+/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
+   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
+   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+.hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
+
+/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
+/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
+   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+.cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
+@media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
+
+/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
+
+/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
+   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
+   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
+   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
+   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+.qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
+.qcheck .qcap{padding:14px 18px;background:#fff;font-size:14px;color:#37414d;line-height:1.5;}
+.qcheck .qcap b{color:var(--ink);}
+@media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
+
+/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
+   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+.d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
+.d28grid .dcap{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;text-align:center;line-height:1.5;}
+.d28grid .dcap b{color:var(--ink);}
+@media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
+
+/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
+   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+.detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
+.detailgrid .dcap2{padding:12px 16px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.detailgrid .dcap2 b{color:var(--ink);}
+.optbadge{display:inline-block;background:var(--ac);color:#fff;font-size:10.5px;font-weight:800;
+  padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
+@media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
+
+/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
+   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
+   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+.procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
+.procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
+.procgrid .pcap{padding:12px 18px;background:#fff;font-size:13.5px;color:#37414d;line-height:1.5;}
+.procgrid .pcap b{color:var(--ink);}
+@media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
+
+/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+.lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
+.lead b{color:#00838f;}
+.scards{margin-top:26px;}
+.achcard{display:flex;gap:20px;align-items:center;border:1px solid #e7ecef;border-radius:14px;padding:16px;margin-top:14px;background:#fff;}
+.achcard .hph{flex:0 0 236px;height:196px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.achcard .hph img{max-width:100%;max-height:196px;object-fit:contain;}
+.achcard .hnm{font-size:34px;font-weight:800;color:#00838f;}
+.achcard .hnm .hq{font-size:23px;color:#607d8b;font-weight:700;margin-left:4px;}
+.achcard .huse{font-size:27px;font-weight:700;margin-top:8px;color:#263238;}
+.achcard .hadd{font-size:24px;color:#5a6672;line-height:1.6;margin-top:7px;}
+.subhd{font-size:30px;font-weight:800;color:#263238;margin-top:40px;padding-left:12px;border-left:5px solid #00838f;line-height:1.3;}
+.mtx{width:100%;border-collapse:collapse;margin-top:16px;font-size:20px;table-layout:auto;}
+.mtx thead th{background:#37474f;color:#fff;padding:11px 7px;font-size:19px;text-align:center;white-space:nowrap;}
+.mtx thead th.h-item{text-align:left;}
+.mtx thead th.h-spec{text-align:left;}
+.mtx tbody td{padding:8px 7px;border-bottom:1px solid #eceff1;text-align:center;}
+.mtx tbody tr:nth-child(even){background:#fafbfc;}
+.mtx .m-item{text-align:left;font-weight:700;color:#263238;line-height:1.28;white-space:nowrap;}
+.mtx .m-item .en{display:block;font-size:14px;color:#98a6b0;font-weight:500;white-space:nowrap;}
+.mtx .m-spec{text-align:left;color:#5a6672;white-space:nowrap;font-size:18px;}
+.mtx .q{font-weight:800;color:#00838f;}
+.mtx .z{color:#cfd8dc;}
+.mtx tfoot td{border-top:2px solid #37474f;font-weight:800;padding:10px 7px;text-align:center;background:#eef7f8;font-size:20px;}
+.mtx tfoot td.f-lb{text-align:right;color:#37474f;}
+.mtx tfoot .ft-pt{color:#596fa1;}
+.tnote{font-size:24px;color:#8a94a0;margin-top:14px;line-height:1.6;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+.setgal{margin-top:16px;}
+.setgal .acgc b{color:#00695c;}
+.acgcell{border:1px solid #e7ecef;border-radius:10px;overflow:hidden;background:#f7f9fa;}
+.acgcell .gph{aspect-ratio:4/3;overflow:hidden;}
+.acgcell img{width:100%;height:100%;object-fit:cover;}
+.acgcell .acgc{font-size:22px;color:#5a6672;padding:9px 11px;line-height:1.5;}
+.selg{background:#f7f9fa;border:1px solid #e7ecef;border-radius:12px;padding:14px 24px;margin-top:18px;}
+.selg .g{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:26px;padding:11px 0;border-bottom:1px dashed #dfe6e9;line-height:1.5;}
+.selg .g:last-child{border-bottom:none;}
+.selg .gq{color:#37474f;}
+.selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
+
+/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+.journey{background:#0f151c;border-bottom:1px solid #eceff1;}
+.journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
+.journey .eyebrow{color:var(--ac);}
+.journey .h2{color:#fff;}
+.journey .jlead{font-size:27px;color:#aeb6bf;line-height:1.7;margin-top:14px;max-width:680px;}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;}
+.step{background:#18212b;border:1px solid #263341;border-radius:12px;overflow:hidden;}
+.step .ph{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.step .ph img{width:100%;height:100%;object-fit:cover;}
+.step .bg{position:absolute;top:8px;left:8px;background:var(--ac);color:#fff;font-size:21px;font-weight:800;padding:3px 9px;border-radius:14px;letter-spacing:.5px;}
+.step .tx{padding:14px 14px 18px;}
+.step .tt{font-size:27px;font-weight:800;color:#fff;}
+.step .dd{font-size:22px;color:#9aa6b2;line-height:1.55;margin-top:7px;}
+.jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
+.jclose b{color:var(--ac);}
+
+/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+@media(max-width:680px){
+  .steps,.gal{grid-template-columns:1fr 1fr;}
+  .achcard{flex-direction:column;align-items:stretch;}
+  .achcard .hph{flex:none;width:100%;}
+}
+
+/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+.qcheck .qc img{height:260px;}
+
+
+/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
+   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
+   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+.eyebrow{font-size:13.5px;}
+.pill{font-size:13.5px;}
+.kl{font-size:14.5px;}
+.mat{font-size:14px;}
+.gcell .gc{font-size:15px;}
+.sysrow .sysbox .lb{font-size:14.5px;}
+.lu .lm{font-size:16px;}
+.lu .ln{font-size:14px;}
+.ord .oh{font-size:16px;}
+.ord .od{font-size:17px;}
+.feat .fh{font-size:17.5px;}
+.feat .fd{font-size:17px;}
+.sizetbl{font-size:16.5px;}
+.sizetbl thead th{font-size:16.5px;}
+.chs .ch{font-size:14.5px;}
+.chs .ch .cn{font-size:14px;}
+.footer{font-size:13.5px;}
+.footer b{font-size:14.5px;}
+
+/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
+   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+.gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
+
+/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+.sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
+.rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
+</style>
+<style>
+/* 2026-09-27 고를 수 있는 기종 썸네일 칸 — 정본 규칙 무수정, 뒤에 붙인다 (나나파파 추가 지시) */
+.pickhd{font-size:16px;font-weight:800;color:var(--ink);margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--ac);}
+.pickhd span{font-size:13.5px;font-weight:700;color:var(--ac);margin-left:4px;}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.pick .pk{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:8px 8px 10px;text-decoration:none;color:var(--ink);word-break:keep-all;}
+.pick .pk:hover{border-color:var(--ac);box-shadow:0 6px 16px rgba(22,26,34,.08);}
+.pick .pk img{width:100%;height:104px;object-fit:contain;background:#fff;display:block;}
+.pick .pn{font-size:16px;font-weight:800;margin-top:6px;color:var(--ac);}
+.pick .ps{font-size:16px;color:#5c6673;line-height:1.45;margin-top:2px;}
+@media(max-width:900px){.pick{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.pick{grid-template-columns:repeat(2,1fr);}}
+</style>
+<style>
+/* 2026-10-03 고객지원 사례 전용 — 셸 규칙 무수정, 뒤에 붙인다 */
+.crumb{padding:11px 56px;font-size:13px;color:#6b7684;background:#f6f8fb;border-bottom:1px solid #e6ebf2;}
+.crumb a{color:#455166;text-decoration:none;font-weight:700;}
+.crumb span{margin:0 7px;color:#aab3c0;}
+.hero.case h1{font-size:36px;word-break:keep-all;}
+.hero .cta.cta-sub{background:#fff;color:var(--ac);border:1px solid var(--ac);box-shadow:none;margin-left:8px;}
+.cphotos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:4px;}
+.cphotos figure{margin:0;background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
+.cphotos img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.cphotos figcaption{font-size:14.5px;color:#5c6673;padding:10px 14px 12px;line-height:1.55;word-break:keep-all;}
+.cphotos .wide{grid-column:1/-1;}
+.csec .sub{max-width:none;}
+.csec .h2,.hero.case h1{word-break:keep-all;}
+.hero.case.listhero{padding-bottom:12px;}
+.csec .orders{margin-bottom:22px;}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.ctag{font-size:12.5px;font-weight:700;color:#455166;background:#eef2f7;border-radius:20px;padding:5px 12px;text-decoration:none;}
+.backlist{display:inline-block;margin-top:18px;font-size:15px;font-weight:800;color:var(--ac);text-decoration:none;}
+/* 목록 */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.frow b{font-size:13.5px;color:#455166;width:78px;flex:none;}
+.fbtn{font-size:13.5px;font-weight:700;color:#455166;background:#fff;border:1px solid #d7dfea;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:inherit;}
+.fbtn.on{background:var(--ac);border-color:var(--ac);color:#fff;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);}
+a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef0f5;}
+.card .cb{padding:14px 16px 16px;}
+.card .cm{font-size:12.5px;color:#6b7684;font-weight:700;}
+.card .tt{font-size:17px;font-weight:800;line-height:1.45;margin-top:6px;word-break:keep-all;}
+.card .sm{font-size:14.5px;color:#5c6673;line-height:1.55;margin-top:6px;word-break:keep-all;}
+.card.soon{opacity:.55;}
+.card .soonb{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#7c8698;border-radius:4px;padding:2px 7px;margin-left:6px;}
+.frow input.rq{flex:1;min-width:200px;max-width:420px;font:inherit;font-size:15px;padding:8px 14px;border:1px solid #d7dfea;border-radius:20px;color:var(--ink);}
+.frow input.rq:focus{outline:none;border-color:var(--ac);}
+.empty{display:none;font-size:15px;color:#6b7684;padding:20px 0;}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:760px){.crumb{padding:10px 24px;} .hero.case h1{font-size:27px;} .cphotos{grid-template-columns:1fr;} .cards{grid-template-columns:1fr;} .frow b{width:100%;} .hero .cta.cta-sub{margin-left:0;margin-top:10px;} .hero.case .hcard{min-height:0;padding:12px;}}
+
+/* 2026-10-09 자가수리 안내 전용 — 셸·사례 규칙 무수정, 뒤에 붙인다 */
+.safety{background:#fff6ec;border:1px solid #f3c79a;border-left:6px solid #e8730c;border-radius:10px;padding:22px 26px;}
+.safety h3{margin:0 0 12px;font-size:19px;color:#a14a00;}
+.safety ol{margin:0;padding-left:22px;}
+.safety li{font-size:16px;line-height:1.7;color:#3b2a1a;margin-bottom:6px;word-break:keep-all;}
+.safety li b{color:#a14a00;}
+.rule{background:#eef5ff;border:1px solid #c9dcf6;border-radius:10px;padding:18px 24px;margin-top:22px;font-size:17px;line-height:1.7;font-weight:700;color:#1d3e6e;word-break:keep-all;}
+.rule small{display:block;font-weight:500;font-size:14px;color:#47607f;margin-top:4px;}
+.rsteps{counter-reset:s;display:flex;flex-direction:column;gap:22px;margin-top:6px;}
+.rstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:18px;}
+.rstep:nth-child(even) .rtx{order:2;}
+.rtx .rn{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:4px;padding:2px 9px;}
+.rtx .rh{font-size:19px;font-weight:800;margin-top:8px;line-height:1.45;word-break:keep-all;}
+.rtx .rd{font-size:15.5px;color:#4a5361;line-height:1.7;margin-top:6px;word-break:keep-all;}
+.rst img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#eef0f5;}
+.rst .ph{aspect-ratio:16/9;border:2px dashed #c3ccd8;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#7b8695;background:#f6f8fb;padding:10px;}
+.rst figcaption{font-size:13.5px;color:#6b7684;margin-top:6px;}
+.rst{margin:0;}
+.stuck{background:#f6f8fb;border:1px solid #e0e6ee;border-radius:10px;padding:20px 24px;font-size:16px;line-height:1.75;word-break:keep-all;}
+.relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.rel{display:block;background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);}
+.rel .rk{font-size:12.5px;font-weight:800;color:var(--ac);}
+.rel .rt{font-size:16.5px;font-weight:800;margin-top:6px;line-height:1.45;word-break:keep-all;}
+.rel .rs{font-size:14px;color:#6b7684;margin-top:4px;line-height:1.55;}
+.rel.dim{opacity:.6;}
+.mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
+@media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
+</style>
+<link href="https://www.changhoinc.com/learn/machining-tool-1.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="창호종합기계" property="og:site_name"/>
+<meta content="가공 심화 2 — 공구 재질(하이스와 초경은 무엇이 다른가) | 창호종합기계" property="og:title"/>
+<meta content="깎는 날을 만드는 대표적인 재료인 하이스(고속도강)와 초경(초경합금)이 무엇이고 왜 다르게 쓰는지 배웁니다. 날에 필요한 세 가지 성질, 하이스와 초경을 만드는 방법, 나란히 비교한 표, 톱날 끝에만 초경을 붙이는 까닭, 다룰 때 주의할 점을 그림으로 정리했습니다. 기계 배움터 가공 심화 두 번째 글입니다." property="og:description"/>
+<meta content="https://www.changhoinc.com/learn/machining-tool-1.html" property="og:url"/>
+<meta content="https://www.changhoinc.com/learn/img/machining-tool-1-material.png" property="og:image"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/machining-tool-1.html", "name": "가공 심화 2 — 공구 재질(하이스와 초경은 무엇이 다른가) | 창호종합기계", "description": "깎는 날을 만드는 대표적인 재료인 하이스(고속도강)와 초경(초경합금)이 무엇이고 왜 다르게 쓰는지 배웁니다. 날에 필요한 세 가지 성질, 하이스와 초경을 만드는 방법, 나란히 비교한 표, 톱날 끝에만 초경을 붙이는 까닭, 다룰 때 주의할 점을 그림으로 정리했습니다. 기계 배움터 가공 심화 두 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<style id="chg-css">
+/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+html{scroll-padding-top:112px}
+.chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
+  font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-0.3px}
+.chg a{color:inherit;text-decoration:none}
+.chg ul{list-style:none;margin:0;padding:0}
+.chg-in{max-width:1240px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:16px}
+.chg-logo{background:#fff;border-radius:7px;padding:5px 9px;display:block;line-height:0;flex:none}
+.chg-logo img{height:26px;width:auto;display:block}
+.chg-s{flex:1;position:relative;max-width:420px}@media(max-width:1100px){.chg .chg-nav,.chg .chg-nav ul{gap:11px}}
+.chg-s input{width:100%;height:42px;border-radius:8px;border:2px solid transparent;padding:0 44px 0 15px;
+  font-size:15px;background:#fff;color:#1d1d1f;font-family:inherit}
+.chg-s input:focus{outline:0;border-color:#0066cc}
+.chg-s .mag{position:absolute;right:6px;top:5px;width:32px;height:32px;border-radius:6px;background:#0066cc;
+  color:#fff;font-size:15px;display:grid;place-items:center;pointer-events:none}
+.chg-sg{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid #d2d2d7;border-radius:10px;
+  box-shadow:0 12px 34px rgba(0,0,0,.18);overflow:hidden;z-index:190}
+.chg-sg[hidden]{display:none}
+.chg-sg li{margin:0;list-style:none;line-height:1.5;padding:9px 14px;font-size:14px;color:#1d1d1f;display:flex;gap:9px;align-items:center;cursor:pointer}
+.chg-sg li:hover,.chg-sg li[aria-selected="true"]{background:#f5f5f7}
+.chg-sg .chg-k{font-size:10.5px;color:#fff;background:#9a9aa0;border-radius:4px;padding:2px 6px;flex:none}
+.chg-sg .chg-k.chg-k1{background:#0066cc}
+.chg-sg .chg-sub{color:#9a9aa0;display:inline}
+.chg-sg .chg-none{color:#6e6e73;cursor:default}
+.chg-nav{display:flex;align-items:center;gap:16px;flex:none}
+.chg-nav ul{display:flex;gap:16px;align-items:center}
+.chg-nav ul a{font-size:13.5px;color:#d7d7db;white-space:nowrap}
+.chg-nav ul a:hover{color:#fff}
+.chg-nav .cta{background:#0066cc;color:#fff;padding:6px 14px;border-radius:9999px;font-size:12px}
+.chg-nav .ln{display:none}
+.chg-hb{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px;
+  position:relative;z-index:200}
+.chg-hb span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .2s,opacity .2s}
+.chg-hb.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.chg-hb.open span:nth-child(2){opacity:0}
+.chg-hb.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.chg-cat{background:#000;border-top:1px solid #26262a;position:relative}
+.chg-cat::after{content:"";position:absolute;right:0;top:0;bottom:0;width:clamp(16px,5vw,44px);
+  background:linear-gradient(270deg,#000,rgba(0,0,0,0));pointer-events:none}
+.chg-cat-in{max-width:none;margin:0;padding:0 7px 0 max(7px,calc((100% - 1240px)/2 + 7px));display:flex;overflow-x:auto;scrollbar-width:none}
+.chg-cat-in::-webkit-scrollbar{display:none}
+.chg-cat a{padding:11px 13px;font-size:13.5px;color:#d7d7db;white-space:nowrap;flex:none}
+.chg-cat a:hover{color:#fff}
+.chg-cat a.all{font-weight:700;color:#fff}
+.chg-cat a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #0066cc}
+.chg-crumb{max-width:1040px;margin:0 auto;padding:12px 20px 0;font-size:13px;color:#6e6e73;
+  font-family:"Nanum Gothic","Noto Sans KR",system-ui,sans-serif}
+.chg-crumb a{color:#0066cc;text-decoration:none}
+.chg-crumb a:hover{text-decoration:underline}
+.chg-crumb span.sep{margin:0 7px;color:#b0b0b5}
+.wrap>.top{display:none}
+@media(max-width:834px){
+  html{scroll-padding-top:70px}
+  .chg-in{padding:8px 12px;gap:10px}
+  .chg-logo{padding:4px 7px}.chg-logo img{height:22px}
+  .chg-s input{height:38px;font-size:14px}
+  .chg-s .mag{top:4px;width:30px;height:30px}
+  .chg-sg{top:42px}
+  .chg-cat{display:none}
+  .chg-hb{display:flex}
+  .chg-nav ul:not(.open){display:none}
+  .chg-nav ul.open{display:flex;flex-direction:column;align-items:flex-start;position:fixed;
+    top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.97);padding:76px 28px 28px;gap:18px;
+    overflow-y:auto;z-index:150}
+  .chg-nav ul.open a{font-size:19px;font-weight:600;color:rgba(255,255,255,.9)}
+  .chg-nav ul.open .cta{font-size:19px;padding:10px 26px}
+  .chg-nav ul.open .ln{display:block}
+  .chg-nav ul.open .lnh{font-size:13px;color:#9a9aa0;margin-top:10px}
+  .chg-nav ul.open .ln a{font-size:16px;font-weight:400;color:#d7d7db}
+  .chg-nav ul.open .ln a[aria-current]{color:#fff;font-weight:700}
+  .chg-crumb{padding:10px 16px 0;font-size:12px}
+}
+@media print{.chg,.chg-crumb{display:none}.wrap>.top{display:flex}}
+
+.chg-cat a.ptn{margin-left:auto;border-left:1px solid #3a3a40;color:#8cc4ec}
+.chg-cat a.ptn:hover{color:#fff}
+</style>
+<style id="pd-css">
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.pd-grid img{width:100%;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.pd-p{font-size:16px;line-height:1.75;color:#333b48;margin:0 0 12px}
+.pd-t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+.pd-t th,.pd-t td{border-bottom:1px solid #e6ebf2;padding:7px 8px;text-align:center}
+.pd-t th{background:#f3f6fa;font-weight:700}
+.pd-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}
+.pd-dl a{display:block;text-decoration:none;color:#fff;background:#1e3a8a;border-radius:9px;padding:13px 15px;font-weight:800;font-size:15.5px}
+.pd-dl a span{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.pd-dl a.sub{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+.pd-dl a:hover{filter:brightness(1.1)}
+.pd-sum{cursor:pointer;color:#1e3a8a;font-weight:700;font-size:15px;margin-top:6px}
+.pd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.pd-jump a{padding:7px 15px;border:1px solid #c9d3e6;border-radius:20px;text-decoration:none;color:#1e3a8a;font-size:14.5px;background:#fff}
+.pd-note{font-size:14.5px;color:#4b5563;line-height:1.75;padding-left:20px;margin:6px 0 0}
+.pd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pd-card{display:block;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.pd-card img{width:100%;display:block;border-bottom:1px solid #eef1f6}
+.pd-card .b{padding:16px 18px}.pd-card .k{font-size:13px;color:#596fa1;font-weight:800}
+.pd-card .t{font-size:19px;font-weight:900;color:#161a22;margin:4px 0}.pd-card .s{font-size:14.5px;color:#4b5563;line-height:1.6}
+.pd-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 15px;background:#fff8e6;border:1px solid #f0d58c;border-radius:9px;font-size:15px;color:#3b3b3b}
+.pd-ask .tx{flex:1 1 100%}.pd-ask b{color:#161a22}.pd-ask a{display:inline-block;padding:7px 14px;border-radius:7px;text-decoration:none;font-weight:800;font-size:14.5px}
+.pd-ask a.k{background:#fee500;color:#191919}.pd-ask a.t{background:#fff;color:#1e3a8a;border:1.5px solid #1e3a8a}
+@media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
+</style>
+<style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
+</head>
+<body>
+<!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
+<header class="chg">
+<div class="chg-in">
+<a class="chg-logo" href="/"><img alt="창호종합기계 처음 화면" src="/images/CH_Logo_MD_700700_배경검은색.png"/></a>
+<div class="chg-s"><input aria-controls="chg-sg" aria-expanded="false" aria-label="제품 검색" autocomplete="off" id="chg-q" placeholder="기계 이름으로 찾기 (예: 탭핑기, 노칭)" role="combobox" type="search"/><span aria-hidden="true" class="mag">⌕</span><ul class="chg-sg" hidden="" id="chg-sg" role="listbox"></ul></div>
+<nav aria-label="주 메뉴" class="chg-nav"><ul id="chg-links"><li><a href="/about/">회사소개</a></li><li><a href="/import/">수입대행</a></li><li><a href="/#products">제품소개</a></li><li><a href="/used/">중고 장터</a></li><li><a href="/#resources">기술자료</a></li><li><a href="/cases/">고객지원 사례</a></li><li><a href="/repair/">자가수리 안내</a></li><li><a href="/learn/">기계 배움터</a></li><li><a class="cta" href="/#contact">문의하기</a></li><li class="ln lnh">제품 라인</li><li class="ln"><a href="/products/111/">용접테이블 · D28 악세사리</a></li><li class="ln"><a href="/products/101/">알루미늄 절단기 · 원형절단기</a></li><li class="ln"><a href="/products/104/">탭핑기 · 서보탭핑기</a></li><li class="ln"><a href="/products/103/">유압 펀칭기 · 프레스</a></li><li class="ln"><a href="/products/109/">R노칭기 · 파이프 노칭기</a></li><li class="ln"><a href="/products/109/index-b.html">파이프 축관기 · 벤딩기</a></li><li class="ln"><a href="/products/107/">챔버 · 면취기 · 모따기</a></li><li class="ln"><a href="/products/100/">금속절단기 · 밴드쏘</a></li><li class="ln"><a href="/products/line-bend/">절곡·벤딩기 · 전선탈피기</a></li><li class="ln"><a href="/products/line-al/">알루미늄 창호기계</a></li><li class="ln"><a href="/products/line-pvc/">PVC 창호기계 · PVC 용접기</a></li><li class="ln"><a href="/products/400/">랩핑기 · 유리 가공기 · 창호 설비</a></li><li class="ln"><a href="/products/line-blade/">톱날 · 컷트날 · 열판</a></li><li class="ln lnh">협력사 제품</li><li class="ln"><a href="/products/partner/">중앙가네고 · 토르베스텐</a></li></ul><button aria-expanded="false" aria-label="메뉴 열기" class="chg-hb" id="chg-hb" type="button"><span></span><span></span><span></span></button></nav>
+</div>
+<nav aria-label="제품 라인" class="chg-cat"><div class="chg-cat-in"><a class="all" href="/#products">☰ 전체 13개 라인</a><a href="/products/111/">용접테이블</a><a href="/products/101/">알루미늄 절단기</a><a href="/products/104/">탭핑기</a><a href="/products/103/">유압 펀칭기</a><a href="/products/109/">R노칭기</a><a href="/products/109/index-b.html">축관기 · 벤딩기</a><a href="/products/107/">챔버</a><a href="/products/100/">금속절단기</a><a href="/products/line-bend/">절곡·벤딩기</a><a href="/products/line-al/">알루미늄 창호기계</a><a href="/products/line-pvc/">PVC 창호기계</a><a href="/products/400/">랩핑기</a><a href="/products/line-blade/">톱날</a><a class="ptn" href="/products/partner/">협력사 제품</a></div></nav>
+</header>
+<!-- ===== /공통 상단 메뉴 줄 ===== -->
+
+<div class="wrap">
+<div class="top">
+<a href="/" title="처음 화면으로" style="display:flex;align-items:center;gap:11px;text-decoration:none"><div class="lg"><img alt="창호종합기계" src="../products/102/img/e3b0b7c00681.png"/></div>
+<div class="co">창호종합기계<small>CHANGHO INC</small></div></a>
+<div class="rt">기계 배움터<br/>055-327-4112</div>
+</div>
+
+
+<div class="crumb"><a href="../">홈</a><span>›</span><a href="./">기계 배움터</a><span>›</span><a href="./#machining">가공</a><span>›</span>심화 2</div>
+<div class="hero case listhero" style="grid-template-columns:1fr;"><div>
+<div class="ey">기계 배움터 · 가공 · 심화 2</div><h1>가공 심화 2 — <em>공구 재질</em>(하이스와 초경은 무엇이 다른가)</h1>
+<div class="ld">구멍을 뚫는 드릴이나 옆과 끝으로 깎는 엔드밀을 고르다 보면 이름에 「하이스」나 「초경」이라는 말이 붙어 있습니다. 모양과 크기가 같아도 날을 만든 재료가 다르다는 뜻입니다. 이 글은 하이스와 초경이 각각 무엇이고, 왜 깎는 속도와 다루는 법이 달라지는지를 다룹니다. 낱말의 뜻은 국립국어원 표준국어대사전과 한국산업표준에서 확인했습니다.</div>
+<div class="pd-jump"><a href="#sNeed">날에 필요한 성질</a><a href="#sHss">하이스</a><a href="#sCar">초경</a><a href="#sCmp">나란히 비교</a><a href="#sTip">끝에만 붙인 날</a><a href="#sMore">그 밖의 이름</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+</div></div>
+
+<div class="sec" id="sNeed">
+<div class="eyebrow">날에 필요한 성질</div>
+<div class="h2">단단하고, 열에 견디고, 질겨야 합니다</div>
+<p class="pd-p">깎는 날은 세 가지 성질을 함께 갖춰야 합니다. 재료를 파고들어야 하고, 깎을 때 나는 열을 견뎌야 하고, 부딪치는 힘과 떨림을 견뎌야 합니다.</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 466" role="img" aria-label="공구의 날에 필요한 세 가지 성질은 단단함, 열에 견딤, 질김이다. 아래 줄은 질긴 쪽부터 하이스, 초경, 세라믹, 다이아몬드 순서로 놓아 더 단단할수록 덜 질긴 것이 보통임을 보인다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="meAa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="meAab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="meAag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="466" fill="#fff"/>
+<rect x="12.0" y="12.0" width="332.0" height="214.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="178.0" y="50" font-size="22" fill="#596fa1" text-anchor="middle" font-weight="800">① 단단함</text>
+<text x="178.0" y="182" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">깎는 재료보다 단단해야</text>
+<text x="178.0" y="206" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">파고들 수 있습니다</text>
+<rect x="374.0" y="12.0" width="332.0" height="214.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="540.0" y="50" font-size="22" fill="#596fa1" text-anchor="middle" font-weight="800">② 열에 견딤</text>
+<text x="540.0" y="182" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">뜨거워져도 물러지지</text>
+<text x="540.0" y="206" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">않아야 합니다</text>
+<rect x="736.0" y="12.0" width="332.0" height="214.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="902.0" y="50" font-size="22" fill="#596fa1" text-anchor="middle" font-weight="800">③ 질김</text>
+<text x="902.0" y="182" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">부딪치거나 떨려도</text>
+<text x="902.0" y="206" font-size="17" fill="#161a22" text-anchor="middle" font-weight="700">깨지지 않아야 합니다</text>
+<path d="M68.0,112 L172.0,112 L172.0,128 L288.0,128 L288.0,158 L68.0,158 Z" fill="#dfe5ee" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<path d="M172.0,128 L192.0,68 L224.0,68 L212.0,122 Z" fill="#8fa0b8" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<path d="M172.0,112 C166.0,92 148.0,84 134.0,92" fill="none" stroke="#9a4b1c" stroke-width="3" stroke-linejoin="round" />
+<path d="M516.0,68 L564.0,68 L564.0,116 L540.0,156 L516.0,116 Z" fill="#8fa0b8" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<path d="M516.0,116 L564.0,116 L540.0,156 Z" fill="#9a4b1c" stroke="#161a22" stroke-width="2" stroke-linejoin="round" />
+<path d="M488.0,152 C478.0,138 498.0,126 488.0,112 C478.0,98 498.0,90 488.0,80" fill="none" stroke="#9a4b1c" stroke-width="2.6" stroke-linejoin="round" />
+<path d="M462.0,152 C452.0,138 472.0,126 462.0,112 C452.0,98 472.0,90 462.0,80" fill="none" stroke="#9a4b1c" stroke-width="2.6" stroke-linejoin="round" />
+<path d="M592.0,152 C582.0,138 602.0,126 592.0,112 C582.0,98 602.0,90 592.0,80" fill="none" stroke="#9a4b1c" stroke-width="2.6" stroke-linejoin="round" />
+<path d="M618.0,152 C608.0,138 628.0,126 618.0,112 C608.0,98 628.0,90 618.0,80" fill="none" stroke="#9a4b1c" stroke-width="2.6" stroke-linejoin="round" />
+<rect x="834.0" y="100.0" width="64.0" height="28.0" rx="0" fill="#8fa0b8" stroke="#161a22" stroke-width="2" />
+<rect x="936.0" y="72.0" width="44.0" height="86.0" rx="0" fill="#dfe5ee" stroke="#161a22" stroke-width="2" />
+<line x1="774.0" y1="114.0" x2="824.0" y2="114.0" stroke="#161a22" stroke-width="3" marker-end="url(#meAa)"/>
+<line x1="926.1" y1="101.3" x2="917.6" y2="83.2" stroke="#9a4b1c" stroke-width="3" />
+<line x1="919.9" y1="107.0" x2="902.6" y2="97.0" stroke="#9a4b1c" stroke-width="3" />
+<line x1="919.9" y1="121.0" x2="902.6" y2="131.0" stroke="#9a4b1c" stroke-width="3" />
+<line x1="926.1" y1="126.7" x2="917.6" y2="144.8" stroke="#9a4b1c" stroke-width="3" />
+<rect x="12.0" y="246.0" width="1056.0" height="208.0" rx="10" fill="#eaf2fb" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="540" y="284" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">더 단단한 재료일수록 덜 질긴 것이 보통입니다</text>
+<line x1="150.0" y1="352.0" x2="930.0" y2="352.0" stroke="#161a22" stroke-width="3" marker-end="url(#meAa)" marker-start="url(#meAa)"/>
+<text x="36" y="358" font-size="20" fill="#596fa1" text-anchor="start" font-weight="800">더 질김</text>
+<text x="1044" y="358" font-size="20" fill="#9a4b1c" text-anchor="end" font-weight="800">더 단단함</text>
+<circle cx="250.0" cy="352.0" r="13.0" fill="#8fa0b8" stroke="#161a22" stroke-width="2.4" />
+<text x="250" y="400" font-size="20" fill="#161a22" text-anchor="middle" font-weight="800">하이스</text>
+<circle cx="520.0" cy="352.0" r="13.0" fill="#EF8943" stroke="#161a22" stroke-width="2.4" />
+<text x="520" y="400" font-size="20" fill="#161a22" text-anchor="middle" font-weight="800">초경</text>
+<circle cx="690.0" cy="352.0" r="13.0" fill="#fff" stroke="#161a22" stroke-width="2.4" />
+<text x="690" y="400" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">세라믹</text>
+<circle cx="850.0" cy="352.0" r="13.0" fill="#fff" stroke="#161a22" stroke-width="2.4" />
+<text x="850" y="400" font-size="18" fill="#161a22" text-anchor="middle" font-weight="800">다이아몬드</text>
+<text x="540" y="436" font-size="16" fill="#6b7684" text-anchor="middle" font-weight="700">동그라미는 순서만 나타냅니다. 사이의 거리에는 뜻이 없습니다</text>
+</svg><figcaption>직접 그린 그림 1 · 위는 날에 필요한 세 가지 성질이고, 아래는 날의 재료 네 가지를 더 질긴 쪽부터 더 단단한 쪽으로 대략 늘어놓은 것입니다. 색을 칠한 하이스와 초경은 이 글에서 주로 다루는 재료이고, 세라믹과 다이아몬드는 뒤에서 짧게 다룹니다. 일반적인 안내입니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>단단함</b> — 날이 깎는 재료보다 무르면 파고들지 못하고 날이 먼저 뭉개집니다. 단단한 날은 보통 더 천천히 닳습니다(일반적인 안내).</li>
+<li><b>열에 견딤</b> — 사전은 내열성을 「높은 온도에서도 변하지 않고 잘 견디어 내는 성질」로 풀이합니다. 날이 뜨거워지는 까닭은 <a href="machining-basics-10.html">가공 기초 10 「절삭유와 공구 수명」</a>에서 다뤘습니다.</li>
+<li><b>질김</b> — 사전은 재료의 질긴 정도를 인성이라고 합니다. 질긴 날은 부딪쳐도 잘 깨지지 않습니다(일반적인 안내). 단단함과 질김이 어떻게 다른지는 <a href="material-basics-1.html">재료 기초 1 「재료의 성질」</a>에서 볼 수 있습니다.</li>
+<li><b>왜 셋을 다 갖추기 어려울까요</b> — 유리와 고무를 떠올려 봅시다. 유리는 단단하지만 떨어뜨리면 깨지고, 고무는 떨어뜨려도 깨지지 않지만 말랑합니다. 날을 만드는 재료도 더 단단한 쪽으로 가면 덜 질겨지는 것이 보통입니다(일반적인 안내). 그래서 하는 일에 맞춰 재료를 고릅니다.</li>
+</ul>
+</div>
+<div class="sec" id="sHss">
+<div class="eyebrow">하이스(고속도강)</div>
+<div class="h2">깎는 공구에 맞게 만든 강철입니다</div>
+<ul class="pd-note">
+<li><b>이름</b> — 사전에는 고속도강으로, 표준에는 고속도 공구강으로 실려 있습니다. 사전은 고속도강을 「하이 스피드 스틸」이라고도 한다고 적었는데, 현장에서는 이 말을 줄여 하이스라고 부릅니다(일반적인 안내). 공구 표면이나 상자에 HSS라고 적힌 것이 흔한데, 하이 스피드 스틸의 영어 머리글자입니다(일반적인 안내).</li>
+<li><b>뜻</b> — 사전은 보통 강철보다 단단하고 열에 견디는 성질이 강하여, 쇠붙이를 빠른 속도로 자르거나 깎는 공구로 쓰이는 강철이라고 풀이합니다. KS D 0041 「철강 용어(제품 및 품질)」는 탄소가 많은 강철에 크로뮴·텅스텐 등을 비교적 많이 넣은 공구강이며, 마찰로 생긴 높은 열에 잘 견딘다고 적었습니다.</li>
+<li><b>왜 고속일까요</b> — 예전에 쓰던 탄소 공구강보다 뜨거워져도 덜 물러져서, 더 빠르게 깎을 수 있었기 때문입니다(일반적인 안내). 탄소 공구강은 <a href="material-basics-2.html">재료 기초 2 「철강」</a>에서 다뤘습니다. 나중에 나온 초경은 하이스보다 더 빠르게 깎습니다(일반적인 안내). 하이스와 초경이 나온 때는 <a href="../stories/milling-router-history.html">밀링과 루터의 역사</a>에서 볼 수 있습니다.</li>
+<li><b>좋은 점</b> — 바탕이 강철이라 질깁니다. 강철 속에 흩어진 단단한 알갱이(탄화물)는 날이 덜 닳게 합니다(아래 그림 2). 떨리거나 조금 부딪쳐도 초경보다 덜 깨집니다. 무뎌지면 숫돌로 다시 갈아 쓰기도 쉬운 편입니다(일반적인 안내).</li>
+<li><b>약한 점</b> — 초경보다 열에 약합니다. 너무 빨리 회전시켜 날이 지나치게 뜨거워지면, 열처리(강철을 뜨겁게 했다 식혀 성질을 바꾸는 일)로 얻은 단단함을 잃고 물러집니다(일반적인 안내). 열처리의 원리는 <a href="material-heat-1.html">재료 심화 1 「열처리」</a>에서 다뤘습니다.</li>
+</ul>
+</div>
+<div class="sec" id="sCar">
+<div class="eyebrow">초경(초경합금)</div>
+<div class="h2">아주 단단한 가루를 뭉쳐 구운 것입니다</div>
+<figure class="ls-catw"><svg viewBox="0 0 1080 494" role="img" aria-label="하이스는 강철에 텅스텐 등을 넣어 녹이고 굳혀 열처리한 것으로 바탕이 강철이고, 초경은 단단한 가루와 금속 가루를 섞어 누르고 구운 것으로 단단한 알갱이를 금속이 붙여 주는 모습" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="meAb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="meAbb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="meAbg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="494" fill="#fff"/>
+<rect x="12.0" y="12.0" width="516.0" height="470.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<rect x="12.0" y="12.0" width="516.0" height="52.0" rx="10" fill="#8fa0b8" stroke="#8fa0b8" stroke-width="0" />
+<rect x="12.0" y="44.0" width="516.0" height="20.0" rx="0" fill="#8fa0b8" stroke="#8fa0b8" stroke-width="0" />
+<text x="270.0" y="47" font-size="23" fill="#161a22" text-anchor="middle" font-weight="800">하이스(고속도강)</text>
+<rect x="36.0" y="86.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="62.0" cy="108.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="62" y="114" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">1</text>
+<text x="90" y="115" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">강철에 텅스텐 등을 넣어 녹인다</text>
+<line x1="270.0" y1="132.0" x2="270.0" y2="146.0" stroke="#161a22" stroke-width="2" marker-end="url(#meAb)"/>
+<rect x="36.0" y="148.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="62.0" cy="170.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="62" y="176" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">2</text>
+<text x="90" y="177" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">굳힌 덩어리를 늘이고 깎아 모양을 낸다</text>
+<line x1="270.0" y1="194.0" x2="270.0" y2="208.0" stroke="#161a22" stroke-width="2" marker-end="url(#meAb)"/>
+<rect x="36.0" y="210.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="62.0" cy="232.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="62" y="238" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">3</text>
+<text x="90" y="239" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">뜨겁게 했다 식혀 단단하게 한다</text>
+<clipPath id="meAbc12"><circle cx="132" cy="382" r="78"/></clipPath>
+<circle cx="132.0" cy="382.0" r="78.0" fill="#8fa0b8" stroke="#161a22" stroke-width="2.4" />
+<circle cx="139.3" cy="378.8" r="3.8" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="117.2" cy="389.6" r="3.8" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="137.2" cy="363.4" r="4.5" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="145.0" cy="402.1" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="101.5" cy="373.9" r="3.4" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="161.8" cy="367.8" r="4.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="125.6" cy="412.4" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="116.2" cy="351.4" r="4.7" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="171.6" cy="392.0" r="4.2" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="95.4" cy="397.7" r="3.4" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="150.1" cy="339.6" r="4.9" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="148.5" cy="425.5" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="94.5" cy="358.9" r="4.8" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="182.6" cy="371.5" r="3.8" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="103.6" cy="423.0" r="3.3" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="123.7" cy="332.4" r="3.1" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="169.8" cy="417.9" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="76.5" cy="384.1" r="3.7" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="176.6" cy="339.1" r="3.8" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="126.9" cy="441.9" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="92.2" cy="337.6" r="3.6" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="193.8" cy="393.5" r="3.2" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="76.6" cy="416.0" r="4.5" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="147.1" cy="316.8" r="3.7" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="162.2" cy="438.9" r="3.1" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<circle cx="69.4" cy="364.7" r="4.9" fill="#fff" stroke="#161a22" stroke-width="1"/>
+<text x="234" y="360" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">바탕이 강철입니다.</text>
+<text x="234" y="390" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">단단한 알갱이(흰 점)가</text>
+<text x="234" y="420" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">그 속에 흩어져 있습니다</text>
+<rect x="552.0" y="12.0" width="516.0" height="470.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<rect x="552.0" y="12.0" width="516.0" height="52.0" rx="10" fill="#EF8943" stroke="#EF8943" stroke-width="0" />
+<rect x="552.0" y="44.0" width="516.0" height="20.0" rx="0" fill="#EF8943" stroke="#EF8943" stroke-width="0" />
+<text x="810.0" y="47" font-size="23" fill="#161a22" text-anchor="middle" font-weight="800">초경(초경합금)</text>
+<rect x="576.0" y="86.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="602.0" cy="108.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="602" y="114" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">1</text>
+<text x="630" y="115" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">단단한 가루와 금속 가루를 섞는다</text>
+<line x1="810.0" y1="132.0" x2="810.0" y2="146.0" stroke="#161a22" stroke-width="2" marker-end="url(#meAb)"/>
+<rect x="576.0" y="148.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="602.0" cy="170.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="602" y="176" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">2</text>
+<text x="630" y="177" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">틀에 넣고 눌러 뭉친다</text>
+<line x1="810.0" y1="194.0" x2="810.0" y2="208.0" stroke="#161a22" stroke-width="2" marker-end="url(#meAb)"/>
+<rect x="576.0" y="210.0" width="468.0" height="44.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<circle cx="602.0" cy="232.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<text x="602" y="238" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">3</text>
+<text x="630" y="239" font-size="18.5" fill="#161a22" text-anchor="start" font-weight="700">뜨겁게 구워 굳힌다(소결)</text>
+<clipPath id="meAbc552"><circle cx="672" cy="382" r="78"/></clipPath>
+<circle cx="672.0" cy="382.0" r="78.0" fill="#161a22" stroke="#161a22" stroke-width="0" />
+<g clip-path="url(#meAbc552)"><polygon points="510.1,219.6 504.1,231.1 490.9,230.1 484.4,218.1 492.3,207.2 505.0,207.3" fill="#f6c9a3"/><polygon points="536.2,225.4 524.7,230.9 513.5,225.0 513.9,211.5 525.3,205.4 536.0,213.0" fill="#f6c9a3"/><polygon points="562.6,223.1 550.1,230.6 538.0,223.5 537.5,209.6 549.8,203.5 562.4,209.0" fill="#f6c9a3"/><polygon points="586.4,227.0 574.0,232.3 564.0,222.9 566.8,208.9 579.2,205.3 589.2,213.6" fill="#f6c9a3"/><polygon points="617.7,220.5 608.9,231.1 596.6,228.0 592.7,214.3 601.1,204.8 614.2,207.4" fill="#f6c9a3"/><polygon points="644.8,219.9 636.0,228.5 622.4,227.2 617.8,214.4 627.5,205.4 640.9,207.5" fill="#f6c9a3"/><polygon points="670.9,220.1 662.8,230.1 649.3,229.2 644.0,217.3 652.4,207.3 665.7,208.8" fill="#f6c9a3"/><polygon points="695.8,224.5 684.0,228.2 675.0,220.4 677.2,208.0 689.8,204.0 698.3,212.1" fill="#f6c9a3"/><polygon points="725.6,219.6 718.1,231.0 704.6,229.7 699.0,216.6 707.4,206.1 720.3,207.2" fill="#f6c9a3"/><polygon points="751.7,221.6 740.0,229.3 728.0,223.3 726.0,210.8 737.9,203.3 748.9,208.7" fill="#f6c9a3"/><polygon points="777.8,216.6 771.8,227.9 757.8,228.3 750.9,215.7 759.2,205.0 772.5,204.7" fill="#f6c9a3"/><polygon points="807.0,221.5 797.6,229.8 785.2,226.9 781.0,214.9 791.2,206.1 803.2,209.2" fill="#f6c9a3"/><polygon points="833.5,221.2 823.6,231.5 810.3,226.2 807.9,213.3 818.0,204.6 830.4,209.0" fill="#f6c9a3"/><polygon points="858.7,223.5 848.4,231.0 835.0,226.5 835.0,213.5 844.4,205.8 857.2,209.8" fill="#f6c9a3"/><polygon points="885.2,222.4 874.6,229.5 862.8,225.0 859.9,212.5 871.5,205.0 883.8,209.6" fill="#f6c9a3"/><polygon points="494.2,246.5 484.5,255.8 472.1,250.5 470.2,237.1 481.1,227.9 493.9,233.7" fill="#f6c9a3"/><polygon points="518.4,250.4 506.0,254.7 496.0,244.4 499.7,231.7 513.0,228.1 521.8,237.7" fill="#f6c9a3"/><polygon points="549.2,249.0 536.7,256.7 526.5,248.1 527.4,235.5 538.4,227.8 549.7,236.8" fill="#f6c9a3"/><polygon points="574.1,248.3 561.4,252.3 551.0,245.5 552.5,232.6 565.3,226.6 575.1,235.0" fill="#f6c9a3"/><polygon points="604.2,247.1 592.5,253.9 580.4,248.8 578.5,236.0 589.4,228.4 601.5,233.8" fill="#f6c9a3"/><polygon points="628.7,251.6 616.3,255.9 605.8,247.0 607.9,234.2 621.1,229.5 631.5,237.5" fill="#f6c9a3"/><polygon points="657.7,245.9 646.2,253.6 635.3,247.4 633.0,233.5 644.6,225.3 655.6,231.8" fill="#f6c9a3"/><polygon points="682.7,248.6 669.7,252.1 659.9,244.0 663.5,231.0 675.7,227.9 686.6,236.5" fill="#f6c9a3"/><polygon points="706.6,251.3 693.4,254.0 685.0,243.6 688.6,232.0 701.3,227.7 709.7,238.1" fill="#f6c9a3"/><polygon points="737.8,249.6 725.0,253.0 714.8,245.5 716.9,233.2 728.9,226.5 738.9,235.9" fill="#f6c9a3"/><polygon points="760.9,251.2 748.2,253.4 738.6,243.0 743.6,231.1 757.3,227.7 766.1,238.5" fill="#f6c9a3"/><polygon points="791.5,247.7 779.5,253.7 768.6,244.9 770.9,232.0 782.4,227.2 794.2,234.8" fill="#f6c9a3"/><polygon points="819.9,245.0 810.0,252.9 797.8,248.7 794.7,235.5 805.9,227.2 819.1,232.6" fill="#f6c9a3"/><polygon points="846.2,242.7 837.0,253.4 824.6,250.8 819.5,237.8 828.2,228.1 842.1,229.4" fill="#f6c9a3"/><polygon points="869.1,252.8 855.2,254.6 847.2,243.0 853.6,230.6 866.6,229.8 873.9,240.3" fill="#f6c9a3"/><polygon points="510.5,269.8 498.5,276.4 487.7,271.0 486.4,257.5 497.2,250.2 508.9,256.8" fill="#f6c9a3"/><polygon points="534.5,270.7 524.4,278.2 511.4,273.0 511.3,260.7 521.0,252.6 532.7,257.6" fill="#f6c9a3"/><polygon points="560.3,271.1 548.5,275.8 538.5,269.7 539.0,255.7 550.8,250.5 562.5,258.3" fill="#f6c9a3"/><polygon points="591.7,269.8 580.0,278.3 568.1,273.4 565.8,259.7 576.6,250.5 589.8,256.3" fill="#f6c9a3"/><polygon points="614.8,270.4 604.3,276.6 591.9,271.1 592.0,258.1 604.4,250.2 614.8,258.1" fill="#f6c9a3"/><polygon points="644.6,265.3 636.4,276.2 623.5,274.7 618.6,261.6 626.1,252.0 639.3,254.0" fill="#f6c9a3"/><polygon points="666.7,275.8 653.4,277.6 644.7,268.5 649.2,256.8 661.3,254.2 669.8,262.9" fill="#f6c9a3"/><polygon points="694.4,276.0 680.6,277.1 673.7,267.6 677.5,255.7 690.7,253.7 698.8,263.7" fill="#f6c9a3"/><polygon points="721.4,275.0 708.6,278.7 698.1,268.3 702.7,255.4 716.1,253.8 725.2,262.5" fill="#f6c9a3"/><polygon points="749.4,273.1 736.9,277.8 727.4,270.2 727.3,256.3 740.2,252.7 750.1,259.9" fill="#f6c9a3"/><polygon points="781.0,267.3 771.6,277.1 758.6,274.1 753.1,262.1 762.7,251.2 775.7,254.7" fill="#f6c9a3"/><polygon points="805.5,270.6 794.2,277.8 781.4,272.2 781.7,259.3 792.4,251.9 805.1,258.2" fill="#f6c9a3"/><polygon points="830.6,274.4 818.0,277.8 809.1,268.3 812.0,256.2 824.7,252.1 833.7,261.9" fill="#f6c9a3"/><polygon points="861.0,268.6 852.0,278.7 839.2,274.8 834.1,262.8 844.2,252.0 856.3,256.2" fill="#f6c9a3"/><polygon points="883.6,272.4 871.4,277.6 862.5,268.0 864.7,255.6 876.6,251.1 885.5,259.5" fill="#f6c9a3"/><polygon points="496.6,295.2 484.6,301.2 472.0,295.9 473.2,281.9 483.8,275.0 496.0,281.5" fill="#f6c9a3"/><polygon points="522.8,287.9 515.2,298.8 502.0,299.2 496.2,286.3 503.4,275.9 516.1,276.0" fill="#f6c9a3"/><polygon points="546.0,296.6 532.3,298.6 524.7,288.0 530.2,276.0 543.7,274.5 551.6,285.4" fill="#f6c9a3"/><polygon points="574.1,292.3 563.7,299.9 551.8,293.9 550.4,280.9 562.6,274.4 574.7,279.5" fill="#f6c9a3"/><polygon points="600.3,296.2 588.2,300.2 576.7,292.5 580.2,278.9 591.7,273.2 602.5,282.1" fill="#f6c9a3"/><polygon points="626.0,298.6 613.1,298.9 605.6,289.2 611.4,276.4 624.4,276.0 632.7,287.0" fill="#f6c9a3"/><polygon points="656.7,291.1 649.9,302.0 636.1,298.7 630.7,286.9 640.3,275.8 653.8,278.8" fill="#f6c9a3"/><polygon points="683.3,293.9 672.3,298.8 661.5,292.6 662.7,279.2 674.1,273.6 685.2,281.2" fill="#f6c9a3"/><polygon points="712.2,292.2 701.6,300.2 689.4,294.5 688.3,280.9 698.9,273.3 710.3,279.0" fill="#f6c9a3"/><polygon points="738.6,287.9 731.4,299.3 718.3,298.7 711.7,287.3 718.8,276.5 732.1,275.3" fill="#f6c9a3"/><polygon points="766.7,288.8 760.8,300.1 746.9,300.0 741.4,288.0 747.8,275.9 760.9,276.7" fill="#f6c9a3"/><polygon points="793.0,294.3 781.0,301.3 768.3,295.8 768.0,281.7 779.4,274.6 791.5,280.8" fill="#f6c9a3"/><polygon points="820.9,294.7 810.2,302.2 797.3,297.3 797.0,284.2 806.6,276.5 818.9,280.6" fill="#f6c9a3"/><polygon points="843.1,298.0 829.8,300.6 820.8,289.6 826.6,277.4 839.5,275.6 847.1,285.8" fill="#f6c9a3"/><polygon points="869.8,297.7 857.9,300.2 847.7,292.3 850.0,279.5 863.1,276.5 872.1,284.2" fill="#f6c9a3"/><polygon points="509.6,314.8 499.9,324.1 486.9,319.0 485.3,305.8 494.8,297.6 507.7,301.3" fill="#f6c9a3"/><polygon points="536.9,315.1 527.2,325.1 513.8,320.0 512.1,307.5 520.8,299.2 533.9,302.6" fill="#f6c9a3"/><polygon points="562.4,318.1 551.8,324.7 540.9,318.1 539.6,304.8 551.4,298.2 563.6,305.5" fill="#f6c9a3"/><polygon points="588.8,312.1 582.9,322.9 570.1,324.3 564.6,312.1 570.3,300.5 583.2,301.5" fill="#f6c9a3"/><polygon points="615.7,320.0 601.9,322.2 593.9,313.7 597.4,300.4 609.6,297.1 618.2,307.6" fill="#f6c9a3"/><polygon points="643.9,316.1 634.1,323.0 622.9,318.2 619.9,305.6 631.3,297.2 643.6,302.4" fill="#f6c9a3"/><polygon points="673.1,314.4 663.4,324.0 650.2,322.9 644.8,310.3 653.8,299.9 667.0,301.3" fill="#f6c9a3"/><polygon points="696.5,316.9 685.8,324.4 673.7,317.2 675.7,303.3 686.6,296.9 697.8,304.5" fill="#f6c9a3"/><polygon points="718.2,323.4 705.1,323.5 697.1,312.9 703.9,300.9 717.2,299.8 723.4,310.7" fill="#f6c9a3"/><polygon points="752.2,315.1 743.3,324.9 730.8,322.3 726.0,309.4 735.6,299.3 748.5,303.2" fill="#f6c9a3"/><polygon points="781.6,312.5 773.9,324.3 761.1,322.7 754.5,311.4 762.2,299.5 775.3,301.5" fill="#f6c9a3"/><polygon points="804.1,320.2 791.5,324.2 781.6,316.2 784.7,303.7 796.4,299.1 806.6,307.3" fill="#f6c9a3"/><polygon points="831.6,315.8 822.4,325.7 809.1,319.8 808.1,307.6 817.4,298.8 828.9,303.2" fill="#f6c9a3"/><polygon points="859.9,315.1 852.3,324.6 840.0,322.1 835.6,310.1 843.9,299.9 857.3,302.8" fill="#f6c9a3"/><polygon points="883.5,322.2 870.4,324.8 861.8,314.2 865.4,301.4 878.3,299.9 886.0,308.5" fill="#f6c9a3"/><polygon points="498.2,336.1 489.7,347.2 477.0,345.1 470.2,333.6 478.1,323.0 492.5,323.2" fill="#f6c9a3"/><polygon points="522.0,338.4 514.4,348.6 501.3,346.8 497.6,333.9 505.7,323.6 519.0,325.8" fill="#f6c9a3"/><polygon points="546.9,346.0 533.5,349.7 523.1,340.7 527.0,328.1 539.0,324.7 549.3,332.4" fill="#f6c9a3"/><polygon points="574.1,342.7 562.0,347.6 552.1,337.1 556.4,325.1 568.5,319.7 577.9,330.1" fill="#f6c9a3"/><polygon points="604.5,337.6 594.7,347.1 582.9,342.8 580.0,329.3 589.6,320.0 601.9,324.3" fill="#f6c9a3"/><polygon points="632.3,335.6 626.0,347.4 612.6,347.5 605.1,335.0 612.9,324.5 625.6,324.5" fill="#f6c9a3"/><polygon points="655.9,344.4 642.7,348.3 634.1,339.7 635.4,326.1 648.6,322.8 658.8,332.3" fill="#f6c9a3"/><polygon points="680.8,344.9 667.0,345.5 659.2,336.2 663.8,324.5 676.6,321.4 684.0,331.9" fill="#f6c9a3"/><polygon points="708.9,343.4 696.7,350.5 686.3,341.9 685.8,329.4 698.2,323.2 708.6,330.8" fill="#f6c9a3"/><polygon points="734.5,343.7 721.6,347.1 711.3,337.0 717.1,324.4 728.9,321.1 738.6,330.7" fill="#f6c9a3"/><polygon points="764.3,344.0 751.2,348.6 740.4,342.0 742.3,328.5 753.8,323.3 764.9,331.0" fill="#f6c9a3"/><polygon points="791.6,338.9 780.8,346.8 769.0,341.8 766.4,329.2 777.1,322.2 790.1,326.5" fill="#f6c9a3"/><polygon points="815.9,344.2 802.6,348.0 794.2,337.5 797.2,324.9 809.4,321.3 819.7,330.8" fill="#f6c9a3"/><polygon points="843.5,345.1 830.1,346.8 821.6,335.8 827.0,323.0 840.0,321.1 847.4,332.1" fill="#f6c9a3"/><polygon points="871.8,335.9 866.2,348.3 852.8,347.1 846.3,335.1 852.9,323.2 866.5,325.2" fill="#f6c9a3"/><polygon points="508.0,366.4 494.8,370.5 484.2,361.9 487.2,349.1 500.8,344.0 510.1,354.0" fill="#f6c9a3"/><polygon points="534.6,365.4 523.7,373.6 511.9,367.0 510.2,353.7 521.6,345.4 534.2,352.2" fill="#f6c9a3"/><polygon points="564.6,360.3 556.8,370.6 544.0,371.2 536.7,358.8 544.7,346.9 558.6,349.2" fill="#f6c9a3"/><polygon points="587.3,369.0 575.1,372.3 564.8,363.6 569.1,350.3 580.8,347.4 591.5,355.5" fill="#f6c9a3"/><polygon points="616.8,361.6 607.8,371.6 595.1,370.0 591.7,357.0 599.7,347.5 612.0,348.6" fill="#f6c9a3"/><polygon points="644.6,363.8 633.4,372.0 622.6,364.6 621.0,351.3 632.3,343.6 643.2,350.6" fill="#f6c9a3"/><polygon points="672.8,359.6 664.1,369.1 651.5,367.4 645.7,355.2 654.9,344.8 667.8,346.4" fill="#f6c9a3"/><polygon points="698.4,359.8 692.1,371.2 679.0,370.5 673.3,358.0 680.3,348.0 693.5,347.9" fill="#f6c9a3"/><polygon points="723.6,366.3 711.9,371.7 701.4,365.3 702.2,351.4 713.8,346.0 725.4,353.5" fill="#f6c9a3"/><polygon points="748.1,369.3 735.1,372.3 725.1,363.7 728.7,350.1 741.2,347.2 749.5,355.9" fill="#f6c9a3"/><polygon points="774.1,369.2 761.6,370.7 754.2,358.9 759.0,347.3 772.8,344.8 779.5,356.3" fill="#f6c9a3"/><polygon points="806.6,362.8 797.1,372.3 784.4,368.5 781.1,355.5 790.2,347.5 802.9,349.5" fill="#f6c9a3"/><polygon points="833.1,362.9 822.4,371.4 809.7,364.4 808.9,351.9 819.5,343.1 831.1,348.9" fill="#f6c9a3"/><polygon points="857.7,363.1 849.8,372.7 836.2,368.7 833.8,356.0 842.4,347.3 855.2,350.5" fill="#f6c9a3"/><polygon points="885.8,359.7 880.7,371.3 866.8,371.5 859.6,359.5 867.8,348.9 880.4,349.0" fill="#f6c9a3"/><polygon points="490.4,392.7 476.6,393.0 470.3,382.2 475.6,370.2 488.7,369.7 496.2,380.4" fill="#f6c9a3"/><polygon points="525.1,384.9 514.8,394.9 501.5,392.3 498.7,378.8 507.7,369.6 519.9,371.4" fill="#f6c9a3"/><polygon points="549.8,382.0 542.8,393.4 530.1,390.8 523.1,379.5 531.9,368.5 544.8,369.3" fill="#f6c9a3"/><polygon points="577.7,385.1 568.1,394.8 555.6,390.9 552.5,377.6 562.2,368.2 574.2,371.6" fill="#f6c9a3"/><polygon points="603.1,385.6 594.5,395.4 581.4,390.4 577.9,378.2 588.0,369.1 601.5,372.1" fill="#f6c9a3"/><polygon points="630.3,388.9 618.0,394.6 606.4,387.9 606.7,375.6 618.5,368.0 630.7,375.4" fill="#f6c9a3"/><polygon points="659.5,381.3 652.5,392.9 639.0,393.3 633.3,380.9 639.5,369.1 653.0,369.8" fill="#f6c9a3"/><polygon points="681.7,389.4 669.4,393.2 660.5,383.7 664.4,371.6 676.1,367.3 685.0,377.2" fill="#f6c9a3"/><polygon points="708.1,391.8 695.2,395.4 686.2,385.8 690.2,372.6 702.5,370.5 710.9,379.4" fill="#f6c9a3"/><polygon points="734.1,392.0 722.1,394.1 712.3,384.8 717.2,372.5 729.8,370.0 737.7,379.3" fill="#f6c9a3"/><polygon points="760.7,395.3 748.2,394.7 740.1,384.7 745.6,373.6 758.9,371.5 766.3,382.3" fill="#f6c9a3"/><polygon points="793.0,387.0 781.5,395.2 769.2,387.9 768.1,374.7 779.9,367.3 792.3,373.2" fill="#f6c9a3"/><polygon points="819.5,388.7 808.2,395.2 795.3,390.2 795.4,377.9 805.5,369.9 818.3,375.6" fill="#f6c9a3"/><polygon points="846.7,383.1 840.3,394.0 827.2,393.3 821.1,382.5 827.7,372.2 840.2,372.5" fill="#f6c9a3"/><polygon points="872.8,388.9 861.6,395.4 850.1,389.9 850.8,375.8 861.8,369.4 873.0,376.0" fill="#f6c9a3"/><polygon points="505.2,413.5 492.7,417.0 483.0,406.9 487.7,394.2 500.4,392.0 510.2,400.8" fill="#f6c9a3"/><polygon points="537.0,407.8 528.5,417.8 515.7,415.6 510.6,403.6 518.8,392.5 531.9,396.1" fill="#f6c9a3"/><polygon points="560.3,411.4 550.5,418.9 537.5,414.0 536.7,401.2 547.7,394.2 559.4,399.2" fill="#f6c9a3"/><polygon points="582.8,417.6 570.5,416.8 564.1,406.4 569.5,394.6 582.1,394.6 590.4,404.9" fill="#f6c9a3"/><polygon points="615.6,413.9 602.8,418.8 592.8,408.6 594.5,396.3 608.1,392.4 616.8,400.5" fill="#f6c9a3"/><polygon points="642.0,414.3 630.1,418.3 619.3,411.1 620.9,398.6 633.1,393.4 644.2,401.3" fill="#f6c9a3"/><polygon points="666.1,415.4 653.4,417.4 644.1,407.4 649.7,395.4 662.6,393.8 672.0,402.8" fill="#f6c9a3"/><polygon points="699.9,408.0 691.0,417.4 677.9,416.2 672.7,403.0 681.9,394.0 694.5,396.3" fill="#f6c9a3"/><polygon points="726.4,405.7 719.1,418.1 705.2,417.4 698.8,405.2 705.6,393.3 718.9,393.5" fill="#f6c9a3"/><polygon points="746.0,416.9 733.3,418.3 726.2,407.1 730.8,394.9 743.9,393.2 751.6,404.0" fill="#f6c9a3"/><polygon points="774.8,416.6 762.2,418.0 754.6,408.5 757.8,396.0 770.9,393.0 779.4,403.7" fill="#f6c9a3"/><polygon points="806.1,411.4 796.1,420.6 784.0,415.0 781.0,402.5 791.2,394.4 804.6,398.2" fill="#f6c9a3"/><polygon points="832.0,411.8 820.8,419.0 809.9,411.5 809.7,398.9 821.5,390.8 833.2,399.0" fill="#f6c9a3"/><polygon points="857.8,413.4 845.6,417.9 833.5,411.6 834.5,398.2 847.2,392.1 858.7,399.5" fill="#f6c9a3"/><polygon points="883.2,416.6 870.4,418.1 862.5,407.3 868.5,394.3 881.5,395.4 889.1,405.3" fill="#f6c9a3"/><polygon points="496.2,432.3 486.8,442.5 473.1,439.1 468.3,426.9 478.2,417.0 490.4,419.1" fill="#f6c9a3"/><polygon points="520.4,439.7 508.2,442.1 498.2,434.1 501.9,421.9 514.0,417.8 523.5,426.3" fill="#f6c9a3"/><polygon points="547.6,439.7 534.7,443.7 524.7,434.1 527.9,421.2 540.8,416.5 549.5,426.1" fill="#f6c9a3"/><polygon points="574.1,437.0 560.7,439.9 552.0,431.1 554.9,418.0 567.7,415.6 577.6,424.3" fill="#f6c9a3"/><polygon points="601.9,436.1 589.5,440.9 578.6,433.8 580.1,421.2 591.9,413.9 602.7,422.0" fill="#f6c9a3"/><polygon points="629.2,434.2 618.4,441.7 606.5,437.1 604.6,424.2 614.8,416.1 627.3,421.8" fill="#f6c9a3"/><polygon points="656.1,438.5 642.8,443.7 631.5,434.7 635.7,420.9 647.3,417.3 658.2,425.0" fill="#f6c9a3"/><polygon points="683.6,434.4 672.7,442.8 660.1,435.1 659.8,422.0 671.8,415.8 683.6,421.0" fill="#f6c9a3"/><polygon points="712.4,431.0 705.5,443.2 691.7,442.1 686.0,429.5 693.2,419.1 707.0,418.2" fill="#f6c9a3"/><polygon points="738.2,433.6 726.9,441.6 714.4,437.2 713.7,423.8 723.0,416.9 735.6,420.2" fill="#f6c9a3"/><polygon points="767.1,428.1 759.1,439.5 747.0,439.1 739.6,427.5 747.0,415.7 759.9,416.2" fill="#f6c9a3"/><polygon points="791.4,433.0 782.6,441.6 769.0,439.0 765.8,426.6 775.1,415.7 787.6,420.5" fill="#f6c9a3"/><polygon points="819.2,432.7 809.5,441.0 796.9,435.1 796.1,422.9 806.3,415.9 819.5,419.3" fill="#f6c9a3"/><polygon points="845.0,430.7 837.6,441.7 824.6,437.9 820.2,426.2 829.0,416.2 842.2,419.0" fill="#f6c9a3"/><polygon points="869.8,440.7 856.1,441.1 849.1,430.8 855.1,418.4 868.1,417.4 874.8,429.3" fill="#f6c9a3"/><polygon points="509.4,455.4 501.7,465.7 489.3,465.3 482.9,452.2 491.1,440.7 504.5,444.0" fill="#f6c9a3"/><polygon points="535.8,456.2 527.8,466.2 514.5,462.6 511.9,449.2 520.8,439.1 533.7,443.2" fill="#f6c9a3"/><polygon points="562.5,462.5 549.2,466.4 539.4,458.6 541.9,445.7 553.9,440.4 565.2,449.7" fill="#f6c9a3"/><polygon points="585.1,463.2 572.3,465.9 563.1,456.1 568.0,442.5 580.8,440.8 590.3,450.8" fill="#f6c9a3"/><polygon points="614.1,463.6 600.5,467.0 592.3,456.8 595.2,443.9 608.8,440.1 616.4,451.1" fill="#f6c9a3"/><polygon points="642.4,459.2 630.5,463.7 620.5,455.8 621.9,442.5 634.8,438.0 646.1,446.8" fill="#f6c9a3"/><polygon points="671.8,455.9 662.0,463.8 649.2,459.9 645.9,447.7 656.3,438.4 668.6,442.7" fill="#f6c9a3"/><polygon points="699.9,456.1 689.8,466.9 677.4,464.1 673.5,450.7 681.1,440.7 694.7,442.9" fill="#f6c9a3"/><polygon points="723.1,461.3 709.5,464.5 700.3,455.8 703.7,442.3 716.3,439.9 725.4,448.1" fill="#f6c9a3"/><polygon points="748.1,460.6 735.5,464.5 726.1,454.0 730.8,442.2 743.6,439.1 751.6,447.8" fill="#f6c9a3"/><polygon points="779.6,460.0 767.2,467.2 756.9,460.3 755.8,446.3 767.4,439.0 778.6,446.5" fill="#f6c9a3"/><polygon points="801.2,463.5 788.0,465.7 778.4,455.6 783.5,442.6 796.5,439.5 805.7,450.2" fill="#f6c9a3"/><polygon points="831.0,460.5 817.7,464.4 807.6,455.0 812.1,441.7 824.4,439.1 832.9,448.4" fill="#f6c9a3"/><polygon points="860.5,454.7 852.4,465.0 838.6,465.1 833.2,452.6 840.8,442.3 854.7,442.9" fill="#f6c9a3"/><polygon points="887.6,458.0 876.0,466.3 862.9,458.9 863.2,446.8 873.5,439.6 886.2,444.8" fill="#f6c9a3"/><polygon points="490.0,485.2 477.1,487.3 468.8,477.5 473.5,465.2 486.6,464.0 496.0,473.5" fill="#f6c9a3"/><polygon points="516.8,486.6 504.0,488.2 495.0,477.6 501.5,465.9 514.5,464.3 523.2,474.8" fill="#f6c9a3"/><polygon points="545.5,485.5 532.7,486.4 524.7,476.8 530.6,463.6 543.1,463.6 551.2,473.8" fill="#f6c9a3"/><polygon points="576.7,480.5 566.6,490.2 553.7,485.7 551.5,473.2 560.5,464.2 573.8,468.4" fill="#f6c9a3"/><polygon points="601.6,482.6 589.5,487.7 577.8,481.4 577.8,468.4 590.1,462.4 601.3,469.0" fill="#f6c9a3"/><polygon points="628.2,483.9 615.9,489.4 605.3,482.7 604.9,469.7 617.8,464.0 628.5,471.7" fill="#f6c9a3"/><polygon points="659.1,478.4 650.0,488.6 636.2,485.8 633.5,473.3 641.6,463.3 653.5,465.7" fill="#f6c9a3"/><polygon points="685.7,480.6 675.4,490.2 662.9,485.2 661.0,471.3 670.5,464.4 683.3,467.9" fill="#f6c9a3"/><polygon points="712.9,479.4 701.8,488.3 690.1,482.8 687.2,470.5 697.1,461.7 708.8,466.6" fill="#f6c9a3"/><polygon points="736.7,484.8 725.6,489.2 715.4,482.6 716.5,469.2 728.3,463.8 739.7,471.5" fill="#f6c9a3"/><polygon points="764.9,477.1 757.8,487.2 744.3,484.9 739.2,472.9 748.2,461.9 760.9,463.6" fill="#f6c9a3"/><polygon points="792.4,480.3 780.4,487.9 767.9,480.9 767.7,468.8 779.4,460.2 791.4,468.1" fill="#f6c9a3"/><polygon points="814.5,485.8 801.3,488.8 792.0,477.9 797.6,464.8 810.9,464.7 820.2,473.9" fill="#f6c9a3"/><polygon points="847.7,478.7 840.3,489.9 826.5,486.6 822.6,475.6 830.2,465.1 843.7,467.0" fill="#f6c9a3"/><polygon points="868.9,486.4 855.9,487.3 848.7,477.1 853.6,465.6 866.0,464.5 874.4,474.5" fill="#f6c9a3"/><polygon points="510.0,502.7 501.5,512.5 488.5,509.6 483.2,497.5 492.6,486.9 506.1,490.4" fill="#f6c9a3"/><polygon points="536.3,504.0 525.8,513.4 513.7,510.0 510.5,497.5 519.0,487.7 531.6,490.6" fill="#f6c9a3"/><polygon points="560.6,509.9 547.8,513.4 537.7,503.3 541.5,491.3 555.3,487.1 564.3,496.7" fill="#f6c9a3"/><polygon points="588.2,504.2 579.0,514.0 567.5,508.4 563.9,494.6 574.7,486.0 587.4,490.6" fill="#f6c9a3"/><polygon points="613.2,510.2 600.1,511.8 592.2,500.6 598.0,488.8 611.6,488.4 617.7,498.4" fill="#f6c9a3"/><polygon points="642.8,503.5 632.7,510.1 621.3,505.6 619.0,492.1 630.6,484.9 643.2,490.5" fill="#f6c9a3"/><polygon points="673.5,500.9 664.6,511.9 651.4,509.6 647.3,497.7 654.6,487.0 667.3,489.6" fill="#f6c9a3"/><polygon points="698.9,502.8 688.1,511.0 676.4,508.5 673.5,495.8 681.5,487.1 694.9,490.0" fill="#f6c9a3"/><polygon points="724.6,499.5 717.5,510.8 704.9,510.0 699.1,499.1 704.5,486.7 718.1,489.0" fill="#f6c9a3"/><polygon points="753.5,503.8 743.0,512.4 730.6,510.3 727.1,497.6 735.6,487.9 747.9,491.8" fill="#f6c9a3"/><polygon points="780.3,504.1 769.3,512.3 756.8,507.0 755.4,493.7 765.8,485.1 777.4,490.3" fill="#f6c9a3"/><polygon points="804.8,505.2 793.9,511.9 782.2,505.5 782.1,492.6 792.9,485.4 805.5,491.8" fill="#f6c9a3"/><polygon points="835.1,503.1 826.1,514.1 812.6,511.2 808.7,497.7 817.9,488.5 830.0,491.4" fill="#f6c9a3"/><polygon points="857.4,508.2 844.8,510.0 835.4,502.0 838.9,489.9 851.6,485.0 861.1,494.9" fill="#f6c9a3"/><polygon points="887.3,500.4 879.0,510.0 865.4,507.5 862.4,495.6 870.3,484.8 883.7,487.9" fill="#f6c9a3"/><polygon points="494.0,531.9 480.5,536.6 471.9,526.7 472.9,514.1 486.4,510.7 495.8,518.4" fill="#f6c9a3"/><polygon points="521.0,524.0 513.9,534.7 500.4,533.0 495.3,519.8 504.1,509.6 517.7,512.1" fill="#f6c9a3"/><polygon points="549.9,528.0 539.2,536.4 526.6,530.1 527.3,516.7 537.3,509.1 548.7,515.8" fill="#f6c9a3"/><polygon points="573.7,531.2 560.0,534.8 551.3,525.2 554.5,513.3 568.3,508.6 576.8,519.1" fill="#f6c9a3"/><polygon points="603.8,530.4 591.8,536.1 580.5,529.8 581.6,516.5 592.0,511.0 604.1,516.8" fill="#f6c9a3"/><polygon points="631.8,527.0 621.7,537.0 609.0,532.8 605.4,519.3 616.0,510.9 628.5,515.0" fill="#f6c9a3"/><polygon points="658.3,523.2 651.5,534.4 638.7,532.6 632.8,521.2 640.2,510.6 653.5,510.3" fill="#f6c9a3"/><polygon points="684.1,529.0 672.9,538.0 660.3,531.6 660.6,517.9 670.3,511.3 682.9,515.5" fill="#f6c9a3"/><polygon points="712.6,524.9 704.7,536.3 691.9,532.9 688.1,520.2 695.9,510.8 709.3,512.3" fill="#f6c9a3"/><polygon points="739.9,525.5 731.4,535.5 718.2,533.3 713.2,521.9 721.1,511.4 734.5,513.1" fill="#f6c9a3"/><polygon points="765.5,530.4 753.0,534.5 741.8,527.3 744.3,513.5 756.1,509.4 766.6,517.1" fill="#f6c9a3"/><polygon points="790.8,532.5 777.9,538.3 767.4,528.8 771.6,515.9 783.3,511.2 792.6,519.9" fill="#f6c9a3"/><polygon points="815.0,533.3 802.2,535.2 795.1,525.6 798.1,512.8 811.6,511.4 820.2,521.6" fill="#f6c9a3"/><polygon points="846.8,526.1 836.7,534.5 823.7,532.0 819.8,519.1 830.0,510.5 843.1,513.3" fill="#f6c9a3"/><polygon points="869.7,534.3 856.0,533.4 848.7,523.1 854.2,512.2 867.4,509.4 875.1,521.5" fill="#f6c9a3"/><polygon points="504.3,558.2 492.1,559.9 483.5,549.0 489.1,537.0 501.9,533.9 509.3,545.6" fill="#f6c9a3"/><polygon points="535.8,554.2 523.1,559.2 511.7,552.3 512.8,538.9 525.1,533.8 536.7,540.7" fill="#f6c9a3"/><polygon points="559.3,555.2 546.4,556.7 537.2,548.0 541.8,534.8 553.9,531.7 564.2,542.5" fill="#f6c9a3"/><polygon points="591.1,552.7 580.9,561.7 569.6,556.5 567.5,543.3 576.5,534.7 588.8,539.7" fill="#f6c9a3"/><polygon points="615.6,548.5 607.1,558.3 595.0,556.1 590.8,542.9 599.2,532.7 612.6,536.3" fill="#f6c9a3"/><polygon points="641.2,555.9 627.9,556.9 618.5,547.6 622.7,535.5 636.6,533.6 644.5,542.4" fill="#f6c9a3"/><polygon points="669.6,552.0 658.9,561.3 646.3,554.7 646.0,542.5 655.6,534.6 667.8,539.4" fill="#f6c9a3"/><polygon points="698.7,551.9 687.2,558.8 676.3,551.9 674.4,539.5 686.5,530.9 699.0,538.7" fill="#f6c9a3"/><polygon points="727.9,548.1 719.5,557.8 705.4,556.6 702.0,544.8 708.6,533.2 722.4,535.6" fill="#f6c9a3"/><polygon points="750.6,550.5 741.1,560.0 728.1,553.8 725.9,541.4 737.3,533.8 749.8,536.9" fill="#f6c9a3"/><polygon points="778.3,555.2 765.3,560.7 754.4,551.8 756.2,538.2 768.9,534.1 779.9,541.8" fill="#f6c9a3"/><polygon points="806.8,552.5 795.1,558.0 782.6,552.5 783.5,540.1 793.8,531.7 804.5,539.3" fill="#f6c9a3"/><polygon points="830.9,554.4 817.3,558.0 808.1,549.9 811.4,537.9 823.6,533.7 832.8,542.0" fill="#f6c9a3"/><polygon points="859.9,547.1 852.3,557.4 838.8,555.8 835.1,543.5 842.0,533.0 854.8,534.7" fill="#f6c9a3"/><polygon points="888.2,548.0 880.9,559.3 867.7,558.5 860.9,546.4 868.2,535.8 881.3,536.1" fill="#f6c9a3"/></g>
+<circle cx="672.0" cy="382.0" r="78.0" fill="none" stroke="#161a22" stroke-width="2.4" />
+<text x="774" y="360" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">단단한 알갱이가 빽빽하고,</text>
+<text x="774" y="390" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">그 틈을 금속(검은 부분)이</text>
+<text x="774" y="420" font-size="18" fill="#161a22" text-anchor="start" font-weight="700">메워 서로 붙여 줍니다</text>
+</svg><figcaption>직접 그린 그림 2 · 하이스와 초경을 만드는 순서와, 속을 아주 크게 본 모습입니다. 알갱이의 크기와 개수에는 뜻이 없습니다. 일반적인 안내입니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>이름</b> — 초경은 초경합금을 줄인 말입니다. 초경은 한자로 「아주 굳다」는 뜻이고, 합금은 금속에 다른 것을 섞어 만든 금속입니다(일반적인 안내). 영어 이름을 따라 카바이드라고 부르기도 합니다(일반적인 안내).</li>
+<li><b>뜻</b> — 사전은 탄화 텅스텐 같은 금속 탄화물 가루와 소량의 코발트·니켈 같은 금속 가루를 섞어 만든 합금이라고 풀이합니다. 금속 탄화물은 금속과 탄소가 붙은 물질이고, 탄화 텅스텐은 그 가운데서도 매우 단단합니다(일반적인 안내).</li>
+<li><b>굽는다는 말</b> — 가루를 틀에 넣고 눌러 뭉친 다음 뜨겁게 하면 가루끼리 붙어 굳습니다. 이 일을 소결이라고 합니다. KS D 0056 「분말 야금 용어」는 소결을 주된 성분이 녹는 온도보다 낮은 온도로 가열해 더 튼튼하게 만드는 일로 풀이합니다. 흙을 빚어 도자기를 굽는 일과 비슷합니다(일반적인 안내).</li>
+<li><b>벽돌담에 빗대면</b> — 탄화 텅스텐 알갱이가 벽돌이고, 코발트 같은 금속이 벽돌 사이를 붙이는 시멘트입니다. 깎는 일은 주로 벽돌이 하고, 시멘트는 벽돌이 떨어지지 않게 붙듭니다(일반적인 안내).</li>
+<li><b>좋은 점</b> — 매우 단단하고, 하이스가 물러질 만큼 뜨거워져도 단단함을 잘 유지합니다. 그래서 더 빨리 회전시켜도 오래 사용할 수 있습니다(일반적인 안내).</li>
+<li><b>약한 점</b> — 하이스보다 덜 질깁니다. 떨어뜨리거나 심하게 떨리거나 옆으로 무리한 힘을 받으면 이가 빠지거나 부러집니다(일반적인 안내).</li>
+</ul>
+</div>
+<div class="sec" id="sCmp">
+<div class="eyebrow">나란히 비교</div>
+<div class="h2">깎는 속도는 초경, 질김은 하이스가 앞섭니다</div>
+<table class="pd-t">
+<thead><tr><th>비교</th><th>하이스</th><th>초경</th></tr></thead>
+<tbody>
+<tr><td>단단함</td><td>단단함</td><td>더 단단함</td></tr>
+<tr><td>열</td><td>빨리 회전시키면 물러지기 쉬움</td><td>높은 온도에서도 잘 견딤</td></tr>
+<tr><td>충격·떨림</td><td>잘 견디는 편</td><td>깨지기 쉬움</td></tr>
+<tr><td>깎는 속도<br>(절삭 속도)</td><td>느리게</td><td>빠르게</td></tr>
+<tr><td>다시 갈기</td><td>비교적 쉬움</td><td>다이아몬드 숫돌 등이 필요</td></tr>
+<tr><td>무게</td><td>초경보다 가벼움</td><td>하이스보다 무거움</td></tr>
+</tbody></table>
+<ul class="pd-note">
+<li><b>표 읽기</b> — 같은 모양과 크기의 날을 비교한 일반적인 안내입니다. 같은 이름 안에서도 종류가 많아, 실제 값은 날을 만든 곳의 설명서를 따릅니다.</li>
+<li><b>초경이 늘 더 좋을까요</b> — 그렇지 않습니다. 고정이 약하거나 떨림이 큰 곳, 손에 들고 쓰는 전동 드릴처럼 흔들리기 쉬운 곳에서는 초경 날이 쉽게 부러집니다. 이런 곳에는 질긴 하이스가 더 알맞을 수 있습니다(일반적인 안내).</li>
+<li><b>초경으로 바꾸기만 하면 빨리 깎을 수 있을까요</b> — 기계가 빠른 회전수를 내지 못하면 초경의 장점을 다 살리지 못합니다. 회전수를 정하는 법은 <a href="machining-speed-1.html">가공 심화 1 「절삭 속도·회전수 계산」</a>에서 다뤘습니다.</li>
+<li><b>무엇을 골라야 할까요</b> — 깎을 재료에 따라 다릅니다. 엔드밀은 <a href="../parts/endmill.html">엔드밀 고르는 법</a>에 재료별로 정리해 두었습니다.</li>
+</ul>
+</div>
+<div class="sec" id="sTip">
+<div class="eyebrow">통째로 초경인 날과 끝에만 붙인 날</div>
+<div class="h2">초경 톱날은 강철 몸체에 초경 조각을 붙입니다</div>
+<p class="pd-p">초경 날이라고 해서 전체가 초경인 것은 아닙니다. 깎는 자리에만 초경을 붙이고 나머지는 강철로 만든 날도 많습니다(일반적인 안내).</p>
+<figure class="ls-catw"><svg viewBox="0 0 1080 424" role="img" aria-label="왼쪽은 자루부터 날까지 모두 초경인 엔드밀, 오른쪽은 강철 몸체의 이 끝에 초경 조각을 붙인 원형 톱날의 일부" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="meAc" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="meAcb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="meAcg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="424" fill="#fff"/>
+<rect x="12.0" y="12.0" width="516.0" height="400.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="270" y="52" font-size="23" fill="#161a22" text-anchor="middle" font-weight="800">통째로 초경인 날</text>
+<rect x="552.0" y="12.0" width="516.0" height="400.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
+<text x="810" y="52" font-size="23" fill="#161a22" text-anchor="middle" font-weight="800">끝에만 초경을 붙인 날</text>
+<rect x="120.0" y="170.0" width="150.0" height="52.0" rx="0" fill="#EF8943" stroke="#161a22" stroke-width="2.2" />
+<rect x="270.0" y="170.0" width="150.0" height="52.0" rx="0" fill="#EF8943" stroke="#161a22" stroke-width="2.2" />
+<path d="M278,222 C292,210 292,182 308,170" fill="none" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round" />
+<path d="M314,222 C328,210 328,182 344,170" fill="none" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round" />
+<path d="M350,222 C364,210 364,182 380,170" fill="none" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round" />
+<path d="M386,222 C400,210 400,182 416,170" fill="none" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round" />
+<text x="195" y="256" font-size="18" fill="#161a22" text-anchor="middle" font-weight="700">자루</text>
+<text x="345" y="256" font-size="18" fill="#161a22" text-anchor="middle" font-weight="700">날</text>
+<text x="270" y="318" font-size="20" fill="#9a4b1c" text-anchor="middle" font-weight="800">자루부터 날까지 모두 초경</text>
+<text x="270" y="352" font-size="18" fill="#6b7684" text-anchor="middle" font-weight="700">보기: 가는 엔드밀, 가는 드릴</text>
+<clipPath id="meAck"><rect x="576" y="76" width="270" height="264"/></clipPath>
+<g clip-path="url(#meAck)"><path d="M969.0,341.2 L994.3,323.2 L972.5,289.8 L938.2,278.8 L933.9,272.3 L953.7,248.4 L924.0,221.8 L888.1,220.0 L882.2,214.9 L895.2,186.7 L859.6,168.6 L824.4,176.3 L817.4,172.8 L822.6,142.2 L783.6,134.0 L751.5,150.5 L743.9,149.0 L741.0,118.0 L701.2,120.2 L674.5,144.4 L666.8,144.9 L655.9,115.8 L618.0,128.2 L598.5,158.5 L591.2,161.0 L573.2,135.7 L539.8,157.5 L528.8,191.8 L522.3,196.1 L498.4,176.3 L471.8,206.0 L470.0,241.9 L464.9,247.8 L436.7,234.8 L418.6,270.4 L426.3,305.6 L422.8,312.6 L392.2,307.4 L384.0,346.4 L400.5,378.5 L290.0,440.0 L290.0,490.0 L1090.0,490.0 L1090.0,440.0 Z" fill="#dfe5ee" stroke="#161a22" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="978.5,344.0 1002.9,326.1 994.2,309.6 973.2,326.7" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="943.8,272.7 962.8,249.0 950.1,235.3 934.2,257.3" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="891.8,212.7 904.0,184.9 888.3,175.0 878.6,200.3" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="826.1,168.2 830.7,138.2 812.9,132.7 810.2,159.7" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="751.1,142.2 747.8,112.1 729.2,111.3 733.5,138.1" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="672.0,136.5 661.0,108.3 642.8,112.4 653.9,137.1" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="594.0,151.5 576.1,127.1 559.6,135.8 576.7,156.8" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="522.7,186.2 499.0,167.2 485.3,179.9 507.3,195.8" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="462.7,238.2 434.9,226.0 425.0,241.7 450.3,251.4" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+<polygon points="418.2,303.9 388.2,299.3 382.7,317.1 409.7,319.8" fill="#EF8943" stroke="#161a22" stroke-width="1.6"/>
+</g>
+<rect x="576.0" y="76.0" width="270.0" height="264.0" rx="0" fill="none" stroke="#6b7684" stroke-width="1.4" />
+<line x1="866.0" y1="140.0" x2="828.4" y2="141.9" stroke="#161a22" stroke-width="2" marker-end="url(#meAc)"/>
+<text x="874" y="134" font-size="19" fill="#9a4b1c" text-anchor="start" font-weight="800">초경 조각(팁)</text>
+<text x="874" y="160" font-size="16.5" fill="#6b7684" text-anchor="start" font-weight="700">재료를 자릅니다</text>
+<line x1="866.0" y1="262.0" x2="770.0" y2="270.0" stroke="#161a22" stroke-width="2" marker-end="url(#meAc)"/>
+<text x="874" y="256" font-size="19" fill="#161a22" text-anchor="start" font-weight="800">강철 몸체</text>
+<text x="874" y="282" font-size="16.5" fill="#6b7684" text-anchor="start" font-weight="700">충격을 견딥니다</text>
+<text x="810" y="378" font-size="18" fill="#6b7684" text-anchor="middle" font-weight="700">보기: 원형 톱날</text>
+</svg><figcaption>직접 그린 그림 3 · 왼쪽은 전체가 초경인 엔드밀이고, 오른쪽은 강철 몸체의 톱니 끝마다 초경 조각(팁)을 붙인 원형 톱날의 위쪽 일부를 크게 그린 것입니다. 주황색이 초경입니다. 모양을 간단히 그렸습니다.</figcaption></figure>
+<ul class="pd-note">
+<li><b>통째로 만든 날</b> — KS B 3703 「절삭 공구 용어」는 날과 자루(또는 몸체)를 한 가지 재료로 만든 공구를 단일체 공구, 다른 말로 솔리드 공구라고 합니다. 가는 엔드밀에 흔합니다(일반적인 안내).</li>
+<li><b>끝에만 붙인 날</b> — 같은 표준은 날 조각을 몸체에 용접하거나 납땜한 공구를 날붙이 공구라고 합니다. 이 날 조각을 현장에서는 흔히 팁이라고 부릅니다(일반적인 안내). 용접과 납땜이 무엇인지는 <a href="machining-basics-9.html">가공 기초 9 「붙이기」</a>에서 다뤘습니다.</li>
+<li><b>톱날은 왜 끝에만 붙일까요</b> — 크고 얇은 원판을 전체 초경으로 만들면 충격에 깨지기 쉽습니다. 그래서 단단한 초경 팁으로 자르고, 질긴 강철 몸체로 충격을 견딥니다(일반적인 안내).</li>
+<li><b>표준에서는</b> — KS B 3163 「초경 둥근톱」은 주로 나무를 자르는 초경 톱날의 표준입니다. 몸체의 재료로 탄소 공구강 또는 그와 같거나 더 나은 강철을 쓰고, 팁에는 해로운 이 빠짐이나 갈라짐이 없어야 하며, 붙인 자리에는 해로운 틈이 없어야 한다고 적었습니다.</li>
+<li><b>하이스로 만든 톱날도 있습니다</b> — 철을 자르는 원형톱에는 하이스 톱날도 사용합니다(일반적인 안내). 톱과 톱날이 걸어온 길은 <a href="../stories/saw-history.html">톱과 원형톱의 역사</a>에서 볼 수 있습니다.</li>
+</ul>
+</div>
+<div class="sec" id="sMore">
+<div class="eyebrow">그 밖에 듣는 이름</div>
+<div class="h2">코팅, 세라믹, 다이아몬드, 그리고 날에 붙는 글자와 색</div>
+<table class="pd-t">
+<thead><tr><th>이름</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>코팅</td><td>날의 겉에 단단한 물질을 얇게 입힌 것입니다. 속의 재료는 하이스나 초경 그대로입니다</td></tr>
+<tr><td>세라믹</td><td>금속이 아닌 재료를 뜨겁게 구워 만든 것입니다. 열에 매우 잘 견디지만 초경보다도 잘 깨집니다</td></tr>
+<tr><td>다이아몬드</td><td>날 끝이 다이아몬드로 된 것입니다. 매우 단단합니다. 알루미늄 등을 깎는 데 쓰고, 철을 깎는 데는 알맞지 않습니다</td></tr>
+</tbody></table>
+<ul class="pd-note">
+<li><b>표 읽기</b> — 코팅의 풀이는 KS B 3703 「절삭 공구 용어」를, 세라믹의 풀이는 사전을 참고했고, 나머지는 일반적인 안내입니다.</li>
+<li><b>날에 붙는 글자와 색</b> — KS B ISO 513 「절삭날이 있는 금속 제거용 경질 절삭재의 분류와 적용」은 초경·세라믹·다이아몬드 같은 단단한 날의 표준입니다. 어떤 재료를 깎는 날인지 글자와 색으로 나타냅니다. P(파랑)는 스테인리스강을 뺀 대부분의 강철, M(노랑)은 녹이 잘 슬지 않는 스테인리스강, K(빨강)는 쇳물을 부어 만드는 주철, N(녹색)은 알루미늄 등입니다.</li>
+<li><b>글자 뒤의 숫자</b> — 같은 표준에서 P10, P30처럼 글자 뒤에 붙는 숫자는 작을수록 잘 닳지 않아 빠르게 깎기 좋고, 클수록 질깁니다. 하나를 얻으면 하나를 내주는 그림 1의 관계가 여기에도 나타납니다.</li>
+<li><b>같은 글자라도 똑같지는 않습니다</b> — 표준은 글자와 숫자가 같아도 만든 곳이 다르면 성능이 다를 수 있다고 적었습니다.</li>
+</ul>
+</div>
+<div class="sec" id="sSafe">
+<div class="eyebrow">주의할 점</div>
+<div class="h2">떨어뜨리지 않고, 깨진 날은 쓰지 않습니다</div>
+<ul class="pd-note">
+<li><b>멈춘 뒤에 다룹니다</b> — 날을 보거나 바꿀 때는 전원을 끄고 완전히 멈춘 것을 확인합니다. 멈춘 날을 잡을 때는 베임을 막아 주는 장갑을 끼고, 회전하는 날 가까이에서는 장갑을 끼지 않습니다(일반적인 안내). 까닭은 <a href="safety-basics-2.html">안전 기초 2 「돌아가는 부분의 끼임·말림·튐」</a>에서 다뤘습니다.</li>
+<li><b>보안경을 착용합니다</b> — 날이 깨지면 작은 조각이 튈 수 있습니다. 깎을 때와 날을 갈 때는 보안경을 착용합니다(일반적인 안내).</li>
+<li><b>떨어뜨리지 않습니다</b> — 초경 날은 금속 판 위에 그냥 내려놓지 않고 상자나 나무판, 고무판 위에 둡니다. 날끼리 부딪치지 않게 따로 보관합니다(일반적인 안내).</li>
+<li><b>깨진 날은 쓰지 않습니다</b> — 이가 빠지거나 금이 간 날, 팁이 떨어진 톱날을 회전시키면 조각이 튈 수 있습니다. 떨어뜨린 날도 이상이 없는지 선생님이나 작업 책임자에게 확인받은 뒤에 사용합니다(일반적인 안내).</li>
+<li><b>재질이 바뀌면 회전수를 다시 정합니다</b> — 초경을 하이스로 바꾸고 회전수를 그대로 두면 날이 금세 상할 수 있습니다. 하이스를 초경으로 바꿔 회전수를 올리더라도, 날에 적힌 최고 회전수와 기계의 최고 회전수를 넘기지 않습니다(일반적인 안내).</li>
+<li><b>초경 날을 세우는 일은 전문 업체에 맡깁니다</b> — 보통 숫돌로는 날을 세우기 어렵고, 이때 나오는 가루는 들이마시면 해롭습니다. 먼지를 빨아들이는 장치와 알맞은 숫돌이 있어야 합니다(일반적인 안내).</li>
+<li><b>뜨거운 날에 갑자기 물을 붓지 않습니다</b> — 초경은 급히 식으면 금이 갈 수 있습니다. 절삭유를 치는 법은 <a href="machining-basics-10.html">가공 기초 10 「절삭유와 공구 수명」</a>에서 다뤘습니다.</li>
+</ul>
+</div>
+<div class="sec" id="sTry">
+<div class="eyebrow">생각해 보기</div>
+<div class="h2">날을 고르는 장면을 떠올리며</div>
+<p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요.</p>
+<details class="pd-p"><summary class="pd-sum">1. 같은 크기의 하이스 엔드밀과 초경 엔드밀이 있습니다. 더 빨리 회전시켜도 되는 것은 어느 쪽일까요?</summary><p class="pd-p">보통 초경입니다. 뜨거워져도 단단함을 잘 유지하기 때문입니다. 다만 날과 기계의 최고 회전수는 넘기지 않습니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">2. 손에 들고 쓰는 전동 드릴에 가는 초경 드릴 날을 끼웠더니 금세 부러졌습니다. 까닭은 무엇일까요?</summary><p class="pd-p">손으로 들면 흔들리고 옆으로 힘이 걸리기 쉬운데, 초경은 덜 질겨서 잘 부러지기 때문입니다. 이런 곳에는 질긴 하이스가 더 알맞을 수 있습니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">3. 초경 톱날의 몸체를 강철로 만드는 까닭은 무엇일까요?</summary><p class="pd-p">크고 얇은 원판을 전체 초경으로 만들면 충격에 깨지기 쉽기 때문입니다. 단단한 초경 팁이 자르고, 질긴 강철 몸체가 충격을 견딥니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">4. 초경은 쇠를 녹여 부어 만들까요?</summary><p class="pd-p">아닙니다. 단단한 가루와 금속 가루를 섞어 누른 다음 뜨겁게 구워 굳힙니다. 이 일을 소결이라고 합니다.</p></details>
+<details class="pd-p"><summary class="pd-sum">5. 코팅된 초경 날은 속까지 코팅 재료로 되어 있을까요?</summary><p class="pd-p">아닙니다. 속은 초경이고, 겉에만 단단한 물질을 얇게 입혔습니다.</p></details>
+</div>
+<div class="sec" id="sSum">
+<div class="eyebrow">정리</div>
+<div class="h2">이번 글에서 배운 것</div>
+<ul class="pd-note">
+<li>날은 단단함, 열에 견딤, 질김이 모두 필요하지만, 더 단단한 재료일수록 덜 질긴 것이 보통입니다.</li>
+<li>하이스(고속도강)는 깎는 공구에 맞게 만든 강철입니다. 질기지만 초경보다 열에 약합니다.</li>
+<li>초경(초경합금)은 탄화 텅스텐 같은 단단한 가루와 금속 가루를 섞어 구운 것입니다. 하이스보다 단단하고 열에 강하지만 충격에는 더 약합니다.</li>
+<li>초경 톱날은 흔히 강철 몸체의 톱니 끝에 초경 팁을 붙여, 두 재료의 좋은 점을 함께 살립니다.</li>
+<li>날의 재질이 바뀌면 회전수도 다시 정합니다. 깨지거나 금이 간 날은 쓰지 않습니다.</li>
+<li>다음 글은 가공 심화 3 「금형」(준비 중)입니다.</li>
+</ul>
+</div>
+<div class="sec">
+<div class="eyebrow">참고</div>
+<div class="h2">자료와 그림에 대하여</div>
+<ul class="pd-note">
+<li>이 글은 공구의 재료를 처음 배우는 분을 위한 교육 자료입니다. 실제로 쓸 때는 그 날과 기계의 설명서, 작업장의 안전 수칙을 먼저 따릅니다.</li>
+<li>찾아본 낱말(2026년 12월 11일 확인)은 고속도강·초경합금·탄화 텅스텐·소결·내열성·인성·세라믹·다이아몬드·코팅입니다. 「하이스」는 사전에 표제어로 실려 있지 않고, 「초경」은 실려 있지만 날의 재료라는 뜻은 없습니다. 「팁」에도 날 조각이라는 뜻은 없습니다.</li>
+<li>하이스의 성분과 성질은 KS D 0041 「철강 용어(제품 및 품질)」(2022년 12월 27일 개정)에서, 소결은 KS D 0056 「분말 야금 용어」(2022년 8월 16일 확인)에서 옮겼습니다.</li>
+<li>공구의 이름은 KS B 3703 「절삭 공구 용어」(2024년 12월 20일 개정)에서, 초경 톱날의 재료와 겉모양은 KS B 3163 「초경 둥근톱」(2025년 12월 26일 개정)에서 옮겼습니다.</li>
+<li>날에 붙는 글자와 색은 KS B ISO 513 「절삭날이 있는 금속 제거용 경질 절삭재의 분류와 적용」(2023년 11월 확인)에서 옮겼습니다. 표준의 원문은 모두 e나라 표준인증에서 읽었습니다(2026년 12월 11일).</li>
+<li>사전과 표준을 옮긴 곳은 본문에 이름을 밝히거나 따옴표로 표시했습니다. 그 밖의 문장과 표, 그림 설명, 주의할 점은 일반적인 안내입니다.</li>
+<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다.</li>
+<li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 한국산업표준은 국가기술표준원 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
+</ul>
+</div>
+
+<div class="sec">
+<div class="eyebrow">Channels</div>
+<div class="h2">채널 안내</div>
+<div class="chs">
+<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
+<a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
+<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
+<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
+<a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a>
+<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
+<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
+<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
+</div>
+</div>
+
+<div class="sec foot-cta" id="contact"><h3>가공에 대해 궁금한 점이 있으신가요?</h3><p>궁금한 점을 남겨 주시면 다음 글을 쓸 때 참고하겠습니다.</p>
+<div class="tels"><div>055-327-4112 <span>대표</span></div><div>010-4465-4112 <span>휴대전화</span></div><div>info@changhoinc.com <span>이메일</span></div></div></div></div>
+
+<!-- ══ 16 core ｜ footer ══ -->
+<div class="footer">
+<b>창호종합기계</b>
+<span>경남 김해시 상동면 상동로375번길 21</span>
+<span class="web">www.changhoinc.com</span>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
+el.addEventListener('click', function(){
+var id = el.getAttribute('data-yt');
+el.innerHTML = '';
+el.style.aspectRatio = '16 / 9';
+var f = document.createElement('iframe');
+f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+f.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+f.setAttribute('allowfullscreen','');
+el.appendChild(f);
+}, {once:true});
+});
+</script>
+<script id="chg-js">
+(function(){"use strict";
+var D=[{"l":"용접테이블 · D28 악세사리","b":"111","u":"/products/111/","s":["용접정반 흑착색","용접정반 질화","D28 악세사리 세트","D28 악세사리 단품"]},{"l":"알루미늄 절단기 · 원형절단기","b":"101 102","u":"/products/101/","s":["CNC 절단기","2헤드 절단기","1헤드 절단기","휴대용 절단기","롤러다이","작업다이 · 디지털 디스플레이"]},{"l":"탭핑기 · 서보탭핑기","b":"104","u":"/products/104/","s":["서보탭핑기 본체","절삭유 분사식 (미스트)","탭핑기 + 주철다이 세트","마그네틱척 · 정밀바이스","탭 콜렛척 · 악세사리"]},{"l":"유압 펀칭기 · 프레스","b":"103","u":"/products/103/","s":["유압 펀칭기","CNC 펀칭기","사각 노칭기","앵글 · 파이프 절단기","다구멍 펀칭기"]},{"l":"R노칭기 · 파이프 노칭기","b":"109","u":"/products/109/","s":["R노칭기","유압 R노칭기","모터식 R노칭기","수동식 R노칭기","홀소 노칭기","파이프 노칭"]},{"l":"파이프 축관기 · 벤딩기","b":"","u":"/products/109/index-b.html","s":["축관기","파이프 압착기","유압 파이프 벤더","파이프 벤딩기"]},{"l":"챔버 · 면취기 · 모따기","b":"107","u":"/products/107/","s":["직각 면취기","원형 챔버"]},{"l":"금속절단기 · 밴드쏘","b":"100","u":"/products/100/","s":["밴드쏘","원형톱기계","휴대용 밴드쏘"]},{"l":"절곡·벤딩기 · 전선탈피기","b":"105 106 108 110 199","u":"/products/line-bend/","s":["절곡 · 벤딩기","레이저 가공기","전선탈피기 · 차핑기","연마기 · 나사포장기 · 기타"]},{"l":"알루미늄 창호기계","b":"200 202 203 204 205 206 207 208","u":"/products/line-al/","s":["코너클램프기","카피루터기","엔드밀링기","AL 펀칭기 · 가공금형","드릴머신 · 피스체결기","단열 프로파일 롤러프레스기 · 널링기","단열 프로파일 CNC 라인","방충망 밀대"]},{"l":"PVC 창호기계 · PVC 용접기","b":"300 301 302 303 304 305 306 307","u":"/products/line-pvc/","s":["PVC 절단기","PVC 용접기","PVC 루터 · 드릴 · 피스체결기","PVC 펀칭기 · 가공금형","PVC 엔드밀링기","PVC 벤딩기","PVC 사상기 · 압착기","PVC 기타 가공기"]},{"l":"랩핑기 · 유리 가공기 · 창호 설비","b":"400 401 410","u":"/products/400/","s":["랩핑기","유리 가공기계","윈치 · 견인 회전장치","창호 시험 설비"]},{"l":"톱날 · 컷트날 · 열판","b":"501 502 503","u":"/products/line-blade/","s":["톱날","컷트날","열판","열판지"]},{"l":"협력사 제품 — 독일 토르베스텐","b":"협력사 토르베스텐 THORWESTEN 독일 해외 제조사 PVC 창호 자동 절단 가공 센터","u":"/products/partner/thorwesten.html","s":[]},{"l":"협력사 제품 — 중앙가네고","b":"협력사 중앙가네고 중앙경금속 가네고 코너피스 코너키","u":"/products/partner/jungang.html","s":[]}];
+var q=document.getElementById('chg-q'),sg=document.getElementById('chg-sg'),hb=document.getElementById('chg-hb'),nl=document.getElementById('chg-links'),items=[];
+function n(s){return(s||'').toLowerCase().replace(/[\s·¡¤]/g,'');}
+function esc(s){return s.replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function go(u){window.location.href=u;}
+function suggest(raw){var t=n(raw);items=[];
+ if(!t){sg.hidden=true;q.setAttribute('aria-expanded','false');return;}
+ D.forEach(function(k){if(n(k.l).indexOf(t)!==-1||n(k.b).indexOf(t)!==-1)items.push({k:'라인',x:k.l,u:k.u});});
+ D.forEach(function(k){k.s.forEach(function(s){if(n(s).indexOf(t)!==-1)items.push({k:'중분류',x:s,sub:k.l,u:k.u});});});
+ items=items.slice(0,8);
+ sg.innerHTML=items.length?items.map(function(o,i){return '<li role="option" data-i="'+i+'"><span class="chg-k'+(o.k==='라인'?' chg-k1':'')+'">'+o.k+'</span>'+esc(o.x)+(o.sub?' <span class="chg-sub">— '+esc(o.sub)+'</span>':'')+'</li>';}).join('')
+  :'<li class="chg-none">일치하는 라인이 없습니다 — <a href="/#contact" style="color:#0066cc">문의 주시면 찾아드립니다</a></li>';
+ sg.hidden=false;q.setAttribute('aria-expanded','true');}
+q.addEventListener('input',function(){suggest(q.value);});
+q.addEventListener('keydown',function(e){if(e.key==='Escape')sg.hidden=true;if(e.key==='Enter'&&items.length){e.preventDefault();go(items[0].u);}});
+sg.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)go(items[+li.dataset.i].u);});
+document.addEventListener('click',function(e){if(!e.target.closest('.chg-s'))sg.hidden=true;});
+function setMenu(o){nl.classList.toggle('open',o);hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);
+ hb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':'';}
+hb.addEventListener('click',function(){setMenu(!nl.classList.contains('open'));});
+nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+})();
+</script>
+<!-- ===== 사진 크게 보기 (zoom) ===== -->
+<style id="zoom-css">
+.hcard img.zm-on,.gallery img.zm-on{cursor:zoom-in}
+.lb-strip a.lb-go{display:block;line-height:0;border-radius:4px}
+.lb-strip a.lb-go:hover img{opacity:.75}
+.zm{position:fixed;inset:0;z-index:10000;background:rgba(10,12,16,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 20px}
+.zm[hidden]{display:none}
+.zm img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.zm .zm-cap{color:#e8eaee;font-size:15px;line-height:1.5;margin-top:12px;text-align:center;max-width:900px}
+.zm .zm-n{color:#9aa3ad;font-size:13px;margin-top:4px}
+.zm button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:48px;cursor:pointer;padding:0}
+.zm button:hover{background:rgba(255,255,255,.25)}
+.zm .zm-x{top:12px;right:14px}
+.zm .zm-p{left:10px;top:50%;margin-top:-24px}
+.zm .zm-q{right:10px;top:50%;margin-top:-24px}
+@media (max-width:640px){.zm{padding:56px 8px 16px}.zm .zm-p,.zm .zm-q{top:auto;bottom:14px;margin:0}.zm img{max-height:calc(100vh - 170px)}}
+@media print{.zm{display:none!important}}
+</style>
+<div class="zm" id="zm" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button type="button" class="zm-x" aria-label="닫기">&times;</button>
+<button type="button" class="zm-p" aria-label="이전 사진">&#8249;</button>
+<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<div class="zm-cap"></div><div class="zm-n"></div>
+<button type="button" class="zm-q" aria-label="다음 사진">&#8250;</button>
+</div>
+<script id="zoom-js">
+(function(){var z=document.getElementById('zm');if(!z)return;
+var L=[].slice.call(document.querySelectorAll('.hcard img,.gallery img')).filter(function(i){return !i.closest('a')&&!i.closest('.vfacade')&&!i.closest('.zm');});
+if(!L.length)return;var im=z.querySelector('img'),cp=z.querySelector('.zm-cap'),nn=z.querySelector('.zm-n'),k=0,ov='';
+function cap(i){var c=i.closest('.gcell');var g=c&&c.querySelector('.gc');return (g&&g.textContent.trim())||i.alt||'';}
+function show(n){k=(n+L.length)%L.length;var i=L[k];im.src=i.currentSrc||i.src;im.alt=i.alt;cp.textContent=cap(i);nn.textContent=L.length>1?(k+1)+' / '+L.length:'';z.querySelector('.zm-p').style.display=z.querySelector('.zm-q').style.display=L.length>1?'':'none';}
+function open(n){show(n);z.hidden=false;ov=document.body.style.overflow;document.body.style.overflow='hidden';}
+function shut(){z.hidden=true;document.body.style.overflow=ov;}
+L.forEach(function(i,n){i.classList.add('zm-on');i.addEventListener('click',function(){open(n);});});
+z.querySelector('.zm-x').onclick=shut;z.querySelector('.zm-p').onclick=function(e){e.stopPropagation();show(k-1);};z.querySelector('.zm-q').onclick=function(e){e.stopPropagation();show(k+1);};
+z.addEventListener('click',function(e){if(e.target===z)shut();});
+document.addEventListener('keydown',function(e){if(z.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1);});
+var sx=null;z.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(d<0?k+1:k-1);});
+})();
+</script>
+<!-- ===== /사진 크게 보기 ===== -->
+</body></html>
