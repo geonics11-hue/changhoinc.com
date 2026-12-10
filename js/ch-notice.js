@@ -2,6 +2,7 @@
  *  - 모든 쪽에 뜬다. 불러오는 곳 = /js/ch-call.js 맨 아래 몇 줄 (그 파일이 이미 거의 모든 쪽에 들어가 있어서 html 1천여 개를 고치지 않는다)
  *  - [닫기 X]            → 이번 방문 동안 다른 쪽으로 옮겨도 다시 안 뜬다
  *  - [오늘 하루 보지 않기] → 오늘 날짜가 바뀔 때까지 안 뜬다
+ *  - 2026-12-10: 휴대폰에서는 두 줄짜리로 줄였다. 휴대폰 × 는 오늘 하루 안 뜬다
  *  - 컴퓨터: 화면 왼쪽 아래 작은 상자 / 휴대폰: 화면 아래쪽 띠 (화면 전체를 가리지 않게 — 구글 검색 순위 보호)
  *  - 기간: START ~ END. END 를 '' 로 두면 끝나는 날 없이 계속 뜬다. 내리려면 END 에 날짜를 넣거나 ON 을 false 로.
  *  - 문구를 바꾸려면 아래 TEXT 부분만 고치면 된다. */
@@ -21,6 +22,7 @@
       '거래 전에는 꼭 <b>대표전화로 저희 회사가 맞는지 확인</b>해 주세요.'
     ],
     tel: '055-327-4112',
+    mini: '회사 사칭 문자·메일을 조심하세요',   // 휴대폰용 짧은 글
     mail: 'info@changhoinc.com',
     more: '우리의 약속 보기',
     moreUrl: '/promise/'
@@ -68,12 +70,15 @@
     '.chn-more{background:#163a5c;color:#fff !important;text-decoration:none;font-weight:700;font-size:13.5px;' +
     'padding:8px 14px;border-radius:8px}' +
     '.chn-day{border:0;background:none;cursor:pointer;color:#6e6e73;font-size:13px;padding:6px 2px;text-decoration:underline;font-family:inherit}' +
+    '.chn-m{display:none}' +
     '@media(max-width:700px){' +
-    '.chn{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:14px 14px 0 0;padding:14px 16px 16px;' +
-    'box-shadow:0 -6px 24px rgba(0,0,0,.22)}' +
-    '.chn-h{font-size:15px}.chn-p{font-size:12.5px;margin-bottom:8px}.chn-p li{margin-bottom:2px}' +
-    '.chn-c{flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:10px}' +
-    '.chn-c span{width:auto;margin-right:5px}}' +
+    '.chn{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:0;border-top-width:3px;padding:6px 4px 6px 16px;' +
+    'box-shadow:0 -4px 14px rgba(0,0,0,.14)}' +
+    '.chn-h,.chn-p,.chn-c,.chn-b,.chn-x{display:none}' +
+    '.chn-m{display:flex;align-items:center;gap:2px}.chn-m>div{flex:1;min-width:0;font-size:13px;color:#3d454c}' +
+    '.chn-m b{display:block;font-size:14px;color:#1b1f24}.chn-m div a{color:#1f6fa3;font-weight:700;text-decoration:none}' +
+    '.chn-ml{flex:none;padding:12px 8px;font-size:14px;font-weight:700;color:#1f6fa3 !important;text-decoration:underline}' +
+    '.chn-mx{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:#555;cursor:pointer}}' +
     '@media print{.chn{display:none}}';
 
   function build() {
@@ -99,12 +104,30 @@
       '<div class="chn-b">' +
       '<a class="chn-more" href="' + TEXT.moreUrl + '">' + TEXT.more + '</a>' +
       '<button type="button" class="chn-day">오늘 하루 보지 않기</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="chn-m"><div><b>' + TEXT.mini + '</b>거래 전 <a href="tel:' + TEXT.tel + '">' + TEXT.tel + '</a>로 확인해 주세요</div>' +
+      '<a class="chn-ml" href="' + TEXT.moreUrl + '">자세히</a>' +
+      '<button type="button" class="chn-mx" aria-label="오늘 하루 보지 않기">×</button></div>';
     document.body.appendChild(box);
+
+    // 아래 고정 줄(전화 · 카톡)이 있으면 그 바로 위에 놓는다
+    function place() {
+      var bar = document.querySelector('.hm-bar,.ab-bar,.ch-bar');
+      var h = bar ? bar.offsetHeight : 0;
+      box.style.bottom = h ? (window.innerWidth <= 700 ? h : h + 12) + 'px' : '';
+    }
+    place();
+    window.addEventListener('resize', place);
 
     function close() { if (box.parentNode) box.parentNode.removeChild(box); }
     box.querySelector('.chn-x').addEventListener('click', function () {
       set('sessionStorage', KEY_SESSION, '1'); track('notice_close'); close();
+    });
+    box.querySelector('.chn-mx').addEventListener('click', function () {
+      set('localStorage', KEY_DAY, t); set('sessionStorage', KEY_SESSION, '1'); track('notice_hide_today'); close();
+    });
+    box.querySelector('.chn-ml').addEventListener('click', function () {
+      set('sessionStorage', KEY_SESSION, '1'); track('notice_more_click');
     });
     box.querySelector('.chn-day').addEventListener('click', function () {
       set('localStorage', KEY_DAY, t); set('sessionStorage', KEY_SESSION, '1'); track('notice_hide_today'); close();
