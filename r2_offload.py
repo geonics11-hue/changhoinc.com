@@ -2,7 +2,7 @@
 """새 사진을 Cloudflare R2(img.changhoinc.com)로 옮기는 정리 프로그램 (2026-12-12)
 
 GitHub 일꾼(.github/workflows/r2-offload.yml)이 main 에 올라올 때마다 돌린다.
-대상 폴더: cases/img, products/<폴더>/img
+대상 폴더: cases/img, products/<폴더>/img, repair/img (자가수리는 2026-12-12 추가)
 
 하는 일
  1. 대상 폴더의 사진 중 쪽에서 <img src="..."> 로 화면에 쓰는 것을 찾는다
@@ -30,7 +30,7 @@ BUCKET = "changhoinc-img"
 PUBLIC = "https://img.changhoinc.com/"
 LOGO = "e3b0b7c00681.png"
 EXTS = (".webp", ".jpg", ".jpeg", ".png", ".svg", ".gif")
-TARGET_RE = re.compile(r"^(cases/img|products/[^/]+/img)/[^/]+$")
+TARGET_RE = re.compile(r"^(cases/img|products/[^/]+/img|repair/img)/[^/]+$")
 SITE_RE = re.compile(r"^https?://(?:www\.)?changhoinc\.com/")
 
 # 쪽 안에서 파일을 가리키는 모든 자리: 속성값, css url(), json 값
