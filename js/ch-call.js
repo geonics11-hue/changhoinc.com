@@ -56,6 +56,20 @@
         return;
       }
 
+      // 창호종합기계(2026-12-10 나나파파 「올려」): 네이버 톡톡 링크는 naver_talk_click 으로 센다.
+      var talk = target.closest('a[href*="talk.naver.com"]');
+      if (talk) {
+        var tNow = new Date().getTime();
+        if (lastNumber === 'navertalk' && (tNow - lastAt) < DEDUPE_MS) return;
+        lastNumber = 'navertalk';
+        lastAt = tNow;
+        if (typeof window.gtag !== 'function') return;
+        window.gtag('event', 'naver_talk_click', {
+          link_text: (talk.textContent || '').trim().slice(0, 100)
+        });
+        return;
+      }
+
       var link = target.closest('a[href^="tel:"], a[href^="TEL:"]');
       if (!link) return;
 
@@ -95,7 +109,12 @@
   if (window.__chNoticeLoader) return;
   window.__chNoticeLoader = true;
   var s = document.createElement('script');
-  s.src = '/js/ch-notice.js?v=20261205c';
+  s.src = '/js/ch-notice.js?v=20261211a';
   s.defer = true;
   document.head.appendChild(s);
+  // 2026-12-10: 제품 쪽 휴대폰 아래 「전화하기 · 카카오톡 문의」 고정 줄
+  var b = document.createElement('script');
+  b.src = '/js/ch-bar.js?v=20261210a';
+  b.defer = true;
+  document.head.appendChild(b);
 })();

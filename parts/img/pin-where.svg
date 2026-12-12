@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="'Pretendard','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif"><rect width="960" height="450" fill="#fff"/>
+<text x="24" y="34" font-size="19" font-weight="800" fill="#1f2937" text-anchor="start">핀이 하는 일과 두 종류의 끝 모양</text>
+<rect x="24" y="54" width="446" height="376" rx="10" fill="#fff" stroke="#e3e8f0" stroke-width="1.5"/>
+<rect x="490" y="54" width="446" height="376" rx="10" fill="#fff" stroke="#e3e8f0" stroke-width="1.5"/>
+<text x="40" y="84" font-size="16.5" font-weight="800" fill="#1f2937" text-anchor="start">① 두 부품의 자리를 맞춥니다 (자른 모습)</text>
+<rect x="70" y="160" width="300" height="62" fill="#f3f5f9" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="70" y="222" width="300" height="96" fill="#dfe6f3" stroke="#596fa1" stroke-width="1.6"/>
+<path d="M110 161 h24 l3 5 V268 l-4 12 h-22 l-4 -12 V166 Z" fill="#fbd9bd" stroke="#b45f1c" stroke-width="1.6"/>
+<line x1="122" y1="148" x2="122" y2="292" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+<path d="M306 161 h24 l3 5 V268 l-4 12 h-22 l-4 -12 V166 Z" fill="#fbd9bd" stroke="#b45f1c" stroke-width="1.6"/>
+<line x1="318" y1="148" x2="318" y2="292" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+<line x1="128" y1="172" x2="160" y2="122" stroke="#1f2937" stroke-width="1.3" />
+<line x1="160" y1="122" x2="172" y2="122" stroke="#1f2937" stroke-width="1.3" />
+<text x="178" y="127" font-size="15" font-weight="800" fill="#b45f1c" text-anchor="start">핀</text>
+<text x="220" y="196" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">덮개</text>
+<text x="220" y="276" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">받침</text>
+<text x="40" y="356" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">덮개와 받침의 구멍에 핀을 함께 끼웁니다.</text>
+<text x="40" y="380" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">덮개를 떼었다 다시 달아도 같은 자리에 옵니다.</text>
+<text x="40" y="404" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">두 부품을 조이는 일은 볼트가 합니다. (볼트는 생략)</text>
+<text x="506" y="84" font-size="16.5" font-weight="800" fill="#1f2937" text-anchor="start">② 끝 모양으로 구분합니다</text>
+<text x="506" y="112" font-size="15" font-weight="800" fill="#b45f1c" text-anchor="start">평행 핀 — 양 끝을 똑같이 모따기</text>
+<path d="M550 122 L564 118 H862 L876 122 V162 L862 166 H564 L550 162 Z" fill="#fbd9bd" stroke="#b45f1c" stroke-width="1.6"/>
+<line x1="564" y1="118" x2="564" y2="166" stroke="#b45f1c" stroke-width="1.3" />
+<line x1="862" y1="118" x2="862" y2="166" stroke="#b45f1c" stroke-width="1.3" />
+<line x1="534" y1="142" x2="892" y2="142" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+<text x="506" y="216" font-size="15" font-weight="800" fill="#b45f1c" text-anchor="start">맞춤 핀(다월 핀) — 한쪽은 모따기, 반대쪽은 둥글게</text>
+<path d="M550 229 L576 222 H868 Q876 222 876 230 V262 Q876 270 868 270 H576 L550 263 Z" fill="#fbd9bd" stroke="#b45f1c" stroke-width="1.6"/>
+<line x1="576" y1="222" x2="576" y2="270" stroke="#b45f1c" stroke-width="1.3" />
+<line x1="534" y1="246" x2="892" y2="246" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+<line x1="550" y1="272" x2="550" y2="304" stroke="#1f2937" stroke-width="0.9" />
+<line x1="876" y1="272" x2="876" y2="304" stroke="#1f2937" stroke-width="0.9" />
+<line x1="550" y1="298" x2="876" y2="298" stroke="#1f2937" stroke-width="1.2" />
+<path d="M550 298 l9 -4 v8 Z M876 298 l-9 -4 v8 Z" fill="#1f2937"/>
+<rect x="685.0" y="287" width="56" height="22" fill="#fff" stroke="#fff" stroke-width="0"/>
+<text x="713.0" y="303" font-size="15" font-weight="800" fill="#1f2937" text-anchor="middle">길이</text>
+<line x1="879" y1="222" x2="907" y2="222" stroke="#1f2937" stroke-width="0.9" />
+<line x1="879" y1="270" x2="907" y2="270" stroke="#1f2937" stroke-width="0.9" />
+<line x1="902" y1="222" x2="902" y2="270" stroke="#1f2937" stroke-width="1.2" />
+<path d="M902 222 l-4 9 h8 Z M902 270 l-4 -9 h8 Z" fill="#1f2937"/>
+<text x="902" y="214" font-size="15" font-weight="800" fill="#1f2937" text-anchor="middle">굵기</text>
+<text x="506" y="356" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">맞춤 핀은 모따기한 쪽부터 구멍에 넣습니다.</text>
+<text x="506" y="380" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">맞춤 핀에는 끝 면이 볼록한 것도 있습니다.</text>
+<text x="506" y="404" font-size="14.5" font-weight="600" fill="#4b5563" text-anchor="start">새로 구할 때는 굵기, 길이, 종류를 확인합니다.</text>
+</svg>
