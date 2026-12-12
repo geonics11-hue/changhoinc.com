@@ -1,0 +1,56 @@
+name: 새 사진 R2 옮기기
+
+# 사례·제품 쪽에 새 사진이 올라오면 R2(img.changhoinc.com)로 옮기고,
+# 쪽의 사진 주소를 바꾸고, GitHub 에서 그 사진을 지웁니다. (2026-12-12)
+# 공유용 대표 사진과 로고는 GitHub 에 남깁니다. 정리 프로그램 = r2_offload.py
+# 열쇠(R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY)가 저장소 금고에 없으면 시험 모드로 보고만 합니다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cases/**"
+      - "products/**"
+      - "**.html"
+      - "r2_offload.py"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r2-offload
+  cancel-in-progress: false
+
+jobs:
+  offload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 준비
+        run: pip install --quiet boto3
+
+      - name: 새 사진 옮기기
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 r2_offload.py | tee result.txt
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f result.txt
+
+      - name: 바뀐 경우에만 커밋
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "새 사진 R2 옮기기 자동 — 화면 사진 주소를 img.changhoinc.com 으로, GitHub 사진 정리"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          echo "push 실패" ; exit 1
