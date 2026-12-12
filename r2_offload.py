@@ -204,8 +204,25 @@ def rewrite(done):
     return pages
 
 
+def key_check():
+    """열쇠가 R2 에 통하는지: 작은 확인 파일을 올리고, 읽고, 지운다"""
+    cli = s3()
+    k = "_offload_check/ok.txt"
+    body = b"changhoinc r2 offload key check"
+    cli.put_object(Bucket=BUCKET, Key=k, Body=body, ContentType="text/plain")
+    got = cli.get_object(Bucket=BUCKET, Key=k)["Body"].read()
+    cli.delete_object(Bucket=BUCKET, Key=k)
+    if got != body:
+        raise SystemExit("열쇠 확인 실패: 올린 것과 읽은 것이 다름")
+    say("열쇠 확인: R2 올리기·읽기·지우기 정상")
+
+
 def main():
     dry = "--dry-run" in sys.argv or not os.environ.get("R2_ACCESS_KEY_ID")
+    if not dry:
+        key_check()
+    else:
+        say("열쇠 없음 또는 시험 모드")
     cands = candidates()
     src_use, other_use = scan(cands)
     move = sorted(c for c in cands if src_use.get(c))
