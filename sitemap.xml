@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.changhoinc.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/about/</loc>
@@ -2018,7 +2018,7 @@
   </url>
   <url>
     <loc>https://www.changhoinc.com/parts/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/parts/air-cylinder-compat.html</loc>
@@ -2051,6 +2051,10 @@
   <url>
     <loc>https://www.changhoinc.com/parts/endmill.html</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.changhoinc.com/parts/find.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.changhoinc.com/parts/limit-switch.html</loc>
