@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 303001 PVC 루터 · 드릴 가공기 8종 — 핸들 취부 루터 · 3축 배수홀 · 4축 드릴 · 6헤드 설치 홀 · 노비드 무사상 세트 / pvc-rd.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #487a59 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 303001001,303001002,303001003,303001004,303001005,303001006,303001007,303001008
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · §I-4 금지어 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>PVC 루터 · 드릴 가공기 8종 | 창호종합기계</title>
 <meta content="PVC 창호 프로파일에 핸들 홀 · 배수홀 · 설치 홀을 가공하는 루터 · 드릴 가공기 8종. WTM-RM-01(핸들 취부 루터 · 220V 1.1kW) · WTMD-W03 · WTMZ-W03(3축 배수홀 · 슬롯 0~100mm) · HS-HCR-01(핸드홀 · 삽입구 2단 가공) · WTM-4D-01(4축 드릴) · WTM-1D-04(롤러다이 일체형) · DYT-NB-01(노비드 용접 · 무사상 세트) · DYT-WD-6H(6헤드 설치 홀). 창호종합기계 공급 · 직접 수리." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#487a59;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#487a59;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f3f6f4;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#dfe8e2;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#e9efeb;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d2ded6;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#b8ccbf;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f3f6f4;      
+  --t-tech-bd:#dfe8e2;      
+  --t-cta-bg:#e9efeb;        
+  --t-cta-bd:#d2ded6;        
+  --t-cur-sub:#b8ccbf;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #dfe8e2;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -128,7 +119,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
  padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -137,13 +128,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -151,7 +142,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -180,19 +171,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -203,7 +194,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -213,29 +204,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -243,9 +226,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -253,8 +234,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -264,9 +244,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -274,7 +252,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -314,7 +292,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -331,20 +309,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -364,11 +340,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -387,7 +362,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -399,7 +374,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/303/pvc-rd.html","url":"https://www.changhoinc.com/products/303/pvc-rd.html","name":"PVC 루터 · 드릴 가공기 8종 — 핸들 취부 루터 · 3축 배수홀 · 4축 드릴 · 6헤드 설치 홀 · 노비드 무사상 세트 — 303. PVC 루터 · 드릴 · 피스체결기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/303/pvc-rd.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"PVC 창호 프로파일에 핸들 홀 · 배수홀 · 설치 홀을 가공하는 루터 · 드릴 가공기 8종. WTM-RM-01(핸들 취부 루터 · 220V 1.1kW) · WTMD-W03 · WTMZ-W03(3축 배수홀 · 슬롯 0~100mm) · HS-HCR-01(핸드홀 · 삽입구 2단 가공) · WTM-4D-01(4축 드릴) · WTM-1D-04(롤러다이 일체형) · DYT-NB-01(노비드 용접 · 무사상 세트) · DYT-WD-6H(6헤드 설치 홀). 창호종합기계 공급 · 직접 수리.","mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"WTM-RM-01","model":"WTM-RM-01","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"핸들 취부 루터 가공 · 날 Φ6~24mm(생크 12)"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V · 1.1kW · 2,500×1,000×1,500 · 200kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"WTM-4D-01","model":"WTM-4D-01","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"4축 핸들 취부 드릴 · 2단 드릴 13/15/13/13"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 삼상 · 2.2kW · 2,500×1,000×1,800 · 350kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"HS-HCR-01","model":"HS-HCR-01","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"4축 드릴 1차 → 하드웨어 삽입구 2차 · 핸드홀"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 3.75kW · 2,630×1,680×1,000 · 400kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"WTMD-W03","model":"WTMD-W03","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"3축 배수홀 · 슬롯 길이 0~100mm · 커터 Φ8/Φ5"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V · 1.14kW · 1,200×1,200×1,800 · 300kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"WTMZ-W03","model":"WTMZ-W03","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"3축 배수홀 · 지그 방식 · 슬롯 길이 10~100mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 1.14kW · 1,200×1,200×1,800 · 300kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"WTM-1D-04","model":"WTM-1D-04","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"롤러다이 일체형 1헤드 드릴 · 2단 드릴 Φ1~13mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V 단상 · 0.75kW · 4,500×1,600×1,800 · 200kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"DYT-WD-6H","model":"DYT-WD-6H","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"6헤드 창틀 설치 홀 · 헤드 최소 간격 300mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 0.75kW × 6 · 4,000×800×1,600 · 1,000kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"DYT-NB-01","model":"DYT-NB-01","additionalProperty":[{"@type":"PropertyValue","name":"가공 사양","value":"2포인트 노비드 용접기 + 무사상 루터기 세트"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V · 용접기 1.5kW × 2 · 무사상기 0.75kW × 2 · 용접기 5,000×1,400×1,700 / 무사상기 2,000×1,000×1,500 · 1,500kg + 700kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)"},{"@type":"PropertyValue","name":"가공","value":"핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀"},{"@type":"PropertyValue","name":"배수홀 슬롯 길이","value":"0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)"},{"@type":"PropertyValue","name":"전원","value":"220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/303/pvc-rd.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"PVC 창호기계 · PVC 용접기","item":"https://www.changhoinc.com/products/line-pvc/"},{"@type":"ListItem","position":3,"name":"PVC 루터 · 피스체결기","item":"https://www.changhoinc.com/products/303/"},{"@type":"ListItem","position":4,"name":"PVC 루터 · 드릴 가공기 8종","item":"https://www.changhoinc.com/products/303/pvc-rd.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -495,13 +470,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">303. PVC 루터 · 드릴 · 피스체결기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">PVC Router &amp; Drilling Machine</div>
@@ -513,16 +488,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="4축 핸들 취부 드릴링 머신 WTM-4D-01" src="https://img.changhoinc.com/products/303/img/8fd270891788.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">6<span>헤드</span></div><div class="kl">최대 드릴 헤드</div></div><div class="kpi"><div class="kv">0~100<span>mm</span></div><div class="kl">배수홀 슬롯</div></div><div class="kpi"><div class="kv">Φ6~24<span>mm</span></div><div class="kl">루터 날 지름</div></div><div class="kpi"><div class="kv">4,500<span>mm</span></div><div class="kl">롤러다이 베드</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="wtm-rm-01.html"><img alt="WTM-RM-01" class="cur" src="https://img.changhoinc.com/products/303/img/93fdcf1ef30a.webp"/></a><a class="lb-go" href="wtmd-w03.html"><img alt="WTMD-W03" class="cur" src="https://img.changhoinc.com/products/303/img/2510e6a4ba1d.webp"/></a><a class="lb-go" href="wtmz-w03.html"><img alt="WTMZ-W03" class="cur" src="https://img.changhoinc.com/products/303/img/dfd1c4830a0c.webp"/></a><a class="lb-go" href="hs-hcr-01.html"><img alt="HS-HCR-01" class="cur" src="https://img.changhoinc.com/products/303/img/1b22ec1445b9.webp"/></a><a class="lb-go" href="wtm-4d-01.html"><img alt="WTM-4D-01" class="cur" src="https://img.changhoinc.com/products/303/img/3021cb2eb406.webp"/></a><a class="lb-go" href="wtm-1d-04.html"><img alt="WTM-1D-04" class="cur" src="https://img.changhoinc.com/products/303/img/cdadfa16e5af.webp"/></a><a class="lb-go" href="dyt-nb-01.html"><img alt="DYT-NB-01" class="cur" src="https://img.changhoinc.com/products/303/img/dbc61f936df7.webp"/></a><a class="lb-go" href="dyt-wd-6h.html"><img alt="DYT-WD-6H" class="cur" src="https://img.changhoinc.com/products/303/img/4c04175ee14b.webp"/></a></div><div class="lb-cap">이 계열 8기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">핵심 <em>세 가지</em></div>
 <div class="sub">핵심 세 가지를 앞에 정리했습니다. 아래 값은 모두 각 기종 제원표의 수치이며, 기종에 따라 달라지는 값은 비교표에 기종별로 적어 두었습니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>핸들 홀은 루터와 4축 드릴 중에서 고르실 수 있습니다</b><span>WTM-RM-01은 날 Φ6~24mm 루터로 핸들 취부 홀을 가공하고 220V · 1.1kW로 가동합니다. WTM-4D-01은 드릴 4개로 홀 4개를 동시에 가공해 홀 간격이 매번 같습니다. HS-HCR-01은 4축 드릴로 1차 가공한 뒤 하드웨어 삽입구를 2차로 가공합니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>배수홀은 슬롯 길이를 조절해 가공합니다</b><span>WTMD-W03은 슬롯 길이 0~100mm, WTMZ-W03은 10~100mm를 가공합니다. 프로파일 규격이 바뀌어도 기계를 바꾸지 않고 슬롯 길이만 조정합니다. WTMZ-W03은 소재를 지그에 고정해 가공합니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>설치 홀은 6헤드로 한 번에 가공합니다</b><span>DYT-WD-6H는 드릴 헤드 6개를 동시에 사용하거나 필요한 헤드만 선택해 사용합니다. 헤드 사이 최소 간격은 300mm이고, 헤드 수는 주문할 때 변경할 수 있습니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Power &amp; Air</div>
@@ -530,16 +505,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">WTM-RM-01은 220V · 1.1kW · 공기압력 0.5~0.8MPa이며 날 Φ6~24mm(생크 12)를 사용합니다. 크기는 2,500 × 1,000 × 1,500mm, 중량은 200kg입니다. WTM-4D-01은 380V 삼상 · 2.2kW · 공기압력 6~7bar입니다. 2단 드릴 13 / 15 / 13 / 13(생크 M10)을 사용하며, 크기는 2,500 × 1,000 × 1,800mm, 중량은 350kg입니다. HS-HCR-01은 380V · 3.75kW · 공기압력 6~8bar · 공기소비 10L/min이며, 크기는 2,630 × 1,680 × 1,000mm, 중량은 400kg입니다. 배수홀 가공기 WTMD-W03은 220V, WTMZ-W03은 380V입니다. 두 기종 모두 소비전력 1.14kW · 공기압력 5~8bar이며, 크기는 1,200 × 1,200 × 1,800mm, 중량은 300kg입니다. WTM-1D-04는 220V 단상 · 0.75kW이고, 4,500mm 베드에 롤러다이가 붙어 있어 긴 자재를 이송하면서 드릴로 가공합니다. DYT-WD-6H는 380V · 0.75kW × 6이고 드릴척은 Φ13(16)mm이며, 크기는 4,000 × 800 × 1,600mm, 중량은 1,000kg입니다. DYT-NB-01은 2포인트 노비드 용접기(1.5kW × 2)와 무사상 루터기(0.75kW × 2) 세트이며 주문제작입니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>가공할 홀의 종류</em>에 따라 선택하실 수 있습니다</div>
 <div class="sub">핸들 홀, 배수홀, 설치 홀 가운데 무엇을 가공하실지 먼저 정하시면 맞는 기종을 찾으실 수 있습니다. 같은 홀을 가공하는 기종 사이에서는 공장 전원과 하루 생산량을 기준으로 선택합니다.</div>
 <div class="feats"><div class="feat"><div class="fh">핸들 · 하드웨어 홀 — WTM-RM-01 · WTM-4D-01 · HS-HCR-01 (국내산)</div><div class="fd"><b>WTM-RM-01</b> 루터 · 날 Φ6~24mm · 220V 1.1kW · 200kg. <b>WTM-4D-01</b> 4축 2단 드릴 · 380V 삼상 2.2kW · 350kg. <b>HS-HCR-01</b> 4축 드릴 1차 → 하드웨어 삽입구 2차 · 핸드홀 · 380V 3.75kW · 400kg.</div></div><div class="feat"><div class="fh">배수홀 — WTMD-W03 · WTMZ-W03 (중국산)</div><div class="fd"><b>WTMD-W03</b> 3축 · 슬롯 길이 0~100mm · 커터 Φ8 / Φ5mm · 220V 1.14kW · 300kg. <b>WTMZ-W03</b> 3축 · 지그 방식 · 슬롯 길이 10~100mm · 380V 1.14kW · 300kg.</div></div><div class="feat"><div class="fh">드릴 · 설치 홀 — WTM-1D-04 · DYT-WD-6H</div><div class="fd"><b>WTM-1D-04</b> 롤러다이 일체형 1헤드 · 2단 드릴 Φ1~13mm · 220V 단상 0.75kW · 4,500 × 1,600 × 1,800mm · 200kg · 국내산 · PVC와 알루미늄 프로파일에 사용합니다. <b>DYT-WD-6H</b> 6헤드 · 헤드 최소 간격 300mm · 380V 0.75kW × 6 · 1,000kg · 국내산.</div></div><div class="feat"><div class="fh">주문 전 확정 사항 — 프로파일 단면과 홀 도면</div><div class="fd">사용하시는 프로파일 단면, 핸들 · 배수홀 · 설치 홀의 위치와 크기, 하루 생산량, 공장 전원과 에어를 알려 주십시오. 주방창 노비드 용접 · 무사상 세트 <b>DYT-NB-01</b>(용접기 1.5kW × 2 · 무사상기 0.75kW × 2 · 1,500kg + 700kg)도 이 기종군에서 안내합니다. 보강재 나사 체결은 <a href="pvc-sfm.html">피스체결기</a>를 참고해 주십시오.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">루터 · 드릴 가공기 <em>8종 비교</em></div>
@@ -548,7 +523,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">핸들 · 하드웨어 홀</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAYIAQUHBAn/xAAxEAABAwMDAwEHAgcAAAAAAAABAgMEAAURBhIhBxNBFAgVFjEyYZEiIzVxgZSxwdL/xAAZAQEAAwEBAAAAAAAAAAAAAAAAAgMEAQX/xAAkEQACAgEDAwUBAAAAAAAAAAAAAQIRAwQSIRNBcSIxUWGR8f/aAAwDAQACEQMRAD8A+qdKUoBSlRiFqOFDuGqGXZiXXbeoSnmEK3raaLIIO3xkoXgecGgN176t4vAtPr43vQsGSIPeT3y0FBJc2Z3bdxA3Yxk4r21TbU/XtiydcLJquXc5KtAutkpdbib20tKacWl0OAFRSpe0EA44TxxVq7heIxv9jheoSmQ/3JCGVHCloDZ5x5wVCpyi4OmY9Lq8WsjKWF2otxflOmb6lKVA2ClKUBEZd31PGUo+7mVN7sAtpKz+ArNQRepuoli1ZPTEscm72eZskdyWlWI68bVNtgchOAk4OR8yOSa7TSpSluVJV4EfS7fJzj451Y2plLmmHFlY/UpptwhH881zyd1r03orVd6kTXoUC4XGQzHuankK2IcS0oNtuE/SdoVx/irBzWPVQ32dyk9xtSNyTgjIxwfFUI1109mzb3bFPSW2EwpCpclpKCDId7JaQo+NwBVlRznJxjNQhqEs8dNxck35Sav8bRZtg4SnJe1VXZ/yzZytV6Fa1378+MLZMiib6wW9+UosJ5JLSU/T2+cbDkAeOBjrto60af6iaz05cWW40y7Qkvi2tMlw93eCha2yB+oDapJxwCDnxXBpPQe3M3VzUT0pDjjrACI7rzRBIQnKggDnkcDHBJ55rc+z3ozUETqlbWW7sgRzdHbgjCAA1HOFuspTjjftAJBA8+ObcefrKUsaa28cpo5kxdNRU6d/aZZ6BqLVcS7XGUuFOlx5RQWor0VQbihIIwjakE5zklRPyHyra/GWocfwNz+3dqdVmodyNkGZ1NquThTdibCN2CXApB/BINKnNKHBSlK4BVT+tttYj9SbolsraylpQAWccoBPB++atfVbdb9NNe6x1JLur1kYbU6diUsy2gA2kkIzlXz24z98/KtGnhjeVZJpWk6b7X8FWVyUaicpVKfbZLO9Km8Y5QN35xnxU+9n393qbFOMlEV9Wf6Af7rxu9CtdKziy5+3rGP+63fT/px1H0Nq+33ONp+O4wXEsSxJltHEdSh3FI2ufWAARkEcEY5Fehllj2PayiO61aLOUrFZrxzYKUpQClKUApSlAKUpQClKUApSlAf/2Q=="/></td><td class="sn">1</td><td><span class="sh"><a href="wtm-rm-01.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-RM-01</a></span><br/>PVC 핸들 취부 루터</td><td class="ss">핸들 취부 루터 가공 · 날 Φ6~24mm(생크 12)</td><td class="st">220V · 1.1kW · 2,500×1,000×1,500 · 200kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAcJBAYIAQX/xAAuEAABAwMDAwIFBAMAAAAAAAABAgMEAAURBhIhBxMxIkEIFBUzUTJhceGBoaP/xAAZAQADAQEBAAAAAAAAAAAAAAAAAgQDAQX/xAAmEQACAQMBBwUAAAAAAAAAAAAAARECAxJBITFRUmGh8BMicZHR/9oADAMBAAIRAxEAPwC1OlKUAKxrnOatlulTH3G2mY7SnnHHVhCEpSCSVKPAGByT4rJr5upbdb7vp26QLqymRa5UV1mWyskJWypBC0kjkApJHFAFdukNST4/xS6UvEHUEK6t3S7zgp22sOOhW6ItaUKc3YWkrUhGCfSRnHtVjsJD7cNhMp1D0lLaQ642jYla8eohOTgE5OMnH5qtfRPQLTyLjppu3yoUm12qbJmPWYPSltOpPMdLaVrCApK0tknaM7Rkq5NWQ2KKzBssCNHjriR2WG222Hf1NpCQAk8nkDg8+1PXTi90E9m3TbTVOrM6lKUhQKUpQApWnz7HqxyRJXF1A202pxammlMpwlJUSlOdh8DA9/FfNNi6gKUsfXoaEg4ScA5GPP2uP6rTFcy7iz0JCqL5Go4TfWHUGmpEmb35liZlJjtNPO7UFa2lOJCQQkA7RnjJJrOVZdfNIKjqCGQMZylIwPc/a9vNc0arv19tPT3XusGIUln6Qlyclb0kuGWyXNri29pBKCvuK2EhOUnjIpqaFt2+fRxsjXpLcmbx1pVYfmH2IVvtltuAcCVd1TplRG3UZ2A7Uh13wPUUjk5Oe2tBapi6l6pa6aiyJLibeiCypl1DrYaUptSyChYGCRtOceFD81X6x8W2l9JOy9T6cgGJrpuzxILkwR0/KvNhTBMdpByBtV29u5I4HpUffuaB0u1VJvEbUD92isXRQTIX2SpA7xbCCSnbhWE5SNwOBWjWS99Xx5AqfAmWlR8LDr5Qz9fipOTxtSffg/aoLFr8ObTfou3bnfhPn8Y7NZYLmXf8HnoSDStRsdm1XFucZ2435qZDSVd1hLCUlfpIGCEjwog/4pSVLFxMnU5NupSlKdPkau1ND0bpi6Xy4OBqHAjLkOK98JGcD8knAA9yQK4L6o/FC9fbK/GsWnHbeuYyY0pm5lubHlJLgcUFtjbt3rB38keteBknPZ/XLSdr1h0s1DEu8UTI0eI5OQytRCC8yguNFQB9QStKVYPGUj8VWKJiUMpIJyUg/wA1Taoy1Mbj0I/gTbi31XkaquNm05dpkkpE+3Mwlss9obAQwgJCGl7EEBSeUlRKfUAasH0D8cdruk+2WqRpG52yEt9uMudMuQkKaSokdxRUncsDjPOcfxXFDkw939Rx/NbHoiR3dX2FJwd1wjJ/7IrT0FxJrKqtTLmS2IHIzXteDxXtRF4pSlAClKUARB8VHUJ/p50kmuxYzcqRdHBa0pezsSl1CwtRIOQQgKx55xnjNVsrguNgJKhwMcH+qUqyzuMK95hLYUFAk/7/AKrLtNwNrucOWlhEhcZ9t4NOq9CylQUEqwPBxg/tSlUaGZa50p1seo3TnT2pVMfKuXKGh9xkeELIwsDk8bgcZ5xjNbXSleWVIUpSg6f/2Q=="/></td><td class="sn">2</td><td><span class="sh"><a href="wtm-4d-01.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-4D-01</a></span><br/>4축 핸들 홀 드릴 가공기</td><td class="ss">4축 핸들 취부 드릴 · 2단 드릴 13/15/13/13</td><td class="st">380V 삼상 · 2.2kW · 2,500×1,000×1,800 · 350kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAUEBgcIAgMJAf/EADIQAAEDAwMCAwYFBQAAAAAAAAECAwQABREGEiETQQcUMQgiMlFxgRUjM2GRFnKhorH/xAAaAQACAwEBAAAAAAAAAAAAAAAAAwECBAYF/8QAJBEAAgICAQMEAwAAAAAAAAAAAAECESExAwQScRNhgZEiMtH/2gAMAwEAAhEDEQA/APVOlKUAcHv0V/2msYez4uSvS948yVnF1dDRXu/T2N4xnsORxxwayVPXIbgyFRG0PSg2otNuK2pUvB2gnsCcc1ihvXGqtPWqK8u12jorZdIiee/OW9ncVpOAOmkJcyMds7hjBW3+a+RirsfwZG1XdJVntbT8NsOPKmRWCFJKhscfQhZwPklSjntUzWnlw9rm5XNpAQ5CHWcAiuQUqfb66DuLK0NhxWVYwCSkJ4z++w+hfEeZqyTb2ZNlFvEuCqYFiUHSnBQAFJCBjcF7h+wPFapwcIRbWHeTPGSbasvylKUkYKUpQApSlAHyvP8A9ozxHkJ17c7HAZjF23wG0ulalpUtbiFOIAIOBwkeg5zz6Gt9LjeYNpLYmSmo5czsDisFWMZwO+Mj+a1N8YtA23VGtLfbm0PR73cYTkuPOatxcZSEbEHrPegI3jaFckEgVh6jlUGqeaf3jZs4IKf7ata3Xt7mqmmk3LWy9PW3UbVwsqbpc2LY0mLcUJeZQ8cFZGzc57qztGTuWABgCtufBDVOi9Ba4etb15mMS4LUuDI842tDLOx78vqEDYhZbQd3PxZHrxVjzfAm/wCnUSbg5qqDZhGZU8JUaMSWW2/ezwnKsJT65zz6E13+BWnrHqezzb63IXfg6pSUmUw9GkR3FICwsEKGVFLiVe9n4j6HNEepa44wc8Ly/NW7+7InxxfJKShvWUvF4r6o3TtF/tl/ZU7bLhFuDacblRXkuBOfTODx96r6gdErek6Zt0uXbjbZz8dsvNLWlxzIGBuWnhRxz96nq2rJkFKUqQFKUoAwx7Rj62P6cLZKDvkEOA4KSAjFcra89KgMKkNpUkMNKQ6VZUo7RnIxxV4+J/h4jX9oaQh8xp0QqXHWr4CSBlKh8jgc9v8AFYrj+IFnts1OnHZC13eGpEKSy02VpaeATlJUOMjIP0Irlev45w55cjWHWToejnGfFGCeVZW62Td3rY+mzR48yUt0NqZmOlDXTI97OPX6d81A+HGnLlpqzuwpsC1WxlteY8a0FfTSCDuyD39PsOMAYq6lwGRe3biQrzBa8v3wUbgr+cj/ALSTOYhDqSHWmGhyVPuJQkj6kj9v5pfqPs7K/pRq3ZmW2DbbYo+TSB/qKqqgtEQ7jB0xAauk78RmBG5UjaEkgnKQccEpBCcjGcZxzU7XWR0jwnsUpSrEClKUAKgNX6Vt2pLU4iWylLrWXmZCEjqMrA+JJ+fH370pVZRUlUtEpuLtFk+z1cYmrvDeHdlokSXXXnR1bktDz+ArAysJAPGOwq8dd6MY1ppqRa1KZiuqwWZLkVuR0FZHvBCxtJxkc/OlKXCEfTSotKT7rsnYMbycJhjIV0m0oylO0HAxwO30rvpSnaKClKUAf//Z"/></td><td class="sn">3</td><td><span class="sh"><a href="hs-hcr-01.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">HS-HCR-01</a></span><br/>핸들 홀 드릴 · 카피루터 가공기</td><td class="ss">4축 드릴 1차 → 하드웨어 삽입구 2차 · 핸드홀</td><td class="st">380V · 3.75kW · 2,630×1,680×1,000 · 400kg · 국내산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">배수홀</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAAMAAwEBAAAAAAAAAAAAAAYHCAIECQUD/8QALBAAAQMDAwQCAgICAwAAAAAAAQIDBAAFEQYHEhMhIjEIQRRRJDJhsXGhs//EABcBAQEBAQAAAAAAAAAAAAAAAAABAwL/xAAbEQEAAwADAQAAAAAAAAAAAAAAAQIRAxIhMf/aAAwDAQACEQMRAD8A9U6UpQKjupZdxhz4C40hLMJIcU8kISpTihx4pwe+COXdJBB4+x2qRVDdyZbkKFHeQUBDYccd55/oE5VjH32rPkt0rMrEaifxe1fE1Vte2lkoRJgzZMeSw2hSUsqLy1pSOXvwUknH2SKt6sQ/DGNKsE3UeoWtRXi5RJ89xSLPJKGo/wCKpIU24En06VrSkEkEJSQR5AjZ1gvLWobPGuLCFttPp5JSv3jJGf8ArNaOX0KUpRSlKUCuLilJbUUp5qAJCc4yf1XKlBUuudyJO2rEeZqm8M2aJOliLFUUoc5uKyUtJABKlnGAkAkn1VTM/IS3bk2SQ/JuUliO3Metv4o6HVfcxx6XYAp59xlQSBj+wqbfOmFNk/GHWT1rYkOXSM2w7HchoUX2v5DYWpBSCpPgVZKfSc9wMmsp7bagg7L7B3bWMK1MzJdwtkdyZJLnFXWV1Ws+ipxPU5d/fj91jyTkerCxla30vs7tymVp24M2mcFxmpFklL6ojJ4gqUVYW4kI6aVclEjtk1oDbLclq+aci2WyzYi71AgMF23OxpCXGEkFKCsKQk8VFKgFHAJBx6NeRENEzT+lrK4LsbRbr0p23ux1dALQxxLgTnAPFRPZBPbl6+q3X8e9f2PT1iNwjylah1JckxTAuNiYkJlGKhLSHUvocSEuxmHnFqWQVcEuqOEqwK0iTPNbsZK1NILiQlwpBUkfRx3rnXSstyRebPBntji3KYbfSM5wFJCh/uu7XSFKUoFKUoI1uX2281KR9W2R/wCZrzov7N31BtJt5o21wVShqIGDIeSsDpsMzS8okez4KdPb6Sa3HuRqfUmqb3dNv9K2ZnruQUqn3u5uYixGXgpIIQnzcWeKwEjAJSfIYzVWPfC67WkWiRZNbgzLOQ7DRLhqDPMciOSQ4e2Vr9d8LIPIdq4tXU1U+72l9H6H0FJMiLAt0XrNx4ba0JCCvPghIIwDhJx69e6rH4q2+8PnZ+4RJ7BbkXC82yMh9RX+I66z0n+yMqbWUIbI5DgfDvnANr65h6i3EkP7dybRAu+p1q/l2aKwrqwihSSl1xax0wzkoUHckEYAHPxH4fF/4+Stnt6dRtx7laLk5Y0tKQZkzEWbOebR10sYHJtbSRx5KDn905SknxlK9YyV3W9rPb02m0woKDyRGYQyk/sJSAP9V3Kh69yYtst7ky9W+bZ4zIy7JWhL7CP2eo0pQx/zg/sCphWgUpSgUpSgjsDbzTVr1rc9XRLJCj6mubDcWZdUNASH2kY4IUr7AwMD/FSKlKCrbTsfGOt9X3zUE6PqWJen23o0CTbGWzbwlHAoQ8nzWlQCSQr7BP2arbcn433M6vm6jsN4ZsdvQgfiWyCpUdtspaCQOKUlKQVdzxHf7zSlZ3+LD6Hxf2wftca7ydUyYuq7nGkttsXSawlchCgkrURlPiPNIBHfx71oulKtfiFKUrsf/9k="/></td><td class="sn">4</td><td><span class="sh"><a href="wtmd-w03.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTMD-W03</a></span><br/>3축 배수홀 개공기</td><td class="ss">3축 배수홀 · 슬롯 길이 0~100mm · 커터 Φ8/Φ5</td><td class="st">220V · 1.14kW · 1,200×1,200×1,800 · 300kg · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">5</td><td><span class="sh"><a href="wtmz-w03.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTMZ-W03</a></span><br/>지그식 3축 배수홀 개공기</td><td class="ss">3축 배수홀 · 지그 방식 · 슬롯 길이 10~100mm</td><td class="st">380V · 1.14kW · 1,200×1,200×1,800 · 300kg · 중국산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">드릴 · 설치 홀</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAYHAwQCBQgJ/8QAMBAAAQMDBAAEBAUFAAAAAAAAAQIDBAAFEQYHEiETFDFBIiNRcQgVYYGRMkKhwdH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAbEQEBAQADAQEAAAAAAAAAAAAAARECITESQf/aAAwDAQACEQMRAD8A+qdKUoFKVCt2tyk7UaTe1A/bHrlDYPzwyviWxjo4wScnA6H609X1NaVFdrdfxt09v7HquHHXEjXWOJCGHFhamwSRgkdZ6qVUQpSlApSlBCH94dPNyIrTX5jLTJKg0+xbnlNLwCThZSAegfQ+xrXkb46VhzPKyHrgw9xK8KtkggJHvkIIx+9V/I1XqW3Ig26xaUeuabFf5DPmvMJILZU82n4AeQGHkpyogYST2K56r3D1NbbxDfu+i3mlvW+ZD8NuSk+IkhtZIV2Bjh7n+71rUmp9RO7hv3oW1LS3LvfgvLRzQ0YrxWsYz8ICDn7Cq93d3O0nulpa+aQtxemTnIK5caUuKvy5UjGUhwYKHCkqACsZyazRrzEv1tsM6+aEu8kx7e2wjt3wnEEJPxI4hKwSM4VkVW2vNzpFms7rGmIU6NPabls+WTFaLKk+aUrgtakqCAlKwCEgLzgDA7rc4kq5dvN19v8ATto03pKzyY7YaYbiIatkVQjMrDZUodDCU5Scq7AJAJyasVvW9geedaRd4anWiA4gPDKCRkAj267qidiNU6as1jSxd4XgXJyO0qV4rJf+fyc5gHviACkcR6Y/c2unUWhpA5eDGyr1Jt6x/nhWbO1SAa309yUn88twUkhKkmUgEE+gPfRPtWU6usafW828feU3/wBqt7BI2+cevIuL1naUbitTQlLS2oI4p445YIGc4+ntXeC3bcTVYRMtDh+jVxH+nKlmHSYRtSWmbISxHucN95X9LbUhClH36AOfY0qjN19A6V89a5FnjtJuHArRKjyVLcSvx2GmsK5EjBeUeqVZx39TYv8AjxGYgcDLaWw4suKCRjKj6n7msE6zwrlJhyJMZt56G4XWFrTkoUUlJI/Ymt2lYVxQhLaAhKQlKRgADAAqPaf0NbbFLkTgy2/c5DrzjsxQPIhxzmUDJOE5A6HWRnGSakdKCG6T20ttgeukyQwmXcLnJckSVOrLrfbi1ICUKGEABWOgM95J9a7WVoXTswfNsdvUfqIyUn+QK72lXaK2smzllcRczc7c4hTs55bAalut8WcgIxwc+gz9e+6xz/w+aYmn4Xrox+gnKcH8OBVWbSm1Mjzdd9k39C7o6PnWqU/JsUmW3Hlh/wAALCwvxUgpbaQVIPhDsk4IHsaV6IlWyHOejPSYjEh2MvxGHHWwpTSsY5JJHwnHuKUt0kxs0pSopSlKBSlKBSlKBSlKD//Z"/></td><td class="sn">6</td><td><span class="sh"><a href="wtm-1d-04.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-1D-04</a></span><br/>롤러다이 1헤드 드릴 가공기</td><td class="ss">롤러다이 일체형 1헤드 드릴 · 2단 드릴 Φ1~13mm</td><td class="st">220V 단상 · 0.75kW · 4,500×1,600×1,800 · 200kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">7</td><td><span class="sh"><a href="dyt-wd-6h.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">DYT-WD-6H</a></span><br/>6헤드 창틀 설치 홀 드릴 가공기</td><td class="ss">6헤드 창틀 설치 홀 · 헤드 최소 간격 300mm</td><td class="st">380V · 0.75kW × 6 · 4,000×800×1,600 · 1,000kg · 국내산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">노비드 용접 · 무사상 세트</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAEHAwYICQUC/8QAMxAAAQMDAgQEAwcFAAAAAAAAAQIDBAAFEQYhBwgSMRMiQYEUYXEJFSMyUZGiQkOFodP/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQQDBQL/xAAhEQACAgICAQUAAAAAAAAAAAAAAQIDESEEURITQXGB0f/aAAwDAQACEQMRAD8A9Us0zUbVPvQDNM71G1fla0oSpSjhIGSqgMMq4tRJMZlYUVPlQSRjA6UlRzv+g9K1GLxr0VOnsQ418afkPuoZbS204QpaiEpGenG5I37VROruZFMe83KY2/c1QbTqWLHDCYyfEUyW3PFbSoDpCVBtX5/N5gMj0+3wx0e3qK/RoyrvNTbbZJVMhtJbbQT4LiEhKsAnBS4nIB9TvV7yR59jpLNM1AP702qFJzSm1KAjNM1qrULWM9tPxVytdqON0wYy5Cs+uFuED+NZDodErJuV3u1zB/Mhcostnbt0NBAx8jmqQ+rdtR2qwoCrlcolvSexkvpbz9MneqB5ieYmdw/s0O72GRAk6fVIEWfJnRX22meoHH4vT0rzgjpBB3O9XtbNH2OzqC4lphsOj+6GUlw/VR3P71SfPUY1x5ZeIFvcTl5q3IlhS9gnDyQnHzJBGPnVTimslwzzDuvE+/zZd9nydbSSLhNXNdFvdeQ2iUpZALSAR5SlWCsAYASneu0eXTmZhQ48hbkm13e4NtBpXhSVN5UrpUrunAJ6R228orgG562mu6M01p+JiO1bHrmuQ4tCViQiWGQQARlJSGj5s/1bYOc2Ry/tpXZ7w70BbjcgEdQ7gt9q9Lmcb0KZWPOnj67MNfIdk1FdHsDaOI+m7ywy41d4rSnUhQafdDa9xnGFYz7VsTTyH0Bba0uJPZSDkf6rV9CWyLP4caWalw2X0C1RR4b7YWB+CnbcVmc4c6fKiti3iC4d+uE4pg/xIFeYsNG3Zsvr3pWpzdH3VuG83Z9Uz4D6kFLbkttExLZ/XpVgn6ZpUeirZtvvT3qKUBPvVPcx3Bm8caNJTtPWu7RLTHusT4KbIlNrdLSA6l1C20JIClZSUkEjZWc7YNw+vao2rnOCmsM+oycXlHnUj7J6eEgK4mxz/hFf96tTl85RHuAmr3bBeY8DiBp6+MrlLub1oSz92vtBKUoKlLWVBwK2TsAUE+prsGmPlW23k3XQ8Jy18L8M8Ka65eUVsxxo7UOO0ww2llhpAQ22gYSlIGAAPQAVl96U9qzHYe9KetKAmlKUApSlAKUpQClKUApSlAf/2Q=="/></td><td class="sn">8</td><td><span class="sh"><a href="dyt-nb-01.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">DYT-NB-01</a></span><br/>노비드 용접 · 무사상 루터 세트</td><td class="ss">2포인트 노비드 용접기 + 무사상 루터기 세트</td><td class="st">220V · 용접기 1.5kW × 2 · 무사상기 0.75kW × 2 · 용접기 5,000×1,400×1,700 / 무사상기 2,000×1,000×1,500 · 1,500kg + 700kg · 국내산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">표의 모델명을 누르시면 그 모델의 페이지가 열립니다. · 가공 사양은 각 기종 제원표의 값입니다. · 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -556,27 +531,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>PVC 창호 프로파일(WTM-1D-04는 알루미늄 프로파일에도 사용)</td></tr><tr><th>가공</th><td>핸들 취부 홀 · 하드웨어 삽입구 · 핸드홀 · 배수홀 슬롯 · 창틀 설치 홀</td></tr><tr><th>배수홀 슬롯 길이</th><td>0~100mm(WTMD-W03) · 10~100mm(WTMZ-W03)</td></tr><tr><th>전원</th><td>220V(WTM-RM-01 · WTMD-W03 · WTM-1D-04 · DYT-NB-01) · 380V(WTMZ-W03 · HS-HCR-01 · WTM-4D-01 · DYT-WD-6H)</td></tr><tr><th>공압</th><td>0.5~0.8MPa(WTM-RM-01) · 5~8bar(배수홀 2종) · 6~7bar(WTM-4D-01 · WTM-1D-04) · 6~8bar(HS-HCR-01 · DYT-NB-01 · DYT-WD-6H)</td></tr><tr><th>원산지</th><td>국내산(WTM-RM-01 · HS-HCR-01 · WTM-4D-01 · WTM-1D-04 · DYT-NB-01 · DYT-WD-6H) · 중국산(배수홀 2종)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 직접 점검</td></tr></table>
 <div class="mats"><span class="mat">PVC 프로파일</span><span class="mat">창짝</span><span class="mat">창틀</span><span class="mat">보강재</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 루터 · 드릴 가공기</div>
 <div class="sub">루터 · 드릴 가공기의 실물입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTM-RM-01 — 핸들 취부 루터 · 220V 1.1kW" src="https://img.changhoinc.com/products/303/img/1667d0cb4892.webp"/><div class="gc">WTM-RM-01 — 핸들 취부 루터 · 220V 1.1kW</div></div><div class="gcell"><img alt="WTMD-W03 — 3축 배수홀 · 슬롯 0~100mm" src="https://img.changhoinc.com/products/303/img/67112d20202e.webp"/><div class="gc">WTMD-W03 — 3축 배수홀 · 슬롯 0~100mm</div></div><div class="gcell"><img alt="DYT-WD-6H — 6헤드 설치 홀 · 1,000kg" src="https://img.changhoinc.com/products/303/img/ce09c3fb0496.webp"/><div class="gc">DYT-WD-6H — 6헤드 설치 홀 · 1,000kg</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">루터 · 드릴과 피스체결기 <em>두 기종군</em></div>
 <div class="sub">PVC 루터 · 드릴 · 피스체결기는 홀과 슬롯을 가공하는 루터 · 드릴, 보강재를 나사로 고정하는 피스체결기 두 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다.</div>
 <div class="lineup"><div class="lu cur"><div class="lm">루터 · 드릴 가공기</div><div class="ln">8종 · 핸들 홀 · 배수홀 · 설치 홀</div></div><a class="lu" href="pvc-sfm.html" style="text-decoration:none;display:block;"><div class="lm">피스체결기</div><div class="ln">8종 · 1~5헤드 · CNC 서보 · 12축 코너</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">사용하시는 PVC 프로파일 단면, 가공할 홀 · 슬롯 도면이나 보강재 체결 간격, 하루 생산량, 공장 전원과 에어를 알려 주시면 맞는 기종을 제안해 드립니다.</div></div><div class="ord"><div class="oh">가공 도면 확인</div><div class="od">홀 위치 도면과 프로파일 단면을 보내 주시면 이 기종으로 가공하거나 체결할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">전원과 에어 배관을 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 프로파일 단면과 홀 도면을 알려 주시면 같은 조건으로 가공해 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">사후 관리</div><div class="od">고장이 나면 저희가 직접 수리합니다. 소모 부품은 제조사에서 공급받습니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -591,7 +566,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>프로파일 단면과 가공할 홀의 위치를 알려 주시면 여덟 기종 중 맞는 모델을 제안해 드립니다.</p>
@@ -601,7 +576,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

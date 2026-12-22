@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 302002 PVC 2포인트 용접기 5종 — 용접 범위 380~3,400mm · 용접 + 3차 사상 · 무사상 제로라인 · 대형 창틀용 / pvc-2pw.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #487a59 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 302002001,302002002,302002003,302002004,302002005
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · §I-4 금지어 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>PVC 2포인트 용접기 5종 | 창호종합기계</title>
 <meta content="PVC 창짝의 모서리 두 곳을 한 사이클에 용접하는 2포인트 용접기 5종. DTY-2W-02(3차 사상 · 220V 단상 3kW · 600kg) · DTY-2W-03(무사상 제로라인 · 3.5~4.0kW) · ML-2W-02(센서 가열 · 3차 사상 · 450kg) · ORION-IISN(용접 범위 385~3,400mm · 4.5kW · 706kg) · DYT-2W-04(대형 창틀 · 220V/380V 선택). 창호종합기계 공급 · 직접 수리." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#487a59;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#487a59;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f3f6f4;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#dfe8e2;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#e9efeb;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d2ded6;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#b8ccbf;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f3f6f4;      
+  --t-tech-bd:#dfe8e2;      
+  --t-cta-bg:#e9efeb;        
+  --t-cta-bd:#d2ded6;        
+  --t-cur-sub:#b8ccbf;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #dfe8e2;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -139,7 +130,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -148,13 +139,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -162,7 +153,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -191,19 +182,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -214,7 +205,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -224,29 +215,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -254,9 +237,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -264,8 +245,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -275,9 +255,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -285,7 +263,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -325,7 +303,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -342,20 +320,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -375,11 +351,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -398,7 +373,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -410,7 +385,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/302/pvc-2pw.html","url":"https://www.changhoinc.com/products/302/pvc-2pw.html","name":"PVC 2포인트 용접기 5종 — 용접 범위 380~3,400mm · 용접 + 3차 사상 · 무사상 제로라인 · 대형 창틀용 — 302. PVC 용접기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/302/pvc-2pw.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"PVC 창짝의 모서리 두 곳을 한 사이클에 용접하는 2포인트 용접기 5종. DTY-2W-02(3차 사상 · 220V 단상 3kW · 600kg) · DTY-2W-03(무사상 제로라인 · 3.5~4.0kW) · ML-2W-02(센서 가열 · 3차 사상 · 450kg) · ORION-IISN(용접 범위 385~3,400mm · 4.5kW · 706kg) · DYT-2W-04(대형 창틀 · 220V/380V 선택). 창호종합기계 공급 · 직접 수리.","mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"DTY-2W-02","model":"DTY-2W-02","additionalProperty":[{"@type":"PropertyValue","name":"용접 사양","value":"용접 범위 380~3,300mm · 높이 350mm · 3차 사상"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V 단상 · 3kW · 4,000×1,000×1,800 · 600kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일"},{"@type":"PropertyValue","name":"용접 방식","value":"2포인트 — 모서리 두 곳 동시 용접"},{"@type":"PropertyValue","name":"용접 범위","value":"380~3,400mm(확인된 네 기종)"},{"@type":"PropertyValue","name":"사상","value":"3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)"},{"@type":"PropertyValue","name":"공압","value":"6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"DTY-2W-03","model":"DTY-2W-03","additionalProperty":[{"@type":"PropertyValue","name":"용접 사양","value":"용접 범위 380~3,300mm · 높이 350mm · 무사상 제로라인"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V 단상 · 3.5~4.0kW · 4,200×1,100×1,850 · 약 650~700kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일"},{"@type":"PropertyValue","name":"용접 방식","value":"2포인트 — 모서리 두 곳 동시 용접"},{"@type":"PropertyValue","name":"용접 범위","value":"380~3,400mm(확인된 네 기종)"},{"@type":"PropertyValue","name":"사상","value":"3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)"},{"@type":"PropertyValue","name":"공압","value":"6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"ML-2W-02","model":"ML-2W-02","additionalProperty":[{"@type":"PropertyValue","name":"용접 사양","value":"용접 범위 380~3,300mm · 높이 350mm · 센서 가열 · 3차 사상"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V 단상 · 3kW · 4,000×1,000×1,800 · 450kg · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일"},{"@type":"PropertyValue","name":"용접 방식","value":"2포인트 — 모서리 두 곳 동시 용접"},{"@type":"PropertyValue","name":"용접 범위","value":"380~3,400mm(확인된 네 기종)"},{"@type":"PropertyValue","name":"사상","value":"3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)"},{"@type":"PropertyValue","name":"공압","value":"6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"ORION-IISN","model":"ORION-IISN","additionalProperty":[{"@type":"PropertyValue","name":"용접 사양","value":"용접 범위 385~3,400mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V 단상 · 4.5kW · 4,120×825×1,500 · 706kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일"},{"@type":"PropertyValue","name":"용접 방식","value":"2포인트 — 모서리 두 곳 동시 용접"},{"@type":"PropertyValue","name":"용접 범위","value":"380~3,400mm(확인된 네 기종)"},{"@type":"PropertyValue","name":"사상","value":"3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)"},{"@type":"PropertyValue","name":"공압","value":"6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"DYT-2W-04","model":"DYT-2W-04","additionalProperty":[{"@type":"PropertyValue","name":"용접 사양","value":"대형 창틀 2포인트 · 내부 비드 없는 3차 사상"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V/380V 선택 삼상 60Hz · 약 4.5~6.0kW · 국내산"},{"@type":"PropertyValue","name":"적용 소재","value":"PVC 창호 프로파일"},{"@type":"PropertyValue","name":"용접 방식","value":"2포인트 — 모서리 두 곳 동시 용접"},{"@type":"PropertyValue","name":"용접 범위","value":"380~3,400mm(확인된 네 기종)"},{"@type":"PropertyValue","name":"사상","value":"3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)"},{"@type":"PropertyValue","name":"공압","value":"6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)"},{"@type":"PropertyValue","name":"원산지","value":"국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 직접 점검"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/302/pvc-2pw.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"PVC 창호기계 · PVC 용접기","item":"https://www.changhoinc.com/products/line-pvc/"},{"@type":"ListItem","position":3,"name":"PVC 용접기","item":"https://www.changhoinc.com/products/302/"},{"@type":"ListItem","position":4,"name":"PVC 2포인트 용접기 5종","item":"https://www.changhoinc.com/products/302/pvc-2pw.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -507,13 +482,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">302. PVC 용접기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">2-Point PVC Welding Machine</div>
@@ -525,7 +500,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="2포인트 3차 사상 PVC 용접기 ML-2W-02" src="https://img.changhoinc.com/products/302/img/88da5455208d.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">3,400<span>mm</span></div><div class="kl">최대 용접 길이</div></div><div class="kpi"><div class="kv">380<span>mm</span></div><div class="kl">최소 용접 길이</div></div><div class="kpi"><div class="kv">350<span>mm</span></div><div class="kl">용접 높이</div></div><div class="kpi"><div class="kv">4<span>종</span></div><div class="kl">220V 단상</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="dty-2w-02.html"><img alt="DTY-2W-02" class="cur" src="https://img.changhoinc.com/products/302/img/46bc1e71f91b.webp"/></a><a class="lb-go" href="dty-2w-03.html"><img alt="DTY-2W-03" class="cur" src="https://img.changhoinc.com/products/302/img/0232599b6c9a.webp"/></a><a class="lb-go" href="ml-2w-02.html"><img alt="ML-2W-02" class="cur" src="https://img.changhoinc.com/products/302/img/e118dab52723.webp"/></a><a class="lb-go" href="orion-iisn.html"><img alt="ORION-IISN" class="cur" src="https://img.changhoinc.com/products/302/img/c40740de6f53.webp"/></a><a class="lb-go" href="dyt-2w-04.html"><img alt="DYT-2W-04" class="cur" src="https://img.changhoinc.com/products/302/img/0232599b6c9a.webp"/></a></div><div class="lb-cap">이 계열 5기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
 <div class="sec gallery-sec" id="real">
 <div class="eyebrow">Service</div>
@@ -534,7 +509,7 @@ html{scroll-padding-top:112px}
 <div class="sub">이 기계로 한 작업 — <a href="../../cases/pvc-welder-heatsheet-attach-250409.html">PVC 2포인트 용접기, 열판지 떼고 새로 붙이기 (열판지 부착 시연 사례) ›</a></div>
 <div class="gallery"><div class="gcell"><img alt="열판지를 교체할 2포인트 용접기" src="https://img.changhoinc.com/products/302/img/6e6c85abb85f.webp"/><div class="gc">열판지를 교체할 2포인트 용접기</div></div><div class="gcell"><img alt="헌 열판지를 떼어 낸 열판" src="https://img.changhoinc.com/products/302/img/d3da82b038fc.webp"/><div class="gc">헌 열판지를 떼어 낸 열판</div></div><div class="gcell"><img alt="새 열판지 붙이기" src="https://img.changhoinc.com/products/302/img/1a3d6f8a1c10.webp"/><div class="gc">새 열판지 붙이기</div></div><div class="gcell"><img alt="열판 표면 닦기" src="https://img.changhoinc.com/products/302/img/db87077872b1.webp"/><div class="gc">열판 표면 닦기</div></div><div class="gcell"><img alt="열판지를 펴서 붙이는 모습" src="https://img.changhoinc.com/products/302/img/19b3b55fe4ff.webp"/><div class="gc">열판지를 펴서 붙이는 모습</div></div><div class="gcell"><img alt="열판지 부착을 마친 열판" src="https://img.changhoinc.com/products/302/img/efeb7c139310.webp"/><div class="gc">열판지 부착을 마친 열판</div></div><div class="gcell"><img alt="교체를 마친 용접 헤드" src="https://img.changhoinc.com/products/302/img/ca05c160560d.webp"/><div class="gc">교체를 마친 용접 헤드</div></div><div class="gcell"><img alt="3차 사상 용접기 전체" src="https://img.changhoinc.com/products/302/img/15bcaabdef8e.webp"/><div class="gc">3차 사상 용접기 전체</div></div><div class="gcell"><img alt="3차 사상 용접기 옆모습" src="https://img.changhoinc.com/products/302/img/ea6c66ac8651.webp"/><div class="gc">3차 사상 용접기 옆모습</div></div><div class="gcell"><img alt="근접센서를 교체하는 헤드 부분" src="https://img.changhoinc.com/products/302/img/62bc3c8a58f6.webp"/><div class="gc">근접센서를 교체하는 헤드 부분</div></div><div class="gcell"><img alt="근접센서 자리 확인" src="https://img.changhoinc.com/products/302/img/0a1e256036bd.webp"/><div class="gc">근접센서 자리 확인</div></div><div class="gcell"><img alt="슬라이드 쪽 근접센서 위치" src="https://img.changhoinc.com/products/302/img/2bdbcb6c591c.webp"/><div class="gc">슬라이드 쪽 근접센서 위치</div></div><div class="gcell"><img alt="교체한 근접센서" src="https://img.changhoinc.com/products/302/img/7f8a880feb41.webp"/><div class="gc">교체한 근접센서</div></div><div class="gcell"><img alt="근접센서 감지 등 점등 확인" src="https://img.changhoinc.com/products/302/img/9bda3d6ba4b7.webp"/><div class="gc">근접센서 감지 등 점등 확인</div></div><div class="gcell"><img alt="슬라이드에 고정한 근접센서" src="https://img.changhoinc.com/products/302/img/ba2075fd24be.webp"/><div class="gc">슬라이드에 고정한 근접센서</div></div><div class="gcell"><img alt="입고된 2포인트 용접기 — 조작판 쪽" src="https://img.changhoinc.com/products/302/img/3c7aadb22923.webp"/><div class="gc">입고된 2포인트 용접기 — 조작판 쪽</div></div><div class="gcell"><img alt="입고된 2포인트 용접기 전체" src="https://img.changhoinc.com/products/302/img/880e68346b96.webp"/><div class="gc">입고된 2포인트 용접기 전체</div></div><div class="gcell"><img alt="입고된 용접기 옆모습" src="https://img.changhoinc.com/products/302/img/95fc8e88a956.webp"/><div class="gc">입고된 용접기 옆모습</div></div><div class="gcell"><img alt="프로파일을 고정해 용접 위치 확인" src="https://img.changhoinc.com/products/302/img/b26a93de8c72.webp"/><div class="gc">프로파일을 고정해 용접 위치 확인</div></div><div class="gcell"><img alt="창짝 모서리를 고정한 상태 점검" src="https://img.changhoinc.com/products/302/img/ced2c807aa22.webp"/><div class="gc">창짝 모서리를 고정한 상태 점검</div></div><div class="gcell"><img alt="모서리 맞춤 상태 점검" src="https://img.changhoinc.com/products/302/img/6248ef52ba72.webp"/><div class="gc">모서리 맞춤 상태 점검</div></div><div class="gcell"><img alt="용접한 모서리 확인" src="https://img.changhoinc.com/products/302/img/bce7013a4a59.webp"/><div class="gc">용접한 모서리 확인</div></div><div class="gcell"><img alt="용접 헤드 받침판 점검" src="https://img.changhoinc.com/products/302/img/b505d4f8947e.webp"/><div class="gc">용접 헤드 받침판 점검</div></div><div class="gcell"><img alt="좌우 받침판 맞물림 확인" src="https://img.changhoinc.com/products/302/img/d7ddf3cbb896.webp"/><div class="gc">좌우 받침판 맞물림 확인</div></div><div class="gcell"><img alt="정리를 마친 헤드 받침판" src="https://img.changhoinc.com/products/302/img/ad05dec937be.webp"/><div class="gc">정리를 마친 헤드 받침판</div></div><div class="gcell"><img alt="좌우 열판 온도 조절기 점검" src="https://img.changhoinc.com/products/302/img/f18797acc6d3.webp"/><div class="gc">좌우 열판 온도 조절기 점검</div></div></div>
 </div>
-<!-- ══ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewBox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -559,14 +534,14 @@ html{scroll-padding-top:112px}
 <a href="https://www.youtube.com/watch?v=PLr-hEF_EL4" target="_blank" rel="noopener">3차 사상 용접기 발판 스위치 합선 수리<span class="vm-t">2:37</span></a>
 </div>
 </div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">핵심 <em>세 가지</em></div>
 <div class="sub">핵심 세 가지를 앞에 정리했습니다. 아래 값은 모두 각 기종 제원표의 수치이며, 기종에 따라 달라지는 값은 비교표에 기종별로 적어 두었습니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>한 대로 여러 크기의 창짝을 용접합니다</b><span>DTY-2W-02 · DTY-2W-03 · ML-2W-02는 380~3,300mm, ORION-IISN은 385~3,400mm를 용접합니다. 규격마다 용접기를 따로 두지 않고 한 대로 가공할 수 있습니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>사상 방식에 따라 고르실 수 있습니다</b><span>DTY-2W-02와 ML-2W-02는 용접과 3차 사상을 한 대에서 이어서 합니다. DTY-2W-03은 사상 공정을 생략할 수 있게 접합하는 무사상 제로라인 방식이고, ORION-IISN은 용접선 자국이 적게 남는 방식이라 사상 작업을 줄일 수 있습니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>네 기종이 220V 단상 전원을 사용합니다</b><span>DTY-2W-02 · ML-2W-02는 3kW, DTY-2W-03은 3.5~4.0kW, ORION-IISN은 4.5kW입니다. 삼상 전원 공사 없이 설치할 수 있습니다. DYT-2W-04는 220V와 380V 중에서 선택해 삼상으로 사용합니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Heating &amp; Cleaning</div>
@@ -574,16 +549,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">DTY-2W-02는 220V 단상 · 3kW · 공기압력 6~7bar · 공기소비 5L/min에 용접 범위 380~3,300mm · 높이 350mm이며, 용접과 3차 사상을 한 대에서 합니다. 크기는 4,000 × 1,000 × 1,800mm, 중량은 600kg입니다. ML-2W-02는 전원 · 에어 · 용접 범위 · 크기가 DTY-2W-02와 같고, 프로파일이 닿으면 센서가 감지해 열판 가열을 시작합니다. 중량은 450kg입니다. DTY-2W-03은 220V 단상 · 3.5~4.0kW · 공기압력 6~7bar에 무사상 제로라인 방식으로 380~3,300mm · 높이 350mm를 용접하며, 크기는 4,200 × 1,100 × 1,850mm, 중량은 약 650~700kg입니다. ORION-IISN은 220V 단상 · 4.5kW · 공기압력 6~8bar · 공기소비 40L/min에 385~3,400mm를 용접합니다. 열판 온도를 디지털로 제어하고 테프론을 쉽게 교체할 수 있으며, 크기는 4,120 × 825 × 1,500mm, 중량은 706kg입니다. DYT-2W-04는 대형 창틀(공틀) 두 곳을 동시에 가열해 용접하고 내부를 비드 없이 3차 사상하며, 220V/380V 선택 삼상 60Hz · 약 4.5~6.0kW입니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>사상 방식과 가장 긴 창</em>으로 고르시면 됩니다</div>
 <div class="sub">다섯 기종 모두 모서리 두 곳을 한 번에 용접합니다. 용접 뒤 사상을 어떻게 할지, 가장 긴 창이 몇 mm인지, 공장 전원이 무엇인지로 좁히시면 됩니다.</div>
 <div class="feats"><div class="feat"><div class="fh">용접 + 3차 사상 — DTY-2W-02 · ML-2W-02 (국내산)</div><div class="fd"><b>DTY-2W-02</b> 380~3,300mm · 높이 350mm · 220V 단상 3kW · 600kg. <b>ML-2W-02</b> 같은 용접 범위 · 센서 감지 가열 · 220V 단상 3kW · 450kg. 두 기종 모두 4,000 × 1,000 × 1,800mm · 주문제작.</div></div><div class="feat"><div class="fh">사상을 줄이는 방식 — DTY-2W-03 · ORION-IISN</div><div class="fd"><b>DTY-2W-03</b> 무사상 제로라인 · 380~3,300mm · 220V 단상 3.5~4.0kW · 약 650~700kg · 국내산. <b>ORION-IISN</b> 385~3,400mm · 220V 단상 4.5kW · 706kg · 주문제작 · 터키산.</div></div><div class="feat"><div class="fh">대형 창틀 전용 — DYT-2W-04</div><div class="fd"><b>DYT-2W-04</b> 대형 창틀(공틀) 2포인트 동시 가열 용접 · 내부 비드 없는 3차 사상 · 220V/380V 선택 삼상 60Hz · 약 4.5~6.0kW. 원산지는 국내산이며, 용접 범위 · 크기 · 중량은 문의하시면 확인해 알려 드립니다.</div></div><div class="feat"><div class="fh">주문 전 확정 사항 — 프로파일 단면과 가장 긴 창</div><div class="fd">프로파일 단면, 가장 짧은 창과 가장 긴 창의 길이, 사상을 어디까지 기계로 할지, 공장 전원과 에어를 알려 주십시오. 네 모서리를 한 번에 용접하시려면 <a href="pvc-4pw.html">CNC 4포인트 용접기</a>에서, 분할창 중간대 이음은 <a href="pvc-1pw.html">1포인트 · T 용접기</a>에서 확인하실 수 있습니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">2포인트 용접기 <em>5종 비교</em></div>
@@ -592,7 +567,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAGgABAAMBAQEAAAAAAAAAAAAAAAYHCAkBBP/EADEQAAIBAwQBAwMCBAcAAAAAAAECAwAEBQYHERIhCBMxCRVBIjIUI2GyQlFjcYGRof/EABkBAQADAQEAAAAAAAAAAAAAAAACAwQBBf/EACgRAAEEAQIEBgMAAAAAAAAAAAEAAgMEEQUTEiFBkSIxQlFxoTNhgf/aAAwDAQACEQMRAD8A6p0pUV3GzWQxGAZcZCst3dFrdGM3tGIlG4cHg+QQPFEUqpUd0FqabVmm7bIT262szgB40fuvPUHwSAfzUioiUpXhPAoi9pXxY3MWmWEhtZ0l9tyjBWBI4JHP+3g8H819tESlKURR/O6ztcBmsdjJra4luL9JHgaML0JTryvJI8/qBqsN5tby5TP6P0ti5ZLGXKCTIG/JC+0iRvwoPbwxbwfBHHjwfNV/6qsph9KZDTGLsLvLwX9veJeXcdvl5EZrJ1kR0QyyEKSwX4A+Pms/YvWF3c7n5dYL9sjbWEJhwlvqRrmVLhZE/mhJ4xJ29osGDN18r/UVxh3H8DDz9uq17EjI957Dw++Djutnel3U02ptu/ca3CQQSiJJh2UuwRewKN5BHjz8Hnx8GrirEm22/benXRT4/P8A8Jl5ry9M0FrAZonUFB7j+40QVkBCKBx25J5+alNt9QjS94DGuPtrScKWJvciyR/PxysLHn/ivSZp9uUcTIyR8LzX2IWHBeFrKotuhrJNvdvdQakkQyJjLKS5KLxy3UfA58Vl7I/UdwmOupIfsMF6qgcTWeQd0Y/0LQqf/KrHfn1n47dXRcWKjnbC29yrx3ltY3ckryxuv7XV4VU9SAf3f91adIv4zsnsqhcrZ/IO60L6Ut3tOa8yeXsMW80l8bS2vHDW4jCROpZeeDyOe3jkeQORWkvmuR+1e/lttK2YuMPqpMffZRbeG5u1xna7hht4uiRwhw8fL+CWYHqeeF4q3ttfqO3GmtLfb85HJqe/immkW/vZisrxtIzRxfyoQpKKQvdgpPHNG6RfIzsu7KRuVieUg7ronSse4D6mu3uVntba5wGoLW7nlSH2oIY7gcsQBxwwJ8n445pVLtPtsOHRkKYniPk4L7/VjtO+stwsbkYMglq/21IXSWL3P2yOQR5HH7qwXpvcPVem8wuTscqMXkLRpIFvMdCsEgQnqy8nnweK7RSW0Urh2jRnA47MoJ4rHj/TZ0/eyTre60yRtZLhplhs7KKIqvcsF7MX+AQOePxV2is0yrYfZtMHF0OMnqD9LXf1HU56racUztvyLc8sDBH2p1tlsPgt4tqNGZ7cuDJ6nz0tj75lyeRn/SJD25VEcKoZQh8D8CpPD6ONmoG7LoOwc/6ss0n9zmrF2/0ZFt9pLH6fgyN9lLexT2oZ8i6vKE/wpyqqOFHgePAAFSKqn3bAcRHK4NycAEgdlhFeIgF7AT8BVXa+ljaOz8x7eafJH5kslf8Au5qjNY7Z4/Z/N7m5a/2itctpzMRA4W80/j4sgMX7dp7YEtt0EkXeQFy8SuoLDsRxzWx68I5qDbk4PjeT8kqRgj9LQP4FT3p8230tDsloJ305jGvPsdmJ5psdGJmlEKhy5ZexbsDyT55qtvWN6IV9Tdpp/wC056y0s+EWcw2gxoMU7ylOxd0YEACNQOFPHJ/zrVdKgbMm6ZQeeT+/NTbE1rA3C5ienf6d+5u1e9Wl8jmYcNNgcPmI7+a/s73kSqn6l6Rkd+ewXwwH5pXTuldsWpLXDx+kYCRxtjzjqlKUrGrUpSlESlKURKUpREpSlEX/2Q=="/></td><td class="sn">1</td><td><span class="sh"><a href="dty-2w-02.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">DTY-2W-02</a></span><br/>2포인트 PVC 용접 · 사상기</td><td class="ss">용접 범위 380~3,300mm · 높이 350mm · 3차 사상</td><td class="st">220V 단상 · 3kW · 4,000×1,000×1,800 · 600kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">2</td><td><span class="sh"><a href="dty-2w-03.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">DTY-2W-03</a></span><br/>제로라인 2포인트 PVC 용접기</td><td class="ss">용접 범위 380~3,300mm · 높이 350mm · 무사상 제로라인</td><td class="st">220V 단상 · 3.5~4.0kW · 4,200×1,100×1,850 · 약 650~700kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a href="ml-2w-02.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">ML-2W-02</a></span><br/>자동 센서 2포인트 PVC 용접 · 사상기</td><td class="ss">용접 범위 380~3,300mm · 높이 350mm · 센서 가열 · 3차 사상</td><td class="st">220V 단상 · 3kW · 4,000×1,000×1,800 · 450kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAQACAwEBAAAAAAAAAAAAAAkHCAEEBgMF/8QAOBAAAQMDAgQCBgcJAAAAAAAAAQIDBAAFBhESBwghMRNRFCJBYXGRCRUygYKhsSMzNFJjcqKywv/EABgBAAMBAQAAAAAAAAAAAAAAAAACAwEE/8QAIREAAgIBAwUBAAAAAAAAAAAAAAECEQMTITEEEhRBYVH/2gAMAwEAAhEDEQA/AKp0rg1gCRlUKyYdY/ru9RbfJS0UOInTkIUSFKSCdytTqU9/aa2trMszy7OjMOBDkhptZBUErWASB3On3iuWJjEoq8F9t7b9rw1hWnx0rAFzua5+SYPKW2llcq3zkvNbg4ULCWF7SoeXWsncOFjxLgn3Nn/ahqjE7Pb0pSsGFKUoAUpSgDFmV5fxRgJQi0YJapri/skXlSwn+7VlAHzNTI5iOI+Qr4hLtuQQLZaLzbW1RHZEJJmJY0lOup3q3K0UkuK7DoANRrViVdiajzzOxoUPmO4hRXXWTIXdnHPCUtO8haUr7dz0VXThSm+1rYjkuKtPc9/jPOQuLeLTAlY1EeFskylMXOJOLcaV47KWz6ziBs6pCuumvUdOhrNvBLmTz6LlNwXk2O4/NsL7IEc41eojr+/Uabg5IGo03fMdOlaGx7bCLSkIbQps9wk9Pyr7xbahj1U6qRr0Cjrp866dCHCIrJK7ZYeNxktjyNyrbc0jTX1GUuD5pUa6N34+WW0qZAtN5lhagFlphtHhDzVvcTr8E6mpMMqei6Fh91kj2trKf00r9WLmuTW7+FyG5sjyROeT+iqXxl+lNX4Vlb424avoq8JaV5LZcH/Ndxji1iEgjbf4idf51FH6gVJ9rjFnUfQDJLi4B7HXw6PksGu01x5zNr95LZkj+vbYy9fvCAaXxvoapWiLnWOTVJSxfra6pRASlMtvUk9gBrSohy+M+X5bxUjwfraRGROukaCliAtUdvQuoQAGwoJB1PU+00qEsfb7KRnZdivMM8McRj5TOyVvGLQjIZ230q6iC36S9tSEJ3Obdx0SAO/YV6elQKGOss5d+GubEqu+FWeQ6e77UYMOn8be1X51rZzB8jEK2YoJvCmxz7lkbkxloW6VdkIitsqP7Rwl0bjtAHQK1669dCK3YpVI5JR4YjimTuR9HvxENgZkvXTHRdSklyA1IeKE+QDpbGp/CB7zWNMq5UeK2KbjIw2bNaT18W1qRLTp8EEq/wAaq5XGlWXUT9iPFEiZd7bOsMhTFzhSba+DoW5rKmVA/BYFdLeSAe486trc7NAvcUxrjCjz457tSmkuoP3KBFaw81/KbCynhncV8LsGsUfOXH2Q1IbKYnhteIC6pCdUtKXtBAC+nrE9wKquoT2aEeKuGSs4YRhL5hMQS6UhteUwtSogAD0tHc0qhvAv6LrHrOWb1xTuKskuy1B5Vnt61MQmVa7ilawQt0g+RSn3Glcs5KTLRjSN8KUpUhxSlKAFKUoAUpSgBSlKAP/Z"/></td><td class="sn">4</td><td><span class="sh"><a href="orion-iisn.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">ORION-IISN</a></span><br/>무사상 2포인트 PVC 용접기</td><td class="ss">용접 범위 385~3,400mm</td><td class="st">220V 단상 · 4.5kW · 4,120×825×1,500 · 706kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">5</td><td><span class="sh"><a href="dyt-2w-04.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">DYT-2W-04</a></span><br/>외창틀 2포인트 PVC 용접 · 사상기</td><td class="ss">대형 창틀 2포인트 · 내부 비드 없는 3차 사상</td><td class="st">220V/380V 선택 삼상 60Hz · 약 4.5~6.0kW · 국내산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">표의 모델명을 누르시면 해당 모델 페이지에서 보실 수 있습니다. · 용접 사양은 각 기종 제원표의 값입니다. · DYT-2W-04의 용접 범위 · 크기 · 중량은 문의해 주시면 확인해 알려 드립니다. · 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -600,27 +575,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>PVC 창호 프로파일</td></tr><tr><th>용접 방식</th><td>2포인트 — 모서리 두 곳 동시 용접</td></tr><tr><th>용접 범위</th><td>380~3,400mm(확인된 네 기종)</td></tr><tr><th>사상</th><td>3차 사상 겸용(DTY-2W-02 · ML-2W-02 · DYT-2W-04) · 무사상 제로라인(DTY-2W-03)</td></tr><tr><th>전원</th><td>220V 단상(네 기종) · 220V/380V 선택 삼상(DYT-2W-04)</td></tr><tr><th>공압</th><td>6~7bar(DTY-2W-02 · DTY-2W-03 · ML-2W-02) · 6~8bar(ORION-IISN)</td></tr><tr><th>원산지</th><td>국내산(DTY-2W-02 · DTY-2W-03 · ML-2W-02 · DYT-2W-04) · 터키산(ORION-IISN)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 직접 점검</td></tr></table>
 <div class="mats"><span class="mat">PVC 프로파일</span><span class="mat">창짝</span><span class="mat">창틀</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 2포인트 용접기</div>
 <div class="sub">2포인트 용접기의 실물입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="ML-2W-02 — 센서 가열 · 3차 사상 · 450kg" src="https://img.changhoinc.com/products/302/img/a7efccb3a32e.webp"/><div class="gc">ML-2W-02 — 센서 가열 · 3차 사상 · 450kg</div></div><div class="gcell"><img alt="ORION-IISN — 385~3,400mm · 4.5kW" src="https://img.changhoinc.com/products/302/img/fb57acb8aff5.webp"/><div class="gc">ORION-IISN — 385~3,400mm · 4.5kW</div></div><div class="gcell"><img alt="DTY-2W-02 — 용접 + 3차 사상 · 600kg" src="https://img.changhoinc.com/products/302/img/2299e96ab412.webp"/><div class="gc">DTY-2W-02 — 용접 + 3차 사상 · 600kg</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">PVC 용접기 <em>네 기종군</em></div>
 <div class="sub">PVC 용접기는 한 번에 용접하는 모서리 수에 따라 네 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다.</div>
 <div class="lineup"><a class="lu" href="pvc-4pw.html" style="text-decoration:none;display:block;"><div class="lm">CNC 4포인트 용접기</div><div class="ln">3종 · 네 모서리 동시 용접 · 사상 연결 라인</div></a><div class="lu cur"><div class="lm">2포인트 용접기</div><div class="ln">5종 · 용접 범위 380~3,400mm · 사상 겸용</div></div><a class="lu" href="pvc-1pw.html" style="text-decoration:none;display:block;"><div class="lm">1포인트 · T 용접기</div><div class="ln">3종 · 30°~180° · T자 · 십자 이음</div></a><a class="lu" href="psw-01.html" style="text-decoration:none;display:block;"><div class="lm">휴대용 싱글헤드 용접기</div><div class="ln">1종 · 20kg · 에어 불필요</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">사용하시는 PVC 프로파일 단면, 가장 작은 창과 가장 큰 창의 크기, 하루 생산량, 공장 전원과 에어를 알려 주시면 맞는 기종을 선정해 드립니다.</div></div><div class="ord"><div class="oh">창틀 단면 확인</div><div class="od">사용하시는 프로파일 단면을 보내 주시면 이 기종으로 용접할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">220V 단상 기종이라 기존 전원에 연결할 수 있습니다. 에어 배관을 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 프로파일 단면과 창 크기를 알려 주시면 같은 조건으로 용접해 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">사후 관리</div><div class="od">고장이 나면 저희가 직접 수리합니다. 소모 부품은 제조사에서 공급받습니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -635,7 +610,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>프로파일 단면과 가장 긴 창의 길이를 알려 주시면 다섯 기종 중 맞는 모델을 제안해 드립니다.</p>
@@ -645,7 +620,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

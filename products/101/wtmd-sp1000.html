@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 낱개(D형) — 101001004 / WTMD-SP1000 → /products/101/wtmd-sp1000.html
-셸·CSS = repo products/104/wtm-do.html 무수정 재사용 · 섹션 순서 = 104 낱개 선례
-계보 = 111 · --ac #596fa1 · 로고 A' md5 e3b0b7c0 · 히어로 = ④ 가로형 임베드 → §B-5 채움 90.0%
-기종군 = 101001 CNC 절단기 (wtm-cnc.html) · canonical 자기 자신(나나파파 09-11)
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · 101 = 알루미늄 전용(§I-4)
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WTMD-SP1000 CNC 2축 자동 절단기 | 창호종합기계</title>
 <meta content="WTMD-SP1000 CNC 2축 자동 절단기. 절단 폭×높이 W300×H100mm · 톱날 좌우 45° 고정 · 380V/220V 2.2+5.5kW · 3,000kg · 주문제작. 창호종합기계." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#596fa1;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f4f5f9;      
+  --t-tech-bd:#e2e6ef;      
+  --t-cta-bg:#ebeef4;        
+  --t-cta-bd:#d6dbe8;        
+  --t-cur-sub:#bfc7db;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -138,7 +129,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -147,13 +138,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -161,7 +152,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -190,19 +181,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -213,7 +204,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -223,29 +214,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -253,9 +236,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -263,8 +244,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -274,9 +254,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -284,7 +262,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -324,7 +302,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -341,20 +319,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -374,11 +350,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -397,7 +372,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -408,7 +383,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 </style>
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/101/wtmd-sp1000.html","url":"https://www.changhoinc.com/products/101/wtmd-sp1000.html","name":"WTMD-SP1000 — CNC 2축 자동 절단기 (대량 생산 라인용) | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/101/wtmd-sp1000.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"WTMD-SP1000 CNC 2축 자동 절단기. 절단 폭×높이 W300×H100mm · 톱날 좌우 45° 고정 · 380V/220V 2.2+5.5kW · 3,000kg · 주문제작. 창호종합기계.","mainEntity":{"@id":"https://www.changhoinc.com/products/101/wtmd-sp1000.html#product"}},{"@type":"Product","@id":"https://www.changhoinc.com/products/101/wtmd-sp1000.html#product","name":"WTMD-SP1000 — CNC 2축 자동 절단기 (대량 생산 라인용)","model":"WTMD-SP1000","url":"https://www.changhoinc.com/products/101/wtmd-sp1000.html","image":"https://www.changhoinc.com/products/101/img/bc6c3a564153.jpg","description":"WTMD-SP1000 CNC 2축 자동 절단기. 절단 폭×높이 W300×H100mm · 톱날 좌우 45° 고정 · 380V/220V 2.2+5.5kW · 3,000kg · 주문제작. 창호종합기계.","additionalProperty":[{"@type":"PropertyValue","name":"원산지","value":"국내산"},{"@type":"PropertyValue","name":"사용전원","value":"380V 60Hz / 220V 60Hz"},{"@type":"PropertyValue","name":"소비전력","value":"2.2 kW / 5.5 kW"},{"@type":"PropertyValue","name":"공구 규격","value":"16인치 톱날"},{"@type":"PropertyValue","name":"가공·절단 능력","value":"절단 폭×높이 W300 × H100 mm / 톱날 각도 좌우 45° 고정"},{"@type":"PropertyValue","name":"기계크기(mm)","value":"1,800 × 1,500 × 4,500"},{"@type":"PropertyValue","name":"중량","value":"3,000 kg"},{"@type":"PropertyValue","name":"제품 상태","value":"주문제작"},{"@type":"PropertyValue","name":"제어 방식","value":"제어반(PLC) + 터치스크린 · 서보 이송(볼스크류 / LM 가이드)"},{"@type":"PropertyValue","name":"톱날 구동","value":"모터 직결 스핀들 · 초경 카바이드 톱날"},{"@type":"PropertyValue","name":"냉각","value":"미스트 냉각(오일 분사)"},{"@type":"PropertyValue","name":"안전","value":"밀폐형 커버 또는 자동 보호 커버"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/101/wtmd-sp1000.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 절단기 · 원형절단기","item":"https://www.changhoinc.com/products/101/"},{"@type":"ListItem","position":3,"name":"WTMD-SP1000","item":"https://www.changhoinc.com/products/101/wtmd-sp1000.html"}]}]}</script>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -502,13 +477,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">101. 알루미늄 절단기 · 원형절단기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Aluminium CNC Cutting Machine</div>
@@ -520,7 +495,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="WTMD-SP1000 CNC 2축 자동 절단기 (대량 생산 라인용)" src="https://img.changhoinc.com/products/101/img/915f22d58e4a.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">300×100<span>mm</span></div><div class="kl">절단 폭×높이</div></div><div class="kpi"><div class="kv">45°<span></span></div><div class="kl">톱날 각도 (좌우)</div></div><div class="kpi"><div class="kv">2.2 / 5.5<span>kW</span></div><div class="kl">소비전력</div></div><div class="kpi"><div class="kv">3,000<span>kg</span></div><div class="kl">중량</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="alcor-ii-c.html"><img alt="ALCOR-II-C" src="https://img.changhoinc.com/products/101/img/2383e88f8969.webp"/></a><a class="lb-go" href="wtmm-cnc-450-500.html"><img alt="WTMM-CNC-450(500)" src="https://img.changhoinc.com/products/101/img/ded8f221ee4f.webp"/></a><a class="lb-go" href="wtmz-cnc-450-500.html"><img alt="WTMZ-CNC-450(500)" src="https://img.changhoinc.com/products/101/img/feb3c97c48c2.webp"/></a><img alt="WTMD-SP1000" class="cur" src="https://img.changhoinc.com/products/101/img/8d2a831154cf.webp"/><a class="lb-go" href="wtmc-cnc-c600.html"><img alt="WTMC-CNC-C600" src="https://img.changhoinc.com/products/101/img/a0f452fe71b2.webp"/></a><a class="lb-go" href="wtmt-cnc-450-550.html"><img alt="WTMT-CNC-450(550)" src="https://img.changhoinc.com/products/101/img/a107a6acc8e2.webp"/></a><a class="lb-go" href="wtmt-cnc-550-600.html"><img alt="WTMT-CNC-550(600)" src="https://img.changhoinc.com/products/101/img/d88db8e42105.webp"/></a><a class="lb-go" href="wtm-cnc-dtc100.html"><img alt="WTM-CNC-DTC100" src="https://img.changhoinc.com/products/101/img/8a7724898d7f.webp"/></a><a class="lb-go" href="wtmm-cnc-dtc200.html"><img alt="WTMM-CNC-DTC200" src="https://img.changhoinc.com/products/101/img/8a7724898d7f.webp"/></a><a class="lb-go" href="wtm-p6500.html"><img alt="WTM-P6500 · P6500S" src="https://img.changhoinc.com/products/101/img/96b1b00f7857.webp"/></a></div><div class="lb-cap">이 계열 10기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
@@ -542,14 +517,14 @@ html{scroll-padding-top:112px}
 <div class="sec gallery-sec" id="real"><div class="eyebrow">WTMD-SP1000</div><div class="h2">실물 · 공장 사진</div><div class="sub">자재 투입대·가운데 작업부·전기함을 펼쳐 놓은 공장 사진입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="자재 투입대와 작업부를 한 줄로 놓은 모습" src="https://img.changhoinc.com/products/101/img/0264ab8e593d.webp"/><div class="gc">자재 투입대와 작업부를 한 줄로 놓은 모습</div></div><div class="gcell"><img alt="자재 투입대 전체 모습" src="https://img.changhoinc.com/products/101/img/b511d400ed30.webp"/><div class="gc">자재 투입대 전체 모습</div></div><div class="gcell"><img alt="문을 연 전기함 안쪽" src="https://img.changhoinc.com/products/101/img/aec98b2d066b.webp"/><div class="gc">문을 연 전기함 안쪽</div></div><div class="gcell"><img alt="가운데 작업부를 앞에서 본 모습" src="https://img.changhoinc.com/products/101/img/fd7b8f07384b.webp"/><div class="gc">가운데 작업부를 앞에서 본 모습</div></div></div></div>
 
-<!-- ══ 05 core ｜ 셀링포인트 ×3 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">이 모델의 <em>사양 범위</em></div>
 <div class="sub">CNC 절단기 10종 가운데 <b>WTMD-SP1000</b> 모델의 사양 범위입니다. 수치는 모두 아래 제원표 값입니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>자재 투입 후 절단까지 자동으로 진행합니다</b><span>작업자가 매 절단마다 조작하지 않아도 자동 사이클로 연속 절단합니다. 반복 물량이 많은 생산 라인에 맞춘 구성입니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>톱날 각도를 좌우 45°로 고정했습니다</b><span>같은 각도로 반복해 자르는 작업에서 절단할 때마다 각도를 다시 맞추는 시간을 줄입니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>중량은 3,000kg입니다</b><span>장비 크기는 1,800 × 1,500 × 4,500mm이고 380V·220V 전원을 사용합니다. 저희가 설치 공간과 전원 조건을 먼저 확인한 뒤 제작 일정을 알려 드립니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 (기종군 공통) ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Control</div>
@@ -557,27 +532,27 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">자동연속 절단기·머시닝센터·복합기 9종은 모두 서보 모터 이송에 볼스크류 또는 LM 가이드를 사용합니다. 톱날은 모터에 직결되어 벨트 손실 없이 출력이 전달되고, 지름이 큰 톱날(Φ550·Φ600)은 초경 카바이드 날을 사용합니다. 절단 정밀도는 ±0.1mm(복합기 ±0.15mm)이며, 미스트 냉각으로 알루미늄 절단면의 눌어붙음을 줄입니다.</div>
 </div>
-<!-- ══ 10 core ｜ 제원 ══  🚫 금액 일절 금지 -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">WTMD-SP1000 <em>제원</em></div>
 <div class="sub">위쪽 9줄이 이 모델의 제원이고, 아래 5줄은 자동연속 절단기·머시닝센터·복합기 9종 공통 사양입니다. 상세 치수는 견적 시 제원표로 보내 드립니다.</div>
 <table class="spectbl"><tr><th>모델명</th><td>WTMD-SP1000</td></tr><tr><th>원산지</th><td>국내산</td></tr><tr><th>사용전원</th><td>380V 60Hz / 220V 60Hz</td></tr><tr><th>소비전력</th><td>2.2 kW / 5.5 kW</td></tr><tr><th>공구 규격</th><td>16인치 톱날</td></tr><tr><th>가공·절단 능력</th><td>절단 폭×높이 W300 × H100 mm / 톱날 각도 좌우 45° 고정</td></tr><tr><th>기계크기(mm)</th><td>1,800 × 1,500 × 4,500</td></tr><tr><th>중량</th><td>3,000 kg</td></tr><tr><th>제품 상태</th><td>주문제작</td></tr><tr><th>제어 방식</th><td>제어반(PLC) + 터치스크린 · 서보 이송(볼스크류 / LM 가이드)</td></tr><tr><th>톱날 구동</th><td>모터 직결 스핀들 · 초경 카바이드 톱날</td></tr><tr><th>냉각</th><td>미스트 냉각(오일 분사)</td></tr><tr><th>안전</th><td>밀폐형 커버 또는 자동 보호 커버</td></tr><tr><th>사후 관리</th><td>입고 수리 · 소모품 보유</td></tr></table>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Line-up</div>
 <div class="h2">CNC 절단기 <em>10종</em> 한눈에 비교</div>
 <div class="sub">지금 보고 계신 모델은 <b>WTMD-SP1000</b>입니다. 절단 단면이나 공정이 맞지 않으면 아래에서 다른 모델과 비교하실 수 있습니다. 10종을 한 표로 비교하시려면 <a href="wtm-cnc.html" style="color:var(--ac);font-weight:700;">CNC 절단기 기종군 페이지</a>에서 확인하실 수 있습니다.</div>
 <div class="lineup"><a class="lu" href="alcor-ii-c.html" style="text-decoration:none;display:block;"><div class="lm">ALCOR-II-C</div><div class="ln">10축 머시닝센터 · 180×150mm · Φ550</div></a><a class="lu" href="wtmm-cnc-450-500.html" style="text-decoration:none;display:block;"><div class="lm">WTMM-CNC-450(500)</div><div class="ln">코너 커넥터 자동연속 · 3.75kW · 780kg</div></a><a class="lu" href="wtmz-cnc-450-500.html" style="text-decoration:none;display:block;"><div class="lm">WTMZ-CNC-450(500)</div><div class="ln">볼스크류 이송 · 5~550mm · 250×150mm</div></a><div class="lu cur"><div class="lm">WTMD-SP1000</div><div class="ln">2축 자동 · W300×H100mm · 좌우 45°</div></div><a class="lu" href="wtmc-cnc-c600.html" style="text-decoration:none;display:block;"><div class="lm">WTMC-CNC-C600</div><div class="ln">Φ600 직결모터 · 170×400mm</div></a><a class="lu" href="wtmt-cnc-450-550.html" style="text-decoration:none;display:block;"><div class="lm">WTMT-CNC-450(550)</div><div class="ln">완전 밀폐형 · 7.5kW · 220V/380V</div></a><a class="lu" href="wtmt-cnc-550-600.html" style="text-decoration:none;display:block;"><div class="lm">WTMT-CNC-550(600)</div><div class="ln">자투리 최소 · 15kW · 450×195mm</div></a><a class="lu" href="wtm-cnc-dtc100.html" style="text-decoration:none;display:block;"><div class="lm">WTM-CNC-DTC100</div><div class="ln">3공정 · 분당 6~14개 · ±0.15mm</div></a><a class="lu" href="wtmm-cnc-dtc200.html" style="text-decoration:none;display:block;"><div class="lm">WTMM-CNC-DTC200</div><div class="ln">4공정 · 분당 12~28개 · ±0.15mm</div></a><a class="lu" href="wtm-p6500.html" style="text-decoration:none;display:block;"><div class="lm">WTM-P6500 · P6500S</div><div class="ln">가공 절단 라인 · 6,500mm · ±0.05mm</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 확인</div><div class="od">절단하실 프로파일 단면(폭×높이)과 절단 길이, 하루 수량을 알려 주시면 이 모델이 맞는지 함께 확인해 드립니다. 맞지 않으면 다른 모델을 권해 드립니다.</div></div><div class="ord"><div class="oh">절단 단면 확인</div><div class="od">사용하실 프로파일 단면과 절단 길이를 알려 주시면 이 기종으로 절단할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">삼상 380V 전원과 공압 0.5~0.8MPa를 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 절단하실 프로파일을 직접 가져오셔도 됩니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -592,7 +567,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>WTMD-SP1000 견적 문의</h3>
 <p>프로파일 단면과 절단 길이, 하루 수량을 알려 주시면 이 모델이 맞는지 확인하고 견적을 보내 드립니다.</p>
@@ -602,7 +577,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

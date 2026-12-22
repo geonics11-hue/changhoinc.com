@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 101006 목재 원반절단기 · 레디알 절단기 5종 — Ø700 / Ø800 통나무 · 엔진톱+유압도끼 · 레디알 암 / wtm-wc.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #596fa1 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 101006001,101006002,101006003,101006004,101006005
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · 101 = 알루미늄 전용(§I-4)
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>통나무 절단기 · 목재 원반절단기 Φ700 / Φ800 | 창호종합기계</title>
 <meta content="통나무 · 원목을 자르는 목재 원반절단기 Φ700 / Φ800 — 엔진식 · 전기모터식 · 엔진톱+유압도끼 복합 · 자재 고정형과 알루미늄 · 목재 겸용 레디알 암 절단기 WTM-RC-000이 있습니다. 기종별 제원을 보시고 견적을 문의해 주십시오." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#596fa1;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f4f5f9;      
+  --t-tech-bd:#e2e6ef;      
+  --t-cta-bg:#ebeef4;        
+  --t-cta-bd:#d6dbe8;        
+  --t-cur-sub:#bfc7db;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -128,7 +119,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
  padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -137,13 +128,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -151,7 +142,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -180,19 +171,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -203,7 +194,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -213,29 +204,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -243,9 +226,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -253,8 +234,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -264,9 +244,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -274,7 +252,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -314,7 +292,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -331,20 +309,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -364,11 +340,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -387,7 +362,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -399,7 +374,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/101/wtm-wc.html","url":"https://www.changhoinc.com/products/101/wtm-wc.html","name":"통나무 절단기 · 목재 원반절단기 Φ700 / Φ800 — 레디알 절단기 포함 5종 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/101/wtm-wc.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"통나무 · 원목을 자르는 목재 원반절단기 Φ700 / Φ800 — 엔진식 · 전기모터식 · 엔진톱+유압도끼 복합 · 자재 고정형과 알루미늄 · 목재 겸용 레디알 암 절단기 WTM-RC-000이 있습니다. 기종별 제원을 보시고 견적을 문의해 주십시오.","mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"WTM-WCE-700","model":"WTM-WCE-700","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"90°"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"Φ700mm · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)"},{"@type":"PropertyValue","name":"구동","value":"엔진(가솔린 · PTO) 또는 전기모터"},{"@type":"PropertyValue","name":"톱날","value":"Φ350(레디알) · Φ700 · Φ800"},{"@type":"PropertyValue","name":"절단각","value":"90° / 레디알 암 45° · 주축 360°"},{"@type":"PropertyValue","name":"안전","value":"안전가드 · 자재 고정 클램프(기종별)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"WTM-WCM-700","model":"WTM-WCM-700","additionalProperty":[{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"Φ700mm · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)"},{"@type":"PropertyValue","name":"구동","value":"엔진(가솔린 · PTO) 또는 전기모터"},{"@type":"PropertyValue","name":"톱날","value":"Φ350(레디알) · Φ700 · Φ800"},{"@type":"PropertyValue","name":"절단각","value":"90° / 레디알 암 45° · 주축 360°"},{"@type":"PropertyValue","name":"안전","value":"안전가드 · 자재 고정 클램프(기종별)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"WTM-FP-480S","model":"WTM-FP-480S","additionalProperty":[{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)"},{"@type":"PropertyValue","name":"구동","value":"엔진(가솔린 · PTO) 또는 전기모터"},{"@type":"PropertyValue","name":"톱날","value":"Φ350(레디알) · Φ700 · Φ800"},{"@type":"PropertyValue","name":"절단각","value":"90° / 레디알 암 45° · 주축 360°"},{"@type":"PropertyValue","name":"안전","value":"안전가드 · 자재 고정 클램프(기종별)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"WTM-WC-800","model":"WTM-WC-800","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"초대형 최대 지름 Φ800mm"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"400 kg (기본형 기준)"},{"@type":"PropertyValue","name":"적용 소재","value":"목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)"},{"@type":"PropertyValue","name":"구동","value":"엔진(가솔린 · PTO) 또는 전기모터"},{"@type":"PropertyValue","name":"톱날","value":"Φ350(레디알) · Φ700 · Φ800"},{"@type":"PropertyValue","name":"절단각","value":"90° / 레디알 암 45° · 주축 360°"},{"@type":"PropertyValue","name":"안전","value":"안전가드 · 자재 고정 클램프(기종별)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"WTM-RC-000","model":"WTM-RC-000","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"최대 절단 폭×두께 640×120 mm (YB640·YB2236)"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"350 mm · 150~290 kg (모델별)"},{"@type":"PropertyValue","name":"적용 소재","value":"목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)"},{"@type":"PropertyValue","name":"구동","value":"엔진(가솔린 · PTO) 또는 전기모터"},{"@type":"PropertyValue","name":"톱날","value":"Φ350(레디알) · Φ700 · Φ800"},{"@type":"PropertyValue","name":"절단각","value":"90° / 레디알 암 45° · 주축 360°"},{"@type":"PropertyValue","name":"안전","value":"안전가드 · 자재 고정 클램프(기종별)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/101/wtm-wc.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 절단기 · 원형절단기","item":"https://www.changhoinc.com/products/101/"},{"@type":"ListItem","position":3,"name":"목재 원반절단기 · 레디알 절단기 5종","item":"https://www.changhoinc.com/products/101/wtm-wc.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -495,13 +470,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">101. 알루미늄 절단기 · 원형절단기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Wood Circular Saw · Radial Arm Saw</div>
@@ -513,16 +488,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="목재 원반절단기 대표 기종 WTM-WCM-700" src="https://img.changhoinc.com/products/101/img/a82109a44314.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">5<span>종</span></div><div class="kl">목재 · 레디알 라인업</div></div><div class="kpi"><div class="kv">Φ800<span></span></div><div class="kl">최대 톱날</div></div><div class="kpi"><div class="kv">930<span>mm</span></div><div class="kl">레디알 최대 절단 폭</div></div><div class="kpi"><div class="kv">2<span>방식</span></div><div class="kl">엔진 · 전기모터</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="wtm-wce-700.html"><img alt="WTM-WCE-700" class="cur" src="https://img.changhoinc.com/products/101/img/549323be36a8.webp"/></a><a class="lb-go" href="wtm-wcm-700.html"><img alt="WTM-WCM-700" class="cur" src="https://img.changhoinc.com/products/101/img/ffa46255f751.webp"/></a><a class="lb-go" href="wtm-fp-480s.html"><img alt="WTM-FP-480S" class="cur" src="https://img.changhoinc.com/products/101/img/45c47a5ff70f.webp"/></a><a class="lb-go" href="wtm-wc-800.html"><img alt="WTM-WC-800" class="cur" src="https://img.changhoinc.com/products/101/img/eaf3b95e34db.webp"/></a><a class="lb-go" href="wtm-rc-000.html"><img alt="WTM-RC-000" class="cur" src="https://img.changhoinc.com/products/101/img/1945681523ff.webp"/></a></div><div class="lb-cap">이 계열 5기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">문의가 많은 <em>세 가지</em></div>
 <div class="sub">자주 문의하시는 내용 세 가지를 먼저 정리했습니다. 아래 내용은 5종에 공통이며, 모델별로 달라지는 값은 톱날 지름·구동 방식·절단 폭·중량입니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>전기가 없는 현장은 엔진 구동입니다</b><span>WTM-WCE-700(엔진 · Φ700)과 WTM-FP-480S(가솔린/PTO)는 전원 없이 산지·야외에서 작동합니다. 공장·작업장 실내에서는 WTM-WCM-700(전기모터 · Φ700)이 진동과 소음이 적어 연속 작업에 맞습니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>절단과 장작 쪼개기를 한 대에서 합니다</b><span>WTM-FP-480S는 엔진 체인톱으로 자르고 유압도끼로 쪼개는 두 공정을 한 대에서 처리합니다. 통나무를 옮겨 싣지 않고 절단한 뒤 이어서 쪼갤 수 있습니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>알루미늄과 목재를 같은 기계로 자르려면 레디알 암입니다</b><span>WTM-RC-000은 수평 암이 45° 회전하고 주축이 360° 회전해 최대 930×120mm 폭을 자릅니다. 4모델(YB640 · YB930 · YB2236 · YB2238) 중 절단 폭에 맞춰 고르실 수 있습니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Structure</div>
@@ -530,16 +505,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">Φ700·Φ800 톱날은 굵은 원목을 한 번의 하강으로 자르기 위한 크기입니다. WTM-WC-800은 자재를 고정한 채 톱날이 움직이는 자재 고정형이라 지름 800mm 통나무까지 자르며, 모터는 7.5kW입니다. 레디알 암 절단기는 톱날이 암을 따라 수평으로 이동해 폭 640·930mm 자재를 자르며, 주축이 360° 회전해 각도 절단이 됩니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>전원 유무와 자재 지름</em>부터 정해 주십시오</div>
 <div class="sub">현장에 전기가 있는지에 따라 엔진·전기모터를, 자재 지름(Φ700 · Φ800)에 따라 톱날을 고르시면 됩니다. 알루미늄도 함께 자르신다면 레디알 암 절단기가 맞습니다.</div>
 <div class="feats"><div class="feat"><div class="fh">WTM-WCE-700 — 엔진 구동 · Φ700</div><div class="fd">전원 없이 야외·산지 현장에서 작동합니다. 원목·통나무·각재 · 절단각 90° · 안전가드 기본.</div></div><div class="feat"><div class="fh">WTM-WCM-700 — 전기모터 구동 · Φ700</div><div class="fd">공장·작업장 실내용. 엔진 대비 진동·소음이 적고 자재 고정 클램프가 기본입니다.</div></div><div class="feat"><div class="fh">WTM-FP-480S — 엔진톱 + 유압도끼 복합</div><div class="fd">가솔린/PTO 엔진 구동. 체인톱 절단과 유압도끼 쪼개기를 한 대에서 처리합니다.</div></div><div class="feat"><div class="fh">WTM-WC-800 — Φ800 자재 고정형</div><div class="fd">지름 800mm 통나무 전용 · 7.5kW · 1,500×1,500×800mm · 400kg(기본형 기준) · 주문제작.</div></div><div class="feat"><div class="fh">WTM-RC-000 — 수평 레디알 암 · 4모델</div><div class="fd">절단 폭×두께 640×120mm(YB640 · YB2236) / 930×120mm(YB930 · YB2238) · 톱날 Φ350 · 2.2/3.0kW · 2,860rpm · 암 회전 45° · 주축 360° · 150~290kg.</div></div><div class="feat"><div class="fh">주문 전 확인 사항 — 자재 지름 · 전원</div><div class="fd">통나무 최대 지름과 현장 전원 유무를 알려 주시면 저희가 기종을 제안하고 재고·제작 기간을 확인해 드립니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">목재 · 레디알 5종 <em>한눈에 비교</em></div>
@@ -548,7 +523,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">목재 원반절단기</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">1</td><td><span class="sh"><a href="wtm-wce-700.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-WCE-700</a></span><br/>엔진 구동 목재 원반절단기</td><td class="ss">90°</td><td class="st">Φ700mm · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">2</td><td><span class="sh"><a href="wtm-wcm-700.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-WCM-700</a></span><br/>전기모터 구동 목재 원반절단기</td><td class="ss"></td><td class="st">Φ700mm · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a href="wtm-fp-480s.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-FP-480S</a></span><br/>엔진톱 · 유압도끼 복합 목재 가공기</td><td class="ss"></td><td class="st">중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">4</td><td><span class="sh"><a href="wtm-wc-800.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-WC-800</a></span><br/>자재 고정형 목재 원반절단기</td><td class="ss">초대형 최대 지름 Φ800mm</td><td class="st">400 kg (기본형 기준)</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">수평 레디알 암 절단기 (알루미늄 · 목재 겸용)</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">5</td><td><span class="sh"><a href="wtm-rc-000.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-RC-000</a></span><br/>수평 레디알 암 절단기</td><td class="ss">최대 절단 폭×두께 640×120 mm (YB640·YB2236)</td><td class="st">350 mm · 150~290 kg (모델별)</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">· 엔진 기종의 전원 항목은 해당 없음입니다. · WTM-RC-000은 4모델 공통 제원을 적었으며 모델별 절단 폭은 선택 안내를 참조해 주십시오. · 주문제작 표시 기종은 제작 기간을 먼저 알려 드립니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -556,27 +531,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>목재(원목 · 통나무 · 각재) / 알루미늄 · 목재(레디알 암)</td></tr><tr><th>구동</th><td>엔진(가솔린 · PTO) 또는 전기모터</td></tr><tr><th>톱날</th><td>Φ350(레디알) · Φ700 · Φ800</td></tr><tr><th>절단각</th><td>90° / 레디알 암 45° · 주축 360°</td></tr><tr><th>안전</th><td>안전가드 · 자재 고정 클램프(기종별)</td></tr><tr><th>원산지</th><td>기종별 표기 — 위 비교표 참조(미기재 기종은 견적 시 안내)</td></tr><tr><th>사후 관리</th><td>입고 수리 · 소모품 보유</td></tr></table>
 <div class="mats"><span class="mat">목재</span><span class="mat">알루미늄(레디알 암)</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 5종</div>
 <div class="sub">5종 실물입니다. 전시장에서 확인하실 수 있습니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTM-WCE-700 — 엔진 구동 · Φ700 · 야외 무전원" src="https://img.changhoinc.com/products/101/img/7f78a9c699d3.webp"/><div class="gc">WTM-WCE-700 — 엔진 구동 · Φ700 · 야외 무전원</div></div><div class="gcell"><img alt="WTM-WCM-700 — 전기모터 · Φ700 · 실내 연속 작업" src="https://img.changhoinc.com/products/101/img/be9fbbd934ef.webp"/><div class="gc">WTM-WCM-700 — 전기모터 · Φ700 · 실내 연속 작업</div></div><div class="gcell"><img alt="WTM-FP-480S — 엔진톱 + 유압도끼 복합" src="https://img.changhoinc.com/products/101/img/1b787bb754fc.webp"/><div class="gc">WTM-FP-480S — 엔진톱 + 유압도끼 복합</div></div><div class="gcell"><img alt="WTM-WC-800 — Φ800 자재 고정형 · 7.5kW" src="https://img.changhoinc.com/products/101/img/c2936f2ae14e.webp"/><div class="gc">WTM-WC-800 — Φ800 자재 고정형 · 7.5kW</div></div><div class="gcell"><img alt="WTM-RC-000 — 수평 레디알 암 · 절단 폭 640/930mm" src="https://img.changhoinc.com/products/101/img/871efd107bf7.webp"/><div class="gc">WTM-RC-000 — 수평 레디알 암 · 절단 폭 640/930mm</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">알루미늄 절단기 <em>6개 기종군</em></div>
 <div class="sub">알루미늄 절단기 · 원형절단기 계열은 여섯 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다.</div>
 <div class="lineup"><a class="lu" href="wtm-cnc.html" style="text-decoration:none;display:block;"><div class="lm">CNC 절단기</div><div class="ln">10종 · 자동연속 · 머시닝센터 · 복합기 · 가공 절단 센터</div></a><a class="lu" href="wtm-2h.html" style="text-decoration:none;display:block;"><div class="lm">2헤드 절단기 · 넛칭기</div><div class="ln">25종 · 양면 각도 절단 · 수직형 넛칭 · 액자</div></a><a class="lu" href="wtm-1h.html" style="text-decoration:none;display:block;"><div class="lm">1헤드 원형절단기</div><div class="ln">36종 · Φ400~Φ600 · 원반 절단기 · 액자</div></a><a class="lu" href="wtm-portable.html" style="text-decoration:none;display:block;"><div class="lm">휴대용 각도절단기</div><div class="ln">4종 · 30.5~56kg · 220V / 380V</div></a><a class="lu" href="wtm-lxc.html" style="text-decoration:none;display:block;"><div class="lm">수평 슬라이딩 · 렉산 절단기</div><div class="ln">3종 · 절단 길이 1,200~3,000mm · 판재</div></a><div class="lu cur"><div class="lm">목재 원반절단기 · 레디알</div><div class="ln">5종 · Φ700 / Φ800 · 엔진 · 전기 · 레디알 암</div></div></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">자재 지름(또는 폭×두께)과 현장 전원 유무, 알루미늄 겸용 여부를 알려 주시면 맞는 기종을 선정해 드립니다.</div></div><div class="ord"><div class="oh">절단 자재 확인</div><div class="od">사용하실 자재의 단면과 길이를 알려 주시면 이 기종으로 절단할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">전기모터 기종은 전원, 엔진 기종은 연료(가솔린/PTO)를 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 절단하실 프로파일을 직접 가져오셔도 됩니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">톱날·클램프 실린더·스위치 같은 소모·수리 부품을 재고로 두고, 기계를 입고받아 직접 수리합니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -591,7 +566,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>자재 지름과 현장 전원 유무를 알려 주시면 맞는 목재·레디알 절단기를 선정해 드립니다.</p>
@@ -601,7 +576,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

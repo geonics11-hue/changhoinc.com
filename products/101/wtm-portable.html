@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 101004 휴대용 알루미늄 각도절단기 4종 — 30.5~56kg · 220V / 380V · 상부 밀링 겸용 / wtm-portable.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #596fa1 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 101004001,101004002,101004003,101004004
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · 101 = 알루미늄 전용(§I-4)
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>휴대용 알루미늄 각도절단기 4종 | 창호종합기계</title>
 <meta content="휴대용 알루미늄 각도절단기 4종. VEGA-I-400(56kg · Φ400) · VEGA-I-350(54kg · Φ350) · BETAplus-300 · SC-441(30.5kg · 220V · 상부 밀링 겸용). 현장에 들고 가서 45°·90° 절단. 창호종합기계 직수입 · 직접 수리." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#596fa1;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f4f5f9;      
+  --t-tech-bd:#e2e6ef;      
+  --t-cta-bg:#ebeef4;        
+  --t-cta-bd:#d6dbe8;        
+  --t-cur-sub:#bfc7db;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -138,7 +129,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -147,13 +138,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -161,7 +152,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -190,19 +181,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -213,7 +204,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -223,29 +214,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -253,9 +236,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -263,8 +244,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -274,9 +254,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -284,7 +262,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -324,7 +302,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -341,20 +319,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -374,11 +350,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -397,7 +372,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -409,7 +384,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/101/wtm-portable.html","url":"https://www.changhoinc.com/products/101/wtm-portable.html","name":"휴대용 알루미늄 각도절단기 4종 — 30.5~56kg · 220V / 380V · 상부 밀링 겸용 — 101. 알루미늄 절단기 · 원형절단기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/101/wtm-portable.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"휴대용 알루미늄 각도절단기 4종. VEGA-I-400(56kg · Φ400) · VEGA-I-350(54kg · Φ350) · BETAplus-300 · SC-441(30.5kg · 220V · 상부 밀링 겸용). 현장에 들고 가서 45°·90° 절단. 창호종합기계 직수입 · 직접 수리.","mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"VEGA-I-400","model":"VEGA-I-400","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"90° 105 × 170 mm"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"ΦD 400, Φd 32, 3.2T · 380V · 56kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 프로파일 · 비철"},{"@type":"PropertyValue","name":"헤드","value":"1헤드 · 좌우 -45°~+45° 마이터"},{"@type":"PropertyValue","name":"톱날 구경","value":"Φ32mm"},{"@type":"PropertyValue","name":"클램프","value":"수동 클램프"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(BETAplus-300 · SC-441) / 380V(VEGA-I-350 · 400)"},{"@type":"PropertyValue","name":"공압","value":"불필요"},{"@type":"PropertyValue","name":"안전","value":"안전커버 기본"},{"@type":"PropertyValue","name":"원산지","value":"터키산 (4종 공통)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"VEGA-I-350","model":"VEGA-I-350","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"90° 70 × 130 mm"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"ΦD350, Φd 32, 3.2T · 380V · 54kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 프로파일 · 비철"},{"@type":"PropertyValue","name":"헤드","value":"1헤드 · 좌우 -45°~+45° 마이터"},{"@type":"PropertyValue","name":"톱날 구경","value":"Φ32mm"},{"@type":"PropertyValue","name":"클램프","value":"수동 클램프"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(BETAplus-300 · SC-441) / 380V(VEGA-I-350 · 400)"},{"@type":"PropertyValue","name":"공압","value":"불필요"},{"@type":"PropertyValue","name":"안전","value":"안전커버 기본"},{"@type":"PropertyValue","name":"원산지","value":"터키산 (4종 공통)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"BETAplus-300","model":"BETAplus-300","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"90° 62 × 120 mm"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"ΦD 300, Φd 32, 3.2T · 220V · 30.5kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 프로파일 · 비철"},{"@type":"PropertyValue","name":"헤드","value":"1헤드 · 좌우 -45°~+45° 마이터"},{"@type":"PropertyValue","name":"톱날 구경","value":"Φ32mm"},{"@type":"PropertyValue","name":"클램프","value":"수동 클램프"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(BETAplus-300 · SC-441) / 380V(VEGA-I-350 · 400)"},{"@type":"PropertyValue","name":"공압","value":"불필요"},{"@type":"PropertyValue","name":"안전","value":"안전커버 기본"},{"@type":"PropertyValue","name":"원산지","value":"터키산 (4종 공통)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"SC-441","model":"SC-441","additionalProperty":[{"@type":"PropertyValue","name":"절단 능력 (90° 기준)","value":"90° 62 × 120 mm"},{"@type":"PropertyValue","name":"톱날 · 전원 · 중량 · 원산지","value":"ΦD300, Φd32, 3.2T · 220V · 30.5 kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 프로파일 · 비철"},{"@type":"PropertyValue","name":"헤드","value":"1헤드 · 좌우 -45°~+45° 마이터"},{"@type":"PropertyValue","name":"톱날 구경","value":"Φ32mm"},{"@type":"PropertyValue","name":"클램프","value":"수동 클램프"},{"@type":"PropertyValue","name":"전원","value":"220V 단상(BETAplus-300 · SC-441) / 380V(VEGA-I-350 · 400)"},{"@type":"PropertyValue","name":"공압","value":"불필요"},{"@type":"PropertyValue","name":"안전","value":"안전커버 기본"},{"@type":"PropertyValue","name":"원산지","value":"터키산 (4종 공통)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모품 보유"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/101/wtm-portable.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 절단기 · 원형절단기","item":"https://www.changhoinc.com/products/101/"},{"@type":"ListItem","position":3,"name":"휴대용 알루미늄 각도절단기 4종","item":"https://www.changhoinc.com/products/101/wtm-portable.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -506,13 +481,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">101. 알루미늄 절단기 · 원형절단기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Portable Mitre Saw</div>
@@ -524,9 +499,9 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="휴대용 알루미늄 각도절단기 대표 기종 VEGA-I-400" src="https://img.changhoinc.com/products/101/img/0111ab4576bd.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">4<span>종</span></div><div class="kl">휴대용 라인업</div></div><div class="kpi"><div class="kv">30.5<span>kg</span></div><div class="kl">최경량 기종</div></div><div class="kpi"><div class="kv">105×170<span>mm</span></div><div class="kl">90° 최대 단면</div></div><div class="kpi"><div class="kv">220<span>V</span></div><div class="kl">단상 기종 2종</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="vega-i-400.html"><img alt="VEGA-I-400" class="cur" src="https://img.changhoinc.com/products/101/img/68c69afc8285.webp"/></a><a class="lb-go" href="vega-i-350.html"><img alt="VEGA-I-350" class="cur" src="https://img.changhoinc.com/products/101/img/7c577a3f4904.webp"/></a><a class="lb-go" href="betaplus-300.html"><img alt="BETAplus-300" class="cur" src="https://img.changhoinc.com/products/101/img/87b61a73139e.webp"/></a><a class="lb-go" href="sc-441.html"><img alt="SC-441" class="cur" src="https://img.changhoinc.com/products/101/img/91e6664824d4.webp"/></a></div><div class="lb-cap">이 계열 4기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<!-- ══ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewBox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -536,14 +511,14 @@ html{scroll-padding-top:112px}
 <div class="vt">헤드 밀링 기능으로 플라스틱 판재 길이 절단 — 휴대용 각도절단기 · 창호종합기계 유튜브 (롤러다이 별도 판매)</div>
 </div>
 </div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">문의가 많은 <em>세 가지</em></div>
 <div class="sub">자주 문의하시는 내용 세 가지를 먼저 정리했습니다. 모델별로 달라지는 값은 톱날 지름·절단 단면·전원·중량입니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>한 사람이 들어 옮기는 무게입니다</b><span>BETAplus-300과 SC-441은 30.5kg · 500×540×690mm입니다. VEGA-I-350(54kg) · VEGA-I-400(56kg)은 두 사람이 옮겨야 하지만 톱날이 커서 절단 단면이 넓습니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>220V 콘센트에서 사용하실 수 있습니다</b><span>BETAplus-300 · SC-441은 0.75kW라 220V 일반 콘센트로 작동합니다. VEGA 계열은 380V 1.5kW로 절삭력이 높고, 안전커버가 기본입니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>상부 테이블에서 밀링도 하실 수 있습니다</b><span>BETAplus-300 · SC-441은 상부 테이블에서 프로파일 끝단을 밀링할 수 있어 절단 후 마감 작업을 같은 기계에서 처리합니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Structure</div>
@@ -551,16 +526,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">4종 모두 헤드가 좌우로 기울어 -45°~+45° 절단을 합니다. 45°에서는 단면이 줄어드니(VEGA-I-400 기준 90° 105×170mm → 45° 105×110mm) 프로파일 높이는 45° 값으로 확인해 주십시오. 톱날은 Φ300(3.2t) · Φ350 · Φ400이며 구경은 32mm로 같습니다. 톱날 규격은 재고로 두고 있습니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>무게와 전원</em>부터 정해 주십시오</div>
 <div class="sub">옮기는 방법(한 사람 · 두 사람)과 현장 전원(220V · 380V)이 기종을 정하고, 프로파일 높이가 톱날 지름을 정합니다.</div>
 <div class="feats"><div class="feat"><div class="fh">VEGA-I-400 — Φ400 · 56kg · 380V</div><div class="fd">90° 105×170mm / 45° 105×110mm. 휴대용 중 단면이 가장 넓은 기종이며 1.5kW · 안전커버 기본입니다.</div></div><div class="feat"><div class="fh">VEGA-I-350 — Φ350 · 54kg · 380V</div><div class="fd">90° 70×130mm / 45° 70×80mm. 400 모델과 같은 1.5kW 출력이며 톱날만 작습니다.</div></div><div class="feat"><div class="fh">BETAplus-300 — Φ300 · 30.5kg · 220V</div><div class="fd">90° 62×120mm / 45° 62×83mm. 0.75kW · 상부 테이블 밀링 겸용. SC-441과 함께 4종 중 가장 가볍고 소비 전력이 낮습니다.</div></div><div class="feat"><div class="fh">SC-441 — Φ300 · 30.5kg · 220V</div><div class="fd">BETAplus-300과 같은 절단 단면·무게·전원이며 상부 밀링 겸용입니다. 두 기종 중 공급 가능한 쪽을 먼저 확인해 안내해 드립니다.</div></div><div class="feat"><div class="fh">주문 전 확인 사항 — 45° 단면</div><div class="fd">45° 절단 시 절단할 수 있는 높이가 90°보다 낮습니다. 프로파일 높이를 알려 주시면 45° 값으로 확인해 기종을 제안해 드립니다.</div></div><div class="feat"><div class="fh">주문제작 · 납기</div><div class="fd">4종 모두 주문제작 품목입니다. 주문 전 재고와 제작 기간을 확인해 드립니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">휴대용 4종 <em>한눈에 비교</em></div>
@@ -569,7 +544,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">1</td><td><span class="sh"><a href="vega-i-400.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">VEGA-I-400</a></span><br/>Φ400 휴대용 알루미늄 각도절단기</td><td class="ss">90° 105 × 170 mm</td><td class="st">ΦD 400, Φd 32, 3.2T · 380V · 56kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAcIAQMJBQb/xAAtEAACAQMDAwIGAQUAAAAAAAABAgMABAUGBxEIEiETMRUiMkFRYXEJFCOBgv/EABgBAAMBAQAAAAAAAAAAAAAAAAACAwQB/8QAHREAAwEBAQEAAwAAAAAAAAAAAAECESExAxIiQf/aAAwDAQACEQMRAD8A6p0pSgBSlabyY21pNKByY0ZuP4HNAFcepK5afqO6bcdFcvEz5zI3MkaSFe5I7InyB7jk8f7NWTX6R/Fcc9490s/b7z4PXC6gvMneYXUdtd2OPuZGb04JHiYqpJ4CsXeMgfiuxikEeKpc/jwWXvTNKUqYwpSlAClKUAYr4fezUy6U2xz94t7b2N29s8Fo1yVAkmZSERQxAZm8gLyOfyKjHr61He6V6W9W5Cxy97g5Fe0je/x7sk0SNcRq3aykEc88HgjwSPvUcY3U1vqjYnBjLZafJw3OHtWaS8YsXJhX5yGJ4Y+/Pv5PmnS8YrZWDqF20s8LsLo7cMZuSW9nTG26c2wUMD3zJI3LeZFIC8/hB7/e3H9OndrV27u3WqMjqrNXWeNrllt7a6uyneB6KMyfKB4BIPkfc1Unqw3BwmR6ZNttN4/J2l5cwxY6WeK3nWQxiK1bu7gD44ZgPP3q/HRRtqdremvRmMmjEd9d2vxO74HB9W4Pq8H9qrKv/NXutj9vRJXeE50pSspUUpSgBWiS+toZ/QkuIkm9MzemzgN2AgFuPfgEjz7eRW+qw9V2B1pba507rfR2AvrwaewuSTJXdrPGpuYJUBS0SMd0rn1Yo3PEZAHHB55FMlrw43i0lLfnK4EaSt8LqPC43UGDzd1FZ3lnl5Oy2aDvUu30MGceCiHjuYD5h71GG8GndB6i2qvNN6MwkE94ojtFTC9kTWMaAkl2HJVQqFAFDEsyDjgkiqW6+/1hqHDZC5xrXuEyuLS1vMljtS4d4njjkkVIXidz28+Q3ao4ZR3gjgipR2h6hNssXg8jqLVdhFFnr5YhNIFDjJgFgbmCJ1BjHI+ZS3g+3Nap+WrV6Rd/xnwnRD0s6aut4dW3OqcTjbzG2Vn2xab1Dj5TdpJJMGjuWEsaow7Y2UMCSSW8DmujE+qMHicxZYFshaQ5OdB6GOjcGbs4PDCNfIT5SO4gL445qsOF3+07HnJshZW11c4DIJHHCbG2Zp7Zovr9ZASFQrKrKx5BCScVL+Iz+JyNxJksdeQJLNCiNfQekWkjXkorOnaSo7mIBJA7jxxyaX6S29Y0NZwlis1VHXXVDpLRWtcTeZTVBy0uLeZPh+BvZZAwkXtb141/xP28Ar3sSpHjipf2Q6htMb+QZeTTcV/GMW0S3H97CEBMgcr2kMefoPPt7j81Bw56OmmSfSlKQYUpSgDwxonBfE8tkHxkE13lViW9kmX1BMIlKxgq3I4AZh4H3NRbm+irZPO2kUEm3uJszEhRJ8cr2kwBJJ5eNlLe5+rmlKZU11M40n6eFlui/TxyWWyOHz+Sxt7kIYICbmKK6jiEKsiEKQpPhiDyTzwPxXNrWez+otK7jQ6UlvrGS7e+a3V4p5Vhc9xUFh2cgfrg8fulK2/C6pUmyFylmHRfZToV2/0BY43I5y0Oq8+kaSSPfnutIpeAT6cIAUgH2Lhj/FWIwencVpiza0w+NtMVatI0pgsoFhQux5Zu1QByT5JpSsVU6fS6SXh6NKUpTp//2Q=="/></td><td class="sn">2</td><td><span class="sh"><a href="vega-i-350.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">VEGA-I-350</a></span><br/>Φ350 휴대용 알루미늄 각도절단기</td><td class="ss">90° 70 × 130 mm</td><td class="st">ΦD350, Φd 32, 3.2T · 380V · 54kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a href="betaplus-300.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">BETAplus-300</a></span><br/>휴대용 알루미늄 각도절단기</td><td class="ss">90° 62 × 120 mm</td><td class="st">ΦD 300, Φd 32, 3.2T · 220V · 30.5kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">4</td><td><span class="sh"><a href="sc-441.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">SC-441</a></span><br/>휴대용 알루미늄 각도절단기</td><td class="ss">90° 62 × 120 mm</td><td class="st">ΦD300, Φd32, 3.2T · 220V · 30.5 kg · 터키산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">· 절단 능력의 「45° / 90°」 값은 폭×높이(mm)입니다. · 4종 모두 주문제작 품목입니다. · 톱날 내경은 32mm로 같습니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -577,27 +552,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>알루미늄 프로파일 · 비철</td></tr><tr><th>헤드</th><td>1헤드 · 좌우 -45°~+45° 마이터</td></tr><tr><th>톱날 구경</th><td>Φ32mm</td></tr><tr><th>클램프</th><td>수동 클램프</td></tr><tr><th>전원</th><td>220V 단상(BETAplus-300 · SC-441) / 380V(VEGA-I-350 · 400)</td></tr><tr><th>공압</th><td>불필요</td></tr><tr><th>안전</th><td>안전커버 기본</td></tr><tr><th>원산지</th><td>터키산 (4종 공통)</td></tr><tr><th>사후 관리</th><td>입고 수리 · 소모품 보유</td></tr></table>
 <div class="mats"><span class="mat">알루미늄</span><span class="mat">비철</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 4종</div>
 <div class="sub">4종 실물입니다. 전시장에서 작동하는 모습을 보실 수 있습니다.</div>
 <div class="gallery"><div class="gcell"><img alt="VEGA-I-400 — Φ400 · 56kg · 90° 105×170mm" src="https://img.changhoinc.com/products/101/img/f0af4804d11b.webp"/><div class="gc">VEGA-I-400 — Φ400 · 56kg · 90° 105×170mm</div></div><div class="gcell"><img alt="VEGA-I-350 — Φ350 · 54kg · 90° 70×130mm" src="https://img.changhoinc.com/products/101/img/62e0e5444ba6.webp"/><div class="gc">VEGA-I-350 — Φ350 · 54kg · 90° 70×130mm</div></div><div class="gcell"><img alt="BETAplus-300 — Φ300 · 30.5kg · 220V · 상부 밀링" src="https://img.changhoinc.com/products/101/img/13bae4272e12.webp"/><div class="gc">BETAplus-300 — Φ300 · 30.5kg · 220V · 상부 밀링</div></div><div class="gcell"><img alt="SC-441 — Φ300 · 30.5kg · 220V · 상부 밀링" src="https://img.changhoinc.com/products/101/img/f81afa922a9b.webp"/><div class="gc">SC-441 — Φ300 · 30.5kg · 220V · 상부 밀링</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">알루미늄 절단기 <em>6개 기종군</em></div>
 <div class="sub">알루미늄 절단기 · 원형절단기 계열은 여섯 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다.</div>
 <div class="lineup"><a class="lu" href="wtm-cnc.html" style="text-decoration:none;display:block;"><div class="lm">CNC 절단기</div><div class="ln">10종 · 자동연속 · 머시닝센터 · 복합기 · 가공 절단 센터</div></a><a class="lu" href="wtm-2h.html" style="text-decoration:none;display:block;"><div class="lm">2헤드 절단기 · 넛칭기</div><div class="ln">25종 · 양면 각도 절단 · 수직형 넛칭 · 액자</div></a><a class="lu" href="wtm-1h.html" style="text-decoration:none;display:block;"><div class="lm">1헤드 원형절단기</div><div class="ln">36종 · Φ400~Φ600 · 원반 절단기 · 액자</div></a><div class="lu cur"><div class="lm">휴대용 각도절단기</div><div class="ln">4종 · 30.5~56kg · 220V / 380V</div></div><a class="lu" href="wtm-lxc.html" style="text-decoration:none;display:block;"><div class="lm">수평 슬라이딩 · 렉산 절단기</div><div class="ln">3종 · 절단 길이 1,200~3,000mm · 판재</div></a><a class="lu" href="wtm-wc.html" style="text-decoration:none;display:block;"><div class="lm">목재 원반절단기 · 레디알</div><div class="ln">5종 · Φ700 / Φ800 · 엔진 · 전기 · 레디알 암</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">프로파일 높이(45° 기준)와 현장 전원(220V/380V), 옮기는 방법을 알려 주시면 맞는 기종을 선정해 드립니다.</div></div><div class="ord"><div class="oh">절단 단면 확인</div><div class="od">사용하실 프로파일 단면과 절단 길이를 알려 주시면 이 기종으로 절단할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">톱날 · 소모품</div><div class="od">Φ300 · Φ350 · Φ400(구경 32mm) 톱날을 재고로 두고 있습니다. 교체 시 모델명만 알려 주시면 보내 드립니다.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 절단하실 프로파일을 직접 가져오셔도 됩니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">톱날·클램프 실린더·스위치 같은 소모·수리 부품을 재고로 두고, 기계를 입고받아 직접 수리합니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -612,7 +587,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>프로파일 높이와 현장 전원(220V·380V)을 알려 주시면 맞는 휴대용 기종을 선정해 드립니다.</p>
@@ -622,7 +597,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

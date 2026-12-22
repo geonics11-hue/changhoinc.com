@@ -1,30 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 — 104004 주철 T 슬롯 작업대 WTM-WT-600X900 / wtm-wt-600x900.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · 셸 게이트 PASS 2026-08-25
---ac #596fa1 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5-0 채움 90.0%
-🔒 제원 정본 = 실물 카탈로그 (나나파파 확정 2026-08-25). gdoc 수치 미사용.
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · 미확인 사양 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>주철 T 슬롯 작업대 WTM-WT-600X900 | 창호종합기계</title>
 <meta content="서보 탭핑기 전용 주철 작업대. 크기 600 × 900 × 720mm(작업 높이 720mm) · 자중 80kg · T 슬롯 4분할 · 서랍 2 + 도어 2 · 브레이크 캐스터. 바이스와 마그네틱 척을 볼트로 고정해 사용하는 구조. 창호종합기계 직수입." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#596fa1;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f4f5f9;      
+  --t-tech-bd:#e2e6ef;      
+  --t-cta-bg:#ebeef4;        
+  --t-cta-bd:#d6dbe8;        
+  --t-cur-sub:#bfc7db;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -37,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
@@ -48,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -68,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -76,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -92,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -100,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -111,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -137,7 +127,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -146,13 +136,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -160,7 +150,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -189,19 +179,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -212,7 +202,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -222,29 +212,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -252,9 +234,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -262,8 +242,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -273,9 +252,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -283,7 +260,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -323,7 +300,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -340,20 +317,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -373,8 +348,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 </style>
 
@@ -392,7 +366,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -404,7 +378,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html","url":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html","name":"주철 T 슬롯 작업대 WTM-WT-600X900 — 104. 서보 탭핑기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"서보 탭핑기 전용 주철 작업대. 크기 600 × 900 × 720mm(작업 높이 720mm) · 자중 80kg · T 슬롯 4분할 · 서랍 2 + 도어 2 · 브레이크 캐스터. 바이스와 마그네틱 척을 볼트로 고정해 사용하는 구조. 창호종합기계 직수입.","mainEntity":{"@id":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html#product"}},{"@type":"Product","@id":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html#product","name":"주철 T 슬롯 작업대 WTM-WT-600X900 — 104. 서보 탭핑기","model":"WTM-WT-600X900","url":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html","image":"https://www.changhoinc.com/products/104/img/7bf095a0c34e.jpg","description":"서보 탭핑기 전용 주철 작업대. 크기 600 × 900 × 720mm(작업 높이 720mm) · 자중 80kg · T 슬롯 4분할 · 서랍 2 + 도어 2 · 브레이크 캐스터. 바이스와 마그네틱 척을 볼트로 고정해 사용하는 구조. 창호종합기계 직수입.","additionalProperty":[{"@type":"PropertyValue","name":"상판 규격","value":"600 × 900 mm"},{"@type":"PropertyValue","name":"작업 높이","value":"720 mm"},{"@type":"PropertyValue","name":"상판 재질","value":"주철 (Cast Iron)"},{"@type":"PropertyValue","name":"고정 방식","value":"T 슬롯 4분할 · 볼트 + T 너트 체결"},{"@type":"PropertyValue","name":"수납","value":"서랍 2칸 + 도어 2짝"},{"@type":"PropertyValue","name":"이동 · 고정","value":"캐스터 + 브레이크 · 바닥 타공 불필요"},{"@type":"PropertyValue","name":"자중","value":"80 kg"},{"@type":"PropertyValue","name":"올릴 수 있는 것","value":"서보 탭핑기 본체 · 바이스 · 마그네틱 척"},{"@type":"PropertyValue","name":"제품 상태","value":"주문 제작"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 · 소모 부품 보유"}]},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"탭핑기 · 서보탭핑기","item":"https://www.changhoinc.com/products/104/"},{"@type":"ListItem","position":3,"name":"주철 T 슬롯 작업대 WTM-WT-600X900","item":"https://www.changhoinc.com/products/104/wtm-wt-600x900.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -501,13 +475,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">104. 서보 탭핑기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Cast Iron T-Slot Work Table — WTM-WT Series</div>
@@ -519,9 +493,9 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="주철 T 슬롯 작업대 WTM-WT-600X900 — 상판과 서랍·도어 수납부" src="https://img.changhoinc.com/products/104/img/7bf095a0c34e.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">600 × 900<span>mm</span></div><div class="kl">상판 규격</div></div><div class="kpi"><div class="kv">720<span>mm</span></div><div class="kl">작업 높이</div></div><div class="kpi"><div class="kv">80<span>kg</span></div><div class="kl">자중</div></div><div class="kpi"><div class="kv">4<span>분할</span></div><div class="kl">T 슬롯 상판</div></div></div><div class="lineband"><div class="lb-strip"><img alt="주철 T 슬롯 작업대 WTM-WT-600X900" class="cur" src="https://img.changhoinc.com/products/104/img/48bffd1d1094.webp"/><a class="lb-go" href="wtm-mc.html"><img alt="마그네틱 척 WTM-MC-300KG · 600KG" src="https://img.changhoinc.com/products/104/img/e8ead79620a7.webp"/></a><a class="lb-go" href="wtm-dv.html"><img alt="정밀 바이스 WTM-DV-125 · DV-150" src="https://img.changhoinc.com/products/104/img/21932c8bd8d6.webp"/></a></div><div class="lb-cap">이 분류 3개 제품 — 아래에서 제품별 사양을 보실 수 있습니다</div></div>
-<!-- ══ 04 var ｜ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewbox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -547,14 +521,14 @@ html{scroll-padding-top:112px}
 <div class="sub">출고 전에 찍은 주철 상판과 본체 고정 구멍 사진입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="T 슬롯 주철 상판과 본체 고정 구멍" src="https://img.changhoinc.com/products/104/img/56f11cd34abd.webp"/><div class="gc">T 슬롯 주철 상판과 본체 고정 구멍</div></div><div class="gcell"><img alt="본체 고정 구멍 간격을 재는 모습" src="https://img.changhoinc.com/products/104/img/afd90ede2f65.webp"/><div class="gc">본체 고정 구멍 간격을 재는 모습</div></div><div class="gcell"><img alt="상판 위 고정 구멍 자리" src="https://img.changhoinc.com/products/104/img/f63d96440fcb.webp"/><div class="gc">상판 위 고정 구멍 자리</div></div></div>
 </div>
-<!-- ══ 05 core ｜ 셀링포인트 ×3 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">이 작업대의 <em>특징</em></div>
 <div class="sub">작업대를 따로 갖출지 정하실 때 아래 세 가지를 확인하시면 됩니다. 상판 규격과 구조는 이어지는 표에 정리했습니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>주철 상판이 가공 중 진동을 흡수합니다</b><span>주철은 용접한 철판 상판보다 진동을 잘 흡수합니다. 탭 가공 중 생기는 작은 진동이 줄어 탭이 부러질 위험도 줄어듭니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>상판 전체가 T 슬롯이라 고정 위치를 바꾸기 쉽습니다</b><span>바이스와 마그네틱 척, 스텝 클램프를 볼트와 T 너트로 원하는 자리에 고정하실 수 있습니다. 공작물이 바뀌면 고정구 위치만 옮기시면 됩니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>바퀴로 옮기고 브레이크로 고정합니다</b><span>우레탄 바퀴(캐스터)가 달려 있어 작업장 안에서 자리를 옮기실 수 있습니다. 가공 위치에서 브레이크를 걸면 그 자리에 고정됩니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Control</div>
@@ -566,16 +540,16 @@ html{scroll-padding-top:112px}
 <div class="simg"><img alt="주철 T 슬롯 상판과 하부 서랍 두 칸을 열어 둔 상태" src="https://img.changhoinc.com/products/104/img/566313eed912.webp"/></div>
 <div class="sys"><div class="sysbox"><div class="big">600×900</div><div class="lb">mm 주철 상판</div></div><div class="sysbox"><div class="big">720</div><div class="lb">mm 작업 높이</div></div><div class="sysbox"><div class="big">80</div><div class="lb">kg 자중</div></div><div class="sysbox"><div class="big">2+2</div><div class="lb">서랍 · 도어 수납</div></div></div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">2019년부터 서보탭핑기를 직수입해 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2">구조를 <em>네 부분</em>으로 나눠 보면</div>
 <div class="sub">서보 탭핑기 전용 규격이지만 T 슬롯 상판이 필요한 다른 공정에도 그대로 사용하실 수 있습니다. 어느 부분이 무슨 일을 하는지 나눠 적었습니다.</div>
 <div class="feats"><div class="feat"><div class="fh">주철 상판 — 진동을 흡수하는 부분</div><div class="fd">600 × 900 mm 주철 상판에 <b>4분할 T 슬롯</b>이 가공되어 있습니다. 탭 가공 중에 걸리는 힘과 진동을 상판이 흡수합니다.</div></div><div class="feat"><div class="fh">T 슬롯 — 고정구를 체결하는 부분</div><div class="fd">바이스(WTM-DV)와 마그네틱 척(WTM-MC), 스텝 클램프를 볼트와 T 너트로 고정합니다. 판재·프로파일·소형 부품 등 여러 공작물을 고정할 수 있습니다.</div></div><div class="feat"><div class="fh">캐스터와 브레이크 — 옮기고 고정하는 부분</div><div class="fd">우레탄 바퀴로 작업장 안에서 자리를 옮기고, 가공 위치에서는 브레이크로 고정합니다. 바닥에 구멍을 뚫어 고정하지 않아도 됩니다(작업대 무게 <b>80 kg</b>).</div></div><div class="feat"><div class="fh">서랍과 수납장 — 공구를 보관하는 부분</div><div class="fd">서랍 <b>두 칸</b>과 문 달린 수납칸 <b>두 개</b>가 있습니다. 탭 가공에 필요한 공구와 소모품을 기계 옆에 보관합니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">부위별 <em>사양</em></div>
@@ -584,7 +558,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="sn">1</td><td><span class="sh">상판</span></td><td class="ss">주철 (Cast Iron)</td><td class="st">600 × 900 mm · 4분할 T 슬롯 · 공작물 및 고정구 체결</td></tr><tr><td class="sn">2</td><td><span class="sh">프레임 · 수납</span></td><td class="ss">강판 캐비닛</td><td class="st">서랍 2칸 + 도어 2짝 · 공구 및 소모품 보관</td></tr><tr><td class="sn">3</td><td><span class="sh">이동 · 고정</span></td><td class="ss">캐스터 + 브레이크</td><td class="st">작업장 내 이동 후 제자리 고정 · 바닥 타공 불필요</td></tr><tr><td class="sn">4</td><td><span class="sh">전체</span></td><td class="ss">완성 조립 상태</td><td class="st">600 × 900 × 720 mm · 자중 80 kg · 주문 제작</td></tr></tbody></table>
 <div class="sub" style="margin-top:14px;">· 치수는 가로 × 세로 × 높이입니다. · 자중 80 kg은 작업대 단품 기준이며 올리시는 기계와 고정구의 무게는 들어 있지 않습니다. · 서보 탭핑기 본체 · 마그네틱 척 · 바이스는 각각 별도 품목입니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">작업대 <em>기본 사양</em></div>
@@ -592,21 +566,21 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>모델</th><td>WTM-WT-600X900</td></tr><tr><th>상판 규격</th><td>600 × 900 mm</td></tr><tr><th>작업 높이</th><td>720 mm</td></tr><tr><th>상판 재질</th><td>주철 (Cast Iron)</td></tr><tr><th>고정 방식</th><td>T 슬롯 4분할 · 볼트 + T 너트 체결</td></tr><tr><th>수납</th><td>서랍 2칸 + 도어 2짝</td></tr><tr><th>이동 · 고정</th><td>캐스터 + 브레이크 · 바닥 타공 불필요</td></tr><tr><th>자중</th><td>80 kg</td></tr><tr><th>올릴 수 있는 것</th><td>서보 탭핑기 본체 · 바이스 · 마그네틱 척</td></tr><tr><th>제품 상태</th><td>주문 제작</td></tr><tr><th>사후 관리</th><td>입고 수리 · 소모 부품 보유</td></tr></table>
 <div class="mats"><span class="mat">알루미늄</span><span class="mat">비철</span><span class="mat">철</span><span class="mat">스테인리스</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">상판 · 수납 · 실제 사용</div>
 <div class="sub">상판 T 슬롯과 하부 수납부, 전시장에서 실제로 쓰고 있는 모습입니다. 사진 속 바이스와 탭핑기 본체는 별도 품목이며, 이 페이지의 판매 품목은 작업대입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTM-WT-600X900 — 주철 상판 · 서랍 2 + 도어 2 · 브레이크 캐스터" src="https://img.changhoinc.com/products/104/img/cc550a55e15d.webp"/><div class="gc">WTM-WT-600X900 — 주철 상판 · 서랍 2 + 도어 2 · 브레이크 캐스터</div></div><div class="gcell"><img alt="주철 상판 정면 — 4분할 T 슬롯" src="https://img.changhoinc.com/products/104/img/eacf2148da2a.webp"/><div class="gc">주철 상판 정면 — 4분할 T 슬롯</div></div><div class="gcell"><img alt="서랍 두 칸을 열어 둔 상태 — 상판 아래 수납부" src="https://img.changhoinc.com/products/104/img/566313eed912.webp"/><div class="gc">서랍 두 칸을 열어 둔 상태 — 상판 아래 수납부</div></div><div class="gcell"><img alt="서랍 내부 — 탭 척 · 콜렛 · T 너트 보관" src="https://img.changhoinc.com/products/104/img/25167d6651aa.webp"/><div class="gc">서랍 내부 — 탭 척 · 콜렛 · T 너트 보관</div></div><div class="gcell"><img alt="전시장 — T 슬롯에 바이스를 고정해 사용하는 모습" src="https://img.changhoinc.com/products/104/img/4966884fb342.webp"/><div class="gc">전시장 — T 슬롯에 바이스를 고정해 사용하는 모습</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">이 작업대에 <em>고정하는 부속</em></div>
 <div class="sub">T 슬롯에 볼트와 T 너트로 체결하는 두 품목입니다. 작업대와 함께 사용할 수 있습니다.</div>
 <div class="lineup"><div class="lu cur"><div class="lm">주철 전용 작업대 WTM-WT</div><div class="ln">600 × 900 서랍형 · T 슬롯 · 자중 80 kg</div></div><div class="lu"><div class="lm">마그네틱 척 WTM-MC</div><div class="ln">2종 · 리프팅 300 / 600KG · 무전원 영구자석</div></div><div class="lu"><div class="lm">정밀 바이스 WTM-DV</div><div class="ln">2종 · 4인치 죠 125 / 6인치 죠 150</div></div></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
@@ -618,7 +592,7 @@ html{scroll-padding-top:112px}
 <div class="qcap"><b>세트 상품 선택 구성</b> — 본체 + 주철 다이 600×900 + 마그네틱 척 300 / 600KG + 볼반 바이스. 필요하신 조합으로 구성해 드립니다.</div></div>
 </div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -633,7 +607,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>사용하시는 탭핑기 모델을 알려 주시면 맞는 상판 규격을 확인해 드립니다.</p>
@@ -643,7 +617,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

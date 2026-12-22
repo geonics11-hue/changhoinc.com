@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 204004 1헤드 엔드밀링기 4종 — 가공 160~210 × 90mm · 220V · 380V · 88~250kg / wtm-1em.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #2f788e · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 204004001,204004002,204004003,204004004
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · §I-4 금지어 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>1헤드 엔드밀링기 4종 | 창호종합기계</title>
 <meta content="한쪽 끝단을 깎는 1헤드 엔드밀링기 4종. POLAR-IV · POLAR-III 가공 210 × 90mm(380V 1.1kW · 113kg) · POLAR-II 가공 160 × 90mm(220V 0.75kW · 88kg) · WTM-X-200 커터 Φ190mm(380V 2.2kW · 250kg). 창호종합기계 공급 · 직접 수리." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#2f788e;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#2f788e;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f1f6f7;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#dbe8eb;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#e6eff2;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#ccdee3;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#afcbd3;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f1f6f7;      
+  --t-tech-bd:#dbe8eb;      
+  --t-cta-bg:#e6eff2;        
+  --t-cta-bd:#ccdee3;        
+  --t-cur-sub:#afcbd3;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #dbe8eb;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -139,7 +130,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -148,13 +139,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -162,7 +153,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -191,19 +182,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -214,7 +205,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -224,29 +215,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -254,9 +237,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -264,8 +245,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -275,9 +255,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -285,7 +263,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -325,7 +303,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -342,20 +320,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -375,11 +351,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -398,7 +373,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -410,7 +385,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/204/wtm-1em.html","url":"https://www.changhoinc.com/products/204/wtm-1em.html","name":"1헤드 엔드밀링기 4종 — 가공 160~210 × 90mm · 220V · 380V · 88~250kg — 204. 알루미늄 엔드밀링기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/204/wtm-1em.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"한쪽 끝단을 깎는 1헤드 엔드밀링기 4종. POLAR-IV · POLAR-III 가공 210 × 90mm(380V 1.1kW · 113kg) · POLAR-II 가공 160 × 90mm(220V 0.75kW · 88kg) · WTM-X-200 커터 Φ190mm(380V 2.2kW · 250kg). 창호종합기계 공급 · 직접 수리.","mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"POLAR-IV","model":"POLAR-IV","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공 H × W 210 × 90mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 970×645×1,090 · 113kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · PVC 프로파일"},{"@type":"PropertyValue","name":"가공 방식","value":"헤드 1개 — 한쪽 끝단 밀링 · 블레이드 교체로 계단 모양 직사각 가공"},{"@type":"PropertyValue","name":"주축","value":"3,000rpm(POLAR 3종) — WTM-X-200은 제조사가 회전수를 표기하지 않았습니다"},{"@type":"PropertyValue","name":"공구","value":"밀링 커터 ΦD140 · Φd30mm · 샤프트 Φ30mm(POLAR 3종) · 커터 190mm · 샤프트 32mm(WTM-X-200)"},{"@type":"PropertyValue","name":"가공 범위","value":"H 210 × W 90mm(POLAR-IV · III) · H 160 × W 90mm(POLAR-II)"},{"@type":"PropertyValue","name":"전원","value":"380V 1.1kW(POLAR-IV · III) · 220V 0.75kW(POLAR-II) · 380V 2.2kW(WTM-X-200)"},{"@type":"PropertyValue","name":"크기 · 중량","value":"POLAR-IV · III 970 × 645 × 1,090mm 113kg · POLAR-II 850 × 620 × 1,150mm 88kg · WTM-X-200 850 × 740 × 1,280mm 250kg"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 3기종 · 중국산 1기종(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 주축 · 베어링 · 전장 부품 보유"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"POLAR-III","model":"POLAR-III","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공 H × W 210 × 90mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 970×645×1,090 · 113kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · PVC 프로파일"},{"@type":"PropertyValue","name":"가공 방식","value":"헤드 1개 — 한쪽 끝단 밀링 · 블레이드 교체로 계단 모양 직사각 가공"},{"@type":"PropertyValue","name":"주축","value":"3,000rpm(POLAR 3종) — WTM-X-200은 제조사가 회전수를 표기하지 않았습니다"},{"@type":"PropertyValue","name":"공구","value":"밀링 커터 ΦD140 · Φd30mm · 샤프트 Φ30mm(POLAR 3종) · 커터 190mm · 샤프트 32mm(WTM-X-200)"},{"@type":"PropertyValue","name":"가공 범위","value":"H 210 × W 90mm(POLAR-IV · III) · H 160 × W 90mm(POLAR-II)"},{"@type":"PropertyValue","name":"전원","value":"380V 1.1kW(POLAR-IV · III) · 220V 0.75kW(POLAR-II) · 380V 2.2kW(WTM-X-200)"},{"@type":"PropertyValue","name":"크기 · 중량","value":"POLAR-IV · III 970 × 645 × 1,090mm 113kg · POLAR-II 850 × 620 × 1,150mm 88kg · WTM-X-200 850 × 740 × 1,280mm 250kg"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 3기종 · 중국산 1기종(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 주축 · 베어링 · 전장 부품 보유"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"POLAR-II","model":"POLAR-II","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공 H × W 160 × 90mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"220V · 850×620×1,150 · 88kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · PVC 프로파일"},{"@type":"PropertyValue","name":"가공 방식","value":"헤드 1개 — 한쪽 끝단 밀링 · 블레이드 교체로 계단 모양 직사각 가공"},{"@type":"PropertyValue","name":"주축","value":"3,000rpm(POLAR 3종) — WTM-X-200은 제조사가 회전수를 표기하지 않았습니다"},{"@type":"PropertyValue","name":"공구","value":"밀링 커터 ΦD140 · Φd30mm · 샤프트 Φ30mm(POLAR 3종) · 커터 190mm · 샤프트 32mm(WTM-X-200)"},{"@type":"PropertyValue","name":"가공 범위","value":"H 210 × W 90mm(POLAR-IV · III) · H 160 × W 90mm(POLAR-II)"},{"@type":"PropertyValue","name":"전원","value":"380V 1.1kW(POLAR-IV · III) · 220V 0.75kW(POLAR-II) · 380V 2.2kW(WTM-X-200)"},{"@type":"PropertyValue","name":"크기 · 중량","value":"POLAR-IV · III 970 × 645 × 1,090mm 113kg · POLAR-II 850 × 620 × 1,150mm 88kg · WTM-X-200 850 × 740 × 1,280mm 250kg"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 3기종 · 중국산 1기종(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 주축 · 베어링 · 전장 부품 보유"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"WTM-X-200","model":"WTM-X-200","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"—"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 850×740×1,280 · 250kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · PVC 프로파일"},{"@type":"PropertyValue","name":"가공 방식","value":"헤드 1개 — 한쪽 끝단 밀링 · 블레이드 교체로 계단 모양 직사각 가공"},{"@type":"PropertyValue","name":"주축","value":"3,000rpm(POLAR 3종) — WTM-X-200은 제조사가 회전수를 표기하지 않았습니다"},{"@type":"PropertyValue","name":"공구","value":"밀링 커터 ΦD140 · Φd30mm · 샤프트 Φ30mm(POLAR 3종) · 커터 190mm · 샤프트 32mm(WTM-X-200)"},{"@type":"PropertyValue","name":"가공 범위","value":"H 210 × W 90mm(POLAR-IV · III) · H 160 × W 90mm(POLAR-II)"},{"@type":"PropertyValue","name":"전원","value":"380V 1.1kW(POLAR-IV · III) · 220V 0.75kW(POLAR-II) · 380V 2.2kW(WTM-X-200)"},{"@type":"PropertyValue","name":"크기 · 중량","value":"POLAR-IV · III 970 × 645 × 1,090mm 113kg · POLAR-II 850 × 620 × 1,150mm 88kg · WTM-X-200 850 × 740 × 1,280mm 250kg"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 3기종 · 중국산 1기종(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 주축 · 베어링 · 전장 부품 보유"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/204/wtm-1em.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 창호기계","item":"https://www.changhoinc.com/products/line-al/"},{"@type":"ListItem","position":3,"name":"엔드밀링기","item":"https://www.changhoinc.com/products/204/"},{"@type":"ListItem","position":4,"name":"1헤드 엔드밀링기 4종","item":"https://www.changhoinc.com/products/204/wtm-1em.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -507,13 +482,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">204. 알루미늄 엔드밀링기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Single-Head End Milling Machine</div>
@@ -525,9 +500,9 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="1헤드 엔드밀링기 대표 기종 POLAR-IV" src="https://img.changhoinc.com/products/204/img/8bfef28591f3.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">4<span>종</span></div><div class="kl">이 기종군 기종 수</div></div><div class="kpi"><div class="kv">210<span>mm</span></div><div class="kl">최대 가공 높이</div></div><div class="kpi"><div class="kv">3,000<span>rpm</span></div><div class="kl">POLAR 회전수</div></div><div class="kpi"><div class="kv">88<span>kg</span></div><div class="kl">최경량 기종 중량</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="polar-iv.html"><img alt="POLAR-IV" class="cur" src="https://img.changhoinc.com/products/204/img/48156cb1120b.webp"/></a><a class="lb-go" href="polar-iii.html"><img alt="POLAR-III" class="cur" src="https://img.changhoinc.com/products/204/img/48156cb1120b.webp"/></a><a class="lb-go" href="polar-ii.html"><img alt="POLAR-II" class="cur" src="https://img.changhoinc.com/products/204/img/48156cb1120b.webp"/></a><a class="lb-go" href="wtm-x-200.html"><img alt="WTM-X-200" class="cur" src="https://img.changhoinc.com/products/204/img/82c20bf2441f.webp"/></a></div><div class="lb-cap">이 계열 4기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<!-- ══ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewBox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -548,14 +523,14 @@ html{scroll-padding-top:112px}
 <a href="https://www.youtube.com/watch?v=bsthiWo7fFQ" target="_blank" rel="noopener">1헤드 엔드밀링기 사용 방법과 시운전<span class="vm-t">3:09</span></a>
 </div>
 </div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">문의가 많은 <em>세 가지</em></div>
 <div class="sub">핵심 세 가지를 앞에 정리했습니다. 아래 값은 모두 각 기종 제원표에 적힌 수치이며, 기종에 따라 달라지는 값은 비교표에 기종별로 적어 두었습니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>가공할 수 있는 단면이 기종마다 나뉩니다</b><span>POLAR-IV와 POLAR-III는 H 210 × W 90mm까지 가공하고, POLAR-II는 H 160 × W 90mm입니다. 큰 도어 프로파일을 다루시면 POLAR-IV나 POLAR-III가 맞고, 다루시는 단면이 H 160 × W 90mm 안에 들어가면 POLAR-II로도 가공할 수 있습니다. 다루시는 단면 중 가장 큰 값을 먼저 알려 주십시오.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>전원이 220V인 기종과 380V인 기종이 나뉩니다</b><span>POLAR-II는 220V 0.75kW라 삼상 배선 없이 놓을 수 있습니다. POLAR-IV · POLAR-III는 380V 1.1kW, WTM-X-200은 380V 2.2kW입니다. 공장 배전반 여건에 따라 선택할 수 있는 기종이 먼저 정해집니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>커터 지름과 기계 중량이 절삭 중 안정성에 영향을 줍니다</b><span>POLAR 계열은 커터 ΦD140 · 샤프트 Φ30mm에 88~113kg이고, WTM-X-200은 커터 Φ190 · 샤프트 Φ32mm에 250kg입니다. 굵은 샤프트와 무거운 프레임은 절삭 중 진동을 줄여 줍니다. 두꺼운 단면을 깎아야 하면 WTM-X-200을 제안해 드립니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Structure &amp; Tooling</div>
@@ -563,16 +538,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">네 기종 모두 헤드 하나로 자재 한쪽 끝단을 깎습니다. POLAR-IV · POLAR-III · POLAR-II는 밀링 커터 ΦD140 · Φd30mm에 샤프트 지름 30mm를 사용하고 주축은 3,000rpm으로 회전합니다. 전원은 POLAR-IV · POLAR-III가 380V 1.1kW, POLAR-II가 220V 0.75kW입니다. WTM-X-200은 밀링 커터 190mm, 샤프트 지름 32mm, 380V 2.2kW이고, 자재는 공기압력 6~7bar · 공기소비 5L/min의 에어 클램프로 고정합니다. 가공할 수 있는 단면은 POLAR-IV · POLAR-III가 H 210 × W 90mm, POLAR-II가 H 160 × W 90mm입니다. WTM-X-200은 제원표에 가공 범위가 적혀 있지 않아 문의해 주시면 확인해 알려 드립니다. 네 기종 모두 블레이드를 바꾸면 계단 모양 직사각 단면까지 같은 본체로 가공합니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>단면 크기와 전원</em>으로 좁히시면 됩니다</div>
 <div class="sub">네 기종은 가공할 수 있는 단면, 전원, 커터 지름 세 가지로 나뉩니다. 다루시는 단면 중 가장 큰 값과 공장 전원을 알려 주시면 후보가 한둘로 줄어듭니다.</div>
 <div class="feats"><div class="feat"><div class="fh">POLAR-IV — 단면 210 × 90mm · 380V 1.1kW (터키산)</div><div class="fd"><b>POLAR-IV</b> 380V · 1.1kW · 3,000rpm · 밀링 커터 ΦD140 · Φd30mm · 샤프트 30mm · 가공 H × W 210 × 90mm · 970 × 645 × 1,090mm · 113kg. H 210 × W 90mm 단면까지 가공하므로 큰 도어 프로파일도 들어갑니다.</div></div><div class="feat"><div class="fh">POLAR-III — 경사 끝면 밀링 (터키산)</div><div class="fd"><b>POLAR-III</b> 제원은 POLAR-IV와 같고, 기울어진 끝면을 그대로 밀링하는 구성입니다. 사선으로 만나는 접합부가 있으면 이 기종이 맞습니다. 380V · 1.1kW · 3,000rpm · 가공 H × W 210 × 90mm · 113kg.</div></div><div class="feat"><div class="fh">POLAR-II — 220V 단상 · 88kg (터키산)</div><div class="fd"><b>POLAR-II</b> 220V · 0.75kW · 3,000rpm · 가공 H × W 160 × 90mm · 850 × 620 × 1,150mm · 88kg. 삼상 배선 없이 콘센트 전원으로 작동하고 바닥에 닿는 면이 작아 설비를 다시 배치하실 때 옮기기 쉽습니다.</div></div><div class="feat"><div class="fh">WTM-X-200 — 커터 Φ190mm · 250kg (중국산)</div><div class="fd"><b>WTM-X-200</b> 380V · 2.2kW · 밀링 커터 190mm · 샤프트 지름 32mm · 공기압력 6~7bar · 공기소비 5L/min · 850 × 740 × 1,280mm · 250kg. 출력과 프레임 중량이 네 기종 중 가장 큽니다. 가공 범위는 확인되지 않아 표에서 비워 두었습니다.</div></div><div class="feat"><div class="fh">주문 전 확정 사항 — 프로파일 단면과 맞물릴 상대 부재</div><div class="fd">같은 1헤드 기종이라도 사용하시는 프로파일 단면과 맞물릴 상대 부재에 따라 커터 지름과 클램프를 다르게 적용합니다. 프로파일 도면을 보내 주시면 맞는 커터 규격을 알려 드립니다.</div></div><div class="feat"><div class="fh">양쪽 끝을 함께 깎으셔야 하면</div><div class="fd">양단 가공이 물량의 대부분이면 <a href="wtm-b-200.html">2헤드 엔드밀링기</a>가 자재를 고정하는 횟수를 줄여 줍니다. 현장으로 들고 나가셔야 하면 <a href="wtm-hem.html">휴대용 엔드밀링기</a>가 있습니다. 앞 공정의 절단 장비는 <a href="../101/">알루미늄 절단기</a> 페이지에서 보실 수 있습니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">1헤드 엔드밀링기 <em>4종 비교</em></div>
@@ -581,7 +556,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">1</td><td><span class="sh"><a href="polar-iv.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">POLAR-IV</a></span><br/>1헤드 엔드밀링기</td><td class="ss">가공 H × W 210 × 90mm</td><td class="st">380V · 970×645×1,090 · 113kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">2</td><td><span class="sh"><a href="polar-iii.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">POLAR-III</a></span><br/>1헤드 엔드밀링기</td><td class="ss">가공 H × W 210 × 90mm</td><td class="st">380V · 970×645×1,090 · 113kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a href="polar-ii.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">POLAR-II</a></span><br/>220V 1헤드 엔드밀링기</td><td class="ss">가공 H × W 160 × 90mm</td><td class="st">220V · 850×620×1,150 · 88kg · 터키산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAgBBQYHCQQC/8QALBAAAgEEAQMEAgIBBQAAAAAAAQIDAAQFEQYHEiEIEzFBFCIVUWEWIzJxkf/EABcBAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAjEQACAgIBAgcAAAAAAAAAAAAAAQIRAyExEvBBYXGBkaHh/9oADAMBAAIRAxEAPwDqnSlKAxvqRdNZ9PuSyxyvDKuNuOySMkMre2wUgjyDvXn6qJOazGTznpo6h3uQyVxLeQ5WJ1lnnO1LQ2zJ3E+EVe46B1tj/et3f1C8B9QXMc7yC3w2WmTiE8jJa2NlLCrPF4IDEL3jf+TUVOW9LOuEECWlxZZXJKE744DmQ3cFAXvEW0DEDtBbRPxs/FcpyktKN9+jNxSfLOmXJeqWD6acMx2Wz1y0Fo9sjGZhoD9V/wCRYjWyR81iGD9WfB8zHEy3fcZQGjFtIkxK7A2QrbXRI2D8fNQG6s3HMeYW9617x+Bs1e4+ytLvGXDyW6W7RIEjP7Npu5U3vfgg6qx9OelVnwF4OTXeAsuLX5VkuZ7HJS3quhddRKD3aB8brUpVpBRdWdfwdiq1r/or1JHU3htvlPx5oO4sEabt3KoPhgB/XgeQD9/dbArSdmBSlKoFKUoClRP9QPXvi/Qv1IcCuuQThMOcdkbe7mhRpntJJ/bdAY1BOnaFdb8fsx+KkN1UXKP07z64TIjEZY2rfjXzRGUQP40xTuXu1/WxUJ+RdLeScj5Jx64zkWO5NBa28n8nlEu5LS4uJCNFVte1kZWHghn+P61XOU+jbi2vJX9LfwmVR6tXssOa604brB17yvKMBbfmYRMYLWyKQNGzrC4Du6P8Se5I48DyqrWPcraPOw5G1hhezx7ySRvEqhG0R3MBrwPLn4+68j4HH8Sgt87yP+a6eYyJxiLeyv7ES3E67Aj0bYyBV8DyRsged/J8sWTluM/yr+Gw2bzEihNfyBS1tHJAVEDnRDHRZyBoLr7Oqs82KePXKddoyoyi6b09knvRLcLwDjP+kbjK4/IpbrBeWSYq6F0gtrtyvexBJV/eQB02QncCNKQBLmuc/pI6R8qyHqOlyEfILXjXG+PY+1nnwOGib2sh7rSExux0QqzxmTZ3vtUaGzXRipB3FM0+RSlK6EFKUoDH+fy+zw3LMIpJtwFe2MbI2QN/9Dez/gGo0WuQvLxZwLaO3lSbtXvcsroG0T8DRIB19fFb9625254x0yzmVtY7i4ktIfdNra27zyXK/BiCoC223rwK17dcAyD2UGRs7aWeyuY1mjkgjbu7GG17oZAsiHRG18kfBrrBpGWrMWuppIzbRq79kjMrKG0NdpPmoaSc85BiMtnMFYQHkPIIshbqsCGQvFA6d4llO/I2hXW1GtbJ2KmlcYi7mniEfbJ7LM0iof3H6kAFDph/5WgcF0gy+T6qXORgshBLJH2JFYoZL27De3syroKka+3oFm+9jVYyKTap6KlFp3z4fvsSE9IWOsIszzHIWkMImu1tvfuI1HdKVMijuP3rWv8AFSYqN3Qq1v8AivWDMcVltL7Hpa4yK6uW/Bla2nlcntj/ACSojLRqVb/b2NyFdko1SRrN2FoUpShRSlKAp81WlKA1910aLHdMORZVLSKbI2loz2srntaOX4Ru4AnQYgkfYGvuvnoFNaZDpPxzJ22Pjx8t/aJPcKjmRnl8hmZyAXJIJ2fo6+qUqXugbC15qtKVQKUpQH//2Q=="/></td><td class="sn">4</td><td><span class="sh"><a href="wtm-x-200.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-X-200</a></span><br/>1헤드 엔드밀링기</td><td class="ss">—</td><td class="st">380V · 850×740×1,280 · 250kg · 중국산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">표의 모델명을 누르시면 그 모델만 따로 보는 페이지가 열립니다. · WTM-X-200은 가공 범위가 확인되지 않아 비워 두었습니다. · POLAR-II만 220V이고 나머지 세 기종은 380V입니다. · POLAR 3종은 터키산이고 WTM-X-200은 중국산입니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -589,27 +564,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>알루미늄 창호 프로파일 · PVC 프로파일</td></tr><tr><th>가공 방식</th><td>헤드 1개 — 한쪽 끝단 밀링 · 블레이드 교체로 계단 모양 직사각 가공</td></tr><tr><th>주축</th><td>3,000rpm(POLAR 3종) — WTM-X-200은 제조사가 회전수를 표기하지 않았습니다</td></tr><tr><th>공구</th><td>밀링 커터 ΦD140 · Φd30mm · 샤프트 Φ30mm(POLAR 3종) · 커터 190mm · 샤프트 32mm(WTM-X-200)</td></tr><tr><th>가공 범위</th><td>H 210 × W 90mm(POLAR-IV · III) · H 160 × W 90mm(POLAR-II)</td></tr><tr><th>전원</th><td>380V 1.1kW(POLAR-IV · III) · 220V 0.75kW(POLAR-II) · 380V 2.2kW(WTM-X-200)</td></tr><tr><th>크기 · 중량</th><td>POLAR-IV · III 970 × 645 × 1,090mm 113kg · POLAR-II 850 × 620 × 1,150mm 88kg · WTM-X-200 850 × 740 × 1,280mm 250kg</td></tr><tr><th>원산지</th><td>기종별 표기 — 터키산 3기종 · 중국산 1기종(위 비교표 참조)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 주축 · 베어링 · 전장 부품 보유</td></tr></table>
 <div class="mats"><span class="mat">알루미늄 프로파일</span><span class="mat">PVC 프로파일</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 1헤드 엔드밀링기</div>
 <div class="sub">1헤드 엔드밀링기의 실물입니다. 전시장에서 2헤드형 · 휴대형과 나란히 놓인 상태를 보실 수 있습니다.</div>
 <div class="gallery"><div class="gcell"><img alt="POLAR-IV — 가공 210 × 90mm · 380V 1.1kW · 113kg" src="https://img.changhoinc.com/products/204/img/98b1e1b47342.webp"/><div class="gc">POLAR-IV — 가공 210 × 90mm · 380V 1.1kW · 113kg</div></div><div class="gcell"><img alt="POLAR-II — 가공 160 × 90mm · 220V 0.75kW · 88kg" src="https://img.changhoinc.com/products/204/img/98b1e1b47342.webp"/><div class="gc">POLAR-II — 가공 160 × 90mm · 220V 0.75kW · 88kg</div></div><div class="gcell"><img alt="WTM-X-200 — 밀링 커터 Φ190mm · 380V 2.2kW · 250kg" src="https://img.changhoinc.com/products/204/img/f8a36e78b052.webp"/><div class="gc">WTM-X-200 — 밀링 커터 Φ190mm · 380V 2.2kW · 250kg</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">알루미늄 엔드밀링기 <em>다섯 기종군</em></div>
 <div class="sub">엔드밀링기는 헤드 수와 작동 방식에 따라 다섯 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다. 앞 공정의 절단 장비는 <a href="../101/">알루미늄 절단기</a> 페이지에서 보실 수 있습니다.</div>
 <div class="lineup"><a class="lu" href="wtm-cnc-3s-330.html" style="text-decoration:none;display:block;"><div class="lm">CNC 복합기</div><div class="ln">1종 · 3헤드 · 밀링 + 넛칭 + 절단 · 절단 1,000mm · 회전각 0~90°</div></a><a class="lu" href="wtmz-5ct-250.html" style="text-decoration:none;display:block;"><div class="lm">5날 밀링 · 넛칭 복합기</div><div class="ln">1종 · 독립 주축 5개 · 밀링 + 넛칭 · 깊이 0~85mm</div></a><a class="lu" href="wtm-b-200.html" style="text-decoration:none;display:block;"><div class="lm">2헤드 엔드밀링기</div><div class="ln">1종 · 주축 2개 동시 · 이송 0~1,050mm · 모터 직결 구동</div></a><div class="lu cur"><div class="lm">1헤드 엔드밀링기</div><div class="ln">4종 · 한쪽 끝단 가공 · 가공 160~210 × 90mm · 88~250kg</div></div><a class="lu" href="wtm-hem.html" style="text-decoration:none;display:block;"><div class="lm">휴대용 엔드밀링기</div><div class="ln">2종 · 25kg · 220V 콘센트 전원 · 가공 125 × 65mm</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">다루시는 단면 중 가장 큰 값과 공장 전원, 하루 물량, 설치 면적을 알려 주시면 네 기종 중 후보를 한둘로 좁혀 드립니다.</div></div><div class="ord"><div class="oh">창틀 단면 확인</div><div class="od">사용하시는 프로파일 단면을 보내 주시면 이 기종으로 가공할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">전원과 설치 면적을 미리 준비해 주십시오. WTM-X-200은 6~7bar 에어 배관이 함께 필요합니다.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 프로파일 단면과 맞물릴 상대 부재를 알려 주시면 같은 조건으로 깎아 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">주축 · 베어링 · 전장 부품을 재고로 두고, 기계를 입고받아 직접 수리합니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -624,7 +599,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>다루시는 단면 중 가장 큰 값과 공장 전원을 알려 주시면 네 기종 중 맞는 기종을 제안해 드립니다.</p>
@@ -634,7 +609,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

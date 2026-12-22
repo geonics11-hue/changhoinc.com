@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 낱개(D형) — 301001003 / WTM-PVC-2C-01 / wtm-pvc-2c-01.html
-셸·CSS = 배포된 기종군 index.html (09-17 302 A세션 배포본) 무수정 재사용
-계보 = 111 · --ac #487a59 · 로고 A' e3b0b7c0 · 히어로 §B-5 채움 90.0% · 1000×750
-sku = 301001003 · 기종군 301001
-🚫 비교표 금지(§B-3-a) · 가격·단가·VAT 0 · h1/pill 원산지 0 · CSS 신규 0줄
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WTM-PVC-2C-01 — PVC 절단기 | 창호종합기계</title>
 <meta content="PVC 창호 프로파일을 45°로 절단하는 전용 절단기로, 절단한 수량을 자동으로 세는 기능이 있습니다. 절단 길이는 450~5,400mm, 절단 높이는 114mm이며 톱날은 Φ17&quot;(430mm) × 38mm를 사용합니다." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#487a59;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#487a59;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f3f6f4;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#dfe8e2;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#e9efeb;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d2ded6;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#b8ccbf;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f3f6f4;      
+  --t-tech-bd:#dfe8e2;      
+  --t-cta-bg:#e9efeb;        
+  --t-cta-bd:#d2ded6;        
+  --t-cur-sub:#b8ccbf;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #dfe8e2;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -128,7 +119,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vfacade .vt{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:14px;font-weight:700;
  padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -137,13 +128,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -151,7 +142,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -180,19 +171,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -203,7 +194,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -213,29 +204,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -243,9 +226,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -253,8 +234,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -264,9 +244,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -274,7 +252,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -314,7 +292,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -331,20 +309,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -364,11 +340,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -387,7 +362,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -399,7 +374,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html","url":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html","name":"WTM-PVC-2C-01 — PVC 절단기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"PVC 창호 프로파일을 45°로 절단하는 전용 절단기로, 절단한 수량을 자동으로 세는 기능이 있습니다. 절단 길이는 450~5,400mm, 절단 높이는 114mm이며 톱날은 Φ17\"(430mm) × 38mm를 사용합니다.","mainEntity":{"@id":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html#product"}},{"@type":"Product","@id":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html#product","name":"WTM-PVC-2C-01 — PVC 절단기","model":"WTM-PVC-2C-01","url":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html","image":"https://www.changhoinc.com/products/301/img/ff3a6deb5743.jpg","description":"PVC 창호 프로파일을 45°로 절단하는 전용 절단기로, 절단한 수량을 자동으로 세는 기능이 있습니다. 절단 길이는 450~5,400mm, 절단 높이는 114mm이며 톱날은 Φ17\"(430mm) × 38mm를 사용합니다.","additionalProperty":[{"@type":"PropertyValue","name":"절단 길이","value":"450~5,400mm"},{"@type":"PropertyValue","name":"절단 높이(H)","value":"114mm"},{"@type":"PropertyValue","name":"절단 수량","value":"카운트 기능"},{"@type":"PropertyValue","name":"사용전원","value":"380V 삼상"},{"@type":"PropertyValue","name":"소비전력","value":"4.4kW"},{"@type":"PropertyValue","name":"공기압력","value":"6~7bar"},{"@type":"PropertyValue","name":"공기소비","value":"5L/min"},{"@type":"PropertyValue","name":"톱날","value":"Φ17\"(430mm) × 38mm"},{"@type":"PropertyValue","name":"기계 크기(mm)","value":"6,000 × 1,500 × 1,000"},{"@type":"PropertyValue","name":"중량","value":"850kg"},{"@type":"PropertyValue","name":"제품 상태","value":"주문제작"},{"@type":"PropertyValue","name":"원산지","value":"국내산"}]},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"PVC 창호기계 · PVC 용접기","item":"https://www.changhoinc.com/products/line-pvc/"},{"@type":"ListItem","position":3,"name":"PVC 절단기","item":"https://www.changhoinc.com/products/301/"},{"@type":"ListItem","position":4,"name":"WTM-PVC-2C-01","item":"https://www.changhoinc.com/products/301/wtm-pvc-2c-01.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -495,13 +470,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">301. PVC 절단기<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">PVC Cutting Machine</div>
@@ -513,17 +488,17 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="절단 수량 카운트 PVC 45° 전용 절단기 WTM-PVC-2C-01" src="https://img.changhoinc.com/products/301/img/6777004c3cac.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 (§B-3-c · 값은 이 페이지 제원표에서) ══ -->
-<div class="kpis"><div class="kpi"><div class="kv">5,400<span>mm</span></div><div class="kl">최대 절단 길이</div></div><div class="kpi"><div class="kv">450<span>mm</span></div><div class="kl">최소 절단 길이</div></div><div class="kpi"><div class="kv">114<span>mm</span></div><div class="kl">절단 높이</div></div><div class="kpi"><div class="kv">850<span>kg</span></div><div class="kl">기계 중량</div></div></div><!-- ══ 03-b core ｜ 기종 띠 (§B-3-f) ══ -->
+
+<div class="kpis"><div class="kpi"><div class="kv">5,400<span>mm</span></div><div class="kl">최대 절단 길이</div></div><div class="kpi"><div class="kv">450<span>mm</span></div><div class="kl">최소 절단 길이</div></div><div class="kpi"><div class="kv">114<span>mm</span></div><div class="kl">절단 높이</div></div><div class="kpi"><div class="kv">850<span>kg</span></div><div class="kl">기계 중량</div></div></div>
 <div class="lineband"><div class="lb-strip"><a class="lb-go" href="wtm-pvc-ds5000.html"><img alt="WTM-PVC-DS5000" src="https://img.changhoinc.com/products/301/img/f1ad8bf9606c.webp"/></a><a class="lb-go" href="wtm-pvc-2c-01s.html"><img alt="WTM-PVC-2C-01S" src="https://img.changhoinc.com/products/301/img/ea46282c1ef6.webp"/></a><img alt="WTM-PVC-2C-01" class="cur" src="https://img.changhoinc.com/products/301/img/3c542b849dd4.webp"/><a class="lb-go" href="ml-2cg-06.html"><img alt="ML-2CG-06" src="https://img.changhoinc.com/products/301/img/05cf66cc14a2.webp"/></a><a class="lb-go" href="dyt-gbvc-01.html"><img alt="DYT-GBVC-01" src="https://img.changhoinc.com/products/301/img/ae47c2d86cd9.webp"/></a></div><div class="lb-cap">이 계열 5기종 — 지금 보시는 기종에 테두리가 있습니다</div></div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">WTM-PVC-2C-01의 <em>핵심 세 가지</em></div>
 <div class="sub">아래 세 가지는 PVC 절단기 5종 가운데 <b>WTM-PVC-2C-01</b>에 해당하는 내용입니다. 공급 방식과 사후 관리는 5종 모두 같습니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>450mm부터 5,400mm까지 절단할 수 있습니다</b><span>짧은 중간대부터 5.4m 길이의 프로파일까지 한 대로 45° 절단할 수 있습니다. 절단 높이는 114mm입니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>절단 수량을 자동으로 셉니다</b><span>카운트 기능이 있어 작업자가 절단 수량을 따로 세지 않아도 됩니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>디지털 스케일은 주문 시 선택합니다</b><span>디지털 스케일은 선택 사양이며, 출고 후에는 장착할 수 없습니다. 필요하시면 주문 시 말씀해 주십시오.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Cutting Range</div>
@@ -531,9 +506,9 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">절단 길이 450~5,400mm, 절단 높이 114mm 범위에서 PVC 프로파일을 45°로 절단하고, 절단한 수량을 자동으로 셉니다. 톱날은 Φ17&quot;(430mm) × 38mm, 전원은 380V 삼상 · 4.4kW, 공기압력은 6~7bar, 공기소비량은 5L/min입니다. 기계 크기는 6,000 × 1,500 × 1,000mm, 중량은 850kg이며 주문제작으로 공급합니다. 안전커버가 필요하시면 WTM-PVC-2C-01S를 참고해 주십시오.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 09 core ｜ 제원 (이 모델 고유 + 기종군 공통) ══  🚫 금액 일절 금지 -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">WTM-PVC-2C-01 <em>제원</em></div>
@@ -543,27 +518,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>PVC · UPVC 창호 프로파일 · 글레이징 비드</td></tr><tr><th>절단 방식</th><td>프로파일 45° · 90° 절단 · 글레이징 비드 양면 절단 · V홈 가공(기종별)</td></tr><tr><th>전원</th><td>380V(전 기종) · 소비전력 3~4.4kW</td></tr><tr><th>공압</th><td>6~8bar(기종별 제원표 값)</td></tr><tr><th>원산지</th><td>국내산(WTM-PVC-2C-01S · WTM-PVC-2C-01 · ML-2CG-06) · 중국산(WTM-PVC-DS5000 · DYT-GBVC-01)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 직접 점검</td></tr></table>
 <div class="mats"><span class="mat">PVC 프로파일</span><span class="mat">UPVC 프로파일</span><span class="mat">글레이징 비드</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery (기종군 실물 · 재소싱 0) ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실제 제품 · 5종</div>
 <div class="sub">PVC 절단기 5종의 실제 제품 사진입니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTM-PVC-DS5000 — 양두 · 톱날 Φ500" src="https://img.changhoinc.com/products/301/img/0c6d8eb400c1.webp"/><div class="gc">WTM-PVC-DS5000 — 양두 · 톱날 Φ500</div></div><div class="gcell"><img alt="WTM-PVC-2C-01S — 45° 전용 · 안전커버형" src="https://img.changhoinc.com/products/301/img/058100f7aace.webp"/><div class="gc">WTM-PVC-2C-01S — 45° 전용 · 안전커버형</div></div><div class="gcell"><img alt="WTM-PVC-2C-01 — 45° 전용 · 절단 수량 카운트" src="https://img.changhoinc.com/products/301/img/e8f827a63551.webp"/><div class="gc">WTM-PVC-2C-01 — 45° 전용 · 절단 수량 카운트</div></div><div class="gcell"><img alt="ML-2CG-06 — 글레이징 비드 양면 절단" src="https://img.changhoinc.com/products/301/img/bc8a2cd8f448.webp"/><div class="gc">ML-2CG-06 — 글레이징 비드 양면 절단</div></div><div class="gcell"><img alt="DYT-GBVC-01 — V홈 · 글레이징 비드 겸용" src="https://img.changhoinc.com/products/301/img/8e770fd9053c.webp"/><div class="gc">DYT-GBVC-01 — V홈 · 글레이징 비드 겸용</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 같은 기종군 라인업 ══  게이트: .lu ≥1 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Line-up</div>
 <div class="h2">PVC 절단기 <em>5종</em> 라인업</div>
 <div class="sub">지금 보고 계신 모델은 <b>WTM-PVC-2C-01</b>입니다. 조건이 맞지 않으시면 아래에서 다른 모델을 선택해 주십시오. 다섯 모델을 한 표로 비교하시려면 <a href="index.html">PVC 절단기 색인</a> 페이지를 참고해 주십시오.</div>
 <div class="lineup"><a class="lu" href="wtm-pvc-ds5000.html" style="text-decoration:none;display:block;"><div class="lm">WTM-PVC-DS5000</div><div class="ln">양두 · 톱날 Φ500 · 톱날 각도 90°~45°</div></a><a class="lu" href="wtm-pvc-2c-01s.html" style="text-decoration:none;display:block;"><div class="lm">WTM-PVC-2C-01S</div><div class="ln">45° 전용 · 절단 길이 450~5,400mm · 안전커버</div></a><div class="lu cur"><div class="lm">WTM-PVC-2C-01</div><div class="ln">45° 전용 · 절단 길이 450~5,400mm · 절단 수량 카운트</div></div><a class="lu" href="ml-2cg-06.html" style="text-decoration:none;display:block;"><div class="lm">ML-2CG-06</div><div class="ln">글레이징 비드 양면 · 45° 절단 + 모서리 동시 절단</div></a><a class="lu" href="dyt-gbvc-01.html" style="text-decoration:none;display:block;"><div class="lm">DYT-GBVC-01</div><div class="ln">V홈 가공 + 글레이징 비드 절단 겸용</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">절단 길이 · 선택 사양 확정</div><div class="od">주문제작 모델이므로 가장 긴 절단 길이와 프로파일 단면을 먼저 확정합니다. 디지털 스케일은 출고 후 장착할 수 없으므로 주문 시 함께 결정합니다.</div></div><div class="ord"><div class="oh">창틀 단면 확인</div><div class="od">사용하시는 프로파일 단면을 보내 주시면 이 기종으로 절단할 수 있는지 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">설치 공간, 380V 전원, 에어 배관을 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 프로파일 단면과 절단 길이를 알려 주시면 같은 조건으로 절단해 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">사후 관리</div><div class="od">고장이 나면 저희가 직접 수리합니다. 소모 부품은 제조사에서 공급받습니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -578,7 +553,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>WTM-PVC-2C-01 견적 문의</h3>
 <p>프로파일 단면과 가장 긴 절단 길이를 알려 주시면 이 모델이 적합한지 확인해 드립니다.</p>
@@ -588,7 +563,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 102003 조기대 잣대 · 롤러다이 부속 7종 — 구름베어링 고급형 · 초소형 일반형 · 교체 롤러 · 연결 브래킷 · 줄자 부착대 / wtm-1x.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #596fa1 · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 102003001,102003002,102003003,102003004,102003101,102003102,102003103
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · §I-4 금지어 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>조기대 잣대 · 롤러다이 부속 7종 | 창호종합기계</title>
 <meta content="롤러다이에 후장착하는 조기대 잣대 4종(고급형 WTM-1X-01R/L 5kg · 일반형 WTM-1X-02R/L 2.5kg · 65×6t ㄱ형강 앵글 대응)과 부속 3종(교체 롤러 WTM-R1 Φ50×350 · 절단기 연결 브래킷 WTM-CB102 · 접착식 줄자 부착대 WTM-SM103). 국내 제작." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#596fa1;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#596fa1;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f4f5f9;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#e2e6ef;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#ebeef4;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#d6dbe8;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#bfc7db;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f4f5f9;      
+  --t-tech-bd:#e2e6ef;      
+  --t-cta-bg:#ebeef4;        
+  --t-cta-bd:#d6dbe8;        
+  --t-cur-sub:#bfc7db;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #e2e6ef;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -139,7 +130,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -148,13 +139,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -162,7 +153,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -191,19 +182,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -214,7 +205,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -224,29 +215,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -254,9 +237,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -264,8 +245,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -275,9 +255,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -285,7 +263,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -325,7 +303,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -342,20 +320,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -375,11 +351,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -398,7 +373,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -410,7 +385,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/102/wtm-1x.html","url":"https://www.changhoinc.com/products/102/wtm-1x.html","name":"조기대 잣대 · 롤러다이 부속 7종 — 구름베어링 고급형 · 초소형 일반형 · 교체 롤러 · 연결 브래킷 · 줄자 부착대 — 102. 롤러다이 · 디지털 디스플레이 · 작업다이 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/102/wtm-1x.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"롤러다이에 후장착하는 조기대 잣대 4종(고급형 WTM-1X-01R/L 5kg · 일반형 WTM-1X-02R/L 2.5kg · 65×6t ㄱ형강 앵글 대응)과 부속 3종(교체 롤러 WTM-R1 Φ50×350 · 절단기 연결 브래킷 WTM-CB102 · 접착식 줄자 부착대 WTM-SM103). 국내 제작.","mainEntity":{"@id":"https://www.changhoinc.com/products/102/wtm-1x.html#product"}},{"@type":"Product","@id":"https://www.changhoinc.com/products/102/wtm-1x.html#product","name":"조기대 잣대 · 롤러다이 부속 7종 — 구름베어링 고급형 · 초소형 일반형 · 교체 롤러 · 연결 브래킷 · 줄자 부착대 — 102. 롤러다이 · 디지털 디스플레이 · 작업다이","url":"https://www.changhoinc.com/products/102/wtm-1x.html","image":"https://www.changhoinc.com/products/102/img/8e6c2af2b4a0.jpg","description":"롤러다이에 후장착하는 조기대 잣대 4종(고급형 WTM-1X-01R/L 5kg · 일반형 WTM-1X-02R/L 2.5kg · 65×6t ㄱ형강 앵글 대응)과 부속 3종(교체 롤러 WTM-R1 Φ50×350 · 절단기 연결 브래킷 WTM-CB102 · 접착식 줄자 부착대 WTM-SM103). 국내 제작.","additionalProperty":[{"@type":"PropertyValue","name":"적용 대상","value":"알루미늄 프로파일 롤러다이(너비 약 500mm · 이 계열)"},{"@type":"PropertyValue","name":"장착 규격","value":"65 × 6t ㄱ형강 앵글(잣대 4종) · 볼트 체결(부속 3종)"},{"@type":"PropertyValue","name":"장착 방식","value":"후장착 — 보유 롤러다이 교체 불필요"},{"@type":"PropertyValue","name":"장착 방향","value":"우측용(R) · 좌측용(L) — 잣대 4종"},{"@type":"PropertyValue","name":"전원 · 공압","value":"불필요"},{"@type":"PropertyValue","name":"원산지","value":"국내산(7종 공통)"},{"@type":"PropertyValue","name":"사후 관리","value":"부속 단품 재고 보유 · 직접 제작·수리"}]},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/102/wtm-1x.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 절단기 · 원형절단기","item":"https://www.changhoinc.com/products/101/"},{"@type":"ListItem","position":3,"name":"롤러다이 · 조기대","item":"https://www.changhoinc.com/products/102/"},{"@type":"ListItem","position":4,"name":"조기대 잣대 · 롤러다이 부속 7종","item":"https://www.changhoinc.com/products/102/wtm-1x.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -507,13 +482,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">102. 롤러다이 · 디지털 디스플레이 · 작업다이<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Length Stop Gauge · Roller Die Parts</div>
@@ -525,7 +500,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="구름베어링 조기대 잣대 고급형 대표 기종 WTM-1X-01R" src="https://img.changhoinc.com/products/102/img/d268a47c7c9a.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">7<span>종</span></div><div class="kl">잣대 · 부속 라인업</div></div><div class="kpi"><div class="kv">2.5<span>kg</span></div><div class="kl">일반형 잣대 중량</div></div><div class="kpi"><div class="kv">Φ50<span></span></div><div class="kl">교체 롤러 외경(×350mm)</div></div><div class="kpi"><div class="kv">2<span>방향</span></div><div class="kl">우측용 · 좌측용</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="wtm-1x-01r.html"><img alt="WTM-1X-01R" class="cur" src="https://img.changhoinc.com/products/102/img/50421cb3572a.webp"/></a><a class="lb-go" href="wtm-1x-01l.html"><img alt="WTM-1X-01L" class="cur" src="https://img.changhoinc.com/products/102/img/6129e6260650.webp"/></a><a class="lb-go" href="wtm-1x-02r.html"><img alt="WTM-1X-02R" class="cur" src="https://img.changhoinc.com/products/102/img/39f099b6e711.webp"/></a><a class="lb-go" href="wtm-1x-02l.html"><img alt="WTM-1X-02L" class="cur" src="https://img.changhoinc.com/products/102/img/50d3c4277855.webp"/></a><a class="lb-go" href="wtm-r1.html"><img alt="WTM-R1" class="cur" src="https://img.changhoinc.com/products/102/img/73ed752258d3.webp"/></a><a class="lb-go" href="wtm-cb102.html"><img alt="WTM-CB102" class="cur" src="https://img.changhoinc.com/products/102/img/ad0d98a0eeca.webp"/></a><a class="lb-go" href="wtm-sm103.html"><img alt="WTM-SM103" class="cur" src="https://img.changhoinc.com/products/102/img/344adc12a838.webp"/></a></div><div class="lb-cap">이 계열 7기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
 <div class="sec gallery-sec" id="real">
 <div class="eyebrow">WTM-1X-01</div>
@@ -533,7 +508,7 @@ html{scroll-padding-top:112px}
 <div class="sub">고급형 조기대 WTM-1X-01을 롤러다이 앵글에 볼트로 단 모습과 단품 사진입니다. 사진으로는 우측용과 좌측용을 구분하기 어렵습니다. <b>사진 속 롤러다이는 별도 판매 품목이며 조기대 구성에 포함되지 않습니다.</b></div>
 <div class="gallery"><div class="gcell"><img alt="롤러다이에 단 고급형 조기대 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/58ecbd143796.webp"/><div class="gc">롤러다이에 단 고급형 조기대 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="멈춤판과 나사봉 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/89eea57d65fe.webp"/><div class="gc">멈춤판과 나사봉 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="위에서 본 조기대 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/3f157593df09.webp"/><div class="gc">위에서 본 조기대 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="앵글에 볼트로 고정한 부분 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/ac46bef2cc0a.webp"/><div class="gc">앵글에 볼트로 고정한 부분 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="나사봉으로 멈춤판 위치를 조절하는 부분 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/f69a4ccfb9b2.webp"/><div class="gc">나사봉으로 멈춤판 위치를 조절하는 부분 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="볼트 체결부 (롤러다이 별도 판매)" src="https://img.changhoinc.com/products/102/img/40566a7d1a1f.webp"/><div class="gc">볼트 체결부 (롤러다이 별도 판매)</div></div><div class="gcell"><img alt="조기대 단품" src="https://img.changhoinc.com/products/102/img/de7c2305f3ae.webp"/><div class="gc">조기대 단품</div></div><div class="gcell"><img alt="조기대 단품 옆모습" src="https://img.changhoinc.com/products/102/img/130046ce4a68.webp"/><div class="gc">조기대 단품 옆모습</div></div></div>
 </div>
-<!-- ══ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewBox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -548,14 +523,14 @@ html{scroll-padding-top:112px}
 <div class="vt">눈금형 · 자기 디지털 스케일형 조기대 비교 — 조기대 잣대 · 롤러다이 부속 7종 · 창호종합기계 유튜브</div>
 </div>
 </div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Selling Points</div>
 <div class="h2">문의가 많은 <em>세 가지</em></div>
 <div class="sub">전화로 자주 받는 질문 세 가지를 앞에 정리했습니다. 아래 내용은 조기대 잣대 4종에 공통이며, 교체 롤러 · 브래킷 · 줄자 부착대는 아래 선택 안내에서 따로 설명합니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>사용하시던 롤러다이를 바꾸지 않고 붙입니다</b><span>잣대 4종은 롤러다이 65×6t ㄱ형강 앵글 규격에 맞춘 후장착 부속입니다. 너비 약 500mm 롤러다이에 맞춰 만들었고, 다른 규격은 주문제작해 드립니다. 사용하시는 롤러다이 앵글 치수를 사진으로 받아 맞는지 확인한 뒤 보내 드립니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>고급형은 가볍게 밀려 길이 바꾸기가 빠릅니다</b><span>WTM-1X-01R/L은 구름베어링을 써서 잣대를 밀 때 저항이 적습니다. 절단 길이를 자주 바꾸는 다품종 소량 작업에서 세팅 시간이 줄어듭니다. 크기는 160 × 430 × 130mm, 중량은 5kg입니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>일반형은 2.5kg으로 고정 길이 반복에 맞습니다</b><span>WTM-1X-02R/L은 크기가 145 × 160 × 87mm, 중량이 2.5kg인 초소형입니다. 절단 길이가 자주 바뀌지 않는 라인에서는 고급형 대신 이 기종을 사용하셔도 되며, 계측 정밀도는 ±1.0mm입니다.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Mounting</div>
@@ -563,16 +538,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">조기대 잣대는 롤러다이 옆면의 65×6t ㄱ형강 앵글을 따라 밀어 원하는 위치에서 고정하실 수 있습니다. 고급형은 구름베어링, 일반형은 미끄럼 구조이고, 두 종류 모두 우측용(R)과 좌측용(L)이 있어 절단기 양쪽에 동시에 붙일 수 있습니다. 교체 롤러 WTM-R1은 Φ50×350mm · 지지대 Φ120×370mm · 2kg 축분리형이라 롤러다이를 해체하지 않고 롤러만 빼서 교체합니다. 연결 브래킷 WTM-CB102는 절단기 본체와 이 계열 롤러다이를 좌우 세트로 체결해 이송 중 흔들림을 줄이고, 줄자 부착대 WTM-SM103은 접착식 줄자를 눈금 면이 평평하게 붙도록 고정합니다. 사용하시는 롤러다이 규격을 알려 주시면 맞는지 확인해 드립니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>길이 변경 빈도와 장착 방향</em>부터 정해 주십시오</div>
 <div class="sub">절단 길이를 하루에 여러 번 바꾸시면 고급형, 고정 길이 반복이면 일반형입니다. 롤러다이가 절단기 오른쪽에 있으면 R, 왼쪽에 있으면 L입니다.</div>
 <div class="feats"><div class="feat"><div class="fh">조기대 잣대 고급형 WTM-1X-01R / 01L — 구름베어링 · 5kg</div><div class="fd">160×430×130mm · 65×6t ㄱ형강 앵글 대응 · 너비 약 500mm 롤러다이용(주문제작 가능) · 국내산. 우측용(R) · 좌측용(L).</div></div><div class="feat"><div class="fh">조기대 잣대 일반형 WTM-1X-02R / 02L — 초소형 · 2.5kg</div><div class="fd">145×160×87mm · 65×6t ㄱ형강 앵글 대응 · 계측 정밀도 ±1.0mm(02L 기준) · 국내산 · 주문제작. 우측용(R) · 좌측용(L).</div></div><div class="feat"><div class="fh">교체 롤러 WTM-R1 — Φ50 × 350mm · 축분리형</div><div class="fd">외경 Φ50 · 길이 350mm · 지지대 외경 Φ120 · 지지대 길이 370mm · 2kg 단품 · 국내산. 너비 500mm 알루미늄 롤러다이 표준 치수라 마모된 롤러만 교체합니다.</div></div><div class="feat"><div class="fh">절단기 · 롤러다이 연결 브래킷 WTM-CB102 — 좌우 세트</div><div class="fd">이 계열 롤러다이 전용 · 절단기 본체와 롤러다이를 볼트로 체결 · 국내산 · 주문제작. 절단기와 롤러다이를 서로 고정해 이송 중 오차를 줄입니다.</div></div><div class="feat"><div class="fh">줄자 부착대 + 접착식 줄자 WTM-SM103 — 후장착 부속</div><div class="fd">롤러다이 상단에 눈금 부착대를 고정하고 접착식 줄자를 붙여 절단 길이 기준선을 만듭니다. 전원·센서 없이 눈금으로 길이를 관리하는 라인용 · 국내산 · 주문제작.</div></div><div class="feat"><div class="fh">주문 전 확인 사항 — 롤러다이 앵글 규격 · 장착 방향</div><div class="fd">잣대는 65×6t ㄱ형강 앵글 기준입니다. 다른 규격의 롤러다이에 붙이시려면 앵글 치수(높이 × 두께)와 롤러다이 너비를 알려 주십시오. 저희가 맞는지 확인하고 필요하면 주문제작으로 진행합니다. 롤러다이 본체는 <a href="wtm-rd.html">롤러다이 · 수동형</a>, 디지털 스케일은 <a href="mg20e.html">디지털 디스플레이</a> 기종군에 있습니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">잣대 · 부속 7종 <em>한눈에 비교</em></div>
@@ -581,7 +556,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">조기대 잣대 — 고급형 (구름베어링)</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">1</td><td><span class="sh"><a class="mlink" href="wtm-1x-01r.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-1X-01R</a></span><br/>고급형 우측용 조기대 잣대</td><td class="ss">롤러다이 65 × 6t ㄱ형강 앵글 대응</td><td class="st">160×430×130 · 5kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">2</td><td><span class="sh"><a class="mlink" href="wtm-1x-01l.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-1X-01L</a></span><br/>고급형 좌측용 조기대 잣대</td><td class="ss">롤러다이 65×6t ㄱ형강 앵글 대응</td><td class="st">160×430×130 · 5kg · 국내산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">조기대 잣대 — 일반형 (초소형)</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a class="mlink" href="wtm-1x-02r.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-1X-02R</a></span><br/>일반형 우측용 조기대 잣대</td><td class="ss">롤러다이 65 × 6t ㄱ형강 앵글 대응</td><td class="st">145×160×87 · 2.5kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYBBAkCA//EADoQAAEDAwIDAgsGBwEAAAAAAAECAwQABREGBwgSITFRCRMUFSIyQWFykbEjQmJxgbIWJEVjZHOhov/EABwBAAICAwEBAAAAAAAAAAAAAAACAwYBBAUHCP/EACkRAAEDAwIFAwUAAAAAAAAAAAEAAhEDBCEFEjFBUZGhQmGBBhMVsfD/2gAMAwEAAhEDEQA/APVOlKUISvP/AMJxvOhtqzbfQXiphkeeLwps5ACchhpRHYSeZZB/t99Xo1fqaJo3TF0vk5XLFgR1vrGeqsDoke8nAHvNeRnEFqKVrC1XwyQqTdbyp2WpCD6zmeZKQPiwkD3CuTeX7bWrTpRJcew6q26LoFTVbe4ut21tIYxO53IcR8nMSMKyHg3ttXE8L+4OqZjR8s1k/LbQVD1o7LS2k493jFP1YThYu6r/AGNc0r50s2e02/PcpthalD5uVuew+2zW1ux+jtGeLLZtlpZjSE47XijLx/VxSz+tVf4XH9a6ggajsmh9UWe1mzzEouEWbGU46VEKQlYUAen2RSPhPZXcblhHuqh6pV4yRiqvaVW2jfnSOmx/QJ+oCEn7rbig61+nK8APyrexo3eRaMK1vZUKHtTAWc/9FaJt7oXUFj4pEz9RXaHd5q7ZJcckwxyJUSGUJCkfdWACMdxSfbWWgNkylJnkrRUpSoFIlKV8OuJZbUtaghCQSVKOAB3mhCqV4Qrd9rR2j9PaSivAXS9y/KXUZyBGZB9YdynFNgfCe6qFQtequqm5DSYEko9R0sZWnlPvOQQR86cVm9Z3b3h1Jq9txTlqh/y1oQvsDDWUskA9nOtRcPxnuqItnbbeL20YkGI/NlNPKKUt4JUCc9/XqTVc1OybVd98cYA/a9e+jdZba0/x9YDaSXScZhuOnI+FYhzeLWMkYcv05Y/FIdP1VWJs+sbpYH5TtrdbtjspXPIchNhlTxyTlZTjmPU9ue013LbthuE8gH+E5pSf9afqqsxF2d13KPKNMPhX432E/Vyq26jcD0nyvWqd1pEZNMfLFLO2O4u8Vx0cwqwbZva0t6HXUeeS62S4rmypGFLB9HOK2zRO4G6idxtIt3zaNzT8Ode40V2dJjttqSPGJ51Ak5OEgnI7eXpnFTZwiwntvtn2LTqJEe2XLy6S6Y7kthRCVKBSeiyOoqRdaOW3VhsTUWdDVLh3iHMbSZTWSEOjnAwoknlKsD2nAq92gIt6YcMwF8z649rtUuTRI2F7oiCInlHJb9SlK3FX0qtvHru+dsdj5lthSCze9TKNsjFCsLQ0RmQ4PyR6Oe9xNWSryK4/d5E6z35ucWWt6BadPc9ohIlsraDi0LPlDqcjCgpzoFDIIQmhM0AnKqjri6tpZatzPOHQvxrw5cDlAwgA+3tV8hUlbKaSucZmDdrdbIc50KCnH14f8WVdfUIwFBJ6DvqML4pu+XWC5b0uTOimnVMoOAkelnJGMjrV3tgOJrSG0e30GyP2S23mUAFuSnYyFOElKRyglsnAx0yfaacMLjhO544boQXW8RIynVpnNtIHpKRaowA/9VkAvVAwpDE5Weo+xt6fqupEd457AlgKi6IWsk8qfJo3ICT2AEMHqe7NYOXxk399ZEHam/LHsKY0g/tZFS7H9R3QK3V57r97HuTutZ7eiJbpdxixUZ5EJ82AAn39TWybcbjbyXLcHTLF1vUldseukZuU2XYeFtF1IWCE9TlOezrWkO8VW6MxQEDafUqUn/Cnn6JFbXthvhu7f9wdLQ7jttqKBbZN0itSpT0GclthpTqQtaio8oSEkkk9MDrSEP8AbwkOwmdxV86UpUSVKpj4QfZZvXKdM3eG1GXcJDvm58zZDiEeLSFON8oSlWDzqJJ7gBilKYGCkfwUGN8O93sUjc+1PahQu3aXgvv8jCOTyxRUhPKsYPohHjB2k9R16mupwMSnrJv/AKSaWEOIlxp9oe6Z5ghKloV1Heyn5mlKckuaZWjwqN/uqvlvW0Z2ptubcSUsLvKJCwDgEtlOP3GpYCR7/nSlRLpLnH5/OmKUoWFzSlKEL//Z"/></td><td class="sn">4</td><td><span class="sh"><a class="mlink" href="wtm-1x-02l.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-1X-02L</a></span><br/>일반형 좌측용 조기대 잣대</td><td class="ss">프로파일 길이 계측</td><td class="st">국내산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">롤러다이 부속</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHQABAAIDAAMBAAAAAAAAAAAAAAEFBgcIAgMJBP/EADMQAAEDBAAFAgQCCwAAAAAAAAECAwQABQYRBwgSIWFBURQikaGBghMVIzEzQmJxcoOS/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABoRAQEBAQADAAAAAAAAAAAAAAABESESMWH/2gAMAwEAAhEDEQA/APqnUAVNQKBqmqmlBGqaqarL7k1oxiIqVeLpDtcdPcuzH0tJ+qiKCy1TVVmN5RacwtLdzslxjXSA4SlMiK4FoJB0Rseo9qtKBSlKBVbe8jteNRRIutxi25gnQXJdS2FH2Gz3PgVZVy9zm4lmq7pg2Y4gxGntWhyVDuMSRDXJUWn0pCFpSkHQ6kAKJGgFAnsKDZt+5lMKsu0tTHrkvXYRWT0/VWvtutb5NznRoba/1famWNDs5PkhI+n7/tWmsb5auIvEUofuzrlvgqGyVbiMpT+I61dvUI15rObRwb4R8MUqk3e7t36az/ETDUEtJV6hTxJJ/KoHxU6ztYteeY7iNnj/AMLZpE1RdPShqzxf0QP+xY2fyg1jszl3y+6lWQ8Scsj4rbh+0JuLxdkdPsArqWT4CU1sS8cxrdpYcgYJZoFhjKHSZriOjq87PzuHydfjWJwOHt/4p3hp64KmX2a58yfik/KgH+ZLXYJH9StDzXPzkue2/tetnmzxDl+wFzHcBCpa3H1vKvF7QsB95QCSpthJK1dkp0CfSt9coHFzPeK+PXaVmFlnx4bKmzAu8+EiEqZ1dXWlLIO+lGk/MQN9Wu+q/Vwy5SsXxWYi73iDHuF3PcbSFBHjq19gAP71vhlluO0ltpCW20jSUIGgB7AVuJrzpSlaCo9KmoFBz5z1rySHy93S4YzDn3F+BLjypcG2vlp6RHSohSQQlRICihRTo7CCK4tjZte+LORM2aw4s9aL1HZabuCJ4Ur4RwjQPT30V62G0AnfVoADt9UpEdqWw4w+2l5lxJQttY2lSSNEEeorGsP4XYlgDsl3HsfgWl6SvrddjtALWda7qPfWgBreu1SzeM2d1z9wb5RVWtxm7ZLIddnEAl2RpUg/4p7pZH/SvKTXTNjx63Y3DEW2xG4rO9q6RtSz7qUe6j5JJqxpSTFwpSlVSlKUCoFKUE0pSgUpSgUpSgUpSg//2Q=="/></td><td class="sn">5</td><td><span class="sh"><a class="mlink" href="wtm-r1.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-R1</a></span><br/>길이 350mm 롤러다이 교체 롤러</td><td class="ss">길이 350mm · 외경 Φ50mm</td><td class="st">부품 · 길이 350mm · 외경 Φ50 · 2kg · 국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">6</td><td><span class="sh"><a class="mlink" href="wtm-cb102.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-CB102</a></span><br/>절단기 · 롤러다이 연결 브래킷 좌우 세트</td><td class="ss">좌우 세트(연결대 브래킷)</td><td class="st">국내산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">7</td><td><span class="sh"><a class="mlink" href="wtm-sm103.html" style="color:#596fa1;font-weight:800;text-decoration:none;border-bottom:1px solid #c8d0e4;">WTM-SM103</a></span><br/>롤러다이 치수 눈금 부착대 · 접착식 줄자 세트</td><td class="ss">부착대 + 접착식 줄자 세트 (기존 롤러다이에 후장착)</td><td class="st">국내산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">· 모델명 끝의 R = 우측용, L = 좌측용입니다. · 잣대 4종은 65×6t ㄱ형강 앵글 규격 기준이며 다른 규격은 주문제작입니다. · 부속 3종은 롤러다이 본체와 별도 판매입니다. · 모델명을 누르시면 그 모델 한 대의 상세 페이지가 열립니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -589,27 +564,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 대상</th><td>알루미늄 프로파일 롤러다이(너비 약 500mm · 이 계열)</td></tr><tr><th>장착 규격</th><td>65 × 6t ㄱ형강 앵글(잣대 4종) · 볼트 체결(부속 3종)</td></tr><tr><th>장착 방식</th><td>후장착 — 보유 롤러다이 교체 불필요</td></tr><tr><th>장착 방향</th><td>우측용(R) · 좌측용(L) — 잣대 4종</td></tr><tr><th>전원 · 공압</th><td>불필요</td></tr><tr><th>원산지</th><td>국내산(7종 공통)</td></tr><tr><th>사후 관리</th><td>부속 단품 재고 보유 · 직접 제작·수리</td></tr></table>
 <div class="mats"><span class="mat">알루미늄 프로파일</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 6종</div>
 <div class="sub">조기대 잣대 고급형·일반형과 부속 3종의 실물입니다. 전시장에서 롤러다이에 붙여 둔 상태를 보실 수 있습니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTM-1X-01R — 고급형 · 구름베어링 · 5kg · 우측용" src="https://img.changhoinc.com/products/102/img/abb506af8873.webp"/><div class="gc">WTM-1X-01R — 고급형 · 구름베어링 · 5kg · 우측용</div></div><div class="gcell"><img alt="WTM-1X-01L — 고급형 · 구름베어링 · 5kg · 좌측용" src="https://img.changhoinc.com/products/102/img/0a7574fc9c4f.webp"/><div class="gc">WTM-1X-01L — 고급형 · 구름베어링 · 5kg · 좌측용</div></div><div class="gcell"><img alt="WTM-1X-02R — 일반형 · 2.5kg · 우측용" src="https://img.changhoinc.com/products/102/img/5805e4a53179.webp"/><div class="gc">WTM-1X-02R — 일반형 · 2.5kg · 우측용</div></div><div class="gcell"><img alt="WTM-R1 — 교체 롤러 Φ50×350mm · 축분리형" src="https://img.changhoinc.com/products/102/img/51a428cc70b5.webp"/><div class="gc">WTM-R1 — 교체 롤러 Φ50×350mm · 축분리형</div></div><div class="gcell"><img alt="WTM-CB102 — 절단기·롤러다이 연결 브래킷 좌우 세트" src="https://img.changhoinc.com/products/102/img/4996c4c5cf1c.webp"/><div class="gc">WTM-CB102 — 절단기·롤러다이 연결 브래킷 좌우 세트</div></div><div class="gcell"><img alt="WTM-SM103 — 줄자 부착대 + 접착식 줄자" src="https://img.changhoinc.com/products/102/img/5e0e507dcf08.webp"/><div class="gc">WTM-SM103 — 줄자 부착대 + 접착식 줄자</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">롤러다이 · 디지털 디스플레이 · 작업다이 <em>7개 기종군</em></div>
 <div class="sub">롤러다이 · 조기대 · 작업다이 계열은 일곱 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다. 절단기 본체는 <a href="../101/">알루미늄 절단기</a>에 있습니다.</div>
 <div class="lineup"><a class="lu" href="wtm-ar.html" style="text-decoration:none;display:block;"><div class="lm">디지털 롤러다이 · 자동이송</div><div class="ln">9종 · 터치스크린 표시형 · CNC 자동이송 4.5m / 6m</div></a><a class="lu" href="wtm-rd.html" style="text-decoration:none;display:block;"><div class="lm">롤러다이 · 수동형</div><div class="ln">14종 · 알루미늄 2~6m · 디지털 스케일형 · 높이 조절형</div></a><div class="lu cur"><div class="lm">조기대 잣대 · 부속</div><div class="ln">7종 · 고급형 · 일반형 · 교체 롤러 · 브래킷 · 줄자</div></div><a class="lu" href="mg20e.html" style="text-decoration:none;display:block;"><div class="lm">디지털 디스플레이</div><div class="ln">2종 · 측정 범위 10m · 220V 센서형 · 건전지형</div></a><a class="lu" href="urs-300.html" style="text-decoration:none;display:block;"><div class="lm">보조 롤러다이</div><div class="ln">1종 · 높이 680~1,060mm · 4.4kg · 무동력</div></a><a class="lu" href="wtm-pks.html" style="text-decoration:none;display:block;"><div class="lm">절단기 다이 · 세트</div><div class="ln">2종 · 이동식 작업대 · 6.5m 좌우 롤러다이 세트</div></a><a class="lu" href="wtm-mt.html" style="text-decoration:none;display:block;"><div class="lm">작업다이 · 자재 카트</div><div class="ln">2종 · 4X4 이동다이 300kg · 4X8 작업다이 400kg</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">사용하시는 롤러다이의 앵글 치수(높이 × 두께)와 너비, 절단 길이를 바꾸는 빈도, 장착 방향(우 · 좌)을 알려 주시면 맞는 잣대와 부속을 선정해 드립니다.</div></div><div class="ord"><div class="oh">롤러다이 규격 확인</div><div class="od">사용하시는 롤러다이 규격을 알려 주시면 잣대 장착부와 맞는지 확인해 드립니다. 맞지 않으면 주문제작으로 안내해 드립니다.</div></div><div class="ord"><div class="oh">설치</div><div class="od">볼트 체결 부속이라 공구만 있으면 현장에서 직접 붙이실 수 있습니다. 설치 방법은 사진으로 보내 드리고, 필요하시면 영상통화로 함께 확인합니다.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내 재고가 있는 품목은 주문이 확정되는 대로 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목(스팬 지정 롤러다이 · 작업다이)은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 절단기 모델명과 테이블 높이를 알려 주시면 같은 조건으로 롤러다이를 맞춰 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">표시기 · 센서 · 롤러 · 캐스터 같은 소모·수리 부품을 재고로 두고, 국내 제작품은 입고받아 직접 수리합니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -624,7 +599,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>롤러다이 앵글 치수와 너비, 장착 방향을 알려 주시면 맞는 조기대 잣대와 부속을 선정해 드립니다.</p>
@@ -634,7 +609,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>

@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 
-<!--
-② 상세페이지 · 자사몰판 묶음(B형) — 202004 1헤드 코너 클램프기 8종 — 가공높이 100 · 140 · 150 · 160 · 180mm · 유압 로타리형 · 무동력 휴대용 / wtm-1cc.html
-셸·CSS = repo products/104/wtm-do.html (= products/111/dcp28-b.html 계보) 무수정 재사용
-계보 = 111 · --ac #2f788e · 로고 A' md5 e3b0b7c0 · 히어로 §B-5 채움 90.0%
-sku = 202004001,202004002,202004003,202004004,202004005,202004006,202004007,202004101
-🚫 가격·단가·VAT 0 · h1/pill 원산지 0 · §I-4 금지어 0
--->
+
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>1헤드 코너 클램프기 8종 | 창호종합기계</title>
 <meta content="코너를 한 곳씩 압착하는 1헤드 코너 클램프기 8종. 가공높이 100~180mm 표준형 5종(380V 1.5~2.2kW · 400~900kg), 터키산 제어반(PLC) 제어 APEX-IA(자재 두께 20~150mm · 453kg), 좌우 펀치 공차 0.15mm 이하 유압 로타리형 WTM-R3P-140, 전기·에어 없이 쓰는 휴대용 WTMM-CC-01(40kg). 창호종합기계 직수입 · 직접 수리." name="description"/>
 <style>
-/* ===== base ===== */
+
 :root{
-  --ac:#2f788e;            /* 계열 주색 — §B-4 v2 계열4색 SSOT(ch_palette.json)에서만 가져온다 */
+  --ac:#2f788e;            
   --ink:#161a22;
-  /* 🔒 틴트 5색은 하드코드하지 않는다. 빌더가 --ac 기준으로 재산출해 주입한다.
-        세션66 정본의 #faf1f0·#f0dcda·#f5e6e5·#eccac7·#e8a0a0 은 100계열 파생이라
-        타 계열에 쓰면 §B-4 계열 불일치가 된다. (2026-08-16 치환맵 확정) */
-  --t-tech-bg:#f1f6f7;      /* tech 밴드 배경   (구 #faf1f0) */
-  --t-tech-bd:#dbe8eb;      /* tech 밴드 테두리 (구 #f0dcda) */
-  --t-cta-bg:#e6eff2;        /* foot-cta 배경   (구 #f5e6e5) */
-  --t-cta-bd:#ccdee3;        /* foot-cta 테두리 (구 #eccac7) */
-  --t-cur-sub:#afcbd3;      /* .lu.cur 보조문자 (구 #e8a0a0) */
+  
+  --t-tech-bg:#f1f6f7;      
+  --t-tech-bd:#dbe8eb;      
+  --t-cta-bg:#e6eff2;        
+  --t-cta-bd:#ccdee3;        
+  --t-cur-sub:#afcbd3;      
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(--ink);
@@ -36,9 +28,8 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .h2 em{color:var(--ac);font-style:normal;}
 .sub{font-size:17px;color:#6b7684;margin-bottom:34px;max-width:680px;line-height:1.6;}
 
-/* ===== top bar ===== */
-/* 🔄 2026-08-16 개정 — 바(.top/.footer)는 카탈로그(①④)와 동일하게 계열 주색을 따른다.
-      세션144 「전 계열 고정 #404b63」 조항은 철회됨. [[decision_detail_page_bar_series_color_260816]] */
+
+
 .top{background:#fff;display:flex;align-items:center;gap:11px;padding:13px 56px;border-bottom:3px solid #268FCE;}
 .top .lg{width:52.5px;height:36px;background:#fff;border-radius:3px;display:flex;
  align-items:center;justify-content:center;flex:none;border:1px solid #dbe8eb;}
@@ -47,7 +38,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .top .co small{display:block;font-size:10.5px;font-weight:600;color:#dfe7f2;letter-spacing:1.2px;}
 .top .rt{margin-left:auto;color:#455166;font-size:13px;font-weight:700;text-align:right;}
 
-/* ===== hero ===== */
+
 .hero{background:#ffffff;
  color:var(--ink);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
  border-top:4px solid #268FCE;}
@@ -67,7 +58,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  display:flex;align-items:center;justify-content:center;min-height:300px;border-top:3px solid #EF8943;}
 .hcard img{max-width:100%;max-height:340px;object-fit:contain;display:block;}
 
-/* ===== kpis ===== */
+
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #e6ebf2;}
 .kpi{padding:26px 20px;text-align:center;border-right:1px solid #eef2f7;}
 .kpi:last-child{border-right:none;}
@@ -75,14 +66,14 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .kv span{font-size:14px;font-weight:700;color:var(--ac);margin-left:4px;}
 .kl{font-size:12.5px;color:#7c8698;font-weight:700;margin-top:4px;letter-spacing:.2px;}
 
-/* ===== features ===== */
+
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .feat{background:#f6f8fb;border:1px solid #e6ebf2;border-left:3px solid var(--ac);
  border-radius:7px;padding:22px 24px;}
 .feat .fh{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;}
 .feat .fd{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== usp ===== */
+
 .usp-sec{background:#f6f8fb;}
 .usps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .usp{background:#fff;border:1px solid #e6ebf2;border-radius:9px;padding:26px 22px;}
@@ -91,7 +82,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .usp .ut b{display:block;font-size:16px;color:var(--ink);font-weight:800;margin-bottom:7px;}
 .usp .ut span{font-size:16px;color:#5c6673;line-height:1.6;}
 
-/* ===== tech band ===== */
+
 .tech{background:var(--t-tech-bg);color:var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;
  gap:40px;align-items:center;border-top:1px solid var(--t-tech-bd);border-bottom:1px solid var(--t-tech-bd);}
 .tech .ey{color:var(--ac);}
@@ -99,7 +90,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .tech .tl em{color:var(--ac);font-style:normal;}
 .tech .tb{color:#5c6673;font-size:17px;line-height:1.75;}
 
-/* ===== spec table ===== */
+
 .spectbl{width:100%;border-collapse:collapse;font-size:16px;border:1px solid #e2e8f0;}
 .spectbl th{background:#f0f3f8;color:var(--ink);font-weight:800;text-align:left;
  padding:14px 20px;width:215px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
@@ -110,13 +101,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .mat{background:#fff;border:1px solid #d7dfea;color:var(--ink);font-size:12.5px;font-weight:700;
  padding:6px 14px;border-radius:20px;}
 
-/* ===== gallery (var) ===== */
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .gcell{background:#fff;border:1px solid #e6ebf2;border-radius:8px;overflow:hidden;}
 .gcell img{width:100%;height:190px;object-fit:cover;display:block;}
 .gcell .gc{font-size:12.5px;color:#6b7684;padding:9px 12px;line-height:1.5;}
 
-/* ===== video (var) — facade. 클릭 전 외부 요청 0건 ===== */
+
 .vfacade{position:relative;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;cursor:pointer;
  background:#0d1117;max-width:720px;}
 .vfacade img{width:100%;display:block;opacity:.86;}
@@ -139,7 +130,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .vmore a .vm-t{margin-left:auto;flex:none;font-size:12.5px;color:#7a8594;}
 .vmore a.vm-all{color:var(--ac);font-weight:700;border-bottom:0;}
 
-/* ===== lineup (core — ②의 차별점) ===== */
+
 .lineup-sec{background:#f6f8fb;}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .lu{background:#fff;border:1px solid #e6ebf2;border-radius:7px;padding:14px 16px;}
@@ -148,13 +139,13 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .lu.cur{background:var(--ink);border-color:var(--ink);}
 .lu.cur .lm{color:#fff;} .lu.cur .ln{color:var(--t-cur-sub);}
 
-/* ===== order (add) ===== */
+
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .ord{background:#f6f8fb;border:1px solid #e6ebf2;border-radius:8px;padding:20px 22px;}
 .ord .oh{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:7px;}
 .ord .od{font-size:15px;color:#5c6673;line-height:1.65;}
 
-/* ===== channel (add) — 8칸 4열×2행 ===== */
+
 .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
  background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:18px 10px;
@@ -162,7 +153,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .ch .cn{font-size:12.5px;color:#6b7684;font-weight:600;}
 .ch.off{opacity:.42;pointer-events:none;}
 
-/* ===== cta / footer ===== */
+
 .foot-cta{background:var(--t-cta-bg);color:var(--ink);text-align:center;border-top:1px solid var(--t-cta-bd);}
 .foot-cta h3{font-size:26px;font-weight:900;margin-bottom:10px;color:var(--ink);}
 .foot-cta p{font-size:17px;color:#5c6673;margin-bottom:24px;}
@@ -191,19 +182,19 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  .footer{padding:18px 24px;flex-wrap:wrap;} .footer .web{margin-left:0;width:100%;}
 }
 
-/* ===== [PATCH 260820] 인쇄 안정성 보강 — 이번 세션 신규 섹션 print break-inside 보호 (신규 블록 추가, 기존 @media print 블록 미수정) ===== */
+
 @media print{
  .achcard,.step,.mtx tbody tr,.selg .g,.sizetbl tbody tr,.acgcell{break-inside:avoid;page-break-inside:avoid;}
 }
 
-/* ===== channel 8칸 — 브랜드 컬러 아이콘 + 호버 (2026-08-19 append) ===== */
+
 .chs .ch{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;}
 .chs .ch:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(22,26,34,.10);
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
 
-/* ===== size-list table (그룹형 상세페이지 전용 · append) ===== */
+
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
 .sizetbl thead th{background:var(--ac);color:#fff;font-weight:800;text-align:left;padding:11px 16px;}
 .sizetbl td{padding:9px 16px;color:#37414d;border-bottom:1px solid #eef2f7;}
@@ -214,7 +205,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sizetbl .st{color:#5a6672;}
 .sizetbl .sh{font-weight:800;color:var(--ac);}
 
-/* ===== hole-system 이미지 밴드 (원본 통합페이지 .sysrow 계승 · append) ===== */
+
 .sysrow{padding:0 56px 64px;display:flex;gap:32px;align-items:center;}
 .sysrow .simg{flex:0 0 42%;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .sysrow .simg img{width:100%;display:block;}
@@ -224,29 +215,21 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .sysrow .sysbox .lb{font-size:12.5px;color:#c7cdd4;margin-top:6px;line-height:1.5;}
 @media(max-width:760px){.sysrow{flex-direction:column;padding:0 24px 44px;}.sysrow .simg{flex:none;width:100%;}}
 
-/* ===== 히어로 메인 사진 확대 — 좌우 컬럼비는 유지, 사진 박스 안에서 사진 자체를 70%까지 확대
-        (나나파파 지시 · append, 기존 .hero/.hcard 규칙 무변경) ===== */
+
 .hcard.photo-fill{padding:10px;min-height:250px;overflow:hidden;}
 .hcard.photo-fill img{max-height:520px;}
 
-/* ===== 히어로 사진 20% 추가 확대 (나나파파 지시 2026-08-20 "사각 박스는 그대로 두고 사진만 20% 크게")
-   박스 크기·테두리는 무변경, 사진만 transform:scale로 확대 후 박스 overflow:hidden으로 클리핑.
-   사진 원본 파일은 무수정(그대로 사용 원칙 유지). ===== */
+
 .hcard.photo-fill img{transform:translate(3.3%,-7.4%) scale(1.44);}
 
-/* ===== 히어로 스토어 버튼 신설 (나나파파 확정 2026-08-20 — 채널 8칸 고정 유지, 히어로에 별도 신설) ===== */
-/* 스마트스토어는 가격대별로 상품이 2건씩 나뉘어 있어(스토어 그율 규정), 색상 구분 없이
-   카테고리 목록 페이지 1개로 공용 링크한다. 값 출처: 나나파파 2026-08-20 확정. */
+
+
 .cta.cta-store{background:#fff;color:var(--ac);border:2px solid var(--ac);box-shadow:none;margin-left:12px;}
 @media(max-width:760px){.cta.cta-store{margin-left:0;margin-top:12px;}}
 
-/* ===== 주문 안내 4번째 카드 대응 (기존 .orders 3열 그리드 재사용 · append 없음, 콘텐츠만 추가) ===== */
 
-/* ===== 품질 검증 — 실측 인증 사진 2건 (Hebei Bocheng 제조사 실측, 나나파파 확인 2026-08-20 · append)
-   2026-08-20 후속1 — 제조사 원본 배너 그래픽(가공 없이 그대로) 사용으로 교체.
-   2026-08-20 후속2 — 나나파파 지시("사각 틀이 같아야되") 반영: 두 배너 비율이 달라(1202px vs 929px)
-   height:auto 자연비율로는 카드 높이가 달라 보였음 → 고정 높이(440px) + object-fit:contain +
-   흰 배경으로 전환. 사진은 자르지 않고(대비 object-fit:cover는 미사용) 프레임 크기만 통일. ===== */
+
+
 .qcheck{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
 .qcheck .qc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .qcheck .qc img{width:100%;height:440px;object-fit:contain;background:#fff;display:block;}
@@ -254,9 +237,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .qcheck .qcap b{color:var(--ink);}
 @media(max-width:760px){.qcheck{grid-template-columns:1fr;}}
 
-/* ===== D28 홀 패턴 참고 도면 2종 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). 대각(DIAGONAL) 패턴은 당사 표준 사양이 아닌 제조사 참고 도면 —
-   캡션으로 "별도 확인 필요" 명시(추측 표기 금지 원칙). ===== */
+
 .d28grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .d28grid .df{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .d28grid .df img{width:100%;height:320px;object-fit:contain;background:#fff;display:block;}
@@ -264,8 +245,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .d28grid .dcap b{color:var(--ink);}
 @media(max-width:760px){.d28grid{grid-template-columns:1fr;}.d28grid .df img{height:260px;}}
 
-/* ===== 정밀 가공 디테일 클로즈업 3장 (Hebei Bocheng 제조사 원본, 나나파파 지시 2026-08-20 · append)
-   그대로 사용(가공 없음). R3 챔퍼는 선택 옵션 배지(.optbadge) 표기. ===== */
+
 .detailgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .detailgrid .dt{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .detailgrid .dt img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;}
@@ -275,9 +255,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
   padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.03em;}
 @media(max-width:760px){.detailgrid{grid-template-columns:1fr;}.detailgrid .dt img{height:280px;}}
 
-/* ===== 절단 공정 · 실사용 현장 4장 (CNC 워터젯 1 + Hebei Bocheng 제조사 제공 실사용 현장 3,
-   나나파파 지시 2026-08-20 · append) — 실사용 현장 사진은 제조사 자료이며 당사 개별 판매·설치
-   사례를 나타내지 않음(캡션에 출처 명시, 추측 표기 금지 원칙). ===== */
+
 .procgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .procgrid .pc{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #e6ebf2;}
 .procgrid .pc img{width:100%;height:420px;object-fit:contain;background:#fff;display:block;}
@@ -285,7 +263,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .procgrid .pcap b{color:var(--ink);}
 @media(max-width:760px){.procgrid{grid-template-columns:1fr;}.procgrid .pc img{height:320px;}}
 
-/* ===== [PATCH 260820] 악세사리 세트 SET1~5 섹션 — 구 통합페이지 이식, 클래스 3종 리네임(hcard/gcell/gc 충돌 회피) ===== */
+
 .lead{font-size:28px;color:#455;line-height:1.75;margin-top:16px;max-width:720px;}
 .lead b{color:#00838f;}
 .scards{margin-top:26px;}
@@ -325,7 +303,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .selg .gq{color:#37474f;}
 .selg .ga{color:#00838f;font-weight:800;white-space:nowrap;}
 
-/* ===== [PATCH 260820] SUPPLY JOURNEY 섹션 — 구 통합페이지 이식, 강조색 티얼→계열색(var(--ac)) 재배색 ===== */
+
 .journey{background:#0f151c;border-bottom:1px solid #eceff1;}
 .journey .inr{padding:70px 46px;max-width:860px;margin:0 auto;}
 .journey .eyebrow{color:var(--ac);}
@@ -342,20 +320,18 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .jclose{margin-top:26px;font-size:28px;color:#fff;font-weight:700;text-align:center;line-height:1.6;}
 .jclose b{color:var(--ac);}
 
-/* ===== [PATCH 260820] 모바일(680px 이하) — 세트 카드/갤러리/스텝 반응형 (구 통합페이지 동일 규칙 이식) ===== */
+
 @media(max-width:680px){
   .steps,.gal{grid-template-columns:1fr 1fr;}
   .achcard{flex-direction:column;align-items:stretch;}
   .achcard .hph{flex:none;width:100%;}
 }
 
-/* ===== §6 검사·방청 4장 — 16:9 레터박스 제거 (2026-08-21 append) ===== */
+
 .qcheck .qc img{height:260px;}
 
 
-/* ===== [APPEND 260823] 폰트 확대 시안 A — 나나파파 「글씨가 너무 작다」
-   🚫 기존 규칙 무수정. 이 블록만 뒤에 붙는다(§B-6.3).
-   계보 기준값(h1 40 / .h2 29 / 본문 16) 미접촉 — 111 계보 유지 ===== */
+
 .eyebrow{font-size:13.5px;}
 .pill{font-size:13.5px;}
 .kl{font-size:14.5px;}
@@ -375,11 +351,10 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 .footer{font-size:13.5px;}
 .footer b{font-size:14.5px;}
 
-/* ===== [APPEND 260823] 갤러리 칸 — 세로 제품컷 클리핑 방지 (나나파파 사진 지정 반영)
-   🚫 기존 .gcell 규칙 무수정. 높이·맞춤만 뒤에서 덮는다. ===== */
+
 .gallery-sec .gcell img{height:250px;object-fit:contain;background:#fff;}
 
-/* [2026-08-30 나나파파 승격 · 2026-09-05 소급] 비교표 행 썸네일 — 104/index.html 정본 이식 */
+
 .sizetbl td.tc,.sizetbl th.tc{width:56px;padding:4px 6px 4px 10px;}
 .rowthumb{width:44px;height:33px;object-fit:cover;border-radius:4px;display:block;background:#eef0f5;}
 </style>
@@ -398,7 +373,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
 <style>
-/* 2026-09-09 낱개 도입부 기종 띠 — 정본 규칙 무수정, 뒤에서 덮는다 (§B-3-e) */
+
 .lineband{background:#fff;border-bottom:1px solid #e6ebf2;padding:18px 22px 20px;}
 .lineband .lb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
 .lineband .lb-strip img{width:72px;height:44px;object-fit:contain;background:#fff;border:1px solid #eef1f5;border-radius:4px;padding:3px;display:block;}
@@ -410,7 +385,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
 <script type="application/ld+json" data-ch="ai-card-v1">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.changhoinc.com/products/202/wtm-1cc.html","url":"https://www.changhoinc.com/products/202/wtm-1cc.html","name":"1헤드 코너 클램프기 8종 — 가공높이 100 · 140 · 150 · 160 · 180mm · 유압 로타리형 · 무동력 휴대용 — 202. 알루미늄 코너 클램프기 | 창호종합기계","inLanguage":"ko-KR","isPartOf":{"@id":"https://www.changhoinc.com/#website"},"breadcrumb":{"@id":"https://www.changhoinc.com/products/202/wtm-1cc.html#breadcrumb"},"publisher":{"@id":"https://www.changhoinc.com/#organization"},"description":"코너를 한 곳씩 압착하는 1헤드 코너 클램프기 8종. 가공높이 100~180mm 표준형 5종(380V 1.5~2.2kW · 400~900kg), 터키산 제어반(PLC) 제어 APEX-IA(자재 두께 20~150mm · 453kg), 좌우 펀치 공차 0.15mm 이하 유압 로타리형 WTM-R3P-140, 전기·에어 없이 쓰는 휴대용 WTMM-CC-01(40kg). 창호종합기계 직수입 · 직접 수리.","mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"WTMJ-120D","model":"WTMJ-120D","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 100mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"WTMC-140S","model":"WTMC-140S","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 140mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"WTMJ-150","model":"WTMJ-150","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 150mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1500×1800×1350 · 900kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"WTMJ-160","model":"WTMJ-160","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 160mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"WTMC-180S","model":"WTMC-180S","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 180mm"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1500×1800×1350 · 500kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"APEX-IA","model":"APEX-IA","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"자재 두께 20~150mm · 유압 평균압력 120~150 bar"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V · 1040×2065×1300 · 453kg · 터키산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WTM-R3P-140","model":"WTM-R3P-140","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"가공높이 140mm · 좌우 펀치 공차 0.15mm 이하"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 600kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"WTMM-CC-01","model":"WTMM-CC-01","additionalProperty":[{"@type":"PropertyValue","name":"가공 범위 · 규격","value":"수동 기어 레버 압착 (전기·에어 불필요)"},{"@type":"PropertyValue","name":"전원 · 크기 · 중량 · 원산지","value":"1000×500×600 · 40kg · 중국산"},{"@type":"PropertyValue","name":"적용 소재","value":"알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터"},{"@type":"PropertyValue","name":"압착 방식","value":"펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑"},{"@type":"PropertyValue","name":"헤드 수","value":"1헤드 — 한 사이클에 코너 1곳"},{"@type":"PropertyValue","name":"가공높이","value":"100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm"},{"@type":"PropertyValue","name":"전원","value":"380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)"},{"@type":"PropertyValue","name":"공압","value":"0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)"},{"@type":"PropertyValue","name":"공기 소비","value":"2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)"},{"@type":"PropertyValue","name":"원산지","value":"기종별 표기 — 터키산 · 중국산(위 비교표 참조)"},{"@type":"PropertyValue","name":"사후 관리","value":"입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유"}]}}]}},{"@type":"Organization","@id":"https://www.changhoinc.com/#organization","name":"창호종합기계","url":"https://www.changhoinc.com/"},{"@type":"BreadcrumbList","@id":"https://www.changhoinc.com/products/202/wtm-1cc.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"처음 화면","item":"https://www.changhoinc.com/"},{"@type":"ListItem","position":2,"name":"알루미늄 창호기계","item":"https://www.changhoinc.com/products/line-al/"},{"@type":"ListItem","position":3,"name":"코너 클램프기 · 펀칭 핀","item":"https://www.changhoinc.com/products/202/"},{"@type":"ListItem","position":4,"name":"1헤드 코너 클램프기 8종","item":"https://www.changhoinc.com/products/202/wtm-1cc.html"}]}]}</script>
 <style>@media(max-width:480px){.journey .steps{grid-template-columns:1fr}.journey .inr{padding-left:20px;padding-right:20px}}</style>
 <style id="chg-css">
-/* 공통 상단 메뉴 줄 — 대문(index.html) 유틸 바·카테고리 바와 같은 모양. 원본 CSS 는 건드리지 않는다 */
+
 html{scroll-padding-top:112px}
 .chg{position:sticky;top:0;z-index:170;background:#111;color:#fff;
   font-family:"Nanum Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
@@ -507,13 +482,13 @@ html{scroll-padding-top:112px}
 <!-- ===== /공통 상단 메뉴 줄 ===== -->
 
 <div class="wrap">
-<!-- ══ 01 core ｜ top ══ -->
+
 <div class="top">
 <div class="lg"><img alt="창호종합기계" src="img/e3b0b7c00681.png"/></div>
 <div class="co">창호종합기계<small>CHANGHO INC</small></div>
 <div class="rt">202. 알루미늄 코너 클램프기 · 펀칭 핀<br/>055-327-4112</div>
 </div>
-<!-- ══ 02 core ｜ hero ══  🚫 h1·.pill.pd 원산지 금지 -->
+
 <div class="hero">
 <div>
 <div class="ey">Single-Head Corner Crimping Machine</div>
@@ -525,9 +500,9 @@ html{scroll-padding-top:112px}
 </div>
 <div class="hcard"><img alt="1헤드 코너 클램프기 대표 기종 WTMJ-150" src="https://img.changhoinc.com/products/202/img/8657b79dfa7b.webp"/></div>
 </div>
-<!-- ══ 03 core ｜ kpis ×4 ══ -->
+
 <div class="kpis"><div class="kpi"><div class="kv">8<span>종</span></div><div class="kl">1헤드 라인업</div></div><div class="kpi"><div class="kv">180<span>mm</span></div><div class="kl">최대 가공높이</div></div><div class="kpi"><div class="kv">0.15<span>mm</span></div><div class="kl">좌우 펀치 공차(WTM-R3P-140)</div></div><div class="kpi"><div class="kv">40<span>kg</span></div><div class="kl">휴대용 중량</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="apex-ia.html"><img alt="APEX-IA" class="cur" src="https://img.changhoinc.com/products/202/img/5d9a9e04c52c.webp"/></a><a class="lb-go" href="wtmj-150.html"><img alt="WTMJ-150" class="cur" src="https://img.changhoinc.com/products/202/img/cda173c061f1.webp"/></a><a class="lb-go" href="wtmj-160.html"><img alt="WTMJ-160" class="cur" src="https://img.changhoinc.com/products/202/img/817f358f4818.webp"/></a><a class="lb-go" href="wtmc-140s.html"><img alt="WTMC-140S" class="cur" src="https://img.changhoinc.com/products/202/img/01672b9de79e.webp"/></a><a class="lb-go" href="wtmj-120d.html"><img alt="WTMJ-120D" class="cur" src="https://img.changhoinc.com/products/202/img/6a46e29d982e.webp"/></a><a class="lb-go" href="wtm-r3p-140.html"><img alt="WTM-R3P-140" class="cur" src="https://img.changhoinc.com/products/202/img/0769deddbe17.webp"/></a><a class="lb-go" href="wtmc-180s.html"><img alt="WTMC-180S" class="cur" src="https://img.changhoinc.com/products/202/img/f9ac5d338e1f.webp"/></a><a class="lb-go" href="wtmm-cc-01.html"><img alt="WTMM-CC-01" class="cur" src="https://img.changhoinc.com/products/202/img/808145c316f9.webp"/></a></div><div class="lb-cap">이 계열 8기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<!-- ══ video ══ -->
+
 <div class="sec video-sec" data-var="video">
 <div class="eyebrow">Video</div>
 <div class="h2" style="display:flex;align-items:center;gap:9px;color:var(--ac);"><svg aria-hidden="true" focusable="false" height="26" style="flex:none;" viewBox="0 0 24 24" width="26"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>제품 소개 영상</div>
@@ -556,7 +531,7 @@ html{scroll-padding-top:112px}
 <a class="vm-all" href="https://www.youtube.com/playlist?list=PLddK8s1qmx00" target="_blank" rel="noopener">이 계열 현장 영상 전체 86편 보기 →</a>
 </div>
 </div>
-<!-- ══ 05 core ｜ 문의가 많은 세 가지 ══ -->
+
 <div class="sec gallery-sec" id="real">
 <div class="eyebrow">1헤드 코너 클램프기</div>
 <div class="h2">실물 · 1헤드 코너 클램프기 작업·출고 사진</div>
@@ -573,7 +548,7 @@ html{scroll-padding-top:112px}
 <div class="sub">핵심 세 가지를 앞에 정리했습니다. 아래 내용은 여덟 기종에 공통이며, 모델별로 달라지는 값은 가공높이 · 소비전력 · 프레임 중량 · 구동 방식입니다.</div>
 <div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>가공높이에 따라 모델이 나뉩니다</b><span>사용하시는 프로파일의 세로 치수가 100 · 140 · 150 · 160 · 180mm 중 어디에 해당하는지에 따라 기종이 나뉩니다. 나중에 세로 치수가 더 큰 프로파일을 사용하실 수 있다면, 지금 자재보다 한 단계 높은 가공높이를 고르시는 편이 좋습니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>프레임 중량에 따라 코너 마감 안정성이 달라집니다</b><span>같은 프로파일을 눌러도 400kg과 900kg은 압착 반력을 견디는 정도가 다릅니다. 기계가 무거울수록 반복 압착에서 기울어짐이 적어 코너 각도를 일정하게 유지하는 데 유리합니다. 하루 물량이 많으면 900kg급(WTMJ-150)을, 물량이 일정하지 않은 현장이면 400kg급을 보시면 됩니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>전원 · 공압 부담이 기종마다 다릅니다</b><span>1.5kW급 네 기종(WTMJ-120D · WTMC-140S · WTMJ-160 · WTM-R3P-140)은 공기 소비가 2 L/min이라 사용하시던 소형 컴프레서로도 작업하실 수 있습니다. 표준형 2.2kW급(WTMJ-150 · WTMC-180S)은 10 L/min이라 컴프레서 용량을 먼저 확인해 주십시오.</span></div></div></div>
 </div>
-<!-- ══ 06 core ｜ tech 밴드 ══ -->
+
 <div class="sec tech">
 <div>
 <div class="eyebrow ey">Crimping Head</div>
@@ -581,16 +556,16 @@ html{scroll-padding-top:112px}
 </div>
 <div class="tb">1헤드 기종은 창짝 코너를 한 곳씩 펀칭 핀으로 코너 키를 눌러 고정합니다. 표준형 다섯 기종(WTMJ-120D 100mm · WTMC-140S 140mm · WTMJ-150 150mm · WTMJ-160 160mm · WTMC-180S 180mm)은 380V 60Hz에 공기압력 0.5~0.8 MPa를 사용하고 모터는 1,400 r/min입니다. WTMJ-160은 펀칭 헤드를 좌우 따로 미세조정할 수 있어 단면이 좌우로 다른 프로파일에서 코너 단차를 줄입니다. WTM-R3P-140은 좌우 펀치가 함께 움직여 양쪽이 동시에 들어가고, 좌우 펀치 공차는 0.15mm 이하이며 1.5kW 유압으로 가공높이 140mm까지 압착합니다. 터키산 APEX-IA는 센터링 지지대가 위아래로 움직여 자재 두께 20~150mm 구간에서 압착 중심을 맞추고, 제어반(PLC)에 저장한 값으로 같은 조건을 반복합니다.</div>
 </div>
-<!-- ══ 07 var ｜ 공급 여정 6단계 ══ -->
+
 <div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-<!-- ══ 08 core ｜ feature — 어느 모델을 고르나 ══ -->
+
 <div class="sec">
 <div class="eyebrow">Selection</div>
 <div class="h2"><em>가공높이 › 중량 › 구동 방식</em> 순서로 고릅니다</div>
 <div class="sub">첫째로 프로파일 세로 치수에 맞는 가공높이를 고르고, 둘째로 하루 물량에 맞는 프레임 중량을 정하고, 셋째로 코너 단차 관리가 중요하면 유압 로타리형을 보시면 됩니다. 전원이 없는 현장은 수동 휴대용입니다.</div>
 <div class="feats"><div class="feat"><div class="fh">표준형 5종 — 가공높이 100 · 140 · 150 · 160 · 180mm (중국산)</div><div class="fd"><b>WTMJ-120D</b>(100mm · 1.5kW · 400kg) · <b>WTMC-140S</b>(140mm · 1.5kW · 400kg) · <b>WTMJ-150</b>(150mm · 2.2kW · 900kg) · <b>WTMJ-160</b>(160mm · 1.5kW · 400kg · 펀칭 헤드 좌우 독립 미세조정) · <b>WTMC-180S</b>(180mm · 2.2kW · 500kg). 모두 380V 60Hz · 1,400 r/min · 공기압력 0.5~0.8 MPa.</div></div><div class="feat"><div class="fh">APEX-IA — 자재 두께 20~150mm · 제어반(PLC) 제어 (터키산)</div><div class="fd"><b>APEX-IA</b> 380V · 2.2kW · 공기압력 6~8 bar · 1,040 × 2,065 × 1,300mm · 453kg. 센터링 지지대가 위아래로 움직여 두께가 바뀌어도 압착 중심이 맞습니다. 펀칭 핀은 벌림 100mm · 전진 40mm이고, 유압 평균압력은 120~150 bar입니다.</div></div><div class="feat"><div class="fh">WTM-R3P-140 — 좌우 펀치 공차 0.15mm 이하 · 유압 로타리형</div><div class="fd"><b>WTM-R3P-140</b> 가공높이 140mm · 380V 60Hz · 1.5kW · 1,400 r/min · 600kg. 좌우 펀치가 함께 움직여 양쪽이 동시에 들어가므로 자재가 제자리에서 압착됩니다. 이 기종의 「샤시 코너 클립핑 장치」는 자사 특허 출원 10-2020-0094212(등록결정) 대상입니다.</div></div><div class="feat"><div class="fh">WTMM-CC-01 — 전기·에어 없이 사용하는 휴대용 (중국산)</div><div class="fd"><b>WTMM-CC-01</b> 수동 기어 레버 압착 · 1,000 × 500 × 600mm · 40kg. 전원과 컴프레서 연결 없이 레버의 기어 배율로 압착하며, 스탠드 다리가 붙어 있어 차량으로 현장에 옮겨 바로 사용하실 수 있습니다. 출장 수리나 소량 작업에 맞습니다.</div></div><div class="feat"><div class="fh">주문 전 확정 사항 — 프로파일 세로 치수와 코너 키 규격</div><div class="fd">가공높이는 프로파일의 세로 치수를 기준으로 봅니다. 프로파일 도면을 보내 주시면 어느 가공높이가 맞는지, 펀칭 핀은 어느 규격을 사용하는지 확인해 알려 드립니다.</div></div><div class="feat"><div class="fh">헤드 수를 늘려 보시려면</div><div class="fd">코너 두 곳을 한 번에 누르는 <a href="apex-ii.html">2헤드 기종</a>, 네 곳을 한 번에 누르는 <a href="wtm-4cc.html">4헤드 기종</a>이 있습니다. 압착 조건을 숫자로 저장하시려면 <a href="wtm-cnc-cc.html">CNC 기종</a>을, 펀칭 핀만 필요하시면 <a href="wtm-cc-pin.html">코너 핀</a>을 보시면 됩니다.</div></div></div>
 </div>
-<!-- ══ 09 core ｜ 모델 비교표 (그룹형 전용 .sizetbl) ══  🚫 금액 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Model Line-up</div>
 <div class="h2">1헤드 8종 <em>한눈에 비교</em></div>
@@ -599,7 +574,7 @@ html{scroll-padding-top:112px}
 <tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">표준형 — 가공높이순 (중국산)</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">1</td><td><span class="sh"><a href="wtmj-120d.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMJ-120D</a></span><br/>1헤드 코너 클램프기</td><td class="ss">가공높이 100mm</td><td class="st">380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">2</td><td><span class="sh"><a href="wtmc-140s.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMC-140S</a></span><br/>1헤드 코너 클램프기</td><td class="ss">가공높이 140mm</td><td class="st">380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">3</td><td><span class="sh"><a href="wtmj-150.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMJ-150</a></span><br/>1헤드 코너 클램프기</td><td class="ss">가공높이 150mm</td><td class="st">380V 60Hz · 1500×1800×1350 · 900kg · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">4</td><td><span class="sh"><a href="wtmj-160.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMJ-160</a></span><br/>1헤드 코너 클램프기</td><td class="ss">가공높이 160mm</td><td class="st">380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 400kg · 중국산</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAcBBAUGCAkC/8QALxAAAQMDAwIFAwMFAAAAAAAAAQIDBAAFEQYSIQcxCBMUIkEVUXEjYZEyQ4Gxwf/EABoBAQADAQEBAAAAAAAAAAAAAAADBAYCBQH/xAAsEQABBAADBgQHAAAAAAAAAAABAAIDEQQSIQUiMVFhoUFCcYETFDKSotHx/9oADAMBAAIRAxEAPwD1TpSlESlK488XHjO1L0E6sWDSFsscF2BcIzEpdxf8xxZ3PKQtsBPCDhOcnP3/AGr4TS6a0uNBdXX/AFRbNMIhLucr0yZktmCx+mpe951W1tPtBxk8ZOAPkisrXmRA8VetI2qkT5FohOIRLdkSpjr8tapDLO51tKkEltIUt04CUgJ8kYzvqe/B942HutciZaNaC12e6JdjxbcphLjap7qkKUsbTlKSNo+R3wAajbIx/wBJtdmJwFkLrylKVKokpSlEVM1pmqesWkdIv+lmXdp+4nhNvgpMmSo/YNtgkH84rATOj961XNfVqvW1yn24uK8u22xIhMlGeAvZ7lHHfmtpsXTLSelLeqNbrHChskZWsNjecfJWec/Oc15mfGSndaIxzdvH7Qa/L2Viom8TZ6adz+lDHVXxO6l0u3DatmjnLSueFGK9f1hLq0jA3eQg5SMkcqUPxxUJRNGWbxHajmaqTqV653JbgirvSI3pC4GQDsaR3Q1kkDcMqHu4JqQ9PW+R1b67uXDyXbjaLYFrjNzHFYLCCQ2neQf6lK3c5+x7VsNo6c2/prqcQLWxcmGJO6StVz2lSnVJ2rCVJASoAIQeM96z2xXybVkmxEzviQ5i1t8N2tcoABBJNWCRXPVejicmGY1jN1+hNdb8eIrT1taInwxxxMlvtzGW3n2UtrlpWsLWnIGw4GQAEjByfwPnH6Y6Nr6e6zio0rJC9SAFCJj7SXC+WxvQHQsHcSrjcNpGeK6FjuKcYTvBC1J5JAGD27ZrB6N0nHvfUZ++uRJct+0PKVDXHcCWQ6oFK0rV24TjjuM9q0x2dhQDkYAeY0I9CNR7Kh8zKdHOv11CsulfiK1fq+DMclaOTePQqSiV9HfCJCM5wryHD7hwR7Vdx2qSLF130be5CYrt0+jT1HHo7w2Yrmc4wCv2nn7E1Cd/ssjpR1x+pOwnvoV3V5stqFvLZbWr9RPt5IQv34OM/bBrpW46VseoLYmHOtcKbBKfa06ylSADzxxx/isxsefHStlw8ktyxOLSHCwR5XAiiLHPN46K3imwgte1u64WKPDmNb4eyyrTyH20uNrSttQyFJOQR+xpUZM9BLbZLi1K0ze7zpdsOBTsSBKKmHE55T5a8pGfxStPHLiSCJYgD0dY7gHsqDms8ru39UoVQgEEEZB+KrSryhWJTHbhX9otoS0h+OpOEDAJSoH/AETVzMssC4zoUyVDZkSoSlKjPOIClMlSdqik/GRwcVhdX6jh6cuenVSi7umThCaSyypwlS0kDO0HCQQMk8Ctnoi+Cw2f7af4FW8C0wrWqSqHDYiGS6X3iw2Eea4QAVqx3UcDk88Vd0oisGj5l7kH4bZQn+So/wDKv61zSWoYGppV7kwH/PbYmGGslCkkLbSAoYIHGSeex+K2OiJSlKIlKUoiUpSiJSlKIlKUoiUpSiL/2Q=="/></td><td class="sn">5</td><td><span class="sh"><a href="wtmc-180s.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMC-180S</a></span><br/>1헤드 코너 클램프기</td><td class="ss">가공높이 180mm</td><td class="st">380V 60Hz · 1500×1800×1350 · 500kg · 중국산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">제어반(PLC) 제어 (터키산)</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIAQYCBQkEA//EAC0QAAEDBAEDAgYBBQAAAAAAAAECAwQABQYREgchMRNBCBQiUWFxkTJCYnKB/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABsRAQADAQEBAQAAAAAAAAAAAAABAhES8DFB/9oADAMBAAIRAxEAPwD1TpSlArBUEgknQHua6nK58m2WGVMiyocNbCfVW/PQpbSWx3XsJUk74g67+aqPhmQ57kmQ5TcnstXwciSkuMxmGkN+FFpLauZ+tQDZ7AFI7K71utemLW5TdjnXOFcOqOQWiTdrebU0203BYZktOPpebL3zJWhBKwBwR5ACdHdS808h9pDjS0uNrAUlaDsKB8EH3rzRxz4iOod4vVqgrtbEOK7IjpZERKUOx3HFKTKcS8BzWSHFaSrVTjIyDLcC60KVKydDFhdedcDk5DSmuCgritCAUleisgt7SseRtO9Xkm2LgUr4bRcGZ0JlTc6PcFhAC3oxHBatdyACdAn22f3X27rm2zSlKCGMs6z53EnotuOdH8guc1xpLodmyYrEdsEkALd9Uo5du6UqJGx961aRZ/iWzvfq3fEOnMJzyiKhy5SkD+Ep3+l1Y/Q34rNa6z8TFS8v+C2ffccu8/MOrGYZXcmYrrzLTbrcON6iUEpBQApWtgduVQ70z6RSMLNgnWqeQ9CjPOT47aXA9cHS24sadQtJ3yKU8VAggfmvQu7tetapjfnmytP8pNU6w2QlVwhNq7pK0pI+/tXStpliYhy+H6wWvOcFgZHfsFi47fDIdHpIDqeQTx4vJKjv6t+R27du1Qnl/Qi+dR+pPUI5AqdFs7lwKrPIe5DiUPJKQha1FawtBWn6RxA773qrhxVNQ0NssNoYZQOKG20hKUjXgAdgPwK0e+SULyJe1fX8y2kAfsVwvNt2LZ73x0pFY3Y33137HwH9P7WEKsV4zDGnU9w5bL+75/1cC0/81XbwOgXUPGDqwdbb24yn+ljIbZHnp/RUgtGp5pXTuyZCMMdgdX4khUa73fEJ8b01cbgzCktupXr6dscylQ++nE6/NKk+lZmdMKUpUVxcQHEKSfBBFUdxZx1F1ZcS2tTDEtLS3UpJShXIgAnwD2PmryVqVg6bW/HcxyTIo8y4OvX1LAkQX5HKG0WgQC01rSCdkqPue5qxOJMahk3uMLimH66Pmi0Xg1v6uG+PL9b7Vol4Xc3s7gNsx2UQnpLay87yLjoDgSQ2nWu3YcvzVr8isjTyGrhFcYhT4AUtt90ANcSBzQ5/goAb+xCSPHeNJ96x+95nYswl2nJUXGysvxmH4cpxNpcS52Wd80svjt9Kyn29tdpMaROSmkVmutxy/R8ns8e5REuoYe5cUvo4qGlFJ7e42DogkEaIJBBrsqKUpSgUpSgV+E6KZsKRHS+7FU62pAfYIDjexrkkkEbHkbBpSg0zGujlhx5x9152dfXXlhxSrxI9dIUP7gjQRv8APHfYd63nQFKUDxWaUoFKUoP/2Q=="/></td><td class="sn">6</td><td><span class="sh"><a href="apex-ia.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">APEX-IA</a></span><br/>1헤드 코너 클램프기</td><td class="ss">자재 두께 20~150mm · 유압 평균압력 120~150 bar</td><td class="st">380V · 1040×2065×1300 · 453kg · 터키산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">유압 로타리형</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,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"/></td><td class="sn">7</td><td><span class="sh"><a href="wtm-r3p-140.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTM-R3P-140</a></span><br/>1헤드 로타리형 코너 클램프기</td><td class="ss">가공높이 140mm · 좌우 펀치 공차 0.15mm 이하</td><td class="st">380V 60Hz · 1100×1400×1400 (다이 포함 2000×1400×1500) · 600kg · 중국산</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">무동력 휴대용</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAA2AEgDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAcBAgYIAwUJBP/EAC4QAAIBBAEEAQIFBAMAAAAAAAECAwAEBREGBxIhMQgTQTJRYaHRFCJCgURylf/EABoBAQADAQEBAAAAAAAAAAAAAAACAwQGBQH/xAArEQACAgIAAwUJAQAAAAAAAAAAAQIDBBEFEjEUIWGR0RMyM1FSU3GBseH/2gAMAwEAAhEDEQA/APVOlKUBRvVW1c3quKaZLeJ5ZXWONFLM7nQUDyST+VAQh8pL/PckxOD6X8UluLTM82ne0vMnbA7xmKjAN7cFh+FijLEm/bSjXqpmwuJtsDh7HGWaslpZQR20Ku5dgiKFUFj5J0B5PusL6YQPyW7yfOrpGV812xY1JBow46Mn6Pg+jIS0x/7oP8akCoQlzx2SkuV6Ll9VWqL6qtTIilKUApSlAUb1UfdTZH5LdY3g9q7Kcz3S5N4zoxY6Mj63kejKSsI/R3I/DWX8j5DjuK4S7y2VvIbDH2sZkluLhwiKB+p/M+APZJAFahcR+bnFsff5fP5bC5STN5iZVSGHsZbe2j2sEA2djyXdvA/ukb7arDk5FVOoWS1v+Gmmmy3coLejcqKJIIkjjRY40AVUQaCgegB+VX1q7iPndh8xdLDHw7Lxbi7y8k0agtv0u/xDwfP7V3vHPmHis5yrD4afjt5i1yLqn9RdXCAQ9zdoLDXret+fG6qXEsRtRU+vg/QteFkJOTj3fo2HX1Va44JknjDxurqfupBH7VyV6ZhFKUoBSlKAif5SYnH5jonnocjcXVtGv05ITaSBHaYOPpg7B2O7RI+4HsV5znhTY6ecY9sjJHLOJZpGh7+8dwcqpUbGyACfy34re/5w3VxZ9Eg9pJJHcNlbWNDExBJYsNfrsHX+6yTi/wAdOCY3j+LhyOBtL3JRWsSXNzPI7NLKEHex/u1sts1zHEMK7NydQaSSXX8s9rEyYY1O5Jvb9Dzsw+FknvIbOO5uob9Lcg3CKVki1r0rLohiRvfsV9+U4xHnnjeYTTzmJkLLbfS2x15CggkgjxuvSCLol08hbuXi2JLeu54gx/c10fU/o1xC/wCm/KLXGYHF2OSkxlwLa5toUSWOX6bFCrDyD3Aeqwy4LkKO42Lu8P8AEa1xOpvTiyQOEWCYzieKgjna5QW8bCVkjQttQd6RVUe/sK72sJ6I8gTlPR/hmVTQ/qcTbMwHoMI1Vh/og1m1djW9wTXyOcmtSaFKUqwiKUpQEP8Aya4jDzviXG8DdIJLK+5HZRXKmQxkxbfvAYAkHW9frXRj4UdMVGls8qoH2GVm/mlKxyprtsl7SKfTqjQrJwguV6Lh8K+mY/4uW/8AVm/mqSfCnphIpVrHKMD4O8rN/NKU7Jj/AG15I+dot+p+Zkfxnx83HunVzx2UR9mCy17joXjcsHiEpdCdgaOpACPPr35qWKUq2j4aI2++xSlKvKj/2Q=="/></td><td class="sn">8</td><td><span class="sh"><a href="wtmm-cc-01.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;">WTMM-CC-01</a></span><br/>휴대용 수동 코너 클램프기</td><td class="ss">수동 기어 레버 압착 (전기·에어 불필요)</td><td class="st">1000×500×600 · 40kg · 중국산</td></tr></tbody></table></div>
 <div class="sub" style="margin-top:14px;">· 가공높이는 기계에 넣을 수 있는 프로파일의 세로 치수입니다. · 다이가 붙는 기종은 다이를 포함한 치수를 괄호로 함께 적었습니다. · 휴대용 WTMM-CC-01은 전원과 공압 없이 사용합니다.</div>
 </div>
-<!-- ══ 10 core ｜ 공통 사양 ══ -->
+
 <div class="sec usp-sec">
 <div class="eyebrow">Specifications</div>
 <div class="h2">전 모델 <em>공통 사양</em></div>
@@ -607,27 +582,27 @@ html{scroll-padding-top:112px}
 <table class="spectbl"><tr><th>적용 소재</th><td>알루미늄 창호 프로파일 · 커튼월 프레임 · 코너 커넥터</td></tr><tr><th>압착 방식</th><td>펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑</td></tr><tr><th>헤드 수</th><td>1헤드 — 한 사이클에 코너 1곳</td></tr><tr><th>가공높이</th><td>100 · 140 · 150 · 160 · 180mm(기종별) / APEX-IA는 자재 두께 20~150mm</td></tr><tr><th>전원</th><td>380V — 1.5kW 또는 2.2kW · 1,400 r/min(휴대용 WTMM-CC-01은 전원 불필요)</td></tr><tr><th>공압</th><td>0.5~0.8 MPa(표준형) / 6~8 bar(APEX-IA) / 불필요(WTMM-CC-01)</td></tr><tr><th>공기 소비</th><td>2 L/min(1.5kW급) · 10 L/min(2.2kW급) · 15 L/min(APEX-IA)</td></tr><tr><th>원산지</th><td>기종별 표기 — 터키산 · 중국산(위 비교표 참조)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유</td></tr></table>
 <div class="mats"><span class="mat">알루미늄 프로파일</span><span class="mat">커튼월 프레임</span><span class="mat">코너 커넥터</span></div>
 </div>
-<!-- ══ 11 var ｜ gallery ══ -->
+
 <div class="sec gallery-sec">
 <div class="eyebrow">Real Product</div>
 <div class="h2">실물 · 대표 기종</div>
 <div class="sub">가공높이별 표준형과 유압 로타리형, 휴대용의 실물입니다. 전시장에서 나란히 놓고 비교해 보실 수 있습니다.</div>
 <div class="gallery"><div class="gcell"><img alt="WTMJ-150 — 가공높이 150mm · 2.2kW · 중량 900kg" src="https://img.changhoinc.com/products/202/img/02de527249e2.webp"/><div class="gc">WTMJ-150 — 가공높이 150mm · 2.2kW · 중량 900kg</div></div><div class="gcell"><img alt="WTMC-180S — 가공높이 180mm · 1헤드 최대 높이 · 500kg" src="https://img.changhoinc.com/products/202/img/45d1f4cc66cd.webp"/><div class="gc">WTMC-180S — 가공높이 180mm · 1헤드 최대 높이 · 500kg</div></div><div class="gcell"><img alt="WTMJ-160 — 가공높이 160mm · 펀칭 헤드 좌우 독립 미세조정" src="https://img.changhoinc.com/products/202/img/782a80bf7fdc.webp"/><div class="gc">WTMJ-160 — 가공높이 160mm · 펀칭 헤드 좌우 독립 미세조정</div></div><div class="gcell"><img alt="WTM-R3P-140 — 유압 로타리형 · 좌우 펀치 공차 0.15mm 이하" src="https://img.changhoinc.com/products/202/img/628a409979c4.webp"/><div class="gc">WTM-R3P-140 — 유압 로타리형 · 좌우 펀치 공차 0.15mm 이하</div></div><div class="gcell"><img alt="APEX-IA — 자재 두께 20~150mm · 제어반(PLC) 제어 · 터키산" src="https://img.changhoinc.com/products/202/img/d77845f0eb2f.webp"/><div class="gc">APEX-IA — 자재 두께 20~150mm · 제어반(PLC) 제어 · 터키산</div></div><div class="gcell"><img alt="WTMM-CC-01 — 무동력 수동 레버 · 40kg 휴대용" src="https://img.changhoinc.com/products/202/img/980a113696ca.webp"/><div class="gc">WTMM-CC-01 — 무동력 수동 레버 · 40kg 휴대용</div></div></div>
 </div>
-<!-- ══ 12 core ｜ 라인업 ══  게이트: .lu ≥2 · .lu.cur 정확히 1개 -->
+
 <div class="sec lineup-sec">
 <div class="eyebrow">Series Line-up</div>
 <div class="h2">알루미늄 코너 클램프기 <em>다섯 기종군</em></div>
 <div class="sub">코너 클램프기와 펀칭 핀은 다섯 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다. 앞 공정의 절단 장비는 <a href="../101/">알루미늄 절단기</a> 페이지에서 보실 수 있습니다.</div>
 <div class="lineup"><a class="lu" href="wtm-4cc.html" style="text-decoration:none;display:block;"><div class="lm">4헤드 코너 클램프기</div><div class="ln">2종 · 한 사이클에 코너 4곳 · 자동 위치 결정 제어</div></a><a class="lu" href="apex-ii.html" style="text-decoration:none;display:block;"><div class="lm">2헤드 코너 클램프기</div><div class="ln">1종 · 한 사이클에 코너 2곳 · 펀칭거리 495~3,425mm</div></a><a class="lu" href="wtm-cnc-cc.html" style="text-decoration:none;display:block;"><div class="lm">1헤드 CNC 코너 클램프기</div><div class="ln">1종 · 자동 서보 제어 · 정밀도 0.05mm 이내 · 수입 대행 주문 제작</div></a><div class="lu cur"><div class="lm">1헤드 코너 클램프기</div><div class="ln">8종 · 가공높이 100~180mm · 유압 로타리형 · 휴대용</div></div><a class="lu" href="wtm-cc-pin.html" style="text-decoration:none;display:block;"><div class="lm">코너 핀 · 펀칭 핀</div><div class="ln">6종 · 길이 100~120mm · 1·2·4헤드 공용 · 주문 가공</div></a></div>
 </div>
-<!-- ══ 13 add ｜ 주문·납기 ══  🚫 금액·단가 일절 금지 -->
+
 <div class="sec">
 <div class="eyebrow">Order &amp; Shipping</div>
 <div class="h2">주문 · 출고 안내</div>
 <div class="orders"><div class="ord"><div class="oh">모델 선정</div><div class="od">사용하시는 프로파일의 세로 치수와 코너 키 규격, 하루 창짝 물량, 공장 전원과 컴프레서 용량을 알려 주시면 여덟 기종 중 맞는 쪽을 제안해 드립니다.</div></div><div class="ord"><div class="oh">펀칭 핀 규격 확인</div><div class="od">사용하시는 프로파일 단면도를 보내 주시면 맞는 펀칭 핀 규격을 확인해 드립니다.</div></div><div class="ord"><div class="oh">설치 준비</div><div class="od">380V 전원과 공압, 설치 공간(다이가 붙는 기종은 다이를 포함해 약 2.0m × 1.4m, 500kg · 900kg 기종은 약 1.5m × 1.8m)을 미리 준비해 주십시오.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">펀칭 핀 · 유압 부품 · 전장 부품을 재고로 두고, 기계를 입고받아 직접 수리합니다.</div></div></div>
 </div>
-<!-- ══ 14 add ｜ 채널 8칸 (셸 무수정) ══ -->
+
 <div class="sec">
 <div class="eyebrow">Channels</div>
 <div class="h2">채널 안내</div>
@@ -642,7 +617,7 @@ html{scroll-padding-top:112px}
 <a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
 </div>
 </div>
-<!-- ══ 15 core ｜ foot-cta ══ -->
+
 <div class="sec foot-cta" id="contact">
 <h3>모델 선정 · 견적 문의</h3>
 <p>프로파일 세로 치수와 하루 창짝 물량을 알려 주시면 맞는 가공높이와 프레임 중량을 제안해 드립니다.</p>
@@ -652,7 +627,7 @@ html{scroll-padding-top:112px}
 <div>info@changhoinc.com <span>이메일</span></div>
 </div>
 </div>
-<!-- ══ 16 core ｜ footer ══ -->
+
 <div class="footer">
 <b>창호종합기계</b>
 <span>경남 김해시 상동면 상동로375번길 21</span>
