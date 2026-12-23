@@ -7,6 +7,8 @@ KIND = {'products': 0, 'cases': 1, 'repair': 2, 'parts': 3, 'stories': 6, 'learn
 MANUAL = {  # 여러 기종이 함께 쓰는 설명서와 도면의 이름
     'r-notcher-manual': '모터식 · 수동식 R노칭기 사용 설명서',
     'servo-tapping-machine-manual': '서보 탭핑기 사용 설명서',
+    'servo-tapping-machine-standard-manual': '서보 탭핑기 일반형 사용 설명서',
+    'servo-tapping-machine-oil-spray-manual': '서보 탭핑기 절삭유 분사식 사용 설명서',
     'tp-pipe-punching-manual': '원형파이프 유압 펀칭기 사용 설명서',
     'wtm-1c-sliding-manual': 'WTM-1C 원반 절단기 사용 설명서',
     'wtm-mnr1-manual': '모터식 R노칭기 WTM-MNR1 사용 설명서',
