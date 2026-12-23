@@ -117,4 +117,9 @@
   b.src = '/js/ch-bar.js?v=20261210a';
   b.defer = true;
   document.head.appendChild(b);
+  // 2026-12-23: 상단 검색창이 제품·사례·자가수리·부품·설명서까지 찾게 한다
+  var f = document.createElement('script');
+  f.src = '/js/ch-search.js?v=20261223a';
+  f.defer = true;
+  document.head.appendChild(f);
 })();
