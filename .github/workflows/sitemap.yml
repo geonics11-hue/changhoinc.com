@@ -7,6 +7,8 @@ on:
     paths:
       - "**.html"
       - "generate_sitemap.py"
+      - "generate_search_index.py"
+      - "manuals/**"
   workflow_dispatch: {}
 
 permissions:
@@ -23,14 +25,18 @@ jobs:
       - name: sitemap.xml 생성
         run: python3 generate_sitemap.py
 
+      - name: 검색창 자료 생성
+        continue-on-error: true   # 검색 자료가 잘못돼도 사이트 지도는 갱신한다
+        run: python3 generate_search_index.py
+
       - name: 바뀐 경우에만 커밋
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "sitemap.xml 변경 없음"
+          if git diff --quiet -- sitemap.xml js/search-index.json; then
+            echo "사이트 지도·검색 자료 변경 없음"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add sitemap.xml
-            git commit -m "sitemap.xml 자동 갱신"
+            git add sitemap.xml js/search-index.json
+            git commit -m "sitemap.xml·검색 자료 자동 갱신"
             git push
           fi
