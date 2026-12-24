@@ -452,10 +452,112 @@ html{scroll-padding-top:112px}
 .chg-cat a.ptn{margin-left:auto;border-left:1px solid #3a3a40;color:#8cc4ec}
 .chg-cat a.ptn:hover{color:#fff}
 </style>
-<style id="jstrip-css">.jstrip{background:#f4f6f9;border-top:1px solid #e3e7ec;border-bottom:1px solid #e3e7ec;padding:18px 22px;text-align:center;font-size:15px;line-height:1.6;word-break:keep-all}
-.jstrip a{color:#37474f;text-decoration:none}.jstrip a b{color:var(--ac,#268FCE);white-space:nowrap}
-.jstrip a:hover b{text-decoration:underline}</style>
-<style id="kpi-fit">@media(max-width:480px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.kpi{padding:22px 8px;}.kv{font-size:25px;}}</style></head>
+
+<style id="fold-css">
+.fsec{padding:44px 56px;scroll-margin-top:112px}.fsec .h2{margin-bottom:18px}.fsec.gray{background:#f6f8fb}
+.hero.fh{grid-template-columns:.95fr 1.05fr}
+.hero.fh h1 em{white-space:nowrap}.hero.fh .ld,.fask,.fnote,.fmade,.fit,.fsec .h2,.fs-t,.fin .od,.fin .lm,.fin .ln,.fsec .spectbl th,.fsec .vt{word-break:keep-all}.fit a{white-space:nowrap}.fin .od a{color:var(--ac);font-weight:700}
+.hero.fh .ld p+p{margin-top:8px}.hero.fh .ld strong{color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero.fh .fb .cta{margin:0;padding:14px 26px}
+.fask{font-size:15px;line-height:1.65;color:#4a5561;margin-top:12px}
+.kl small{font-size:.88em;display:inline-block}
+.fit{list-style:none;border-top:1px solid #dfe5ee}
+.fit li{display:grid;grid-template-columns:270px 1fr;gap:4px 20px;padding:14px 2px;border-bottom:1px solid #dfe5ee;font-size:17px;line-height:1.55}
+.fit span{color:#37414d}.fit a,.fmade a,.ftop a{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px;font-size:17px}.ba{display:flex;gap:6px}
+.ba button{width:44px;height:44px;border:1px solid #d7dfea;border-radius:50%;background:#fff;color:var(--ac);font-size:24px;line-height:1;cursor:pointer}
+.band{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.bc{flex:0 0 132px;min-width:0;scroll-snap-align:start;border:1px solid #dfe5ee;border-radius:8px;background:#fff;padding:8px 6px 10px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.35}
+.bc img{width:100%;height:70px;object-fit:contain;display:block;margin-bottom:6px}.bc b{display:block;font-size:13.5px}.bc span{display:block;font-size:13px;color:#5c6673;margin-top:2px;word-break:keep-all}
+a.bc:hover{border-color:var(--ac)}.bc.cur{border:2px solid var(--ac);padding:7px 5px 9px}.bc.cur span{color:var(--ac);font-weight:700}.fnote a{color:var(--ac);font-weight:700}
+.fnote{font-size:15px;line-height:1.65;color:#4a5561;margin-top:12px}
+.fmade{font-size:17px;line-height:1.7;margin-top:24px;padding:18px 20px;background:#f6f8fb;border-radius:8px}
+.fcs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fc{flex:none;min-height:44px;font-family:inherit;font-size:15px;font-weight:700;padding:0 16px;border:1px solid #d7dfea;border-radius:22px;background:#fff;color:#37414d;cursor:pointer}
+.fc span{font-weight:400}.fc[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.gallery.fs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}.gallery.fs[hidden]{display:none}
+.fs .gcell{flex:0 0 300px;scroll-snap-align:start}.fs .gcell img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}.fs .gc{color:#4a5561}
+.fst{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fst li{background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.fst img{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:10px}.fst b,.fst span{display:block;padding:0 12px}.fst b{font-size:17px}.fst span{font-size:15px;color:#4a5561}
+#manual{margin-top:16px}.fsec .vfacade.vshort{max-width:260px;margin:0}.fsec .vfacade.vshort+.vmore{margin:18px 0 0}
+.fold{border:1px solid #d7dfea;border-radius:10px;background:#fff;margin-top:12px;scroll-margin-top:112px}.fold:first-child{margin-top:0}
+.fold summary{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}.fs-t{flex:1;min-width:0}.fs-t b{display:block;font-size:17px;line-height:1.45}.fs-t small{display:block;font-size:14.5px;line-height:1.5;color:#5c6673;margin-top:2px}
+.fold summary::after{content:"";width:9px;height:9px;border:solid var(--ac);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+.fold[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.fin{padding:4px 18px 18px}.ftop{margin-bottom:12px;font-size:16px}
+.ft{display:flex;gap:12px;align-items:center;text-decoration:none}.ft img{width:64px;height:44px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
+.foot-cta .chs{max-width:760px;margin:18px auto 0}
+@media(max-width:760px){.fsec{padding:30px 18px}.fsec .h2{font-size:23px;margin-bottom:12px}
+.hero.fh{grid-template-columns:minmax(0,1fr);padding:14px 18px 22px;gap:14px}.hero.fh .hcard{min-height:0;padding:8px}.hero.fh .hcard img{max-height:220px}
+.hero.fh h1{font-size:25px}.hero.fh .en{margin-top:4px}.hero.fh .ld{margin-top:10px;font-size:16px;line-height:1.65}.fb{margin-top:16px}.hero.fh .fb .cta{flex:1 1 auto;justify-content:center;padding:13px 14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.kpi{padding:14px 2px!important;border-bottom:0!important}.kv{font-size:20px!important}.kv span{font-size:11px;margin-left:1px}.kl{font-size:12.5px;line-height:1.4}.kl small{display:block;font-size:11.5px;letter-spacing:-.4px}
+.fit li{grid-template-columns:minmax(0,1fr);font-size:16px}.fmade{font-size:16px;padding:15px 16px}
+.fst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fst img{height:120px}
+.fs .gcell{flex-basis:78%}.bc{flex-basis:118px}.ba{display:none}.bh{font-size:16px}.fold summary{padding:14px}.fin{padding:2px 12px 14px}.fin .lineup,.fin .orders{grid-template-columns:minmax(0,1fr)}
+#spec .spectbl th{width:104px;padding:10px;font-size:14px}#spec .spectbl td{padding:10px;font-size:14.5px}
+.foot-cta .chs{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-cta .ch{padding:16px 4px}.foot-cta .ch .cn{font-size:13px;letter-spacing:-.3px}}
+@media print{.gallery.fs,.gallery.fs[hidden]{display:grid;grid-template-columns:repeat(3,1fr)}.fcs,.ba{display:none}.band{flex-wrap:wrap}}
+</style><style id="look-css">
+:root{--lb:#f1f3f7;--ln:#dde3ec}
+.hero.fh{align-items:stretch;gap:48px;padding:44px 56px}.hero.fh>div:last-child{align-self:center}
+.hero.fh .hcard{padding:16px;border-radius:10px;border-color:#EF8943 var(--ln) var(--ln)}.hero.fh .hcard img{max-height:430px;width:100%}
+.kpis{background:var(--lb);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.kpi{border-right-color:var(--ln)}.kl{color:#56606e;font-size:14px}
+.vtop{border-bottom:1px solid var(--ln)}
+.vrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,.97fr);gap:14px}.vst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vtop .vfacade.vshort.vs{max-width:none;margin:0;aspect-ratio:9/15;border-color:var(--ln);background:#fff}.vtop .vs img{height:100%;opacity:1;object-fit:cover}
+.vtop .vplay{width:62px;height:62px;background:rgba(22,26,34,.6)}.vtop .vfacade.vshort.vs .vt{font-size:14.5px;padding:44px 14px 14px;line-height:1.45;word-break:keep-all}
+.yc{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;word-break:keep-all}
+.yc b{font-size:15.5px}.yc p{font-size:14.5px;line-height:1.6;color:#4a5561}
+.ys{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ac);border:1px solid #b9c3da;font-size:14px;font-weight:700;padding:7px 14px;border-radius:18px;margin-top:4px;text-decoration:none}.ys:hover{background:var(--lb)}.ys svg{flex:none}
+.yv{font-size:14px;font-weight:600;padding:4px 0;color:#4a5561}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:0}
+.fit li{display:block;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}
+.fit li b{display:block;background:var(--lb);border-bottom:1px solid var(--ln);padding:12px 16px;font-size:16px}
+.fit li span{display:block;padding:14px 16px 16px;font-size:16px;line-height:1.7}.nw{font-style:normal;white-space:nowrap}
+.bh{margin-top:36px;font-size:19px}
+.band{gap:12px;padding-bottom:14px}.band::-webkit-scrollbar,.gallery.fs::-webkit-scrollbar{height:6px}.band::-webkit-scrollbar-thumb,.gallery.fs::-webkit-scrollbar-thumb{background:#c5ccd8;border-radius:3px}.band::-webkit-scrollbar-track,.gallery.fs::-webkit-scrollbar-track{background:var(--lb);border-radius:3px}
+.bc,.bc.cur{flex:0 0 146px;display:flex;flex-direction:column;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;transition:border-color .15s}
+.bp{padding:10px 8px}.bc .bp img{height:112px;margin:0}
+.bt{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--lb);border-top:1px solid var(--ln);padding:10px 6px 12px}
+.bc b{font-size:14.5px;letter-spacing:-.2px}.bc span{font-size:13.5px;color:#4a5561;margin-top:3px}
+a.bc:hover .bt{background:#e6eaf3}
+.bc.cur{border-color:var(--ac)}.bc.cur .bt{background:var(--ac);border-color:var(--ac);color:#fff}.bc.cur .bt span{color:#fff;font-weight:600}
+.fmade{background:#fff;border:1px solid var(--ln);border-radius:10px}
+.fs .gcell{flex:0 0 calc((100% - 24px)/3);border-color:var(--ln);border-radius:10px}.fs .gcell .gc{background:#fff;border-top:1px solid var(--ln);color:#161a22;font-size:14.5px;font-weight:700;padding:11px 14px}
+.fst li{border-color:var(--ln);display:flex;flex-direction:column;padding:0;background:var(--lb)}.fst img{height:170px;margin:0;border-bottom:1px solid var(--ln)}
+.fst b{padding:14px 14px 0;display:flex;align-items:center;gap:8px}.fst b i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.fst span{padding:6px 14px 16px}
+.fsec#spec .spectbl{display:block;background:#fff;border-color:var(--ln);border-radius:10px;overflow:hidden}
+.fsec#spec .spectbl tbody{display:grid;grid-template-columns:1fr 1fr}.fsec#spec .spectbl tr{display:grid;grid-template-columns:140px minmax(0,1fr)}.fsec#spec .spectbl tr:nth-child(7){grid-column:1/-1}
+.fsec#spec .spectbl tr th{background:var(--lb);width:auto;border-bottom:1px solid var(--ln);padding:13px 16px}.fsec#spec .spectbl tr td{border-bottom:1px solid var(--ln);padding:13px 16px;word-break:keep-all}
+.fsec#spec .spectbl tr:nth-last-child(-n+2) th,.fsec#spec .spectbl tr:nth-last-child(-n+2) td{border-bottom:0}
+.fsec#spec .mdl{background:#fff;color:var(--ac);border:1.5px solid var(--ac);padding:12px 20px;font-size:16px}
+.fold{border-color:var(--ln)}
+@media(max-width:760px){.hero.fh{padding:14px 18px 22px;gap:14px}.hero.fh .hcard img{max-height:270px}.kl{font-size:12.5px}
+.vrow{grid-template-columns:minmax(0,1fr)}.vst{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;padding-bottom:6px}.vst .vs{flex:0 0 46%;scroll-snap-align:start}
+.yc{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;padding:12px 14px;gap:6px 14px}.yc p{display:none}.yc b{width:100%;font-size:15px}.ys{margin:0}
+.fit{grid-template-columns:minmax(0,1fr);gap:10px}.fit li b{padding:10px 14px}.fit li span{padding:11px 14px 13px}
+.bh{margin-top:28px;font-size:17px}.bc,.bc.cur{flex-basis:134px}.bc .bp img{height:100px}
+.fs .gcell{flex-basis:78%}.fst img{height:120px}.fst b{padding:11px 10px 0;gap:6px;font-size:16px}.fst span{padding:5px 10px 13px}
+.fsec#spec .spectbl tbody{grid-template-columns:minmax(0,1fr)}.fsec#spec .spectbl tr{grid-template-columns:104px minmax(0,1fr)}.fsec#spec .spectbl tr:nth-child(7){grid-column:auto}.fsec#spec .spectbl tr th,.fsec#spec .spectbl tr td{padding:10px}
+.fsec#spec .spectbl tr:nth-last-child(2) th,.fsec#spec .spectbl tr:nth-last-child(2) td{border-bottom:1px solid var(--ln)}}
+</style><style id="mach-css">
+.hl{display:flex;flex-direction:column;gap:12px}.hero.fh .hcard{flex:1;min-height:330px}
+.hth{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.hth button{padding:0 0 7px;border:1px solid var(--ln);border-radius:8px;background:#fff;overflow:hidden;font:inherit;font-size:13.5px;line-height:1.2;color:#37414d;cursor:pointer}
+.hth img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:7px}.hth button:first-child img{object-fit:contain;padding:3px}.hth button[aria-pressed=true]{outline:2px solid var(--ac);font-weight:700;color:var(--ac)}
+.hero.fh .hcard.ph{padding:0;overflow:hidden}.hero.fh .hcard.ph img{max-height:none;height:100%;object-fit:cover}.hero.fh h1 em{white-space:normal}.hero.fh h1 em i{font-style:normal;white-space:nowrap}
+.vwide{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start}.vwide.one{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.vtop .vwide .vfacade{width:100%;max-width:none;margin:0;aspect-ratio:16/9;background:#fff;border-color:var(--ln)}.vtop .vwide .vfacade img{width:100%;height:100%;object-fit:contain;opacity:1}
+.vwide.vs1{grid-template-columns:260px minmax(0,1fr)}.vtop .vwide.vs1 .vfacade{aspect-ratio:9/16}.vtop .vwide.vs1 .vfacade img{object-fit:cover}
+.vside{display:flex;flex-direction:column;gap:12px}.vl{border:1px solid var(--ln);border-radius:10px;overflow:hidden}.vl a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all}.vl a+a{border-top:1px solid var(--ln)}.vl a:hover{background:var(--lb)}.vl span{color:#5c6673;white-space:nowrap}.vside .yc{flex:1}
+.fs .gcell img{object-fit:cover}
+.svc{margin-top:24px;border:1px solid var(--ln);border-radius:10px;background:#fff;overflow:hidden}.svc>div{display:grid;grid-template-columns:150px minmax(0,1fr)}.svc>div+div{border-top:1px solid var(--ln)}.svc dt{white-space:nowrap;background:var(--lb);font-weight:700;font-size:16px;padding:15px 18px}.svc dd{margin:0;padding:15px 18px;font-size:16px;line-height:1.65;word-break:keep-all}.svc a{color:var(--ac);font-weight:700;white-space:nowrap}
+.fsec#spec .spectbl tbody{grid-auto-flow:dense}.fsec#spec .spectbl tr:nth-child(7){grid-column:auto}.fsec#spec .spectbl tr.w{grid-column:1/-1}.fsec#spec .spectbl tr:nth-last-child(-n+2) th,.fsec#spec .spectbl tr:nth-last-child(-n+2) td{border-bottom:1px solid var(--ln)}.fsec#spec .spectbl{border-bottom:0}
+@media(max-width:760px){.svc>div{grid-template-columns:98px minmax(0,1fr)}.svc dt,.svc dd{padding:13px 12px;font-size:15.5px}.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis.k2 .kpi:nth-child(-n+2){border-bottom:1px solid var(--ln)!important}.hero.fh .hcard{min-height:0;aspect-ratio:4/3;flex:none}.hero.fh .hcard img{max-height:none;height:100%;object-fit:contain}.hth{gap:5px}.hth button{font-size:12.5px}.vwide,.vwide.one,.vwide.vs1{grid-template-columns:minmax(0,1fr)}.vtop .vwide.vs1 .vfacade{max-width:240px;margin:0 auto}.fsec#spec .spectbl tr.w{grid-column:auto}}
+@media(min-width:761px) and (max-width:1000px){.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis.k2 .kpi:nth-child(-n+2){border-bottom:1px solid var(--ln)!important}}
+h1{word-break:keep-all;overflow-wrap:anywhere}
+</style><script id="hth-js">addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hcard'),m=h&&h.querySelector('img');[].forEach.call(document.querySelectorAll('.hth button'),function(b,i,a){b.addEventListener('click',function(){m.src=b.dataset.src;m.alt=b.dataset.alt;h.classList.toggle('ph',i>0);a.forEach?a.forEach(function(x){x.setAttribute('aria-pressed',x===b);}):0;});});});</script><style id="mach203-css">.sec.fsec#spec .spectbl td{white-space:normal}.vwide.vlist{grid-template-columns:1fr 1fr}@media(max-width:760px){.vwide.vlist{grid-template-columns:minmax(0,1fr)}}@media(max-width:400px){.kpis .kpi .kv{font-size:19px;letter-spacing:-.03em}.hero.fh h1 em i{white-space:normal;overflow-wrap:anywhere}}</style></head>
 <body>
 <!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
 <header class="chg">
@@ -477,99 +579,43 @@ html{scroll-padding-top:112px}
 <div class="rt">202. 알루미늄 코너 클램프기 · 펀칭 핀<br/>055-327-4112</div>
 </div>
 
-<div class="hero">
+<div class="hero fh">
+<div class="hl"><div class="hcard"><img alt="4헤드 코너 클램프기 APEX-IV" src="https://img.changhoinc.com/products/202/img/946f88857e0b.webp"/></div><div class="hth" role="group" aria-label="사진 고르기"><button type="button" aria-pressed="true" data-src="https://img.changhoinc.com/products/202/img/946f88857e0b.webp" data-alt="4헤드 코너 클램프기 APEX-IV"><img alt="" src="https://img.changhoinc.com/products/202/img/946f88857e0b.webp"/>대표</button><button type="button" aria-pressed="false" data-src="https://img.changhoinc.com/products/202/img/0d574fd70d31.webp" data-alt="모서리 헤드 가까이"><img alt="" src="https://img.changhoinc.com/products/202/img/0d574fd70d31.webp"/>모서리 헤드</button><button type="button" aria-pressed="false" data-src="https://img.changhoinc.com/products/202/img/ef9824292a1a.webp" data-alt="창틀 네 모서리를 한 번에 압착"><img alt="" src="https://img.changhoinc.com/products/202/img/ef9824292a1a.webp"/>네 코너 압착</button><button type="button" aria-pressed="false" data-src="https://img.changhoinc.com/products/202/img/77f9a5819302.webp" data-alt="터치스크린 조작판"><img alt="" src="https://img.changhoinc.com/products/202/img/77f9a5819302.webp"/>조작판</button></div></div>
 <div>
-<div class="ey">Four-Head Corner Crimping Machine</div>
-<h1>4헤드 코너 클램프기 <em>APEX-IV</em></h1><div class="en">다른 이름: 코너 클램핑기 · 코너기 · 코너 크림핑기</div><div class="ld"><strong>네 코너를 한 번에, 펀칭거리 510~3,400mm</strong></div>
-<div class="en">FOUR-HEAD CORNER CRIMPING MACHINE APEX-IV · CONTROL PANEL (PLC) · 510-3,400 mm · 380V 8.5kW</div>
-<div class="ld">창짝 네 코너를 한 사이클에 누르는 4헤드기입니다. 펀칭거리를 제어반(PLC)에 숫자로 넣으면 네 헤드가 그 자리로 이동하고, 유압 평균압력 120~150 bar를 두 단계로 나눠 사용합니다. 380V 8.5kW · 4,100 × 2,160 × 2,822mm이고 중량은 약 2,500kg입니다.</div>
-<div class="pills"><span class="pill pr">펀칭거리 510~3,400mm</span><span class="pill pb">380V · 8.5kW</span><span class="pill pb">약 2,500kg</span></div>
-<a class="cta" href="#contact">이 모델 견적 문의</a><a class="cta cta-store" href="https://smartstore.naver.com/changho" rel="noopener" target="_blank">스마트스토어 바로가기</a>
-</div>
-<div class="hcard"><img alt="4헤드 코너 클램프기 APEX-IV" src="https://img.changhoinc.com/products/202/img/946f88857e0b.webp"/></div>
+<h1>4헤드 코너 클램프기 <em><i>APEX-IV</i></em></h1><div class="en">다른 이름: 코너 클램핑기 · 코너기 · 코너 크림핑기</div>
+<div class="ld"><p><strong>창짝 네 코너를 한 번에 누르는 터키산 4헤드 코너 클램프기입니다.</strong></p>
+<p>펀칭거리를 제어반(PLC)에 넣으면 네 헤드가 그 자리로 이동합니다. 범위는 510~3,400mm입니다.</p>
+<p>380V 8.5kW 전원과 6~8 bar 압축 공기가 필요합니다. 설치 자리는 4,100 × 2,160mm입니다.</p></div>
+<div class="fb"><a class="cta" href="#contact">이 모델 견적 문의</a><a class="cta cta-store" href="https://smartstore.naver.com/changho" rel="noopener" target="_blank">스마트스토어</a></div>
+<p class="fask">프로파일 단면도, 창짝 크기, 하루 수량을 알려 주시면 이 모델이 맞는지 확인해 드립니다.</p>
+</div></div>
+
+<div class="kpis k2"><div class="kpi"><div class="kv">3,400<span>mm</span></div><div class="kl">최대 펀칭거리</div></div><div class="kpi"><div class="kv">8.5<span>kW</span></div><div class="kl">소비 전력</div></div><div class="kpi"><div class="kv">120~150<span>bar</span></div><div class="kl">유압 평균압력</div></div><div class="kpi"><div class="kv">2,500<span>kg</span></div><div class="kl">중량(약)</div></div></div>
+
+<div class="sec fsec" id="fit"><div class="h2">이런 경우에는 <em>다른 기종</em>이 맞습니다</div>
+<ul class="fit"><li><b>자재 투입부터 적재까지 자동으로 이어지게 하시려면</b><span>자동 라인 <a href="wtmd-4cc-04.html">WTMD-4CC-04</a></span></li>
+<li><b>코너 두 곳씩 눌러도 되신다면</b><span>2헤드 <a href="apex-ii.html">APEX-II</a></span></li>
+<li><b>설치 자리가 좁고 수량이 적으시다면</b><span>1헤드 <a href="wtm-1cc.html">코너 클램프기</a></span></li></ul>
+<p class="fnote">어느 쪽인지 모르시면 문의해 주십시오. 맞지 않으면 알맞은 다른 모델을 권해 드립니다.</p>
+<div class="bh"><b>같은 계열 4헤드 코너 클램프기 2종</b><div class="ba"><button type="button" data-d="-1" aria-label="앞 기종 보기">‹</button><button type="button" data-d="1" aria-label="다음 기종 보기">›</button></div></div>
+<div class="band" id="band" tabindex="0" role="group" aria-label="같은 계열 4헤드 코너 클램프기 2종"><div class="bc cur" aria-current="page"><div class="bp"><img alt="" loading="lazy" src="https://img.changhoinc.com/products/202/img/946f88857e0b.webp"/></div><div class="bt"><b>APEX-IV</b><span>지금 보시는 기종</span></div></div><a class="bc" href="wtmd-4cc-04.html"><div class="bp"><img alt="" loading="lazy" src="https://img.changhoinc.com/products/202/img/b9273ecd511f.webp"/></div><div class="bt"><b>WTMD-4CC-04</b><span>4헤드 자동 라인</span></div></a></div>
+<p class="fnote">사진을 누르면 그 기종으로 넘어갑니다. <a href="wtm-4cc.html">2종을 한 표로 비교하기 →</a></p>
+<dl class="svc"><div><dt>시연</dt><dd>재고가 있으면 전시장에서 시연해 드리고, 없으면 작동 영상으로 보여 드립니다.</dd></div><div><dt>부품 · 수리</dt><dd>펀칭 핀 · 유압 부품 · 전장 부품을 재고로 둡니다. 고장이 나면 사진과 영상을 먼저 받아 보고 수리 방법을 정합니다. <a href="/service/">수리 안내 보기 →</a></dd></div></dl></div>
+
+<div class="sec fsec gray" id="real"><div class="h2">현장 사진</div>
+<div class="fcs"><button type="button" class="fc" aria-controls="g-real" data-g="g-real" aria-pressed="true">헤드와 압착부 <span>4</span></button><button type="button" class="fc" aria-controls="g-real1" data-g="g-real1" aria-pressed="false">조작판 <span>1</span></button></div><div class="gallery fs" id="g-real" tabindex="0" role="group" aria-label="헤드와 압착부 사진"><div class="gcell"><img alt="네 모서리 헤드와 기계 틀" src="https://img.changhoinc.com/products/202/img/d63ebd71576e.webp"/><div class="gc">네 모서리 헤드와 기계 틀</div></div><div class="gcell"><img alt="모서리 헤드 가까이" src="https://img.changhoinc.com/products/202/img/0d574fd70d31.webp"/><div class="gc">모서리 헤드 가까이</div></div><div class="gcell"><img alt="창틀 네 모서리를 한 번에 압착" src="https://img.changhoinc.com/products/202/img/ef9824292a1a.webp"/><div class="gc">창틀 네 모서리를 한 번에 압착</div></div><div class="gcell"><img alt="모서리 압착 부위" src="https://img.changhoinc.com/products/202/img/3102ebcc9c07.webp"/><div class="gc">모서리 압착 부위</div></div></div><div class="gallery fs" id="g-real1" tabindex="0" role="group" aria-label="조작판 사진" hidden><div class="gcell"><img alt="터치스크린 조작판" src="https://img.changhoinc.com/products/202/img/77f9a5819302.webp"/><div class="gc">터치스크린 조작판</div></div></div>
+<p class="fnote">사진을 누르면 크게 보입니다.</p></div>
+
+<div class="sec fsec" id="spec"><div class="h2">제원</div>
+<table class="spectbl"><tr><th>모델명</th><td>APEX-IV</td></tr><tr><th>원산지</th><td>터키산</td></tr><tr><th>사용전원</th><td>380V</td></tr><tr><th>소비전력</th><td>8.5kW</td></tr><tr><th>공기압력</th><td>6~8 bar</td></tr><tr><th>펀칭 핀</th><td>벌림 100mm / 전진 40mm</td></tr><tr class="w"><th>가공 능력</th><td>펀칭거리 510~3,400mm / 유압 평균압력 120~150 bar</td></tr><tr><th>기계크기(mm)</th><td>4,100 × 2,160 × 2,822</td></tr><tr><th>중량</th><td>약 2,500kg</td></tr></table></div>
+
+<div class="sec fsec gray ffolds">
+<details class="fold" id="f-ord"><summary><span class="fs-t"><b>주문 전에</b><small>설치 자리와 전원 · 제작 · 수입 기간 · 펀칭 핀 · 방문 예약</small></span></summary><div class="fin"><div class="orders"><div class="ord"><div class="oh">설치 자리와 전원</div><div class="od">4,100 × 2,160mm 자리, 380V 삼상 8.5kW 전원, 6~8 bar 공기 배관이 필요합니다. 공장 도면을 보내 주시면 배치안을 그려 드립니다.</div></div><div class="ord"><div class="oh">제작 · 수입 기간</div><div class="od">터키에서 제작해 들여옵니다. 제작과 운송에 시간이 걸리니 설치 일정을 여유 있게 잡아 주십시오. 국내 재고는 주문 전에 확인해 드립니다.</div></div><div class="ord"><div class="oh">펀칭 핀</div><div class="od">프로파일 단면도를 보내 주시면 맞는 펀칭 핀 규격을 확인해 드립니다.</div></div><div class="ord"><div class="oh">방문 예약</div><div class="od">시연을 보러 오시는 날짜는 아래 채널로 미리 예약해 주십시오.</div></div></div><p class="fnote"><a href="/parts/find.html">구하기 어려운 부품도 찾아 드립니다 →</a></p></div></details>
+<details class="fold" id="f-str"><summary><span class="fs-t"><b>구조와 압력</b><small>네 헤드 이동 · 유압 2단</small></span></summary><div class="fin"><p>펀칭 핀은 벌림 100mm · 전진 40mm로 움직입니다.</p><p>유압 평균압력은 120~150 bar이고, 자재 두께에 맞춰 두 단계로 바꿔 사용합니다.</p></div></details>
 </div>
 
-<div class="kpis"><div class="kpi"><div class="kv">3,400<span>mm</span></div><div class="kl">최대 펀칭거리</div></div><div class="kpi"><div class="kv">8.5<span>kW</span></div><div class="kl">소비전력</div></div><div class="kpi"><div class="kv">120~150<span>bar</span></div><div class="kl">유압 평균압력</div></div><div class="kpi"><div class="kv">2,500<span>kg</span></div><div class="kl">기계 중량</div></div></div>
-<div class="lineband"><div class="lb-strip"><img alt="APEX-IV" class="cur" src="https://img.changhoinc.com/products/202/img/1ce12010c48f.webp"/><a class="lb-go" href="wtmd-4cc-04.html"><img alt="WTMD-4CC-04" src="https://img.changhoinc.com/products/202/img/f046c348a60d.webp"/></a></div><div class="lb-cap">이 계열 2기종 — 지금 보시는 기종에 테두리가 있습니다</div></div>
-<div class="sec gallery-sec" id="real">
-<div class="eyebrow">APEX-IV</div>
-<div class="h2">실물 · 네 모서리 헤드와 압착 작업</div>
-<div class="sub">공급사 상세 사진과 제품 소개 영상 장면입니다. 창틀 네 모서리를 한 번에 압착하는 모습과 터치스크린 조작판을 볼 수 있습니다.</div>
-<div class="gallery"><div class="gcell"><img alt="네 모서리 헤드와 기계 틀" src="https://img.changhoinc.com/products/202/img/d63ebd71576e.webp"/><div class="gc">네 모서리 헤드와 기계 틀</div></div><div class="gcell"><img alt="모서리 헤드 가까이" src="https://img.changhoinc.com/products/202/img/0d574fd70d31.webp"/><div class="gc">모서리 헤드 가까이</div></div><div class="gcell"><img alt="창틀 네 모서리를 한 번에 압착" src="https://img.changhoinc.com/products/202/img/ef9824292a1a.webp"/><div class="gc">창틀 네 모서리를 한 번에 압착</div></div><div class="gcell"><img alt="모서리 압착 부위" src="https://img.changhoinc.com/products/202/img/3102ebcc9c07.webp"/><div class="gc">모서리 압착 부위</div></div><div class="gcell"><img alt="터치스크린 조작판" src="https://img.changhoinc.com/products/202/img/77f9a5819302.webp"/><div class="gc">터치스크린 조작판</div></div></div>
-</div>
-
-<div class="sec usp-sec">
-<div class="eyebrow">Selling Points</div>
-<div class="h2">APEX-IV의 <em>핵심 세 가지</em></div>
-<div class="sub">4헤드 코너 클램프기 기종군 2종 가운데 <b>APEX-IV</b>에 해당하는 내용입니다. 공급 방식과 사후 관리는 2종이 같습니다.</div>
-<div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>한 사이클에 코너 네 곳을 누릅니다</b><span>창짝을 올리면 네 코너가 동시에 눌립니다. 1헤드기로 같은 창짝을 처리하면 네 번, 2헤드기로는 두 번 고정해야 하므로 하루 물량이 정해진 현장에서는 이 차이만큼 작업 시간이 달라집니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>펀칭거리 510~3,400mm를 숫자로 세팅합니다</b><span>제어반(PLC)에 펀칭거리를 입력하면 네 헤드가 그 위치로 이동합니다. 510mm 소형 고정창부터 3,400mm 대형 창짝까지 같은 방법으로 세팅하므로 규격이 자주 바뀌는 현장에서 세팅 시간이 짧습니다.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>유압 평균압력 120~150 bar를 두 단계로 사용합니다</b><span>얇은 프로파일과 두꺼운 프로파일에 같은 압력을 걸면 코너 접합면 상태가 달라집니다. 자재 두께에 맞춰 단계를 바꿔 사용하시면 됩니다. 펀칭 핀은 벌림 100mm · 전진 40mm 규격으로 움직입니다.</span></div></div></div>
-</div>
-
-<div class="sec tech">
-<div>
-<div class="eyebrow ey">Drive &amp; Control</div>
-<div class="tl">제어반(PLC) 위치 결정과 <em>유압 2단</em>으로 네 코너의 압착 조건을 일정하게 맞춥니다</div>
-</div>
-<div class="tb">펀칭거리를 제어반(PLC)에 입력해 네 헤드의 위치를 정합니다. 펀칭 핀은 벌림 100mm · 전진 40mm 규격으로 움직이고, 유압 평균압력 120~150 bar를 두 단계로 전환합니다. 공기압력은 6~8 bar이며, 설치에는 4,100 × 2,160mm 자리와 380V 삼상 8.5kW 전원이 필요합니다.</div>
-</div>
-
-<div class="jstrip"><a href="index.html#journey">직접 수입 · 전시장 시연 · 입고 수리까지 저희가 직접 합니다 — <b>공급 과정 6단계 보기 →</b></a></div>
-
-<div class="sec usp-sec">
-<div class="eyebrow">Specifications</div>
-<div class="h2">APEX-IV <em>제원</em></div>
-<div class="sub">위 표가 이 모델의 값이고, 아래 표는 4헤드 코너 클램프기 기종군 2종에 공통으로 적용됩니다.</div>
-<table class="spectbl"><tr><th>모델명</th><td>APEX-IV</td></tr><tr><th>원산지</th><td>터키산</td></tr><tr><th>사용전원</th><td>380V</td></tr><tr><th>소비전력</th><td>8.5kW</td></tr><tr><th>공기압력</th><td>6~8 bar</td></tr><tr><th>펀칭 핀</th><td>벌림 100mm / 전진 40mm</td></tr><tr><th>가공 능력</th><td>펀칭거리 510~3,400mm / 유압 평균압력 120~150 bar</td></tr><tr><th>기계크기(mm)</th><td>4,100 × 2,160 × 2,822</td></tr><tr><th>중량</th><td>약 2,500kg</td></tr></table>
-<div class="sub" style="margin-top:18px;">아래 항목은 위 표의 2종에 동일하게 적용됩니다. 모델별로 달라지는 값은 자동화 범위 · 가공 프레임 크기 · 소비전력 · 크기 · 중량입니다.</div>
-<table class="spectbl"><tr><th>적용 소재</th><td>알루미늄 창호 프로파일 · 커튼월 프레임</td></tr><tr><th>압착 방식</th><td>펀칭 핀으로 코너 키를 눌러 고정하는 코너 크림핑</td></tr><tr><th>헤드 수</th><td>4헤드 — 한 사이클에 코너 4곳</td></tr><tr><th>제어</th><td>제어반(PLC) 위치 결정(APEX-IV) / 서보 17축 CNC(WTMD-4CC-04)</td></tr><tr><th>전원</th><td>380V 삼상 — 8.5kW(APEX-IV) · 13.83kW(WTMD-4CC-04)</td></tr><tr><th>공압</th><td>6~8 bar(APEX-IV)</td></tr><tr><th>펀칭 핀</th><td>벌림 100mm · 전진 40mm(APEX-IV) / 볼스크류 서보 싱글 나이프 2세트(WTMD-4CC-04)</td></tr><tr><th>원산지</th><td>기종별 표기 — 터키산 · 중국산(위 비교표 참조)</td></tr><tr><th>사후 관리</th><td>입고 수리 — 펀칭 핀 · 유압 부품 · 전장 부품 보유</td></tr></table>
-<div class="mats"><span class="mat">알루미늄 프로파일</span><span class="mat">커튼월 프레임</span></div>
-</div>
-
-<div class="sec gallery-sec">
-<div class="eyebrow">Real Product</div>
-<div class="h2">실물 · 대표 기종</div>
-<div class="sub">4헤드 코너 클램프기의 실물입니다. </div>
-<div class="gallery"><div class="gcell"><img alt="APEX-IV — 펀칭거리 510~3,400mm · 제어반(PLC) 제어 · 터키산" src="https://img.changhoinc.com/products/202/img/8bf3411340cf.webp"/><div class="gc">APEX-IV — 펀칭거리 510~3,400mm · 제어반(PLC) 제어 · 터키산</div></div><div class="gcell"><img alt="WTMD-4CC-04 — 서보 17축 CNC 자동 라인 · 프레임 최대 2,200 × 3,000mm" src="https://img.changhoinc.com/products/202/img/907fa5ab646b.webp"/><div class="gc">WTMD-4CC-04 — 서보 17축 CNC 자동 라인 · 프레임 최대 2,200 × 3,000mm</div></div></div>
-</div>
-
-<div class="sec lineup-sec">
-<div class="eyebrow">Line-up</div>
-<div class="h2">4헤드 코너 클램프기 <em>2종</em> 한눈에 비교</div>
-<div class="sub">지금 보고 계신 모델은 <b>APEX-IV</b>입니다. 조건이 맞지 않으시면 아래에서 다른 모델을 눌러 비교하실 수 있습니다. 다섯 기종군을 한 번에 보시려면 <a href="index.html">전체 색인</a>, 이 기종군 전체 비교표는 <a href="wtm-4cc.html">4헤드 코너 클램프기</a>에 있습니다. 앞 공정의 절단 장비는 <a href="../101/">알루미늄 절단기</a> 페이지에서 보실 수 있습니다.</div>
-<div class="lineup"><div class="lu cur"><div class="lm">APEX-IV</div><div class="ln">펀칭거리 510~3,400mm / 유압 평균압력 120~150 bar</div></div><a class="lu" href="wtmd-4cc-04.html" style="text-decoration:none;display:block;"><div class="lm">WTMD-4CC-04</div><div class="ln">프레임 500 × 700mm ~ 2,200 × 3,000mm</div></a></div>
-</div>
-
-<div class="sec">
-<div class="eyebrow">Order &amp; Shipping</div>
-<div class="h2">주문 · 출고 안내</div>
-<div class="orders"><div class="ord"><div class="oh">설치 자리와 전원</div><div class="od">4.1m × 2.2m 자리와 380V 삼상 8.5kW 전원, 6~8 bar 공압 배관이 필요합니다. 공장 도면을 보내 주시면 배치안을 그려 드립니다.</div></div><div class="ord"><div class="oh">펀칭 핀 규격 확인</div><div class="od">사용하시는 프로파일 단면도를 보내 주시면 맞는 펀칭 핀 규격을 확인해 드립니다.</div></div><div class="ord"><div class="oh">제작 · 수입 기간</div><div class="od">터키에서 제작해 들여오는 기종입니다. 제작과 운송에 상당한 기간이 걸리니, 그 기간까지 생각해 설치 일정을 여유 있게 잡아 주십시오. 국내에 재고가 있는지는 주문 전에 확인해 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">이 기종은 재고가 있으면 전시장에서 시연해 드리고, 없으면 작동 영상으로 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">부품 상시 보유</div><div class="od">펀칭 핀 · 유압 부품 · 전장 부품을 재고로 두고, 기계를 입고받아 직접 수리합니다.</div></div></div>
-<div class="sub" style="margin:16px 0 0;">구하기 어려운 부품도 <a href="/parts/find.html">찾아 드립니다</a>.</div>
-</div>
-
-<div class="sec">
-<div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
-<div class="chs">
-<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
-<a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
-<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
-<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
-<a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a>
-<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
-<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
-<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
-</div>
-</div>
-
-<div class="sec foot-cta" id="contact">
-<h3>APEX-IV 견적 문의</h3>
-<p>사용하시는 프로파일 단면과 하루 창짝 물량을 알려 주시면 이 모델이 맞는지 확인해 드립니다.</p>
-<div class="tels">
-<div>055-327-4112 <span>대표</span></div>
-<div>010-4465-4112 <span>휴대전화</span></div>
-<div>info@changhoinc.com <span>이메일</span></div>
-</div>
-</div>
+<div class="sec fsec foot-cta" id="contact"><h3>APEX-IV 견적 문의</h3>
+<div class="chs"><a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a><a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a><a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a><a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a></div></div>
 
 <div class="footer">
 <b>창호종합기계</b>
@@ -660,4 +706,6 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
-</body></html>
+<script id="fold-js">(function(){var c=[].slice.call(document.querySelectorAll('.fc'));c.forEach(function(b){b.addEventListener('click',function(){c.forEach(function(x){var o=x===b,g=document.getElementById(x.dataset.g);x.setAttribute('aria-pressed',o);g.hidden=!o;if(o)g.scrollLeft=0;});});});
+var bd=document.getElementById('band');[].forEach.call(document.querySelectorAll('.ba button'),function(b){b.addEventListener('click',function(){bd.scrollBy({left:b.dataset.d*bd.clientWidth*.85,behavior:'smooth'});});});
+function op(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true;}op();addEventListener('hashchange',op);})();</script></body></html>
