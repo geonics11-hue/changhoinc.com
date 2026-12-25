@@ -453,7 +453,127 @@ html{scroll-padding-top:112px}
 .chg-cat a.ptn:hover{color:#fff}
 </style>
 
-<style id="kpi-fit">@media(max-width:480px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.kpi{padding:22px 8px;}.kv{font-size:25px;}}</style></head>
+<style id="kpi-fit">@media(max-width:480px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.kpi{padding:22px 8px;}.kv{font-size:25px;}}</style><style id="fold-css">
+.fsec{padding:44px 56px;scroll-margin-top:112px}.fsec .h2{margin-bottom:18px}.fsec.gray{background:#f6f8fb}
+.hero.fh{grid-template-columns:.95fr 1.05fr}
+.hero.fh h1 em{white-space:nowrap}.hero.fh .ld,.fask,.fnote,.fmade,.fit,.fsec .h2,.fs-t,.fin .od,.fin .lm,.fin .ln,.fsec .spectbl th,.fsec .vt{word-break:keep-all}.fit a{white-space:nowrap}.fin .od a{color:var(--ac);font-weight:700}
+.hero.fh .ld p+p{margin-top:8px}.hero.fh .ld strong{color:var(--ink)}
+.fb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero.fh .fb .cta{margin:0;padding:14px 26px}
+.fask{font-size:15px;line-height:1.65;color:#4a5561;margin-top:12px}
+.kl small{font-size:.88em;display:inline-block}
+.fit{list-style:none;border-top:1px solid #dfe5ee}
+.fit li{display:grid;grid-template-columns:270px 1fr;gap:4px 20px;padding:14px 2px;border-bottom:1px solid #dfe5ee;font-size:17px;line-height:1.55}
+.fit span{color:#37414d}.fit a,.fmade a,.ftop a{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px;font-size:17px}.ba{display:flex;gap:6px}
+.ba button{width:44px;height:44px;border:1px solid #d7dfea;border-radius:50%;background:#fff;color:var(--ac);font-size:24px;line-height:1;cursor:pointer}
+.band{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.bc{flex:0 0 132px;min-width:0;scroll-snap-align:start;border:1px solid #dfe5ee;border-radius:8px;background:#fff;padding:8px 6px 10px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.35}
+.bc img{width:100%;height:70px;object-fit:contain;display:block;margin-bottom:6px}.bc b{display:block;font-size:13.5px}.bc span{display:block;font-size:13px;color:#5c6673;margin-top:2px;word-break:keep-all}
+a.bc:hover{border-color:var(--ac)}.bc.cur{border:2px solid var(--ac);padding:7px 5px 9px}.bc.cur span{color:var(--ac);font-weight:700}.fnote a{color:var(--ac);font-weight:700}
+.fnote{font-size:15px;line-height:1.65;color:#4a5561;margin-top:12px}
+.fmade{font-size:17px;line-height:1.7;margin-top:24px;padding:18px 20px;background:#f6f8fb;border-radius:8px}
+.fcs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fc{flex:none;min-height:44px;font-family:inherit;font-size:15px;font-weight:700;padding:0 16px;border:1px solid #d7dfea;border-radius:22px;background:#fff;color:#37414d;cursor:pointer}
+.fc span{font-weight:400}.fc[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.gallery.fs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}.gallery.fs[hidden]{display:none}
+.fs .gcell{flex:0 0 300px;scroll-snap-align:start}.fs .gcell img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}.fs .gc{color:#4a5561}
+.fst{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fst li{background:#fff;border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.fst img{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:10px}.fst b,.fst span{display:block;padding:0 12px}.fst b{font-size:17px}.fst span{font-size:15px;color:#4a5561}
+#manual{margin-top:16px}.fsec .vfacade.vshort{max-width:260px;margin:0}.fsec .vfacade.vshort+.vmore{margin:18px 0 0}
+.fold{border:1px solid #d7dfea;border-radius:10px;background:#fff;margin-top:12px;scroll-margin-top:112px}.fold:first-child{margin-top:0}
+.fold summary{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}.fs-t{flex:1;min-width:0}.fs-t b{display:block;font-size:17px;line-height:1.45}.fs-t small{display:block;font-size:14.5px;line-height:1.5;color:#5c6673;margin-top:2px}
+.fold summary::after{content:"";width:9px;height:9px;border:solid var(--ac);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+.fold[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.fin{padding:4px 18px 18px}.ftop{margin-bottom:12px;font-size:16px}
+.ft{display:flex;gap:12px;align-items:center;text-decoration:none}.ft img{width:64px;height:44px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
+.foot-cta .chs{max-width:760px;margin:18px auto 0}
+@media(max-width:760px){.fsec{padding:30px 18px}.fsec .h2{font-size:23px;margin-bottom:12px}
+.hero.fh{grid-template-columns:minmax(0,1fr);padding:14px 18px 22px;gap:14px}.hero.fh .hcard{min-height:0;padding:8px}.hero.fh .hcard img{max-height:220px}
+.hero.fh h1{font-size:25px}.hero.fh .en{margin-top:4px}.hero.fh .ld{margin-top:10px;font-size:16px;line-height:1.65}.fb{margin-top:16px}.hero.fh .fb .cta{flex:1 1 auto;justify-content:center;padding:13px 14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.kpi{padding:14px 2px!important;border-bottom:0!important}.kv{font-size:20px!important}.kv span{font-size:11px;margin-left:1px}.kl{font-size:12.5px;line-height:1.4}.kl small{display:block;font-size:11.5px;letter-spacing:-.4px}
+.fit li{grid-template-columns:minmax(0,1fr);font-size:16px}.fmade{font-size:16px;padding:15px 16px}
+.fst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fst img{height:120px}
+.fs .gcell{flex-basis:78%}.bc{flex-basis:118px}.ba{display:none}.bh{font-size:16px}.fold summary{padding:14px}.fin{padding:2px 12px 14px}.fin .lineup,.fin .orders{grid-template-columns:minmax(0,1fr)}
+#spec .spectbl th{width:104px;padding:10px;font-size:14px}#spec .spectbl td{padding:10px;font-size:14.5px}
+.foot-cta .chs{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-cta .ch{padding:16px 4px}.foot-cta .ch .cn{font-size:13px;letter-spacing:-.3px}}
+@media print{.gallery.fs,.gallery.fs[hidden]{display:grid;grid-template-columns:repeat(3,1fr)}.fcs,.ba{display:none}.band{flex-wrap:wrap}}
+</style><style id="look-css">
+:root{--lb:#f1f3f7;--ln:#dde3ec}
+.hero.fh{align-items:stretch;gap:48px;padding:44px 56px}.hero.fh>div:last-child{align-self:center}
+.hero.fh .hcard{padding:16px;border-radius:10px;border-color:#EF8943 var(--ln) var(--ln)}.hero.fh .hcard img{max-height:430px;width:100%}
+.kpis{background:var(--lb);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.kpi{border-right-color:var(--ln)}.kl{color:#56606e;font-size:14px}
+.vtop{border-bottom:1px solid var(--ln)}
+.vrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,.97fr);gap:14px}.vst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vtop .vfacade.vshort.vs{max-width:none;margin:0;aspect-ratio:9/15;border-color:var(--ln);background:#fff}.vtop .vs img{height:100%;opacity:1;object-fit:cover}
+.vtop .vplay{width:62px;height:62px;background:rgba(22,26,34,.6)}.vtop .vfacade.vshort.vs .vt{font-size:14.5px;padding:44px 14px 14px;line-height:1.45;word-break:keep-all}
+.yc{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;word-break:keep-all}
+.yc b{font-size:15.5px}.yc p{font-size:14.5px;line-height:1.6;color:#4a5561}
+.ys{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ac);border:1px solid #b9c3da;font-size:14px;font-weight:700;padding:7px 14px;border-radius:18px;margin-top:4px;text-decoration:none}.ys:hover{background:var(--lb)}.ys svg{flex:none}
+.yv{font-size:14px;font-weight:600;padding:4px 0;color:#4a5561}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:0}
+.fit li{display:block;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}
+.fit li b{display:block;background:var(--lb);border-bottom:1px solid var(--ln);padding:12px 16px;font-size:16px}
+.fit li span{display:block;padding:14px 16px 16px;font-size:16px;line-height:1.7}.nw{font-style:normal;white-space:nowrap}
+.bh{margin-top:36px;font-size:19px}
+.band{gap:12px;padding-bottom:14px}.band::-webkit-scrollbar,.gallery.fs::-webkit-scrollbar{height:6px}.band::-webkit-scrollbar-thumb,.gallery.fs::-webkit-scrollbar-thumb{background:#c5ccd8;border-radius:3px}.band::-webkit-scrollbar-track,.gallery.fs::-webkit-scrollbar-track{background:var(--lb);border-radius:3px}
+.bc,.bc.cur{flex:0 0 146px;display:flex;flex-direction:column;padding:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;transition:border-color .15s}
+.bp{padding:10px 8px}.bc .bp img{height:112px;margin:0}
+.bt{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--lb);border-top:1px solid var(--ln);padding:10px 6px 12px}
+.bc b{font-size:14.5px;letter-spacing:-.2px}.bc span{font-size:13.5px;color:#4a5561;margin-top:3px}
+a.bc:hover .bt{background:#e6eaf3}
+.bc.cur{border-color:var(--ac)}.bc.cur .bt{background:var(--ac);border-color:var(--ac);color:#fff}.bc.cur .bt span{color:#fff;font-weight:600}
+.fmade{background:#fff;border:1px solid var(--ln);border-radius:10px}
+.fs .gcell{flex:0 0 calc((100% - 24px)/3);border-color:var(--ln);border-radius:10px}.fs .gcell .gc{background:#fff;border-top:1px solid var(--ln);color:#161a22;font-size:14.5px;font-weight:700;padding:11px 14px}
+.fst li{border-color:var(--ln);display:flex;flex-direction:column;padding:0;background:var(--lb)}.fst img{height:170px;margin:0;border-bottom:1px solid var(--ln)}
+.fst b{padding:14px 14px 0;display:flex;align-items:center;gap:8px}.fst b i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.fst span{padding:6px 14px 16px}
+.fsec#spec .spectbl{display:block;background:#fff;border-color:var(--ln);border-radius:10px;overflow:hidden}
+.fsec#spec .spectbl tbody{display:grid;grid-template-columns:1fr 1fr}.fsec#spec .spectbl tr{display:grid;grid-template-columns:140px minmax(0,1fr)}.fsec#spec .spectbl tr:nth-child(7){grid-column:1/-1}
+.fsec#spec .spectbl tr th{background:var(--lb);width:auto;border-bottom:1px solid var(--ln);padding:13px 16px}.fsec#spec .spectbl tr td{border-bottom:1px solid var(--ln);padding:13px 16px;word-break:keep-all}
+.fsec#spec .spectbl tr:nth-last-child(-n+2) th,.fsec#spec .spectbl tr:nth-last-child(-n+2) td{border-bottom:0}
+.fsec#spec .mdl{background:#fff;color:var(--ac);border:1.5px solid var(--ac);padding:12px 20px;font-size:16px}
+.fold{border-color:var(--ln)}
+@media(max-width:760px){.hero.fh{padding:14px 18px 22px;gap:14px}.hero.fh .hcard img{max-height:270px}.kl{font-size:12.5px}
+.vrow{grid-template-columns:minmax(0,1fr)}.vst{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;padding-bottom:6px}.vst .vs{flex:0 0 46%;scroll-snap-align:start}
+.yc{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;padding:12px 14px;gap:6px 14px}.yc p{display:none}.yc b{width:100%;font-size:15px}.ys{margin:0}
+.fit{grid-template-columns:minmax(0,1fr);gap:10px}.fit li b{padding:10px 14px}.fit li span{padding:11px 14px 13px}
+.bh{margin-top:28px;font-size:17px}.bc,.bc.cur{flex-basis:134px}.bc .bp img{height:100px}
+.fs .gcell{flex-basis:78%}.fst img{height:120px}.fst b{padding:11px 10px 0;gap:6px;font-size:16px}.fst span{padding:5px 10px 13px}
+.fsec#spec .spectbl tbody{grid-template-columns:minmax(0,1fr)}.fsec#spec .spectbl tr{grid-template-columns:104px minmax(0,1fr)}.fsec#spec .spectbl tr:nth-child(7){grid-column:auto}.fsec#spec .spectbl tr th,.fsec#spec .spectbl tr td{padding:10px}
+.fsec#spec .spectbl tr:nth-last-child(2) th,.fsec#spec .spectbl tr:nth-last-child(2) td{border-bottom:1px solid var(--ln)}}
+</style><style id="mach-css">
+.hl{display:flex;flex-direction:column;gap:12px}.hero.fh .hcard{flex:1;min-height:330px}
+.hth{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.hth button{padding:0 0 7px;border:1px solid var(--ln);border-radius:8px;background:#fff;overflow:hidden;font:inherit;font-size:13.5px;line-height:1.2;color:#37414d;cursor:pointer}
+.hth img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:7px}.hth button:first-child img{object-fit:contain;padding:3px}.hth button[aria-pressed=true]{outline:2px solid var(--ac);font-weight:700;color:var(--ac)}
+.hero.fh .hcard.ph{padding:0;overflow:hidden}.hero.fh .hcard.ph img{max-height:none;height:100%;object-fit:cover}.hero.fh h1 em{white-space:normal}.hero.fh h1 em i{font-style:normal;white-space:nowrap}
+.vwide{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start}.vwide.one{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.vtop .vwide .vfacade{width:100%;max-width:none;margin:0;aspect-ratio:16/9;background:#fff;border-color:var(--ln)}.vtop .vwide .vfacade img{width:100%;height:100%;object-fit:contain;opacity:1}
+.vwide.vs1{grid-template-columns:260px minmax(0,1fr)}.vtop .vwide.vs1 .vfacade{aspect-ratio:9/16}.vtop .vwide.vs1 .vfacade img{object-fit:cover}
+.vside{display:flex;flex-direction:column;gap:12px}.vl{border:1px solid var(--ln);border-radius:10px;overflow:hidden}.vl a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all}.vl a+a{border-top:1px solid var(--ln)}.vl a:hover{background:var(--lb)}.vl span{color:#5c6673;white-space:nowrap}.vside .yc{flex:1}
+.fs .gcell img{object-fit:cover}
+.svc{margin-top:24px;border:1px solid var(--ln);border-radius:10px;background:#fff;overflow:hidden}.svc>div{display:grid;grid-template-columns:150px minmax(0,1fr)}.svc>div+div{border-top:1px solid var(--ln)}.svc dt{white-space:nowrap;background:var(--lb);font-weight:700;font-size:16px;padding:15px 18px}.svc dd{margin:0;padding:15px 18px;font-size:16px;line-height:1.65;word-break:keep-all}.svc a{color:var(--ac);font-weight:700;white-space:nowrap}
+.fsec#spec .spectbl tbody{grid-auto-flow:dense}.fsec#spec .spectbl tr:nth-child(7){grid-column:auto}.fsec#spec .spectbl tr.w{grid-column:1/-1}.fsec#spec .spectbl tr:nth-last-child(-n+2) th,.fsec#spec .spectbl tr:nth-last-child(-n+2) td{border-bottom:1px solid var(--ln)}.fsec#spec .spectbl{border-bottom:0}
+@media(max-width:760px){.svc>div{grid-template-columns:98px minmax(0,1fr)}.svc dt,.svc dd{padding:13px 12px;font-size:15.5px}.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis.k2 .kpi:nth-child(-n+2){border-bottom:1px solid var(--ln)!important}.hero.fh .hcard{min-height:0;aspect-ratio:4/3;flex:none}.hero.fh .hcard img{max-height:none;height:100%;object-fit:contain}.hth{gap:5px}.hth button{font-size:12.5px}.vwide,.vwide.one,.vwide.vs1{grid-template-columns:minmax(0,1fr)}.vtop .vwide.vs1 .vfacade{max-width:240px;margin:0 auto}.fsec#spec .spectbl tr.w{grid-column:auto}}
+@media(min-width:761px) and (max-width:1000px){.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis.k2 .kpi:nth-child(-n+2){border-bottom:1px solid var(--ln)!important}}
+h1{word-break:keep-all;overflow-wrap:anywhere}
+</style><style id="pick-css">
+.pgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}.pg{grid-column:1/-1;min-width:0}.pg.sm{grid-column:auto}.pg.sm .pgr{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.sm .pgr .bc .bp img{height:140px}.pg h3{font-size:20px;line-height:1.4;word-break:keep-all}.pg h3 small{font-size:15px;font-weight:600;color:#5c6673;margin-left:6px;white-space:nowrap}
+.pg>p{font-size:16.5px;line-height:1.7;color:#37414d;margin:6px 0 14px;word-break:keep-all;max-width:820px}
+.pgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.pgr .bc{flex:none}.pgr .bc .bp img{height:118px}.pgr .bt{justify-content:flex-start}.pgr .bt b,.pgr .bt span{word-break:keep-all;overflow-wrap:anywhere}
+#compare .sizetbl{background:#fff}#compare .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ln);border-radius:10px}
+.vwide.vlist{grid-template-columns:1fr 1fr}.vwide.v2{grid-template-columns:minmax(0,1.75fr) minmax(0,.55fr) minmax(0,.8fr)}.vtop .vwide.v2 .vfacade.vshort{aspect-ratio:9/16}.vtop .vwide.v2 .vfacade.vshort img{object-fit:cover}
+.vwide.v2 .vl{grid-column:3;grid-row:1/span 2;align-self:start}.vwide.v2 .yc{grid-column:1/3;align-self:start}.vwide.v2{grid-template-rows:auto 1fr}
+.vwide.v1{grid-template-columns:minmax(0,1.75fr) minmax(0,.95fr)}.vwide.v1 .vl{grid-column:2}.vwide.v1 .yc{grid-column:1}
+.tn a{color:inherit;font-weight:700}.pgr .bc.ct .bp{padding:0}.pgr .bc.ct .bp img{object-fit:cover;width:100%;height:142px}
+.vwide.vlong{grid-template-columns:minmax(0,1.75fr) minmax(0,.95fr)}.vwide.vlong.vs{grid-template-columns:minmax(0,1.75fr) minmax(0,.55fr) minmax(0,.8fr)}.vwide.vlong .yc{align-self:start}.vwide.vlong .vl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:0}.vtop .vwide.vlong .vfacade.vshort{aspect-ratio:9/16}
+.vwide.w2{grid-template-columns:1fr 1fr}.vwide.w2 .vside{grid-column:1/-1}
+.mnl{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:18px 20px;margin-bottom:12px}.mnl b{font-size:18px}.mnl p{font-size:16px;line-height:1.7;color:#37414d;margin:6px 0 12px;word-break:keep-all}.mnl>div{display:flex;flex-wrap:wrap;gap:10px}
+.tn{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.75;color:#4a5563;word-break:keep-all}
+.svc dt{white-space:normal;word-break:keep-all}.fsec#common .spectbl{border:1px solid var(--ln)}
+@media(max-width:1000px){.pgr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.pgs{grid-template-columns:minmax(0,1fr);gap:26px}.pg.sm .pgr .bc .bp img{height:96px}.wrap .kpis .kpi .kv{font-size:17px;letter-spacing:-.05em;line-height:1.2}.wrap .kpis .kpi .kv span{display:block;font-size:11px;margin:2px 0 0;min-height:13px}.kpis .kl{word-break:keep-all;padding:0 2px}#compare .sizetbl{min-width:660px}.vwide.v2 .vl,.vwide.v2 .yc{grid-column:auto;grid-row:auto}.pgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pgr .bc .bp img{height:96px}.pg h3{font-size:18px}.pg>p{font-size:16px}.vwide.vlist,.vwide.vlong,.vwide.vlong.vs,.vwide.vlong .vl,.vwide.v2,.vwide.v1,.vwide.w2{grid-template-columns:minmax(0,1fr)}.vtop .vwide.vlong .vfacade.vshort,.vtop .vwide.v2 .vfacade.vshort{max-width:200px;margin:0 auto}}
+</style></head>
 <body>
 <!-- ===== 공통 상단 메뉴 줄 (chg) ===== -->
 <header class="chg">
@@ -475,108 +595,38 @@ html{scroll-padding-top:112px}
 <div class="rt">205. 알루미늄 펀칭기 · 가공 금형<br/>055-327-4112</div>
 </div>
 
-<div class="hero">
+<div class="hero fh">
+<div class="hl"><div class="hcard"><img alt="2도(상·하) 파이프 R노칭 금형 WTM-R217D-2" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div></div>
 <div>
-<div class="ey">Pipe R-Notching Die</div>
-<h1>파이프 R노칭 금형 12종</h1><div class="ld"><strong>파이프 끝을 R 모양으로 노칭합니다</strong></div>
-<div class="en">PIPE R-NOTCHING DIE · 12 ITEMS · 15A–50A · UPPER &amp; LOWER TYPE / LOWER TYPE</div>
-<div class="ld">파이프를 T자나 직각으로 용접하기 전에, 맞닿는 끝을 상대 파이프 곡면에 맞춰 R 모양으로 노칭하는 금형입니다. 1헤드 유압 펀칭기 WTMQ-HP100-1에 원터치 슬롯으로 장착하며, 15A부터 50A까지 여섯 규격이 2도(상·하)형과 1도(하)형으로 나뉩니다.</div>
-<div class="pills"><span class="pill pr">15A~50A 6규격</span><span class="pill pb">2도(상·하) · 1도(하)</span><span class="pill pb">SKD-11 · HRC 58~62</span><span class="pill pb">WTMQ-HP100-1 원터치 장착</span></div>
-<a class="cta" href="#contact">모델 선정 · 견적 문의</a><a class="cta cta-store" href="https://smartstore.naver.com/changho" rel="noopener" target="_blank">스마트스토어 바로가기</a>
+<h1>파이프 R노칭 금형 12종</h1>
+<div class="ld"><p><strong>파이프 끝을 둥글게 따내는 금형입니다.</strong></p><p>파이프를 T자로 용접하기 전에, 맞닿을 파이프의 둥근 면에 맞춰 끝을 따냅니다.</p><p>파이프 규격마다 금형이 다릅니다. <b>금형을 다는 유압 펀칭기 WTMQ-HP100-1은 별도입니다.</b></p></div>
+<div class="fb"><a class="cta" href="#pick">기종 고르기</a><a class="cta cta-store" href="#contact">견적 문의</a></div>
+<p class="fask">파이프 외경과 두께, 용접 이음 도면을 알려 주시면 맞는 금형을 골라 드립니다.</p>
+</div></div>
+
+<div class="kpis"><div class="kpi"><div class="kv">12<span>종</span></div><div class="kl">이 기종군 품목</div></div><div class="kpi"><div class="kv">6<span>규격</span></div><div class="kl">파이프 규격 수</div></div><div class="kpi"><div class="kv">21.7~60.5<span>mm</span></div><div class="kl">파이프 외경</div></div><div class="kpi"><div class="kv">58~62<span>HRC</span></div><div class="kl">칼날 경도</div></div></div>
+
+<div class="sec fsec" id="pick"><div class="h2"><em>파이프 규격</em>을 정하신 뒤 <em>따내는 방식</em>을 고르시면 됩니다</div>
+<div class="pgs">
+<div class="pg"><h3>위아래를 함께 따내는 금형 — 2도(상·하)<small>6종</small></h3><p>모델명 끝이 D-2입니다. 15A(Φ21.7mm)부터 50A(Φ60.5mm)까지 있습니다.</p><div class="pgr"><a class="bc" href="wtm-r217d-2.html"><div class="bp"><img alt="WTM-R217D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R217D-2</b><span>15A · 2도(상·하)</span></div></a><a class="bc" href="wtm-r272d-2.html"><div class="bp"><img alt="WTM-R272D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R272D-2</b><span>20A · 2도(상·하)</span></div></a><a class="bc" href="wtm-r340d-2.html"><div class="bp"><img alt="WTM-R340D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R340D-2</b><span>25A · 2도(상·하)</span></div></a><a class="bc" href="wtm-r427d-2.html"><div class="bp"><img alt="WTM-R427D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R427D-2</b><span>32A · 2도(상·하)</span></div></a><a class="bc" href="wtm-r486d-2.html"><div class="bp"><img alt="WTM-R486D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R486D-2</b><span>40A · 2도(상·하)</span></div></a><a class="bc" href="wtm-r605d-2.html"><div class="bp"><img alt="WTM-R605D-2" loading="lazy" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div><div class="bt"><b>WTM-R605D-2</b><span>50A · 2도(상·하)</span></div></a></div></div>
+<div class="pg"><h3>아래쪽만 따내는 금형 — 1도(하)<small>6종</small></h3><p>모델명 끝이 S-1입니다. 파이프 규격은 위와 같습니다.</p><div class="pgr"><a class="bc" href="wtm-r217s-1.html"><div class="bp"><img alt="WTM-R217S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R217S-1</b><span>15A · 1도(하)</span></div></a><a class="bc" href="wtm-r272s-1.html"><div class="bp"><img alt="WTM-R272S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R272S-1</b><span>20A · 1도(하)</span></div></a><a class="bc" href="wtm-r340s-1.html"><div class="bp"><img alt="WTM-R340S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R340S-1</b><span>25A · 1도(하)</span></div></a><a class="bc" href="wtm-r427s-1.html"><div class="bp"><img alt="WTM-R427S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R427S-1</b><span>32A · 1도(하)</span></div></a><a class="bc" href="wtm-r486s-1.html"><div class="bp"><img alt="WTM-R486S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R486S-1</b><span>40A · 1도(하)</span></div></a><a class="bc" href="wtm-r605s-1.html"><div class="bp"><img alt="WTM-R605S-1" loading="lazy" src="https://img.changhoinc.com/products/205/img/cdd6f86374c6.jpg"/></div><div class="bt"><b>WTM-R605S-1</b><span>50A · 1도(하)</span></div></a></div></div>
 </div>
-<div class="hcard"><img alt="2도(상·하) 파이프 R노칭 금형 WTM-R217D-2" src="https://img.changhoinc.com/products/205/img/991eec69bc05.jpg"/></div>
+<p class="fnote">사진을 누르면 그 기종의 제원과 사진을 보실 수 있습니다. 어느 쪽인지 모르시면 문의해 주십시오.</p>
+<dl class="svc"><div><dt>작업 안전</dt><dd>펀치나 다이를 빼고 간격을 맞추는 일이 생기면 먼저 연락해 주십시오. 이 작업은 경험이 많은 분이나 금형 일을 하시는 분이 하셔야 합니다.</dd></div><div><dt>시연</dt><dd>시연은 전시장에서 진행합니다. 맞는 금형과 펀칭기가 있는지 방문 전에 먼저 확인해 주십시오.</dd></div><div><dt>제작 · 재주문</dt><dd>주문제작 품목은 제작 기간을 먼저 알려 드립니다. 금형이 닳으면 같은 규격으로 다시 주문하실 수 있습니다.</dd></div><div><dt>부품 · 수리</dt><dd>부품과 금형은 제조사에서 공급받습니다. 고장이 나면 사진과 영상을 먼저 받아 보고 수리 방법을 정합니다. <a href="/service/">수리 안내 보기 →</a></dd></div></dl></div>
+
+<div class="sec fsec gray" id="real"><div class="h2">실물 사진</div>
+<div class="fcs"><button type="button" class="fc" aria-controls="g0" data-g="g0" aria-pressed="true">금형 세팅과 가공 <span>3</span></button><button type="button" class="fc" aria-controls="g1" data-g="g1" aria-pressed="false">금형 <span>2</span></button></div><div class="gallery fs" id="g0" tabindex="0" role="group" aria-label="금형 세팅과 가공"><div class="gcell"><img alt="출고 전 금형을 단 유압 펀칭기" src="https://img.changhoinc.com/products/205/img/030dc1f3ea04.webp"/><div class="gc">출고 전 금형을 단 유압 펀칭기</div></div><div class="gcell"><img alt="금형 세팅을 마친 기계" src="https://img.changhoinc.com/products/205/img/b9fc1038c41a.webp"/><div class="gc">금형 세팅을 마친 기계</div></div><div class="gcell"><img alt="R노칭한 파이프 끝" src="https://img.changhoinc.com/products/205/img/12e52064a870.webp"/><div class="gc">R노칭한 파이프 끝</div></div></div><div class="gallery fs" id="g1" tabindex="0" role="group" aria-label="금형" hidden><div class="gcell"><img alt="2도(상·하) 노칭 금형 — WTM-R217D-2 외 5종" src="https://img.changhoinc.com/products/205/img/4017436f3d3e.jpg"/><div class="gc">2도(상·하) 노칭 금형 — WTM-R217D-2 외 5종</div></div><div class="gcell"><img alt="1도(하) 노칭 금형 — WTM-R217S-1 외 5종" src="https://img.changhoinc.com/products/205/img/2585a35c9953.jpg"/><div class="gc">1도(하) 노칭 금형 — WTM-R217S-1 외 5종</div></div></div><p class="fnote">같은 방식의 금형 여섯 가지는 같은 사진을 함께 사용합니다. 사진을 누르면 크게 보입니다.</p></div>
+
+<div class="sec fsec ffolds">
+<details class="fold" id="compare"><summary><span class="fs-t"><b>12종을 한 표로 비교</b><small>크기 · 전원 · 중량 · 원산지</small></span></summary><div class="fin"><div class="tw"><table class="sizetbl"><thead><tr><th class="tc"></th><th>#</th><th>모델</th><th>적용 파이프 · 노칭 방식</th><th>크기 · 중량 · 원산지</th></tr></thead>
+<tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">2도(상·하) 노칭 금형</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">1</td><td><span class="sh"><a href="wtm-r217d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R217D-2</a></span><br/>15A 파이프 R노칭 금형</td><td class="ss">15A(Φ21.7mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">2</td><td><span class="sh"><a href="wtm-r272d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R272D-2</a></span><br/>20A 파이프 R노칭 금형</td><td class="ss">20A(Φ27.2mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">3</td><td><span class="sh"><a href="wtm-r340d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R340D-2</a></span><br/>25A 파이프 R노칭 금형</td><td class="ss">25A(Φ34.0mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">4</td><td><span class="sh"><a href="wtm-r427d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R427D-2</a></span><br/>32A 파이프 R노칭 금형</td><td class="ss">32A(Φ42.7mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">5</td><td><span class="sh"><a href="wtm-r486d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R486D-2</a></span><br/>40A 파이프 R노칭 금형</td><td class="ss">40A(Φ48.6mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">6</td><td><span class="sh"><a href="wtm-r605d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R605D-2</a></span><br/>50A 파이프 R노칭 금형</td><td class="ss">50A(Φ60.5mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">1도(하) 노칭 금형</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">7</td><td><span class="sh"><a href="wtm-r217s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R217S-1</a></span><br/>15A 파이프 R노칭 금형</td><td class="ss">15A(Φ21.7mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">8</td><td><span class="sh"><a href="wtm-r272s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R272S-1</a></span><br/>20A 파이프 R노칭 금형</td><td class="ss">20A(Φ27.2mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">9</td><td><span class="sh"><a href="wtm-r340s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R340S-1</a></span><br/>25A 파이프 R노칭 금형</td><td class="ss">25A(Φ34.0mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">10</td><td><span class="sh"><a href="wtm-r427s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R427S-1</a></span><br/>32A 파이프 R노칭 금형</td><td class="ss">32A(Φ42.7mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">11</td><td><span class="sh"><a href="wtm-r486s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R486S-1</a></span><br/>40A 파이프 R노칭 금형</td><td class="ss">40A(Φ48.6mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">12</td><td><span class="sh"><a href="wtm-r605s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R605S-1</a></span><br/>50A 파이프 R노칭 금형</td><td class="ss">50A(Φ60.5mm) · 1도(하) 노칭</td><td class="st">—</td></tr></tbody></table></div><p class="fnote">모델명을 누르면 그 기종 쪽으로 넘어갑니다. 표를 옆으로 밀면 나머지 값이 보입니다.</p><ul class="tn"><li>R노칭 금형 12종의 크기 · 중량 · 원산지는 문의해 주시면 확인해 알려 드립니다.</li><li>12종 모두 1헤드 유압 펀칭기 WTMQ-HP100-1에 원터치 슬롯으로 장착합니다.</li></ul></div></details>
+<details class="fold" id="f-spec"><summary><span class="fs-t"><b>공통 사양</b><small>적용 파이프 · 노칭 방식 · 재질 · 호환 · 장착 · 사후 관리</small></span></summary><div class="fin"><table class="spectbl"><tr><th>적용 파이프</th><td>15A(Φ21.7) · 20A(Φ27.2) · 25A(Φ34.0) · 32A(Φ42.7) · 40A(Φ48.6) · 50A(Φ60.5mm)</td></tr><tr><th>노칭 방식</th><td>2도(상·하) 수직 유압 전단 · 1도(하) 수직 유압 전단</td></tr><tr><th>재질</th><td>SKD-11 합금공구강 고주파 열처리 · HRC 58~62</td></tr><tr><th>호환 · 장착</th><td>1헤드 유압 펀칭기 WTMQ-HP100-1 · 원터치 슬롯 교체 장착</td></tr><tr><th>사후 관리</th><td>교체 금형 · 같은 규격 재주문 — 제작 기간을 먼저 알려 드립니다</td></tr></table></div></details>
+<details class="fold" id="f-ord"><summary><span class="fs-t"><b>주문 전에</b><small>규격 확인 · 다는 펀칭기</small></span></summary><div class="fin"><div class="orders"><div class="ord"><div class="oh">규격 확인</div><div class="od">같은 호칭이라도 파이프 외경을 먼저 재 주십시오. 어느 방식인지 정하기 어려우시면 이음 도면을 보내 주십시오.</div></div><div class="ord"><div class="oh">다는 펀칭기</div><div class="od">본체는 <a href="../103/tp-m100p1.html">WTMQ-HP100-1</a>입니다. 파이프 R노칭만 하는 전용 기계는 <a href="../109/wtm-notcher.html">R 노칭기</a>에 있습니다.</div></div></div><p class="fnote"><a href="/parts/find.html">구하기 어려운 부품도 찾아 드립니다 →</a></p></div></details>
+<details class="fold" id="f-line"><summary><span class="fs-t"><b>다른 기종군 보기</b><small>셔터 슬랫 CNC 펀칭기 · 패널 샤링기 · 유압 펀칭기 · 물구멍 개공기 · 알루미늄 가공 금형 · 파이프 가공 금형</small></span></summary><div class="fin"><div class="lineup"><a class="lu" href="wtm-spm-01.html" style="text-decoration:none;display:block;"><div class="lm">셔터 슬랫 CNC 펀칭기</div><div class="ln">1종 · 펀칭 지름 Φ5 · Φ8 · 행정 80mm</div></a><a class="lu" href="wtm-press.html" style="text-decoration:none;display:block;"><div class="lm">패널 샤링기 · 유압 펀칭기</div><div class="ln">5종 · 샤링기 2 · 유압 펀칭기 2 · 힌지 가공기 1</div></a><a class="lu" href="wtm-2b.html" style="text-decoration:none;display:block;"><div class="lm">물구멍 개공기</div><div class="ln">8종 · 수동 레버식 6 · 유압 생산용 1 · 에어식 1</div></a><a class="lu" href="wtm-al-die.html" style="text-decoration:none;display:block;"><div class="lm">알루미늄 가공 금형</div><div class="ln">4종 · 롤러 가이드 · 주날 · 유압 펀칭기 전용 2</div></a><a class="lu" href="wtm-pipe-die.html" style="text-decoration:none;display:block;"><div class="lm">파이프 가공 금형</div><div class="ln">5종 · 원형 파이프 · 각관 펀칭 · 각관 절단 · 90도 절곡 · 태양광 브래킷</div></a><div class="lu cur"><div class="lm">파이프 R노칭 금형</div><div class="ln">12종 · 2도(상·하) 6 · 1도(하) 6 · 15A~50A</div></div></div></div></details>
 </div>
 
-<div class="kpis"><div class="kpi"><div class="kv">12<span>종</span></div><div class="kl">이 기종군 품목</div></div><div class="kpi"><div class="kv">6<span>규격</span></div><div class="kl">파이프 규격 수</div></div><div class="kpi"><div class="kv">21.7~60.5<span>mm</span></div><div class="kl">파이프 외경</div></div><div class="kpi"><div class="kv">58~62<span>HRC</span></div><div class="kl">칼날 경도</div></div></div><div class="lineband"><div class="lb-strip"><a class="lb-go" href="wtm-r217d-2.html"><img alt="WTM-R217D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r272d-2.html"><img alt="WTM-R272D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r340d-2.html"><img alt="WTM-R340D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r427d-2.html"><img alt="WTM-R427D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r486d-2.html"><img alt="WTM-R486D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r605d-2.html"><img alt="WTM-R605D-2" class="cur" src="https://img.changhoinc.com/products/205/img/234c34a9bea6.jpg"/></a><a class="lb-go" href="wtm-r217s-1.html"><img alt="WTM-R217S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a><a class="lb-go" href="wtm-r272s-1.html"><img alt="WTM-R272S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a><a class="lb-go" href="wtm-r340s-1.html"><img alt="WTM-R340S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a><a class="lb-go" href="wtm-r427s-1.html"><img alt="WTM-R427S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a><a class="lb-go" href="wtm-r486s-1.html"><img alt="WTM-R486S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a><a class="lb-go" href="wtm-r605s-1.html"><img alt="WTM-R605S-1" class="cur" src="https://img.changhoinc.com/products/205/img/2ee7e2d5ee14.jpg"/></a></div><div class="lb-cap">이 계열 12기종 — 아래에서 기종별 사양을 보실 수 있습니다</div></div>
-<div class="sec gallery-sec" id="real">
-<div class="eyebrow">실물 사진</div>
-<div class="h2">실물 · 유압 펀칭기 R노칭 금형 세팅과 가공</div>
-<div class="sub">유압 펀칭기에 R노칭 금형을 달아 출고 전에 파이프 끝을 따내 본 사진입니다(2022년 4월).</div>
-<div class="gallery"><div class="gcell"><img alt="출고 전 금형을 단 유압 펀칭기" src="https://img.changhoinc.com/products/205/img/030dc1f3ea04.webp"/><div class="gc">출고 전 금형을 단 유압 펀칭기</div></div><div class="gcell"><img alt="금형 세팅을 마친 기계" src="https://img.changhoinc.com/products/205/img/b9fc1038c41a.webp"/><div class="gc">금형 세팅을 마친 기계</div></div><div class="gcell"><img alt="R노칭한 파이프 끝" src="https://img.changhoinc.com/products/205/img/12e52064a870.webp"/><div class="gc">R노칭한 파이프 끝</div></div></div>
-</div>
-
-<div class="sec usp-sec">
-<div class="eyebrow">Selling Points</div>
-<div class="h2">핵심 <em>세 가지</em></div>
-<div class="sub">핵심 세 가지를 앞에 정리했습니다. 아래 값은 모두 각 금형 제원표에 적힌 수치입니다.</div>
-<div class="usps"><div class="usp"><div class="un">01</div><div class="ut"><b>파이프 규격마다 금형이 따로 있습니다</b><span>15A(Φ21.7mm) · 20A(Φ27.2mm) · 25A(Φ34.0mm) · 32A(Φ42.7mm) · 40A(Φ48.6mm) · 50A(Φ60.5mm) 여섯 규격입니다. 칼날과 다이의 곡면이 파이프 외경에 맞춰져 있으므로, 파이프 규격이 다르면 해당 규격의 금형을 사용합니다.</span></div></div><div class="usp"><div class="un">02</div><div class="ut"><b>2도(상·하)형과 1도(하)형이 있습니다</b><span>모델명 끝이 D-2인 여섯 가지는 상 · 하 2도 노칭, S-1인 여섯 가지는 하단 1도 노칭 금형입니다. 용접할 이음 모양에 맞춰 선택하시면 되고, 정하기 어려우시면 이음 도면을 보내 주십시오.</span></div></div><div class="usp"><div class="un">03</div><div class="ut"><b>원터치 슬롯으로 교체 장착합니다</b><span>12종 모두 1헤드 유압 펀칭기 WTMQ-HP100-1에 원터치 슬롯으로 장착합니다. 칼날과 다이는 SKD-11 합금공구강을 고주파 열처리했고 경도는 HRC 58~62입니다.</span></div></div></div>
-</div>
-
-<div class="sec tech">
-<div>
-<div class="eyebrow ey">Size &amp; Notching</div>
-<div class="tl"><em>파이프 규격과 노칭 방식</em>에 따라 열두 품목이 나뉩니다</div>
-</div>
-<div class="tb">금형은 파이프 규격 여섯 가지와 노칭 방식 두 가지의 조합입니다. 모델명 가운데 숫자가 파이프 외경입니다 — 217은 Φ21.7mm(15A), 605는 Φ60.5mm(50A)입니다. 끝이 D-2이면 2도(상·하)형, S-1이면 1도(하)형입니다. 모두 수직 유압 전단 방식으로 노칭합니다. 칼날과 다이는 SKD-11 합금공구강을 고주파 열처리했고(HRC 58~62), WTMQ-HP100-1에 원터치 슬롯으로 장착합니다.</div>
-</div>
-
-
-<div class="sec">
-<div class="eyebrow">Selection</div>
-<div class="h2"><em>파이프 규격과 이음 모양</em>에 따라 선택합니다</div>
-<div class="sub">먼저 파이프 외경으로 규격(15A~50A)을 정하고, 용접할 이음 모양에 따라 2도(상·하)형과 1도(하)형 중에서 선택하시면 됩니다.</div>
-<div class="feats"><div class="feat"><div class="fh">2도(상·하) 노칭 금형 6종</div><div class="fd"><b>WTM-R217D-2</b> 15A · <b>WTM-R272D-2</b> 20A · <b>WTM-R340D-2</b> 25A · <b>WTM-R427D-2</b> 32A · <b>WTM-R486D-2</b> 40A · <b>WTM-R605D-2</b> 50A. 상 · 하 2도 수직 유압 전단 노칭 · SKD-11 HRC 58~62 · 원터치 슬롯.</div></div><div class="feat"><div class="fh">1도(하) 노칭 금형 6종</div><div class="fd"><b>WTM-R217S-1</b> 15A · <b>WTM-R272S-1</b> 20A · <b>WTM-R340S-1</b> 25A · <b>WTM-R427S-1</b> 32A · <b>WTM-R486S-1</b> 40A · <b>WTM-R605S-1</b> 50A. 하단 1도 수직 유압 전단 노칭 · SKD-11 HRC 58~62 · 원터치 슬롯.</div></div><div class="feat"><div class="fh">금형을 장착하는 펀칭기</div><div class="fd">12종 모두 1헤드 유압 펀칭기 <a href="../103/tp-m100p1.html">WTMQ-HP100-1</a>에 장착합니다. 금형 교체 없이 파이프 R노칭만 하는 전용기는 <a href="../109/">R노칭기 · 파이프 노칭기</a> 페이지에 있습니다.</div></div><div class="feat"><div class="fh">주문 전 확정 사항 — 파이프 외경과 이음 모양</div><div class="fd">같은 호칭 규격이라도 사용하시는 파이프 외경과 두께를 먼저 확인합니다. 파이프 외경과 용접 이음 도면을 보내 주시면 맞는 금형을 알려 드립니다.</div></div></div>
-</div>
-
-<div class="sec">
-<div class="eyebrow">Model Line-up</div>
-<div class="h2">R노칭 금형 <em>12종 비교</em></div>
-<div class="sub">적용 파이프 칸은 각 금형 제원표의 파이프 규격과 노칭 방식입니다. 괄호 안 Φ 값은 파이프 외경입니다.</div>
-<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="sizetbl"><thead><tr><th class="tc"></th><th>#</th><th>모델</th><th>적용 파이프 · 노칭 방식</th><th>크기 · 중량 · 원산지</th></tr></thead>
-<tbody><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">2도(상·하) 노칭 금형</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">1</td><td><span class="sh"><a href="wtm-r217d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R217D-2</a></span><br/>15A 파이프 R노칭 금형</td><td class="ss">15A(Φ21.7mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">2</td><td><span class="sh"><a href="wtm-r272d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R272D-2</a></span><br/>20A 파이프 R노칭 금형</td><td class="ss">20A(Φ27.2mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">3</td><td><span class="sh"><a href="wtm-r340d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R340D-2</a></span><br/>25A 파이프 R노칭 금형</td><td class="ss">25A(Φ34.0mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">4</td><td><span class="sh"><a href="wtm-r427d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R427D-2</a></span><br/>32A 파이프 R노칭 금형</td><td class="ss">32A(Φ42.7mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">5</td><td><span class="sh"><a href="wtm-r486d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R486D-2</a></span><br/>40A 파이프 R노칭 금형</td><td class="ss">40A(Φ48.6mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/a3297fc6ebd6.jpg"/></td><td class="sn">6</td><td><span class="sh"><a href="wtm-r605d-2.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R605D-2</a></span><br/>50A 파이프 R노칭 금형</td><td class="ss">50A(Φ60.5mm) · 2도(상·하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"></td><td class="sn"></td><td colspan="3"><span class="sh">1도(하) 노칭 금형</span></td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">7</td><td><span class="sh"><a href="wtm-r217s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R217S-1</a></span><br/>15A 파이프 R노칭 금형</td><td class="ss">15A(Φ21.7mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">8</td><td><span class="sh"><a href="wtm-r272s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R272S-1</a></span><br/>20A 파이프 R노칭 금형</td><td class="ss">20A(Φ27.2mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">9</td><td><span class="sh"><a href="wtm-r340s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R340S-1</a></span><br/>25A 파이프 R노칭 금형</td><td class="ss">25A(Φ34.0mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">10</td><td><span class="sh"><a href="wtm-r427s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R427S-1</a></span><br/>32A 파이프 R노칭 금형</td><td class="ss">32A(Φ42.7mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">11</td><td><span class="sh"><a href="wtm-r486s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R486S-1</a></span><br/>40A 파이프 R노칭 금형</td><td class="ss">40A(Φ48.6mm) · 1도(하) 노칭</td><td class="st">—</td></tr><tr><td class="tc"><img alt="" class="rowthumb" src="https://img.changhoinc.com/products/205/img/da8a93af23cc.jpg"/></td><td class="sn">12</td><td><span class="sh"><a href="wtm-r605s-1.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">WTM-R605S-1</a></span><br/>50A 파이프 R노칭 금형</td><td class="ss">50A(Φ60.5mm) · 1도(하) 노칭</td><td class="st">—</td></tr></tbody></table></div>
-<div class="sub" style="margin-top:14px;">표의 모델명을 누르시면 해당 모델 페이지에서 보실 수 있습니다. · R노칭 금형 12종의 크기 · 중량 · 원산지는 문의해 주시면 확인해 알려 드립니다. · 12종 모두 1헤드 유압 펀칭기 WTMQ-HP100-1에 원터치 슬롯으로 장착합니다.</div>
-</div>
-
-<div class="sec usp-sec">
-<div class="eyebrow">Specifications</div>
-<div class="h2">전 모델 <em>공통 사양</em></div>
-<div class="sub">아래 항목은 12종에 공통으로 적용됩니다. 금형마다 달라지는 것은 파이프 규격과 노칭 방식이며, 위 비교표에 적어 두었습니다.</div>
-<table class="spectbl"><tr><th>적용 파이프</th><td>15A(Φ21.7) · 20A(Φ27.2) · 25A(Φ34.0) · 32A(Φ42.7) · 40A(Φ48.6) · 50A(Φ60.5mm)</td></tr><tr><th>노칭 방식</th><td>2도(상·하) 수직 유압 전단 · 1도(하) 수직 유압 전단</td></tr><tr><th>재질</th><td>SKD-11 합금공구강 고주파 열처리 · HRC 58~62</td></tr><tr><th>호환 · 장착</th><td>1헤드 유압 펀칭기 WTMQ-HP100-1 · 원터치 슬롯 교체 장착</td></tr><tr><th>사후 관리</th><td>교체 금형 · 같은 규격 재주문 — 제작 기간을 먼저 알려 드립니다</td></tr></table>
-<div class="mats"><span class="mat">원형 파이프 15A~50A</span></div>
-</div>
-
-<div class="sec gallery-sec">
-<div class="eyebrow">Real Product</div>
-<div class="h2">실물 · R노칭 금형</div>
-<div class="sub">같은 노칭 방식의 금형 여섯 가지는 같은 사진을 함께 사용합니다. 규격은 위 비교표로 확인해 주십시오.</div>
-<div class="gallery"><div class="gcell"><img alt="2도(상·하) 노칭 금형 — WTM-R217D-2 외 5종" src="https://img.changhoinc.com/products/205/img/4017436f3d3e.jpg"/><div class="gc">2도(상·하) 노칭 금형 — WTM-R217D-2 외 5종</div></div><div class="gcell"><img alt="1도(하) 노칭 금형 — WTM-R217S-1 외 5종" src="https://img.changhoinc.com/products/205/img/2585a35c9953.jpg"/><div class="gc">1도(하) 노칭 금형 — WTM-R217S-1 외 5종</div></div></div>
-</div>
-
-<div class="sec lineup-sec">
-<div class="eyebrow">Series Line-up</div>
-<div class="h2">알루미늄 펀칭기 · 가공 금형 <em>여섯 기종군</em></div>
-<div class="sub">펀칭기와 금형은 가공 방식과 대상에 따라 여섯 기종군으로 나뉩니다. 지금 보시는 기종군은 진한 칸이며, 다른 칸을 누르시면 그 기종군 페이지로 이동합니다. 금형을 장착하는 1헤드 유압 펀칭기는 <a href="../103/">유압 펀칭기 · 프레스</a> 페이지에 있습니다.</div>
-<div class="lineup"><a class="lu" href="wtm-spm-01.html" style="text-decoration:none;display:block;"><div class="lm">셔터 슬랫 CNC 펀칭기</div><div class="ln">1종 · 펀칭 지름 Φ5 · Φ8 · 행정 80mm</div></a><a class="lu" href="wtm-press.html" style="text-decoration:none;display:block;"><div class="lm">패널 샤링기 · 유압 펀칭기</div><div class="ln">5종 · 샤링기 2 · 유압 펀칭기 2 · 힌지 가공기 1</div></a><a class="lu" href="wtm-2b.html" style="text-decoration:none;display:block;"><div class="lm">물구멍 개공기</div><div class="ln">8종 · 수동 레버식 6 · 유압 생산용 1 · 에어식 1</div></a><a class="lu" href="wtm-al-die.html" style="text-decoration:none;display:block;"><div class="lm">알루미늄 가공 금형</div><div class="ln">4종 · 롤러 가이드 · 주날 · 유압 펀칭기 전용 2</div></a><a class="lu" href="wtm-pipe-die.html" style="text-decoration:none;display:block;"><div class="lm">파이프 가공 금형</div><div class="ln">5종 · 원형 파이프 · 각관 펀칭 · 각관 절단 · 90도 절곡 · 태양광 브래킷</div></a><div class="lu cur"><div class="lm">파이프 R노칭 금형</div><div class="ln">12종 · 2도(상·하) 6 · 1도(하) 6 · 15A~50A</div></div></div>
-</div>
-
-<div class="sec">
-<div class="eyebrow">Order &amp; Shipping</div>
-<div class="h2">주문 · 출고 안내</div>
-<div class="orders"><div class="ord"><div class="oh">금형 선정</div><div class="od">파이프 외경과 두께, 용접 이음 도면을 알려 주시면 맞는 규격과 노칭 방식을 골라 드립니다.</div></div><div class="ord"><div class="oh">노칭 규격 확인</div><div class="od">사용하시는 파이프의 지름과 두께를 알려 주시면 맞는 노칭 금형을 확인해 드립니다.</div></div><div class="ord"><div class="oh">장착 안내</div><div class="od">금형을 받으신 뒤 WTMQ-HP100-1에 장착하는 방법을 전화로 안내해 드립니다.</div></div><div class="ord"><div class="oh">재고 · 출고</div><div class="od">국내에 재고가 있는 품목은 주문이 확정되면 출고합니다. 주문 전 재고 상황을 확인해 드립니다. 주문제작 품목은 제작 기간을 먼저 알려 드립니다.</div></div><div class="ord"><div class="oh">사전 시연</div><div class="od">시연은 전시장에서 진행합니다. 사용하시는 프로파일 단면이나 파이프 규격과 가공 위치 도면을 알려 주시면 같은 조건으로 펀칭해 보여 드립니다. 방문 일정은 아래 채널로 미리 예약해 주십시오.</div></div><div class="ord"><div class="oh">사후 관리</div><div class="od">고장이 나면 저희가 직접 수리합니다. 부품과 교체 금형은 제조사에서 공급받습니다.</div></div></div>
-</div>
-
-<div class="sec">
-<div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
-<div class="chs">
-<a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
-<a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a>
-<a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a>
-<a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a>
-<a class="ch" href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FF0000" height="14.8" rx="5" width="20.8" x="1.6" y="4.6"></rect><path d="M10.3 8.9v6.2l5.2-3.1-5.2-3.1Z" fill="#fff"></path></svg>유튜브<span class="cn">가공 영상</span></a>
-<a class="ch" href="https://blog.naver.com/geonics" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M8.5 7.6h2.6l2.2 3.4V7.6h2.4v8.8h-2.6l-2.2-3.4v3.4H8.5V7.6Z" fill="#fff"></path></svg>블로그<span class="cn">네이버 블로그</span></a>
-<a class="ch" href="https://www.changhoinc.com/#about" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3.6 21h16.8"></path><path d="M5.4 21V4.4a1 1 0 0 1 1-1h6.2a1 1 0 0 1 1 1V21"></path><path d="M13.6 10.2h4.4a1 1 0 0 1 1 1V21"></path><path d="M8.2 7.4h2.6M8.2 11h2.6M8.2 14.6h2.6M15.6 14h1.2M15.6 17.4h1.2"></path></g></svg>회사 소개<span class="cn">changhoinc.com</span></a>
-</div>
-</div>
-
-<div class="sec foot-cta" id="contact">
-<h3>모델 선정 · 견적 문의</h3>
-<p>파이프 외경과 이음 도면을 보내 주시면 맞는 R노칭 금형을 알려 드립니다.</p>
-<div class="tels">
-<div>055-327-4112 <span>대표</span></div>
-<div>info@changhoinc.com <span>이메일</span></div>
-</div>
-</div>
+<div class="sec fsec foot-cta" id="contact"><h3>파이프 R노칭 금형 견적 문의</h3>
+<div class="chs"><a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a><a class="ch" href="http://pf.kakao.com/_xojdTX" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#FEE500" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.6 1.1 3 2.7 3.8l-.6 2.1c-.08.3.24.53.5.36l2.5-1.6c.23.02.46.03.7.03 3.2 0 5.8-2 5.8-4.7S15.2 6.2 12 6.2Z" fill="#3C1E1E"></path></svg>카카오 채널<span class="cn">상담 연결</span></a><a class="ch" href="https://talk.naver.com/W4UBZ1" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="#03C75A" height="20" rx="5.5" width="20" x="2" y="2"></rect><path d="M12 6.5c-3.15 0-5.7 1.95-5.7 4.45 0 1.55.98 2.92 2.47 3.73l-.52 2.06c-.07.29.24.52.49.36l2.72-1.72c.17.01.35.02.54.02 3.15 0 5.7-1.95 5.7-4.45S15.15 6.5 12 6.5Z" fill="#fff"></path></svg>네이버 톡톡<span class="cn">상담 연결</span></a><a class="ch" href="mailto:info@changhoinc.com" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#475569" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="14.4" rx="2.2" width="18.8" x="2.6" y="4.8"></rect><path d="m3.4 6.6 8.6 5.9 8.6-5.9"></path></g></svg>이메일<span class="cn">info@changhoinc.com</span></a></div></div>
 
 <div class="footer">
 <b>창호종합기계</b>
@@ -667,4 +717,6 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
-</body></html>
+<script id="fold-js">(function(){var c=[].slice.call(document.querySelectorAll('.fc'));c.forEach(function(b){b.addEventListener('click',function(){c.forEach(function(x){var o=x===b,g=document.getElementById(x.dataset.g);x.setAttribute('aria-pressed',o);g.hidden=!o;if(o)g.scrollLeft=0;});});});
+var bd=document.getElementById('band');[].forEach.call(document.querySelectorAll('.ba button'),function(b){b.addEventListener('click',function(){bd.scrollBy({left:b.dataset.d*bd.clientWidth*.85,behavior:'smooth'});});});
+function op(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true;}op();addEventListener('hashchange',op);})();</script></body></html>
