@@ -545,6 +545,25 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +590,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 유공압 · 심화 2</div><h1>유공압 심화 2 — <em>솔레노이드 밸브</em>(전기로 공기의 길을 바꾸는 원리)</h1>
 <div class="ld">기계의 단추를 누르면 전기가 흐르고, 잠시 뒤 공기로 움직이는 실린더가 나옵니다. 전기와 공기를 이어 주는 부품이 솔레노이드 밸브입니다. 이 글은 감은 전선에 전기를 넣으면 쇠막대가 왜 당겨지는지, 그 힘이 어떻게 밸브를 움직이는지 차례로 봅니다. 이어서 전기가 끊기면 되돌아오는 밸브와 그 자리에 남는 밸브를 비교하고, 공기의 힘을 빌려 움직이는 밸브도 살펴봅니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 표준 이름과 정의는 한국산업표준 KS B 0120 「유압 및 공기압 용어」에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sWhat">솔레노이드란</a><a href="#sChain">전기에서 실린더까지</a><a href="#sCoil">코일이 하나일 때와 둘일 때</a><a href="#sPilot">공기의 힘을 빌리는 밸브</a><a href="#sLook">밖에서 볼 수 있는 것</a><a href="#sWords">현장 말과 표준 이름</a><a href="#sCare">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">솔레노이드란</a><a href="#sChain">전기에서 실린더까지</a><a href="#sCoil">코일이 하나일 때와 둘일 때</a><a href="#v3d">3D로 움직여 보기</a><a href="#sPilot">공기의 힘을 빌리는 밸브</a><a href="#sLook">밖에서 볼 수 있는 것</a><a href="#sWords">현장 말과 표준 이름</a><a href="#sCare">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -711,7 +730,7 @@ html{scroll-padding-top:112px}
 <tr><td>③ 밸브</td><td>쇠막대가 움직이면서 밸브 속 부품을 밀어, 공기가 지나는 길이 바뀝니다</td></tr>
 <tr><td>④ 실린더</td><td>바뀐 길로 공기가 들어와 막대가 밀려 나옵니다</td></tr>
 </tbody></table>
-<p class="pd-p">③에서 움직이는 부품은 <b>스풀</b>입니다. 스풀이 움직이면 이어지는 구멍이 어떻게 바뀌는지는 <a href="fluid-basics-4.html">유공압 기초 4 「방향을 바꾸는 밸브」</a>에서 다뤘습니다. 그 글에서 손으로 누르던 자리에 솔레노이드가 들어왔다고 생각하면 됩니다. 쇠막대는 코일 속으로 당겨지지만, 그 끝에 가는 핀을 이어 스풀을 밀게 만든 것이 많습니다(일반적인 안내). 그림 2부터는 이 부분을 줄여 쇠막대가 곧바로 미는 모습으로 그렸습니다.</p>
+<p class="pd-p">③에서 움직이는 부품은 <b>스풀</b>입니다. 스풀이 움직이면 이어지는 구멍이 어떻게 바뀌는지는 <a href="fluid-basics-4.html">유공압 기초 4 「방향을 바꾸는 밸브」</a>에서 다뤘습니다. 그 글에서 손으로 누르던 자리에 솔레노이드가 들어왔다고 생각하면 됩니다. 쇠막대는 코일 속으로 당겨지지만, 그 끝에 가는 핀을 이어 스풀을 밀게 만든 것이 많습니다(일반적인 안내). 그림 2~4에서는 이 핀을 줄여 쇠막대가 곧바로 미는 모습으로 그렸습니다. 핀은 아래 <a href="#v3d">3D 그림</a>에서 볼 수 있습니다.</p>
 <ul class="pd-note">
 <li><b>전기만 있어도, 공기만 있어도 움직이지 않습니다</b> — 공기가 끊긴 채 단추를 누르면, 밸브에서 「틱」 소리가 나더라도 실린더는 움직이지 않습니다. 반대로 공기가 와 있어도 전기가 오지 않으면 밸브의 길이 새로 바뀌지 않습니다(일반적인 안내).</li>
 <li><b>왜 전기를 사용할까</b> — 전선은 공기 관보다 가늘고 멀리까지 잇기 쉽습니다. 제어 장치 하나로 밸브 여러 개를 정해진 순서대로 움직이게 하기에도 좋습니다(일반적인 안내).</li>
@@ -722,6 +741,17 @@ html{scroll-padding-top:112px}
 <div class="eyebrow">코일이 하나일 때와 둘일 때</div>
 <div class="h2">전기가 끊기면 되돌아오는 밸브와 그 자리에 남는 밸브가 있습니다</div>
 <p class="pd-p">이 글에서 가장 중요한 부분입니다. 같은 실린더라도 밸브에 달린 코일의 수에 따라, 전기가 끊겼을 때의 움직임이 달라집니다.</p>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="반으로 잘라 속을 보인 솔레노이드 밸브와 실린더의 3D 그림. 왼쪽부터 코일과 쇠막대, 스풀이 든 밸브 몸통, 스프링이 이어지고 그 위에 실린더가 있다. 왼쪽 코일에 전기가 흘러 실린더 막대가 나오는 모습이다" class="c3-poster" height="900" loading="lazy" src="img/fluid-solenoid-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<p aria-live="polite" class="c3-say">아래에서 「왼쪽 코일」을 눌러 전기를 넣어 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="밸브 종류" role="group"><span>밸브</span><button aria-pressed="true" data-type="1" type="button">코일 하나 + 스프링</button><button aria-pressed="false" data-type="2" type="button">코일 둘</button></div>
+<div aria-label="전기" role="group"><span>전기</span><button aria-pressed="false" class="e" data-coil="1" type="button">왼쪽 코일</button><button aria-pressed="false" class="e" data-coil="2" hidden="" type="button">오른쪽 코일</button><button aria-pressed="true" data-coil="0" type="button">끊기</button></div>
+<div aria-label="공기" role="group"><span>공기</span><button aria-pressed="true" data-air="1" type="button">넣기</button><button aria-pressed="false" data-air="0" type="button">끊기</button></div>
+<div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="sol" type="button">솔레노이드</button><button aria-pressed="false" data-view="val" type="button">밸브 속</button><button aria-pressed="false" data-view="cyl" type="button">실린더</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 밸브와 실린더를 길게 반으로 잘라 속을 보인 그림입니다. 스풀·쇠막대·피스톤은 자르지 않고 그렸습니다. <span class="c3-only">단추를 눌러 전기와 공기를 넣거나 끊고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 밝은 주황색으로 빛나는 코일에 전기가 흐르고 있습니다. 파란색은 압력이 걸린 공기, 회색은 밖으로 빠지는 쪽입니다. P는 공기가 들어오는 구멍, A·B는 실린더로 가는 구멍, R은 빠지는 구멍입니다. R은 A쪽과 B쪽에 하나씩 있으며, 그림 2와 그림 3에서는 하나로 줄여 그렸습니다. 피스톤은 공기에 밀려 막대와 함께 움직이는 부분입니다. <b>실제 기계는 공기를 막아도 압력이 남아 막대가 움직일 수 있습니다.</b> 원리를 보이려고 스풀이 움직이는 거리를 크게 하고 움직임을 느리게 했습니다. 솔레노이드 속 스프링은 그리지 않았으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><svg viewBox="0 0 1080 770" role="img" aria-label="코일이 하나인 밸브와 둘인 밸브 비교. 코일 하나에 스프링이 있는 밸브는 전기를 끊으면 막대가 되돌아오고, 코일이 양쪽에 있는 밸브는 전기를 끊어도 막대가 나온 채로 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="hs2c" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="hs2cb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="hs2cg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="770" fill="#fff"/>
 <text x="270" y="34" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">코일 하나 + 스프링</text>
 <text x="810" y="34" font-size="22" fill="#161a22" text-anchor="middle" font-weight="800">코일 둘</text>
@@ -1039,7 +1069,7 @@ html{scroll-padding-top:112px}
 <li>찾아본 낱말(2026년 12월 10일 확인)은 솔레노이드·코일·전자석·전자 밸브·플런저·여자·파일럿입니다. 「솔레노이드 밸브」와 「전자변」은 사전에 표제어(사전에 올라 있는 낱말)로 실려 있지 않습니다.</li>
 <li>표준 이름과 정의는 한국산업표준 KS B 0120 「유압 및 공기압 용어」에서 옮겼습니다(전자(조작) 밸브 · 직동형 전자 변환 밸브 · 솔레노이드 파일럿 변환 밸브 · 파일럿 밸브).</li>
 <li>사전 풀이와 표준 정의를 옮긴 곳은 본문에 「사전은 …」, 「KS B 0120은 …」이라고 밝히고 따옴표로 옮겼으며, 풀어 쓴 곳은 「정의를 푼 말」이나 「풀이를 푼 말」로 표시했습니다. 그 밖의 문장, 표, 그림 설명, 「정리」의 요약은 사전이나 표준의 내용이 아닌 일반적인 안내입니다.</li>
-<li>이 글의 그림 4장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 특정 제품을 그린 것이 아닙니다. 사진 1장은 실제 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 4장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 특정 제품을 그린 것이 아닙니다. 사진 1장은 실제 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 한국산업표준은 국가기술표준원 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -1152,4 +1182,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/fluid-solenoid-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
