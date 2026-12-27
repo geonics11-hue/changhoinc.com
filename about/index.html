@@ -112,7 +112,9 @@ body{margin:0;background:#fff}
 .ab .phero .txt{flex:1}
 .ab .phero .ld{color:#d5dade;font-size:16px;line-height:1.7;margin:0}
 .ab .phero .ph{flex:0 0 440px;margin:0}
-.ab .phero .ph img{width:100%;height:250px;object-fit:cover;border-radius:12px;display:block}
+.ab .phero .ph img,.ab .phero .ph video{width:100%;height:250px;object-fit:cover;border-radius:12px;display:block}
+.ab .phero .ph .still{display:none}
+@media(prefers-reduced-motion:reduce){.ab .phero .ph video{display:none}.ab .phero .ph .still{display:block}}
 .ab .phero .ph figcaption{font-size:12.5px;color:#c9cfd4;margin-top:6px}
 .ab .eyb{font-size:14px;color:#c9cfd4;display:flex;gap:10px;align-items:center}.ab .eyb i{width:26px;height:3px;background:#EF8943;display:inline-block}
 .ab .quote{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 10px}
@@ -149,7 +151,7 @@ body{margin:0;background:#fff}
  .ab .wrap{padding:0 16px}.ab .band{padding:36px 0}
  .ab h1{font-size:24px;margin:8px 0}.ab h2{font-size:22px}.ab .phero .ld{font-size:14px}
  .ab .phero .wrap{flex-direction:column;align-items:stretch;gap:16px}
- .ab .phero .ph{flex:none}.ab .phero .ph img{height:180px}
+ .ab .phero .ph{flex:none}.ab .phero .ph img,.ab .phero .ph video{height:180px}
  .ab .stats,.ab .net{grid-template-columns:1fr 1fr}
  .ab .tl div{gap:12px;font-size:14px}.ab .tl b{flex:0 0 44px}
  .ab table.kv{font-size:13px}.ab table.kv td{padding:10px}
@@ -201,7 +203,7 @@ body{margin:0;background:#fff}
 <div class="eyb"><i></i>회사소개</div>
 <h1>창호종합기계 (CHANGHO INC)</h1>
 <p class="ld">경남 김해의 산업기계 지원 전문 기업입니다. 해외 산업기계 수입대행과 설치 · 수리 · 유지보수 관리를 주력으로 하며, 알루미늄 · PVC 창호 가공기계도 공급합니다.</p>
-</div><figure class="ph"><img src="img/showroom.jpg" alt="창호종합기계 김해 전시장 내부 — 출고를 기다리는 기계들" width="1400" height="788"/><figcaption>김해 상동 전시장</figcaption></figure></div></section>
+</div><figure class="ph"><video autoplay muted loop playsinline preload="metadata" poster="img/about-loop.jpg" width="1280" height="720" aria-label="창호종합기계 전시장, 컨테이너 입고, 수리 장면"><source src="img/about-loop.mp4" type="video/mp4"></video><img class="still" src="img/about-loop.jpg" alt="창호종합기계 전시장 내부" loading="lazy" width="1280" height="720"/><figcaption>저희 전시장과 현장</figcaption></figure></div></section>
 
 <section class="band b-w"><div class="wrap">
 <p class="quote">"우리는 기계만 팔지 않습니다. 고객의 생산성을 팝니다." <span>— 대표 이예택</span></p>
