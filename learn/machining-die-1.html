@@ -545,6 +545,39 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}}
+.c3[data-m=punch] .q2,.c3[data-m=punch] .q3,.c3[data-m=bend] .q1,.c3[data-m=bend] .q3,.c3[data-m=tube] .q1,.c3[data-m=tube] .q2,.c3[data-m=one] .q2,.c3[data-m=one] .q3,.c3[data-m=prog] .q1,.c3[data-m=prog] .q3,.c3[data-m=comp] .q1,.c3[data-m=comp] .q2,.c3[data-m=cast] .q2,.c3[data-m=cast] .q3,.c3[data-m=ext] .q1,.c3[data-m=ext] .q3{display:none!important}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +604,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 가공 · 심화 3</div><h1>가공 심화 3 — <em>금형</em>(누르는 기계에 끼우는 틀의 짜임새)</h1>
 <div class="ld">펀칭기나 프레스로 구멍을 뚫으려면 기계에 금형을 끼워야 합니다. <a href="machining-basics-8.html">가공 기초 8 「누르기」</a>에서 위에서 누르는 펀치와 아래에서 받치는 다이를 한 벌로 묶어 금형이라고 부른다고 했습니다. 이 글은 그 금형이 어떤 부분으로 이루어지는지, 어떤 갈래가 있는지, 무엇으로 만들고 어떻게 돌보는지를 다룹니다. 자재를 눌러 끊는 프레스 금형을 주로 다루고, 다른 금형은 끝에 짧게 정리합니다. 낱말의 뜻은 국립국어원 표준국어대사전과 한국산업표준에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sWhat">금형이란</a><a href="#sParts">금형의 짜임새</a><a href="#sKind">세 갈래</a><a href="#sMat">금형의 재료</a><a href="#sCare">닳은 날 돌보기</a><a href="#sOther">다른 금형</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">금형이란</a><a href="#sParts">금형의 짜임새</a><a href="#v3d">3D로 움직여 보기</a><a href="#sKind">세 갈래</a><a href="#sMat">금형의 재료</a><a href="#sCare">닳은 날 돌보기</a><a href="#sOther">다른 금형</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -650,6 +683,14 @@ html{scroll-padding-top:112px}
 <text x="800" y="413" font-size="15.5" fill="#6b7684" text-anchor="start" font-weight="600">다이를 놓는 판</text>
 <text x="540" y="474" font-size="16" fill="#6b7684" text-anchor="middle" font-weight="700">2·3·4·8을 묶어 다이 세트라고 합니다 · 모양만 간단히 그렸습니다</text>
 </svg><figcaption>직접 그린 그림 1 · 프레스 금형을 앞에서 본 모양을 간단히 그렸습니다. 주황색이 자재를 끊는 날(펀치와 다이)입니다. 특정 기계나 상품을 그린 것이 아니며, 금형마다 부분의 모양과 개수가 다릅니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="프레스 금형의 앞쪽 반을 잘라 속을 보인 3D 그림. 위 판에 달린 주황색 펀치가 내려오고, 스프링에 눌린 파란 판이 자재를 다이 위에 누르고 있다" class="c3-poster" height="900" loading="lazy" src="img/machining-die-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="q1 long c3-read"><div><dt>단계</dt><dd data-r="a">누르기 전</dd></div><div><dt>빼내는 판</dt><dd data-r="b">떠 있음</dd></div><div><dt>위 판</dt><dd data-r="c">곧게 내려옴</dd></div></dl><dl class="q2 c3-read"><div><dt>누른 횟수</dt><dd data-r="d">0번</dd></div><div><dt>나온 물건</dt><dd data-r="e">0개</dd></div><div><dt>일한 자리</dt><dd data-r="f">아직</dd></div></dl><dl class="q3 long c3-read"><div><dt>끊은 곳</dt><dd data-r="g">아직</dd></div><div><dt>나온 물건</dt><dd data-r="h">0개</dd></div></dl><p aria-live="polite" class="c3-say">「누르기」를 눌러 여덟 부분이 하는 일을 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="금형" role="group"><span>금형</span><button aria-pressed="true" data-k="m" data-v="one" type="button">한 가지만 하는 금형</button><button aria-pressed="false" data-k="m" data-v="prog" type="button">자리를 옮겨 가는 금형</button><button aria-pressed="false" data-k="m" data-v="comp" type="button">안팎을 한 번에 끊는 금형</button></div><div aria-label="프레스" role="group"><span>프레스</span><button class="m" data-act="press" type="button">누르기</button><button class="q2" data-act="three" type="button">세 번 이어서</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="q1" aria-label="빼내는 판" role="group"><span>빼내는 판</span><button aria-pressed="true" data-k="strip" data-v="1" type="button">있음</button><button aria-pressed="false" data-k="strip" data-v="0" type="button">빼 보기</button></div><div class="q1" aria-label="안내 기둥" role="group"><span>안내 기둥</span><button aria-pressed="true" data-k="post" data-v="1" type="button">있음</button><button aria-pressed="false" data-k="post" data-v="0" type="button">빼 보기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">끊는 곳</button><button aria-pressed="false" data-view="in" type="button">안내 기둥</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 「한 가지만 하는 금형」은 그림 1의 금형을 앞쪽 반을 잘라 속을 보인 그림이고, 다른 두 단추는 아래 「세 갈래」에 나오는 금형입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황색이 자재를 끊는 날(펀치와 다이)입니다. 「빼 보기」는 그 부분이 하는 일을 알아보려고 일부러 뺀 모습입니다. 「자리를 옮겨 가는 금형」은 자르지 않고 비스듬히 위에서 본 모습이며, 속이 보이도록 위 판을 비치게 그리고 빼내는 판과 안내 기둥을 뺐습니다. 이때 「위에서」를 누르면 위쪽 금형까지 빼고 띠 판만 보입니다. 「안팎을 한 번에 끊는 금형」도 앞쪽 반을 잘랐고 안내 기둥을 뺐습니다. 부분의 모양과 개수, 날이 놓인 자리는 금형마다 다릅니다. <b>실제 작업에서는 부분을 빼고 누르지 않습니다. 금형을 달거나 뗄 때는 전원을 끄고 누르는 부분을 받쳐 둡니다.</b> 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><img alt="펀칭 프레스의 위 판과 아래 판 사이에서 금형이 맞물린 모습. 오른쪽에 굵은 검은 통이 있다" loading="lazy" src="img/machining-basics-8-photo-pvcdie-05.webp"/><figcaption><b>사진 1</b> · 펀칭 프레스에 단 금형입니다. 위쪽의 넓은 판이 위 금형을 붙잡고, 아래 금형은 작업대에 볼트로 고정되어 있습니다. 오른쪽의 굵은 검은 통이 위 판을 곧게 오르내리게 이끕니다. 기계에 따라 이런 안내 장치가 금형이 아니라 프레스에 붙어 있기도 합니다.</figcaption></figure>
 <ul class="pd-note">
 <li><b>다이 세트</b> — KS B 4115 「프레스 금형용 다이 세트」는 다이 세트의 부분으로 펀치 홀더, 다이 홀더, 가이드 포스트, 가이드 부시를 듭니다. 이 글에서는 차례로 위 판, 아래 판, 안내 기둥, 안내 통이라고 풀어 적었습니다. KS B ISO 11415 「프레싱용 공구 — 다이 세트」도 다이 세트가 판과 가이드 포스트, 가이드 부시로 이루어진다고 적었습니다.</li>
@@ -803,7 +844,7 @@ html{scroll-padding-top:112px}
 <li>한 자리에서 하는지 자리를 옮겨 가며 하는지에 따라 한 가지만 하는 금형, 자리를 옮겨 가는 금형, 안팎을 한 번에 끊는 금형으로 나눌 수 있습니다.</li>
 <li>날은 공구강으로 만들어 열처리합니다. 표준에는 냉간 금형용과 열간 금형용 무리가 따로 있습니다.</li>
 <li>닳은 날은 끝면을 얇게 갈아 다시 세우고, 그만큼 높이를 다시 맞춥니다. 금형을 바꿀 때는 전원을 끄고 받쳐 둡니다.</li>
-<li>다음 글은 가공 심화 4 「CNC와 G코드 입문」(준비 중)입니다.</li>
+<li>다음 글은 <a href="machining-cnc-1.html">가공 심화 4 「CNC와 G코드 입문」</a>입니다.</li>
 </ul>
 </div>
 <div class="sec">
@@ -815,7 +856,7 @@ html{scroll-padding-top:112px}
 <li>다이 세트의 부분 이름과 종류, 재료, 경도는 KS B 4115 「프레스 금형용 다이 세트」(2016년 12월 29일 개정, 2021년 확인)에서, 다이 세트의 구성은 KS B ISO 11415 「프레싱용 공구 — 다이 세트」(2017년 확인)에서 옮겼습니다.</li>
 <li>금형용 공구강의 무리와 용도 보기는 KS D 3753 「합금 공구강 강재」(2023년 6월 16일 확인)에서 옮겼습니다. 표준의 원문은 모두 e나라 표준인증에서 읽었습니다(2026년 12월 11일).</li>
 <li>사전과 표준을 옮긴 곳은 본문에 이름을 밝히거나 따옴표로 표시했습니다. 그 밖의 문장과 표, 그림 설명, 주의할 점은 일반적인 안내입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 한국산업표준은 국가기술표준원 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -928,4 +969,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/machining-die-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
