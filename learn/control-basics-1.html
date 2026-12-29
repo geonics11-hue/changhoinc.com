@@ -546,6 +546,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-read.long{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3-read div[data-on]{outline:3px solid #b3520c;outline-offset:-1px}.c3-steps.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.c3-steps.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-steps.now li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff;outline:0}@media(max-width:560px){.c3-steps.n6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3[data-m=auto] .w:not(.w-auto),.c3[data-m=hand] .w:not(.w-hand),.c3[data-m=on] .w:not(.w-on),.c3[data-m=off] .w:not(.w-off),.c3[data-m=cnt] .w:not(.w-cnt),.c3[data-m=run] .w:not(.w-run),.c3[data-m=scan] .w:not(.w-scan){display:none!important}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 자동제어 · 기초 1</div><h1>자동제어 기초 1 — <em>자동제어란(기계가 저절로 움직이고 멈추는 원리)</em></h1>
 <div class="ld">세탁기는 단추를 한 번 누르면 물을 받고, 빨고, 헹구고, 멈춥니다. 공장의 기계도 사람이 지켜보지 않는 동안 자재를 옮기고 자릅니다. 기계는 언제 움직이고 언제 멈춰야 하는지 어떻게 알까요? 이 글은 자동제어 과목의 첫 글로, 그 큰 흐름만 살펴봅니다. 부품 하나하나의 자세한 내용은 다음 글에서 차례로 다룹니다. 낱말의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」에서 확인해 쉬운 말로 옮겼습니다. 어디에서 찾았는지 밝히지 않은 내용은 일반적인 안내입니다.</div>
-<div class="pd-jump"><a href="#sHand">손으로, 저절로</a><a href="#sStep">세 단계</a><a href="#sTwo">두 가지 방식</a><a href="#sPath">힘과 명령의 길</a><a href="#sSafe">조심할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sHand">손으로, 저절로</a><a href="#sStep">세 단계</a><a href="#v3d">3D로 움직여 보기</a><a href="#sTwo">두 가지 방식</a><a href="#sPath">힘과 명령의 길</a><a href="#sSafe">조심할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sHand">
@@ -675,6 +709,14 @@ html{scroll-padding-top:112px}
 <tr><td style="white-space:normal!important;word-break:keep-all;">② 판단하기</td><td>제어 장치의 일입니다. 받은 알림을 정해 둔 것과 맞춰 보고 무엇을 할지 정합니다. KS A 3008은 이런 일을 하는 부분을 조절부라고 합니다</td></tr>
 <tr><td style="white-space:normal!important;word-break:keep-all;">③ 움직이기</td><td>모터, 실린더, 밸브, 열판의 일입니다. 명령을 받아 실제로 일을 합니다. KS A 3008은 명령을 실제 움직임으로 바꾸는 부분을 조작부라고 합니다</td></tr>
 </tbody></table>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="센서가 자재를 알아차려 제어 장치에 알리고, 명령을 받은 밸브가 공기의 길을 바꾸어 실린더 막대가 자재를 미는 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/control-basics-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read long"><div><dt>① 알아차리기</dt><dd data-r="a">자재 없음</dd></div><div><dt>② 판단하기</dt><dd data-r="b">기다림</dd></div><div><dt>③ 움직이기</dt><dd data-r="c">멈춰 있음</dd></div></dl><p aria-live="polite" class="c3-say">「자재 놓기」를 눌러 보세요. 센서에서 실린더까지 차례로 움직입니다.</p>
+<div class="c3-ctl">
+<div aria-label="방식" role="group"><span>방식</span><button aria-pressed="true" data-k="m" data-v="auto" type="button">저절로</button><button aria-pressed="false" data-k="m" data-v="hand" type="button">손으로</button></div><div aria-label="해 보기" role="group"><span>해 보기</span><button class="m" data-act="put" type="button">자재 놓기</button><button class="w w-hand m" data-act="push" type="button">미는 단추 누르기</button></div><div class="w w-auto" aria-label="센서" role="group"><span>센서</span><button aria-pressed="true" data-k="dust" data-v="0" type="button">깨끗함</button><button aria-pressed="false" data-k="dust" data-v="1" type="button">먼지 낌</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="cmd" type="button">명령의 길</button><button aria-pressed="false" data-view="pow" type="button">힘의 길</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 자재가 놓이면 막대가 밀어 내보내는 장치를 보기로 지어낸 것입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황색으로 빛나는 전선이 알림과 명령이 오가는 <a href="#sPath">명령의 길</a>, 파란 관이 공기가 흐르는 힘의 길입니다. 이 그림에서는 큰 전기 대신 공기가 막대를 움직이고, 두 길은 밸브에서 만납니다. 밸브와 실린더는 앞쪽을 잘라 속을 보였습니다. 코일은 전기가 흐르면 자석이 되어 밸브 속을 움직이는 부분입니다. 센서는 아래 빨간 판이 되돌려 보내는 빛이 끊기면 알립니다. 「먼지 낌」에서는 빛이 모두 막히는 것으로 그렸습니다. 막대가 끝까지 나왔는지 알려 주는 센서는 그리지 않았습니다. <b>실제 기계에서는 센서를 가려 시험하거나 안으로 손을 넣지 않습니다.</b> 덮개는 빼고 그렸습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 그렸으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>표준의 「제어 장치」는 뜻이 더 넓습니다</b> — KS A 3008에서는 검출부, 조절부, 조작부를 모두 묶은 것이 제어 장치입니다. 이 글에서는 쉽게 구별하려고 판단하는 부분만 제어 장치라고 부릅니다.</li>
 <li><b>센서는 정해 준 것만 알아차립니다</b> — 물 높이를 보는 센서는 물이 뜨거운지 모릅니다. 자재가 왔는지 보는 센서는 그 자재가 바른 것인지 모릅니다.</li>
@@ -790,7 +832,7 @@ html{scroll-padding-top:112px}
 <li>낱말의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」의 원문을 e나라 표준인증에서 읽고 쉬운 말로 옮겼습니다(2026년 12월 10일 확인). 확인한 낱말은 제어·자동 제어·수동 제어·피드백 제어·시퀀스 제어·제어 장치·검출부·조절부·조작부·목표치입니다.</li>
 <li>「알아차리기, 판단하기, 움직이기」로 나눈 것과 사람의 몸에 빗댄 것은 이해를 돕기 위한 일반적인 안내입니다.</li>
 <li>어디에서 찾았는지 밝힌 곳 말고는 모두 일반적인 안내입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계나 제품을 그린 것이 아닙니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계나 제품을 그린 것이 아닙니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 한국산업표준 원문은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -903,4 +945,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/control-basics-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
