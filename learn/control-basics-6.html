@@ -545,6 +545,41 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}}
+.c3-sy{margin:0;padding:10px 12px 0;background:#eef5ff;display:grid;gap:8px}.c3-sy>div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 10px;display:flex;align-items:center;gap:14px}.c3-sy svg{flex:0 0 auto;width:230px;height:auto;display:block}.c3-sy p{margin:0;font-size:15px;line-height:1.55;color:#161a22;word-break:keep-all}.c3-sy p b{display:block;font-size:16px}.c3-sy .rot{transition:transform .5s;transform-origin:0 0}.c3-sy svg.h .rot{transform:rotate(90deg)}.c3-sy svg .hh,.c3-sy svg.h .vv{display:none}.c3-sy svg.h .hh{display:inline}.c3:not(.is-on) .c3-sy{display:none}
+.c3-sy em{font-style:normal}.c3-sy.w svg{width:380px}.c3[data-m=light] .fm,.c3:not([data-m=light]) .fl,.c3[data-m=p] .fr,.c3:not([data-m=p]) .fp{display:none!important}
+@media(prefers-reduced-motion:reduce){.c3-sy .rot{transition:none}}@media(max-width:560px){.c3-sy{padding:8px 8px 0}.c3-sy>div{gap:8px;padding:6px 8px}.c3-sy svg{width:150px}.c3-sy p{font-size:14px}.c3-sy p b{font-size:15px}.c3-sy.w>div{display:block}.c3-sy.w svg{width:100%;max-width:340px;margin:0 auto}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 자동제어 · 기초 6</div><h1>자동제어 기초 6 — <em>센서, 닿아서·가까이 와서·빛으로 알아차리는 부품</em></h1>
 <div class="ld">자동으로 움직이는 기계는 「자재가 왔다」, 「끝까지 갔다」 같은 알림을 받아야 다음 일을 합니다. 이 알림을 보내는 부품이 센서입니다. 이 글에서는 기계에서 흔히 보는 세 가지, 곧 닿아서 알리는 리밋 스위치와 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 비교해 봅니다. 이어서 물체가 왔을 때 신호가 켜지는 것과 꺼지는 것의 차이, 쓸 때 조심할 점을 알아봅니다. 낱말의 뜻은 한국산업표준 KS C IEC 60947-5-2 「근접스위치」 표준과 KS C IEC 60947-5-1 표준에서 확인해 쉬운 말로 옮겼습니다. 어디에서 찾았는지 밝히지 않은 내용은 일반적인 안내입니다.</div>
-<div class="pd-jump"><a href="#sWhat">센서가 하는 일</a><a href="#sLimit">닿아서 — 리밋 스위치</a><a href="#sProx">가까이 와서 — 근접 센서</a><a href="#sLight">빛으로 — 빛 센서</a><a href="#sOut">켜지는 것과 꺼지는 것</a><a href="#sComp">세 가지 비교하기</a><a href="#sCare">조심할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">센서가 하는 일</a><a href="#sLimit">닿아서 — 리밋 스위치</a><a href="#sProx">가까이 와서 — 근접 센서</a><a href="#sLight">빛으로 — 빛 센서</a><a href="#sOut">켜지는 것과 꺼지는 것</a><a href="#v3d">3D로 움직여 보기</a><a href="#sComp">세 가지 비교하기</a><a href="#sCare">조심할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -769,6 +804,14 @@ html{scroll-padding-top:112px}
 <circle cx="880.0" cy="254.0" r="22.0" fill="#fff" stroke="#6b7684" stroke-width="2.6" />
 <text x="918" y="261" font-size="19" fill="#6b7684" text-anchor="start" font-weight="800">꺼짐</text>
 </svg><figcaption>직접 그린 그림 3 · 물체가 왔을 때와 없을 때 센서의 출력이 어떻게 되는지 비교한 것입니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="컨베이어 위의 쇠붙이가 반으로 자른 근접 센서 앞에 와 있고, 출력을 보여 주는 등이 켜진 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/control-basics-6-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read"><div><dt>물체</dt><dd data-r="x">오기 전</dd></div><div><dt>센서</dt><dd data-r="s">모름</dd></div><div><dt>출력</dt><dd data-r="o">꺼짐</dd></div></dl><p aria-live="polite" class="c3-say">센서를 고르고 물체를 「센서 앞」으로 보내 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="센서" role="group"><span>센서</span><button aria-pressed="true" data-k="kind" data-v="lim" type="button">리밋 스위치</button><button aria-pressed="false" data-k="kind" data-v="prox" type="button">근접 센서</button><button aria-pressed="false" data-k="kind" data-v="T" type="button">빛 · 마주 보기</button><button aria-pressed="false" data-k="kind" data-v="R" type="button">빛 · 되비침판</button><button aria-pressed="false" data-k="kind" data-v="D" type="button">빛 · 물체에 비친 빛</button></div><div aria-label="물체" role="group"><span>물체</span><button aria-pressed="true" data-k="pos" data-v="0" type="button">오기 전</button><button aria-pressed="false" data-k="pos" data-v="1" type="button">센서 앞</button><button aria-pressed="false" data-k="pos" data-v="2" type="button">지나감</button></div><div class="fm" aria-label="재료" role="group"><span>재료</span><button aria-pressed="true" data-k="mt" data-v="fe" type="button">쇠붙이</button><button aria-pressed="false" data-k="mt" data-v="pl" type="button">플라스틱</button></div><div aria-label="출력" role="group"><span>출력</span><button aria-pressed="true" data-k="out" data-v="no" type="button">오면 켜짐</button><button aria-pressed="false" data-k="out" data-v="nc" type="button">오면 꺼짐</button></div><div class="fl" aria-label="렌즈" role="group"><span>렌즈</span><button aria-pressed="true" data-k="dust" data-v="0" type="button">깨끗함</button><button aria-pressed="false" data-k="dust" data-v="1" type="button">먼지 낌</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">센서 가까이</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 리밋 스위치와 근접 센서는 앞쪽을 잘라 속을 보였고, 빛 센서는 겉모습으로 그렸습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황색 빛은 보내는 빛, 파란색 빛은 되돌아오는 빛입니다. 실제 빛은 눈에 보이지 않는 것도 많습니다. 근접 센서 앞의 파란 고리는 알아차리는 구역을 나타낸 것이며, 거리는 실제와 다릅니다. 이 근접 센서는 쇠붙이를 알아차리는 유도형입니다. 「오면 켜짐」은 투입 기능, 「오면 꺼짐」은 차단 기능입니다. 렌즈에 먼지가 끼면 빛이 모두 막히는 것으로 그렸고, 실제로는 먼지의 양에 따라 다릅니다. <b>실제 기계에서는 센서 앞에 물건을 대어 보거나 손을 넣지 않습니다.</b> 덮개는 빼고 그렸습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><img alt="둥근 막대 옆에 달린 연두색 네모 센서에 빨간 불이 켜진 모습" loading="lazy" src="img/control-basics-6-photo-c150rs-00.webp"/><figcaption><b>사진 2</b> · 코너클램프기에 달린 연두색 네모 센서입니다. 움직이는 부분이 뒤로 물러나면 막대에 달린 검은 블록이 센서 가까이 오고, 센서의 작은 빨간 불이 켜집니다. 이 불을 보면 센서가 알아차렸는지 알 수 있습니다. 불의 뜻은 센서마다 다르므로 설명서로 확인합니다.</figcaption></figure>
 <table class="pd-t" style="table-layout:fixed;width:100%;">
 <thead><tr><th style="width:27%;white-space:normal!important;">기능</th><th>표준의 정의를 풀면</th></tr></thead>
@@ -842,7 +885,7 @@ html{scroll-padding-top:112px}
 <li>위치 스위치의 정의는 KS C IEC 60947-5-1:2009(2022년 확인, 2012년 11월 19일 개정판 원문) 「전기기계적 제어회로 소자」 표준의 2.2.1.3에서, 검출부의 정의는 KS A 3008:2025 「자동 제어 용어(일반)」에서 옮겼습니다(2026년 12월 12일 원문 열람).</li>
 <li>「센서」, 「감지기」, 「근접 스위치」, 「리밋 스위치」, 「광센서」의 뜻은 표준국어대사전에서 확인했습니다. 사전의 「광센서」는 「빛을 감지하는 장치」이고, 이 글의 「빛 센서」는 이 뜻으로 썼습니다. 「근접 센서」, 「광전 센서」는 현장에서 쓰는 말입니다. 어디에서 찾았는지 밝힌 곳 말고는 모두 일반적인 안내입니다.</li>
 <li>이 글의 보기 상황은 이해를 돕기 위해 지어낸 것입니다. 회사 기계의 보기는 해당 자가수리 안내에 적힌 내용입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준의 그림이나 회로도의 표준 기호를 따라 그린 것이 아니라 이해를 돕기 위해 쉽게 그린 것입니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준의 그림이나 회로도의 표준 기호를 따라 그린 것이 아니라 이해를 돕기 위해 쉽게 그린 것입니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 한국산업표준 원문은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -955,4 +998,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/control-basics-6.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

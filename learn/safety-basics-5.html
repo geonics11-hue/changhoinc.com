@@ -545,6 +545,41 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}}
+.c3-sy{margin:0;padding:10px 12px 0;background:#eef5ff;display:grid;gap:8px}.c3-sy>div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 10px;display:flex;align-items:center;gap:14px}.c3-sy svg{flex:0 0 auto;width:230px;height:auto;display:block}.c3-sy p{margin:0;font-size:15px;line-height:1.55;color:#161a22;word-break:keep-all}.c3-sy p b{display:block;font-size:16px}.c3-sy .rot{transition:transform .5s;transform-origin:0 0}.c3-sy svg.h .rot{transform:rotate(90deg)}.c3-sy svg .hh,.c3-sy svg.h .vv{display:none}.c3-sy svg.h .hh{display:inline}.c3:not(.is-on) .c3-sy{display:none}
+.c3-sy em{font-style:normal}.c3-sy.w svg{width:380px}.c3[data-m=light] .fm,.c3:not([data-m=light]) .fl,.c3[data-m=p] .fr,.c3:not([data-m=p]) .fp{display:none!important}
+@media(prefers-reduced-motion:reduce){.c3-sy .rot{transition:none}}@media(max-width:560px){.c3-sy{padding:8px 8px 0}.c3-sy>div{gap:8px;padding:6px 8px}.c3-sy svg{width:150px}.c3-sy p{font-size:14px}.c3-sy p b{font-size:15px}.c3-sy.w>div{display:block}.c3-sy.w svg{width:100%;max-width:340px;margin:0 auto}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 안전 · 기초 5</div><h1>안전 기초 5 — <em>비상정지 단추가 하는 일</em></h1>
 <div class="ld">기계 조작판에서 노란 바탕 위에 붙은 빨간 버섯 모양 단추를 볼 수 있습니다. 위험할 때 기계를 급히 세우는 비상정지 단추입니다. 이 글에서는 비상정지 단추가 보통 정지 단추와 무엇이 다른지, 누르고 풀 때 어떻게 움직이는지 먼저 살펴봅니다. 이어서 우리나라 법이 정한 것, 비상정지 단추로 안 되는 일, 작업자가 지킬 것을 정리합니다. 법령 내용은 「산업안전보건기준에 관한 규칙」을 바탕으로 했습니다.</div>
-<div class="pd-jump"><a href="#sWhat">비상정지가 하는 일</a><a href="#sMove">누르고 풀 때</a><a href="#sLaw">우리나라 법이 정한 것</a><a href="#sLimit">비상정지로 안 되는 일</a><a href="#sHabit">작업자가 지킬 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">비상정지가 하는 일</a><a href="#sMove">누르고 풀 때</a><a href="#v3d">3D로 움직여 보기</a><a href="#sLaw">우리나라 법이 정한 것</a><a href="#sLimit">비상정지로 안 되는 일</a><a href="#sHabit">작업자가 지킬 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -653,6 +688,14 @@ html{scroll-padding-top:112px}
 <text x="500" y="436" font-size="15" fill="#161a22" text-anchor="middle" font-weight="700">단추를 풀면 다시 켤 수 있는 상태가 될 뿐, 기계가 저절로 움직이지는 않습니다</text>
 <text x="500" y="462" font-size="13" fill="#596fa1" text-anchor="middle" font-weight="700">(유럽 기계 규정)</text>
 </svg><figcaption>직접 그린 그림 · 비상정지 단추를 옆에서 본 모습입니다. 1 평소 → 2 누름(눌린 채 걸림) → 3 풂(기계는 아직 멈춤) → 4 기동 단추를 따로 누름 순서입니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="앞쪽을 잘라 속을 보인 비상정지 단추가 눌린 채 걸려 있고, 오른쪽에서 톱날이 돌던 힘으로 아직 돌고 있는 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/safety-basics-5-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="long c3-read"><div><dt>비상정지 단추</dt><dd data-r="b">올라와 있음</dd></div><div><dt>톱날 쪽 전기</dt><dd data-r="e">들어옴</dd></div><div><dt>톱날</dt><dd data-r="m">회전</dd></div></dl><p aria-live="polite" class="c3-say">비상정지 단추의 「누르기」를 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="비상정지" role="group"><span>비상정지</span><button aria-pressed="false" data-k="es" data-v="1" type="button">누르기</button><button aria-pressed="true" data-k="es" data-v="0" type="button">풀기</button></div><div aria-label="푸는 방법" role="group"><span>푸는 방법</span><button aria-pressed="true" data-k="way" data-v="turn" type="button">돌려서</button><button aria-pressed="false" data-k="way" data-v="pull" type="button">당겨서</button></div><div aria-label="조작판" role="group"><span>조작판</span><button class="" data-act="start" type="button">기동 단추 누르기</button><button class="" data-act="stop" type="button">보통 정지 누르기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="btn" type="button">단추 속</button><button aria-pressed="false" data-view="saw" type="button">톱날</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 비상정지 단추의 앞쪽을 잘라 속을 보인 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 단추를 누르면 양쪽 핀이 홈에 걸려 손을 떼도 내려간 채로 남습니다. 핀으로 거는 방식은 보기이며, 걸리는 구조와 푸는 방법은 단추마다 다릅니다. 주황색 화살표는 톱날 쪽으로 가는 전기입니다. 실제로는 단추와 모터 사이에 릴레이 같은 제어 부품이 더 있습니다. 톱날이 멈추는 데 걸리는 시간은 기계마다 다릅니다. <b>톱날이 완전히 멈춘 것을 눈으로 확인하기 전에는 손을 넣지 않고, 단추는 원인을 해결한 뒤에 풉니다.</b> 덮개는 위쪽만 비치게 그렸습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><img alt="비상정지 단추 옆에 손을 댄 모습. 화면에는 알람 창이 떠 있다" loading="lazy" src="img/safety-basics-5-photo-estop-03.webp"/><figcaption><b>사진 2</b> · 비상정지 단추를 누른 뒤의 조작판입니다. 화면에는 멈췄다는 알람 창이 떠 있습니다. 이 단추는 겉에 그려진 화살표 방향으로 돌려야 풀립니다. 풀기 전에 누른 까닭이 없어졌는지부터 확인합니다.</figcaption></figure>
 <ul class="pd-note">
 <li><b>빨간 단추, 노란 바탕</b> — 국제 표준 ISO 13850에는 빨간 단추를 노란 바탕 위에 두는 색 배치가 나와 있습니다. 유럽연합 기계 작업반 문서도 이 색 배치를 「알아보기 쉬운」 비상정지 장치로 봅니다. 버섯 모양 단추를 흔히 쓰지만, 줄을 당기는 방식처럼 다른 모양도 있습니다.</li>
@@ -826,7 +869,7 @@ html{scroll-padding-top:112px}
 <li>비상정지 장치가 해야 할 일은 유럽연합 기계 규정(2006/42/EC 부속서 I 1.2.4.3)을 참고했습니다. 빨리 세우기, 눌린 채 걸리기, 풀어도 다시 켜지지 않기, 다른 보호 조치를 대신하지 않기가 여기에 들어 있습니다. 원문은 이 규정을 옮겨 둔 영국 「Supply of Machinery (Safety) Regulations 2008」에서 읽었습니다.</li>
 <li>빨간 단추와 노란 바탕은 유럽연합 기계 작업반 문서 「Emergency Stop Devices (MD Annex I 1.2.4.3)」와 국제 표준 ISO 13850을 참고했습니다.</li>
 <li>비상정지가 보통 정지보다 앞서 작동하고(제16조) 다른 보호장치에 더해 두는 것이라는 내용은 영국 작업 장비 규정(PUWER 1998)과 영국 산업안전청(HSE) 안내서를 참고했습니다.</li>
-<li>이 글의 그림 4장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계를 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 4장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계를 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 영국 작업 장비 규정(PUWER 1998)은 영국 산업안전청(HSE)의 <a href="https://www.hse.gov.uk/work-equipment-machinery/puwer.htm" target="_blank" rel="noopener">PUWER 안내 쪽</a>에서 설명(영어)을 볼 수 있습니다. 영국 규정이라 우리나라 법이 아니라 참고 자료입니다. 이 글은 공공기관 자료의 사진이나 그림을 옮겨 쓰지 않았습니다.</li>
 </ul>
 </div>
@@ -939,4 +982,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/safety-basics-5.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
