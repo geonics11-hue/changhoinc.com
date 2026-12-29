@@ -545,6 +545,36 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +601,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 기계 부품 · 기초 3</div><h1>기계 부품 기초 3 — <em>나사·볼트·너트</em>(조이는 원리와 풀림 막기)</h1>
 <div class="ld">나사는 거의 모든 기계에서 볼 수 있는 부품입니다. 이 글은 <a href="parts-basics-2.html">기초 2</a>에서 나눈 「① 잇고 고정하기」 무리의 첫 부품을 다룹니다. 나사가 돌리는 힘으로 두 부품을 단단히 붙잡는 원리, 나사산 사이 거리인 피치와 한 바퀴에 나아가는 거리인 리드, 오른나사와 왼나사, 볼트·너트를 쓰는 방법과 머리 모양, 와셔가 하는 일, 나사가 풀리는 까닭과 막는 방법을 차례로 정리합니다. 낱말의 뜻은 국립국어원 표준국어대사전에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sMean">뜻</a><a href="#sWhy">조이는 원리</a><a href="#sPitch">피치와 리드</a><a href="#sDir">오른나사·왼나사</a><a href="#sUse">쓰는 방법</a><a href="#sWasher">와셔</a><a href="#sLoose">풀림 막기</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sMean">뜻</a><a href="#sWhy">조이는 원리</a><a href="#sPitch">피치와 리드</a><a href="#v3d">3D로 움직여 보기</a><a href="#sDir">오른나사·왼나사</a><a href="#sUse">쓰는 방법</a><a href="#sWasher">와셔</a><a href="#sLoose">풀림 막기</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sMean">
@@ -648,7 +678,7 @@ html{scroll-padding-top:112px}
 <ul class="pd-note">
 <li><b>작은 돌리는 힘이 큰 누르는 힘이 됩니다</b> — 비탈길을 돌아서 오르면 곧장 오를 때보다 힘이 덜 드는 것처럼, 나사는 한 바퀴를 크게 돌려서 조금만 나아갑니다(일반적인 안내). 그래서 손이나 스패너로 돌리는 힘이 두 부품을 누르는 큰 힘으로 바뀝니다(일반적인 안내). 스패너처럼 축을 중심으로 돌리는 힘(토크)은 <a href="parts-basics-1.html">기초 1 「힘과 운동 기초」</a>에서 배웠습니다.</li>
 <li><b>조인 상태는 마찰이 붙잡습니다</b> — 다 조인 나사는 나사산끼리, 그리고 머리나 너트가 부품에 닿는 면에서 서로 비벼지는 힘(마찰)으로 제자리를 지킵니다(일반적인 안내). 사전은 마찰을 「두 물체가 서로 닿아 비벼짐」으로 풀이합니다. 이 마찰이 줄어들면 나사가 풀리기 시작합니다(일반적인 안내). 풀림은 아래 <a href="#sLoose">풀림 막기</a>에서 다룹니다.</li>
-<li><b>조이는 힘의 크기는 다른 글에서</b> — 볼트를 얼마나 세게 조이는지와 그 계산은 <b>기계 부품 심화 2 「볼트 조이는 힘」</b>(준비 중)에서 다룰 예정입니다.</li>
+<li><b>조이는 힘의 크기는 다른 글에서</b> — 볼트를 얼마나 세게 조이는지는 <a href="parts-bolt-1.html">기계 부품 심화 2 「볼트 조이는 힘」</a>에서 다룹니다.</li>
 </ul>
 </div>
 
@@ -721,6 +751,14 @@ html{scroll-padding-top:112px}
 <text x="807" y="350" font-size="14" fill="#6b7684" text-anchor="middle" font-weight="700">검은 줄과 파란 줄이 번갈아 감겨</text>
 <text x="807" y="372" font-size="14" fill="#6b7684" text-anchor="middle" font-weight="700">한 바퀴에 나사산 둘만큼 나아갑니다</text>
 </svg><figcaption>직접 그린 그림 2 · 나사 막대를 옆에서 본 모습입니다. 왼쪽 한 줄 나사는 나사산이 한 줄이라 리드와 피치가 같습니다. 오른쪽 두 줄 나사는 검은 줄과 파란 줄 두 줄이 번갈아 감겨 있어, 같은 색 줄 사이의 거리인 리드가 피치의 2배입니다. 나사산은 단순한 선으로 줄여 그렸습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="암나사를 낸 부품의 앞쪽 반을 잘라, 볼트가 돌면서 안으로 들어가는 모습을 보인 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/parts-basics-3-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read"><div><dt>피치</dt><dd data-r="p">1.5 mm</dd></div><div><dt>리드</dt><dd data-r="l">1.5 mm</dd></div><div><dt>들어간 바퀴 수</dt><dd data-r="t">0바퀴</dd></div><div><dt>들어간 거리</dt><dd data-r="x">0 mm</dd></div></dl><p aria-live="polite" class="c3-say">「시계 방향」을 눌러 볼트를 한 바퀴 돌려 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="돌리기" role="group"><span>돌리기</span><button class="m" data-act="cw" type="button">시계 방향</button><button class="m" data-act="ccw" type="button">시계 반대 방향</button></div><div aria-label="줄 수" role="group"><span>줄 수</span><button aria-pressed="true" data-k="st" data-v="1" type="button">한 줄 나사</button><button aria-pressed="false" data-k="st" data-v="2" type="button">두 줄 나사</button></div><div aria-label="감긴 쪽" role="group"><span>감긴 쪽</span><button aria-pressed="true" data-k="dir" data-v="r" type="button">오른나사</button><button aria-pressed="false" data-k="dir" data-v="l" type="button">왼나사</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="thr" type="button">나사산</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 암나사를 낸 부품은 앞쪽 반을 잘라 속을 보였고, 볼트는 자르지 않았습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 방향은 볼트 머리 쪽에서 본 방향이고, 머리의 주황색 표시로 얼마나 돌았는지 알 수 있습니다. 두 줄 나사는 두 줄을 다른 색으로 그렸습니다. 같은 색 산 사이의 거리가 리드입니다. 줄 수나 감긴 쪽을 바꾸면 처음 자리에서 다시 시작합니다. 피치 1.5 mm는 M10 보통 나사의 값을 보기로 쓴 것이고, 볼트의 굵기와 길이는 실제 비율이 아닙니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>두 줄 나사는 빨리 나아갑니다</b> — 같은 피치라도 두 줄 나사는 한 바퀴에 두 배를 나아갑니다(일반적인 안내). 대신 같은 돌리는 힘으로 누르는 힘은 작아집니다(일반적인 안내). 그래서 빨리 열고 닫아야 하는 곳에는 여러 줄 나사를 쓰고, 부품을 단단히 고정하는 볼트·너트에는 대체로 한 줄 나사를 사용합니다(일반적인 안내).</li>
 <li><b>볼트·너트는 대체로 리드 = 피치입니다</b> — 그래서 <a href="drawing-basics-7.html">도면 기초 7</a>에서 「나사가 한 바퀴 돌아가면 피치만큼 나아간다」고 설명한 것은 한 줄 나사에 맞는 말입니다(일반적인 안내).</li>
@@ -809,7 +847,7 @@ html{scroll-padding-top:112px}
 <li>피치는 나사산 사이의 거리, 리드는 한 바퀴에 나아가는 거리입니다. 한 줄 나사는 둘이 같고, 두 줄 나사는 리드가 피치의 2배입니다.</li>
 <li>대부분의 나사는 시계 방향으로 조이는 오른나사이고, 돌면서 풀릴 수 있는 곳에는 왼나사를 사용합니다.</li>
 <li>와셔는 누르는 면을 넓히거나(평 와셔) 되돌아가려는 힘으로 풀림을 늦춥니다(스프링 와셔). 떨림이 큰 곳에는 풀림을 줄이는 방법을 함께 쓰고, 설명서의 조이는 힘을 따릅니다.</li>
-<li>다음 글은 ① 무리의 두 번째 부품인 <b>기초 4 「리벳」</b>(준비 중)입니다.</li>
+<li>다음 글은 ① 무리의 두 번째 부품인 <a href="parts-basics-4.html">기초 4 「리벳」</a>입니다.</li>
 </ul>
 </div>
 
@@ -821,7 +859,7 @@ html{scroll-padding-top:112px}
 <li>찾아본 낱말(2026년 12월 8일 확인)은 나사·나사산·수나사·암나사·볼트·너트·나사못·죄다·빗면·마찰·피치·오른나사·왼나사·스패너·와셔·탄성입니다. 「리드」의 나사 뜻은 표준국어대사전에 실려 있지 않아 일반적인 안내로 적었습니다.</li>
 <li>개별 한국산업표준(KS)의 번호와 숫자는 이 글에서 다루지 않았습니다. 나사의 모양과 치수를 표준으로 맞춰 두는 까닭은 <a href="parts-basics-2.html">기초 2 「기계 부품이란」</a>의 「표준과 호환」에서 다뤘습니다.</li>
 <li>본문에 「일반적인 안내」라고 적은 문장과 표, 「정리」의 요약 문장은 사전의 내용이 아닙니다.</li>
-<li>이 글의 그림 2장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 그림 속 나사는 원리를 보이려고 단순하게 줄인 것이며 특정 제품이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 2장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 그림 속 나사는 원리를 보이려고 단순하게 줄인 것이며 특정 제품이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서 찾을 수 있습니다. 나사가 걸어온 길은 <a href="../stories/thread-tap-history.html">「나사산과 탭의 역사」</a>에서 읽을 수 있습니다.</li>
 </ul>
 </div>
@@ -934,4 +972,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/parts-basics-3.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
