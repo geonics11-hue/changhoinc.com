@@ -545,6 +545,42 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3-v3 svg{stroke-linecap:round}.c3-v3 .vv{fill:none;stroke:#161a22;stroke-width:2.6;stroke-linejoin:round}.c3-v3 .hh{fill:none;stroke:#161a22;stroke-width:1.5;stroke-dasharray:5 4;stroke-linecap:butt}.c3-v3 text{font-size:13px;font-weight:700;fill:#455166;text-anchor:middle}.c3[data-f=front] .c3-v3 .front path,.c3[data-f=top] .c3-v3 .top path,.c3[data-f=right] .c3-v3 .right path{stroke:#2f62c8}
+.c3-v3 .b{fill:#1d4aa8}.c3-ctl>div[hidden]{display:none}.c3 input:disabled{opacity:.4}
+.c3-steps.s5{grid-template-columns:repeat(5,minmax(0,1fr))}.c3-asm .p{stroke:#161a22;cursor:pointer}.c3-asm .num path{stroke:#455166;stroke-width:1.1}.c3-asm .num circle{fill:#161a22}.c3-asm .num .o{fill:#fff;stroke:#161a22;stroke-width:1.4;cursor:pointer}.c3-asm .num text{fill:#161a22;pointer-events:none}
+.c3[data-p="1"] .c3-asm .p[data-i="1"],.c3[data-p="2"] .c3-asm .p[data-i="2"],.c3[data-p="3"] .c3-asm .p[data-i="3"],.c3[data-p="4"] .c3-asm .p[data-i="4"],.c3[data-p="5"] .c3-asm .p[data-i="5"],.c3[data-p="6"] .c3-asm .p[data-i="6"],.c3[data-p="7"] .c3-asm .p[data-i="7"],.c3[data-p="8"] .c3-asm .p[data-i="8"]{stroke:#2f62c8;stroke-width:3.4}.c3[data-p="1"] .c3-asm .num[data-i="1"] .o,.c3[data-p="2"] .c3-asm .num[data-i="2"] .o,.c3[data-p="3"] .c3-asm .num[data-i="3"] .o,.c3[data-p="4"] .c3-asm .num[data-i="4"] .o,.c3[data-p="5"] .c3-asm .num[data-i="5"] .o,.c3[data-p="6"] .c3-asm .num[data-i="6"] .o,.c3[data-p="7"] .c3-asm .num[data-i="7"] .o,.c3[data-p="8"] .c3-asm .num[data-i="8"] .o{fill:#2f62c8;stroke:#2f62c8}.c3[data-p="1"] .c3-asm .num[data-i="1"] text,.c3[data-p="2"] .c3-asm .num[data-i="2"] text,.c3[data-p="3"] .c3-asm .num[data-i="3"] text,.c3[data-p="4"] .c3-asm .num[data-i="4"] text,.c3[data-p="5"] .c3-asm .num[data-i="5"] text,.c3[data-p="6"] .c3-asm .num[data-i="6"] text,.c3[data-p="7"] .c3-asm .num[data-i="7"] text,.c3[data-p="8"] .c3-asm .num[data-i="8"] text{fill:#fff}
+.c3-v3 .dm{stroke:#1d4aa8;stroke-width:1.1;fill:none;marker-start:url(#ca);marker-end:url(#ca)}.c3-v3 .ex{stroke:#8a94a5;stroke-width:.9;fill:none}.c3-v3 .lead{stroke:#1d4aa8;stroke-width:1.1;fill:none}.c3-nod .c3-v3 svg{opacity:.25}.c3-read:has(>:nth-child(5)){grid-template-columns:repeat(5,minmax(0,auto))}@media(max-width:560px){.c3-read:has(>:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3-fr{display:none;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 12px 0;background:#eef5ff}.c3-fr svg{background:#fff;flex:none}.c3-fr text{font-size:19px;font-weight:700;fill:#161a22;text-anchor:middle}.c3-fr p{margin:0;font-size:14px;font-weight:700;color:#1d3e6e;line-height:1.5;word-break:keep-all;flex:1 1 200px}.c3.is-on[data-g=run] .f-run,.c3.is-on[data-g=flat] .f-flat,.c3.is-on[data-g=perp] .f-perp,.c3.is-on[data-g=pos] .f-pos{display:flex}.c3[data-ok="1"] dd[data-r=c]{color:#1d6b40}.c3[data-ok="0"] dd[data-r=c]{color:#b3261e}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +607,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 도면 · 심화 5</div><h1>도면 심화 5 — <em>2D·3D 설계 프로그램 입문</em></h1>
 <div class="ld">요즘 기계 도면은 대부분 컴퓨터 프로그램으로 그립니다. 선을 그어 도면을 만드는 2D 프로그램도 있고, 컴퓨터 안에 입체를 먼저 만든 뒤 도면을 뽑는 3D 프로그램도 있습니다. 이 글에서는 2D와 3D의 차이, 3D 모델을 만드는 순서, 치수를 고치면 모양이 따라 바뀌는 원리를 먼저 봅니다. 이어서 도면을 뽑는 법, 주고받는 파일 형식, 처음 배울 때 고를 프로그램을 그림과 연습 문제로 살펴봅니다.</div>
-<div class="pd-jump"><a href="#sWhat">설계 프로그램이란</a><a href="#s2D3D">2D와 3D</a><a href="#sModel">3D 모델 만드는 순서</a><a href="#sParam">치수로 움직이는 모델</a><a href="#sDrawing">3D에서 도면 뽑기</a><a href="#sFile">파일 형식</a><a href="#sStart">처음 배울 프로그램</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">설계 프로그램이란</a><a href="#s2D3D">2D와 3D</a><a href="#sModel">3D 모델 만드는 순서</a><a href="#sParam">치수로 움직이는 모델</a><a href="#v3d">3D로 움직여 보기</a><a href="#sDrawing">3D에서 도면 뽑기</a><a href="#sFile">파일 형식</a><a href="#sStart">처음 배울 프로그램</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -675,6 +711,14 @@ html{scroll-padding-top:112px}
 <text x="820" y="330" font-size="15" fill="#596fa1" text-anchor="middle" font-weight="700">고친 뒤 (길이 80)</text>
 <text x="500.0" y="378.0" font-size="14" fill="#161a22" text-anchor="middle" font-weight="400">숫자 하나만 고치면 그 뒤 단계(돌출·구멍)가 다시 계산되어 모양이 따라 바뀝니다</text>
 </svg><figcaption>직접 그린 그림 · 작업 기록의 첫 줄에서 밑판 길이를 60에서 80으로 고친 모습입니다. 구멍은 밑판 오른쪽 끝에서 20 떨어지게 정해 두어서 함께 옮겨 갔습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="밑판에 벽이 서 있고 밑판에 구멍이 뚫린 L 받침의 3D 모델. 밑판 길이가 80으로 늘어났고 구멍은 끝에서 20 떨어진 자리에 있다" class="c3-poster" height="900" loading="lazy" src="img/drawing-cad-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<ol class="c3-steps"><li>① 스케치</li><li>② 돌출</li><li>③ 구멍</li><li>④ 둥글게</li></ol><dl class="c3-read"><div><dt>밑판 길이</dt><dd data-r="L">60 mm</dd></div><div><dt>깊이</dt><dd data-r="D">40 mm</dd></div><div><dt>부피</dt><dd data-r="v">54.9 cm³</dd></div><div><dt>무게(강)</dt><dd data-r="w">431 g</dd></div></dl><div class="c3-tr c3-dw c3-v3 "><p><span>모델에서 뽑은 도면</span></p><svg aria-label="L 받침의 정면도, 평면도, 우측면도와 치수" role="img" viewBox="6 0 480 302" xmlns="http://www.w3.org/2000/svg"></svg></div><p aria-live="polite" class="c3-say">「밑판 길이」 막대를 움직여 보세요. 입체와 도면이 함께 바뀝니다.</p>
+<div class="c3-ctl">
+<div aria-label="순서" role="group"><span>순서</span><button aria-pressed="false" data-k="n" data-v="1" type="button">① 스케치</button><button aria-pressed="false" data-k="n" data-v="2" type="button">② 돌출</button><button aria-pressed="false" data-k="n" data-v="3" type="button">③ 구멍</button><button aria-pressed="true" data-k="n" data-v="4" type="button">④ 둥글게</button></div><div aria-label="밑판 길이" data-row="L" role="group"><span>밑판 길이</span><label class="c3-rng">50<input aria-label="밑판 길이. 50에서 100까지" data-k="L" max="100" min="50" step="5" type="range" value="60"/>100</label></div><div aria-label="깊이" data-row="D" role="group"><span>깊이</span><label class="c3-rng">30<input aria-label="깊이. 30에서 70까지" data-k="D" max="70" min="30" step="5" type="range" value="40"/>70</label></div><div aria-label="구멍 지름" role="group"><span>구멍 지름</span><button aria-pressed="false" data-k="d" data-v="8" type="button">Φ8</button><button aria-pressed="true" data-k="d" data-v="12" type="button">Φ12</button><button aria-pressed="false" data-k="d" data-v="16" type="button">Φ16</button></div><div aria-label="구멍 기준" role="group"><span>구멍 기준</span><button aria-pressed="true" data-k="ref" data-v="end" type="button">오른쪽 끝에서 20</button><button aria-pressed="false" data-k="ref" data-v="wall" type="button">왼쪽 끝에서 40</button></div><div aria-label="다시" role="group"><span>다시</span><button class="" data-act="back" type="button">처음 숫자로 되돌리기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="front" type="button">앞에서</button><button aria-pressed="false" data-view="top" type="button">위에서</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 3D 설계 프로그램이 하는 일을 흉내 낸 그림이며, 실제 프로그램의 화면이 아닙니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 숫자를 고치면 입체를 다시 만들고, 아래 도면도 그 입체에서 새로 뽑습니다. 길이의 단위는 mm입니다. 둥글게 다듬은 두 모서리의 반지름은 5로 정했습니다. 무게는 1 cm³에 7.85 g인 강으로 만든다고 보고 부피로 셈한 값입니다. 구멍 기준을 「왼쪽 끝에서 40」으로 바꾼 뒤 길이를 고치면, 기준을 잘못 잡았을 때 구멍이 따라오지 않는 모습을 볼 수 있습니다. 설명을 위해 꾸민 예시이며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>작업 기록</b> — 스케치·돌출·구멍처럼 만든 순서가 목록으로 남습니다. 만든 작업 하나하나를 「피처」라고 해서, 프로그램마다 「피처 트리」, 「모델 트리」 같은 이름으로 부릅니다.</li>
 <li><b>기준을 잘 잡아야 합니다</b> — 구멍 자리를 어느 면에서 잴지 정하는 것은 도면에서 치수 기준을 정하는 것과 같습니다. 기준을 잘못 잡으면 길이를 고쳤을 때 구멍이 엉뚱한 곳으로 갑니다. 치수 기준은 <a href="drawing-basics-5.html">「치수 넣는 법」</a>에서 배웠습니다.</li>
@@ -815,7 +859,7 @@ html{scroll-padding-top:112px}
 <div class="eyebrow">참고</div>
 <div class="h2">자료와 그림에 대하여</div>
 <ul class="pd-note">
-<li>이 글의 그림 6장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 프로그램 화면을 옮기지 않았고, 특정 프로그램을 권하는 글이 아닙니다.</li>
+<li>이 글의 그림 6장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 프로그램 화면을 옮기지 않았고, 특정 프로그램을 권하는 글이 아닙니다.</li>
 <li>STEP 형식의 설명은 국제 표준 ISO 10303을 따랐습니다.</li>
 <li>FreeCAD 판 번호는 FreeCAD 공식 소식(2026년 9월 1.1.4판 발표)에서 확인했습니다. Fusion 개인용 무료판 조건은 Autodesk 공식 안내에서 2026년 11월에 확인했습니다. 둘 다 이후 바뀔 수 있습니다.</li>
 <li>그림 속 L 받침의 모양과 치수는 설명을 위해 꾸민 예시입니다. 프로그램 이름은 각 제작사·단체의 이름(상표)입니다.</li>
@@ -930,4 +974,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/drawing-cad-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
