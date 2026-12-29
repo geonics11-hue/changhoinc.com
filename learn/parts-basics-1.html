@@ -546,6 +546,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}}
+.c3[data-m=tor] .w:not(.w-tor),.c3[data-m=work] .w:not(.w-work),.c3[data-m=dc] .w:not(.w-dc),.c3[data-m=ac] .w:not(.w-ac),.c3[data-m=rec] .w:not(.w-rec),.c3[data-m=pow] .w:not(.w-pow),.c3[data-m=mot] .w:not(.w-mot),.c3[data-m=bat] .w:not(.w-bat),.c3[data-m=cont] .w:not(.w-cont){display:none!important}
+.c3-two{display:flex;gap:10px}.c3-two>div{flex:1 1 0;min-width:0}.c3-two svg{height:78px}.c3-curve svg{height:112px}@media(max-width:560px){.c3-two svg{height:62px}.c3-curve svg{height:100px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 <style id="fit-css">@media(max-width:400px){#sWork .pd-t{font-size:14px}#sWork .pd-t th,#sWork .pd-t td{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}#sWork .pd-t th:first-child,#sWork .pd-t td:first-child{white-space:normal!important}}</style>
 </head>
@@ -573,7 +607,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 기계 부품 · 기초 1</div><h1>기계 부품 기초 1 — <em>힘과 운동 기초</em>(힘·토크·일·동력)</h1>
 <div class="ld">기계 부품은 힘을 받고, 힘을 옮기고, 돌리는 일을 합니다. 볼트를 조이는 스패너, 바퀴를 돌리는 벨트와 기어, 기계를 움직이는 모터가 모두 그렇습니다. 그래서 기계 부품을 배우기 전에 힘과 운동을 다룰 때 쓰는 네 가지 말부터 정리합니다. 밀거나 당기는 작용 자체인 힘, 축을 중심으로 물체를 돌리는 세기를 나타내는 토크, 힘을 주어 물체를 움직인 양인 일, 그 일을 얼마나 빨리 하는지를 나타내는 동력입니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 단위는 「국가표준기본법 시행령」에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sForce">힘</a><a href="#sTorque">토크</a><a href="#sWork">일</a><a href="#sPower">동력</a><a href="#sUnit">단위 정리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sForce">힘</a><a href="#sTorque">토크</a><a href="#v3d">3D로 움직여 보기</a><a href="#sWork">일</a><a href="#sPower">동력</a><a href="#sUnit">단위 정리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sForce">
@@ -635,6 +669,14 @@ html{scroll-padding-top:112px}
 <text x="540" y="444" font-size="17" fill="#161a22" text-anchor="middle" font-weight="800">토크 = 힘 × 축에서 힘을 주는 곳까지의 거리 (손잡이에 직각으로 밀 때)</text>
 <text x="540" y="468" font-size="14" fill="#6b7684" text-anchor="middle" font-weight="700">화살표 길이는 힘의 크기를 대략 나타냅니다 · 숫자는 이 글을 위한 보기입니다</text>
 </svg><figcaption>직접 그린 그림 1 · 같은 볼트를 같은 토크 20 N·m로 돌리는 두 가지 방법입니다. 축에서 0.1 m 떨어진 곳을 잡으면 200 N이 필요하고, 0.2 m 떨어진 곳을 밀면 100 N이면 됩니다. 축에서 먼 곳을 밀수록(손잡이 끝쪽을 잡을수록) 같은 토크를 더 작은 힘으로 낼 수 있습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="스패너로 볼트를 돌리는 3D 그림. 볼트 중심에서 0.2 m 떨어진 손잡이를 100 N의 힘으로 누르자 볼트가 돌아간다" class="c3-poster" height="900" loading="lazy" src="img/parts-basics-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="w w-tor c3-read long"><div><dt>미는 힘</dt><dd data-r="a">0 N</dd></div><div><dt>축까지의 거리</dt><dd data-r="b">0.1 m</dd></div><div><dt>토크</dt><dd data-r="c">0 N·m</dd></div><div><dt>볼트</dt><dd data-r="d">아직</dd></div></dl><dl class="w w-work c3-read long"><div><dt>미는 힘</dt><dd data-r="a">0 N</dd></div><div><dt>움직인 거리</dt><dd data-r="b">0.00 m</dd></div><div><dt>한 일</dt><dd data-r="c">0 J</dd></div><div><dt>동력</dt><dd data-r="d">0 W</dd></div></dl><p aria-live="polite" class="c3-say">「밀기」를 눌러 보세요. 이 볼트는 20 N·m부터 돌아가는 것으로 정했습니다.</p>
+<div class="c3-ctl">
+<div aria-label="해 보기" role="group"><span>해 보기</span><button aria-pressed="true" data-k="m" data-v="tor" type="button">볼트 돌리기</button><button aria-pressed="false" data-k="m" data-v="work" type="button">상자 밀기</button></div><div class="w w-tor" aria-label="잡는 곳" role="group"><span>잡는 곳</span><button aria-pressed="true" data-k="d" data-v="0.1" type="button">0.1 m</button><button aria-pressed="false" data-k="d" data-v="0.2" type="button">0.2 m</button></div><div class="w w-tor" aria-label="힘" role="group"><span>힘</span><button aria-pressed="true" data-k="F" data-v="100" type="button">100 N</button><button aria-pressed="false" data-k="F" data-v="200" type="button">200 N</button></div><div class="w w-tor" aria-label="방향" role="group"><span>방향</span><button aria-pressed="true" data-k="dir" data-v="sq" type="button">직각으로</button><button aria-pressed="false" data-k="dir" data-v="ob" type="button">비스듬히</button></div><div class="w w-work" aria-label="빠르기" role="group"><span>빠르기</span><button aria-pressed="true" data-k="T" data-v="4" type="button">4초에</button><button aria-pressed="false" data-k="T" data-v="2" type="button">2초에</button></div><div class="w w-work" aria-label="앞쪽" role="group"><span>앞쪽</span><button aria-pressed="true" data-k="wall" data-v="0" type="button">비어 있음</button><button aria-pressed="false" data-k="wall" data-v="1" type="button">벽에 막힘</button></div><div class="w w-tor" aria-label="움직임" role="group"><span>움직임</span><button class="m" data-act="push" type="button">밀기</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="w w-work" aria-label="움직임" role="group"><span>움직임</span><button class="m" data-act="go" type="button">밀기</button><button class="" data-act="reset" type="button">처음으로</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">가까이</button><button aria-pressed="false" data-view="front" type="button">앞에서</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 「볼트 돌리기」는 토크를, 「상자 밀기」는 아래 <a href="#sWork">「일」</a>과 <a href="#sPower">「동력」</a>을 보인 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황색 화살표는 미는 힘이고 길이는 힘의 크기에 맞췄습니다. 「비스듬히」는 손잡이와 30도를 이루게 민 모습입니다. 이때는 힘의 절반만 돌리는 데 쓰이며, 그 부분을 파란색 화살표로 나타냈습니다. 볼트가 20 N·m부터 돌아간다는 것은 비교하려고 정한 보기이고, 실제 볼트를 조이는 값이 아닙니다. 상자는 일정한 빠르기로 움직인다고 보았으며, 4초와 2초는 실제 시간과 같습니다. 원리를 보이려고 단순하게 줄였으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>토크 = 힘 × 축에서 힘을 주는 곳까지의 거리</b> — 힘은 N, 거리는 m로 적으면 토크는 N·m(뉴턴 미터)가 됩니다. 「국가표준기본법 시행령」의 유도단위 표에는 「토크」라는 말 대신 「힘의 모멘트(moment of force)」가 있고, 그 단위를 뉴턴 미터, 기호를 N m로 적었습니다. N m와 N·m는 가운뎃점만 다를 뿐 같은 단위입니다. 표준국어대사전은 모멘트를 어떤 양에 축까지의 거리를 곱한 양으로 풀이하며 「힘의 모멘트」를 예로 듭니다. 힘 × 거리로 구하는 토크를 힘의 모멘트와 같은 양으로 보는 것이 일반적입니다(일반적인 안내).</li>
 <li><b>거리는 미터로 바꿔서 곱합니다</b> — 도면이나 공구에 200 mm로 적혀 있으면 0.2 m로 바꿔 곱합니다. 200 mm를 그대로 곱하면 N·mm 단위의 값이 되어, 그 숫자를 N·m로 읽으면 1,000배 큰 값이 됩니다(일반적인 안내).</li>
@@ -778,7 +820,7 @@ html{scroll-padding-top:112px}
 <li>힘(N), 일과 에너지(J), 일률과 동력(W), 힘의 모멘트(N·m)의 단위 이름과 기호는 「국가표준기본법 시행령」 별표 2 「유도단위」에서 확인했습니다(국가법령정보센터 · 2026년 12월 8일 확인). 같은 단위를 다룬 한국산업표준(KS)도 있지만, 이 글은 위 사전과 시행령만을 근거로 삼았습니다.</li>
 <li>본문에 「일반적인 안내」라고 적은 문장은 사전과 법령의 내용이 아닙니다. 예를 들면 다음과 같습니다. 질량이 어디서나 같다는 설명, 「무게 10 kg」을 질량으로 읽는다는 설명, 토크를 힘의 모멘트와 같은 양으로 본다는 설명, mm를 m로 바꿔 곱한다는 설명, 스패너에 파이프를 덧끼우지 않는다는 문장, 모터의 kW에 관한 문장, 토크와 일을 N·m와 J로 구별해 적는 관례, 곱하기 전에 단위를 맞춘다는 문장이 여기에 해당합니다.</li>
 <li>회전수(1분에 몇 바퀴 도는지)와 토크로 동력을 구하는 방법은 이 글에서 다루지 않았습니다. 기어로 토크와 빠르기가 바뀌는 이야기는 <a href="parts-gear-1.html">기계 부품 심화 4 「기어 비」</a>에서 다룹니다.</li>
-<li>이 글의 그림 2장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 그림과 계산의 숫자는 지어낸 보기이며 특정 공구나 기계의 값이 아닙니다.</li>
+<li>이 글의 그림 2장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 그림과 계산의 숫자는 지어낸 보기이며 특정 공구나 기계의 값이 아닙니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서 찾을 수 있습니다. 힘을 단면적으로 나눈 값(응력)은 <a href="material-basics-1.html">재료 기초 1 「재료의 성질」</a>에서 다뤘습니다.</li>
 </ul>
 </div>
@@ -891,4 +933,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/parts-basics-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

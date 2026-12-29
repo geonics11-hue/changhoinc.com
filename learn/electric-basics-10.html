@@ -546,6 +546,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}}
+.c3[data-m=tor] .w:not(.w-tor),.c3[data-m=work] .w:not(.w-work),.c3[data-m=dc] .w:not(.w-dc),.c3[data-m=ac] .w:not(.w-ac),.c3[data-m=rec] .w:not(.w-rec),.c3[data-m=pow] .w:not(.w-pow),.c3[data-m=mot] .w:not(.w-mot),.c3[data-m=bat] .w:not(.w-bat),.c3[data-m=cont] .w:not(.w-cont){display:none!important}
+.c3-two{display:flex;gap:10px}.c3-two>div{flex:1 1 0;min-width:0}.c3-two svg{height:78px}.c3-curve svg{height:112px}@media(max-width:560px){.c3-two svg{height:62px}.c3-curve svg{height:100px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 전기 · 기초 10</div><h1>전기 기초 10 — <em>테스터로 재기</em>(안전 범위만)</h1>
 <div class="ld">테스터는 전압, 전류, 저항을 재는 작은 기구입니다. 편리하지만, 전기가 흐르는 기계에 잘못 대면 크게 다칩니다. 그래서 이 글은 재도 되는 것과 재면 안 되는 것부터 나눕니다. 직접 재 보는 것은 <b>기계에서 떼어 낸 건전지 한 개</b>의 전압과, 막대 두 개를 맞대 보는 것까지입니다. 콘센트와 기계의 전기는 자격을 갖춘 사람이 잽니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 테스터의 생김새는 한국산업표준(KS)에서, 지켜야 할 기준은 「산업안전보건기준에 관한 규칙」에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sLimit">재도 되는 것</a><a href="#sWhat">테스터란</a><a href="#sParts">생김새</a><a href="#sRange">자리 고르기</a><a href="#sBattery">건전지 재 보기</a><a href="#sCont">이어짐 확인</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sLimit">재도 되는 것</a><a href="#sWhat">테스터란</a><a href="#sParts">생김새</a><a href="#sRange">자리 고르기</a><a href="#sBattery">건전지 재 보기</a><a href="#v3d">3D로 움직여 보기</a><a href="#sCont">이어짐 확인</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sLimit">
@@ -764,6 +798,14 @@ html{scroll-padding-top:112px}
 <tr><td>4. 대기</td><td>막대의 플라스틱 부분만 잡고 검은 막대를 −극에, 빨간 막대를 +극에 댑니다. 두 쇠 끝이 서로 닿지 않게 합니다</td></tr>
 <tr><td>5. 읽기</td><td>숫자가 멈추면 읽고 막대를 뗍니다. 돌림 손잡이를 끔(OFF)에 둡니다</td></tr>
 </tbody></table>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="테스터의 검은 막대를 건전지의 −극에, 빨간 막대를 +극에 댄 3D 그림. 표시 창에 1.58이 나와 있다" class="c3-poster" height="900" loading="lazy" src="img/electric-basics-10-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<ol class="w w-bat c3-steps"><li>① 꽂기</li><li>② 고르기</li><li>③ 대고 읽기</li><li>④ 떼고 끄기</li></ol><dl class="w w-bat c3-read long"><div><dt>돌림 손잡이</dt><dd data-r="a">끔</dd></div><div><dt>표시 창</dt><dd data-r="b">꺼짐</dd></div><div><dt>뜻</dt><dd data-r="c">아직</dd></div></dl><dl class="w w-cont c3-read long"><div><dt>돌림 손잡이</dt><dd data-r="a">끔</dd></div><div><dt>표시 창</dt><dd data-r="b">꺼짐</dd></div><div><dt>뜻</dt><dd data-r="c">아직</dd></div></dl><p aria-live="polite" class="c3-say">「다음 단계」를 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="해 보기" role="group"><span>해 보기</span><button aria-pressed="true" data-k="m" data-v="bat" type="button">건전지 재기</button><button aria-pressed="false" data-k="m" data-v="cont" type="button">막대 맞대기</button></div><div class="w w-bat" aria-label="순서" role="group"><span>순서</span><button class="m" data-act="next" type="button">다음 단계</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="w w-bat" aria-label="건전지" role="group"><span>건전지</span><button aria-pressed="true" data-k="cell" data-v="new" type="button">새것</button><button aria-pressed="false" data-k="cell" data-v="old" type="button">다 써 가는 것</button></div><div class="w w-bat" aria-label="대는 법" role="group"><span>대는 법</span><button aria-pressed="true" data-k="how" data-v="ok" type="button">바르게</button><button aria-pressed="false" data-k="how" data-v="rev" type="button">반대로</button><button aria-pressed="false" data-k="how" data-v="far" type="button">덜 닿게</button></div><div class="w w-cont" aria-label="저항 자리" role="group"><span>저항 자리</span><button class="m" data-act="ohm" type="button">저항 자리로 돌리기</button><button class="" data-act="end" type="button">끄기</button></div><div class="w w-cont" aria-label="막대" role="group"><span>막대</span><button aria-pressed="false" data-k="join" data-v="1" type="button">맞대기</button><button aria-pressed="true" data-k="join" data-v="0" type="button">떼기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="met" type="button">테스터</button><button aria-pressed="false" data-view="tip" type="button">막대 끝</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 위 표의 2~5번 차례를 네 단계로 나눠 보인 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 1번 「살피기」를 먼저 마친 것으로 보았습니다. 「막대 맞대기」는 아래 <a href="#sCont">「이어짐 확인」</a>에서 다룹니다. 손은 그리지 않았으며, 실제로는 막대의 턱 뒤쪽 플라스틱 부분만 잡습니다. 「반대로」와 「덜 닿게」는 어떤 숫자가 나오는지 보이려고 넣었습니다. 얼마까지 잴지를 스스로 고르는 테스터로 그렸으며, 손으로 고르는 테스터는 건전지보다 조금 큰 값에 둡니다. 바늘이 있는 테스터는 반대로 대지 않습니다. 화면의 숫자는 모두 지어낸 보기이고, 구멍의 자리와 글자는 제품마다 다릅니다. <b>저항 자리에서는 막대끼리만 맞대 봅니다. 건전지나 전기가 들어온 곳에는 대지 않습니다. 직접 재 보는 것은 떼어 낸 1.5 V 건전지 한 개까지입니다. 콘센트와 기계는 재지 않습니다.</b> 원리를 보이려고 단순하게 줄였으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <table class="pd-t">
 <thead><tr><th>나온 값(지어낸 보기)</th><th>뜻(일반적인 안내)</th></tr></thead>
 <tbody>
@@ -838,7 +880,7 @@ html{scroll-padding-top:112px}
 <li>법령은 「산업안전보건기준에 관한 규칙」(2026년 3월 2일 시행) 제318조·제319조를 국가법령정보센터에서 확인했습니다.</li>
 <li>「멀티미터」는 사전에 표제어로 실려 있지 않아, 현장에서 쓰는 말로 적었습니다.</li>
 <li>사전 풀이나 법령, 표준을 그대로 옮긴 곳은 따옴표로, 풀어 쓴 곳은 「푼 말」로 표시했습니다. 이름표의 글자, 글 제목, 법령 이름에도 같은 따옴표를 썼습니다. 「일반적인 안내」라고 적은 문장, 계산 보기, 그림 설명, 「생각해 보기」와 「정리」는 사전이나 법령, 표준의 내용이 아닙니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 테스터는 특정 제품의 모습이 아닙니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 테스터는 특정 제품의 모습이 아닙니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서, 한국산업표준은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -951,4 +993,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/electric-basics-10.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
