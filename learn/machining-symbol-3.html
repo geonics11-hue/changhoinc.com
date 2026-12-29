@@ -2,8 +2,8 @@
 
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>가공 기호 3 — G코드·M코드 기본(자주 쓰는 명령 읽기) | 창호종합기계</title>
-<meta content="CNC 프로그램의 G00, G01, M03, M30 같은 명령은 무슨 뜻일까요? 한국산업표준 KS B 4206을 바탕으로 자주 보는 G코드와 M코드의 뜻, 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 그림으로 정리했습니다. 기계 배움터 가공 기호 세 번째 글입니다." name="description"/>
+<title>G코드·M코드 기본(자주 쓰는 명령 읽기) — 가공 기호 3 | 창호종합기계</title>
+<meta content="CNC 프로그램에서 자주 보는 G00, G01, M03, M30 같은 G코드와 M코드의 뜻을 KS B 4206을 바탕으로 설명합니다. 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 함께 정리했습니다." name="description"/>
 <style>
 
 :root{
@@ -429,17 +429,18 @@ a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
 .mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
 @media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
 </style>
+<meta content="max-image-preview:large" name="robots"/>
 <link href="https://www.changhoinc.com/learn/machining-symbol-3.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="창호종합기계" property="og:site_name"/>
-<meta content="가공 기호 3 — G코드·M코드 기본(자주 쓰는 명령 읽기) | 창호종합기계" property="og:title"/>
-<meta content="CNC 프로그램의 G00, G01, M03, M30 같은 명령은 무슨 뜻일까요? 한국산업표준 KS B 4206을 바탕으로 자주 보는 G코드와 M코드의 뜻, 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 그림으로 정리했습니다. 기계 배움터 가공 기호 세 번째 글입니다." property="og:description"/>
+<meta content="G코드·M코드 기본(자주 쓰는 명령 읽기) — 가공 기호 3 | 창호종합기계" property="og:title"/>
+<meta content="CNC 프로그램에서 자주 보는 G00, G01, M03, M30 같은 G코드와 M코드의 뜻을 KS B 4206을 바탕으로 설명합니다. 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 함께 정리했습니다." property="og:description"/>
 <meta content="https://www.changhoinc.com/learn/machining-symbol-3.html" property="og:url"/>
 <meta content="https://www.changhoinc.com/learn/img/machining-symbol-3-gm.png" property="og:image"/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/machining-symbol-3.html", "name": "가공 기호 3 — G코드·M코드 기본(자주 쓰는 명령 읽기) | 창호종합기계", "description": "CNC 프로그램의 G00, G01, M03, M30 같은 명령은 무슨 뜻일까요? 한국산업표준 KS B 4206을 바탕으로 자주 보는 G코드와 M코드의 뜻, 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 그림으로 정리했습니다. 기계 배움터 가공 기호 세 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.changhoinc.com/learn/machining-symbol-3.html#article", "headline": "G코드·M코드 기본(자주 쓰는 명령 읽기) — 가공 기호 3", "description": "CNC 프로그램에서 자주 보는 G00, G01, M03, M30 같은 G코드와 M코드의 뜻을 KS B 4206을 바탕으로 설명합니다. 한 번 쓰면 계속 유지되는 명령, 절대 지령과 증분 지령, 기계마다 다를 수 있는 까닭을 짧은 보기 프로그램과 함께 정리했습니다.", "image": ["https://www.changhoinc.com/learn/img/machining-symbol-3-gm.png", "https://www.changhoinc.com/learn/img/machining-symbol-3-3d.webp"], "datePublished": "2026-12-12T21:23:41+09:00", "dateModified": "2026-12-29T18:55:38+09:00", "inLanguage": "ko-KR", "articleSection": "가공", "isAccessibleForFree": true, "mainEntityOfPage": "https://www.changhoinc.com/learn/machining-symbol-3.html", "author": {"@id": "https://www.changhoinc.com/#organization"}, "publisher": {"@id": "https://www.changhoinc.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.changhoinc.com/"}, {"@type": "ListItem", "position": 2, "name": "기계 배움터", "item": "https://www.changhoinc.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "G코드·M코드 기본(자주 쓰는 명령 읽기) — 가공 기호 3", "item": "https://www.changhoinc.com/learn/machining-symbol-3.html"}]}, {"@type": "Organization", "@id": "https://www.changhoinc.com/#organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}]}</script>
 <style id="chg-css">
 
 html{scroll-padding-top:112px}
@@ -611,7 +612,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sStd">
 <div class="eyebrow">어느 표준</div>
-<div class="h2">G코드와 M코드의 이름과 뜻은 KS B 4206에 정해져 있습니다</div>
+<h2 class="h2">G코드와 M코드의 이름과 뜻은 KS B 4206에 정해져 있습니다</h2>
 <p class="pd-p">KS&nbsp;B&nbsp;4206은 「수치 제어 공작 기계의 준비 기능(G 기능) 및 보조 기능(M기능)의 부호」라는 표준입니다. 표준은 이 부호를 「G 및 M과 그 뒤에 2자리 숫자를 조합시킨 코드로 표시한다」고 정했습니다(3.1). 현장에서 부르는 G코드가 표준의 준비 기능, M코드가 보조 기능입니다.</p>
 <ul class="pd-note">
 <li><b>표준이 다루는 범위</b> — KS&nbsp;B&nbsp;4206은 적용 범위를 「수치 제어 공작기계용 천공 테이프의 블록 포맷에 사용하는 경우」로 적었습니다(1절). 천공 테이프는 구멍을 뚫은 테이프에 프로그램을 담던 옛 방식입니다(일반적인 안내). 이 표준은 2004년에 개정되었고 2024년 3월 26일에 다시 확인되었습니다. 대응하는 국제 표준(국제표준화기구 ISO의 6983-1)과는 「동일하지 않음」으로 적혀 있습니다.</li>
@@ -621,7 +622,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sKeep">
 <div class="eyebrow">계속 유지되는 명령</div>
-<div class="h2">한 번 쓰면 바꿀 때까지 이어지는 명령과, 그 줄에서만 효력이 있는 명령이 있습니다</div>
+<h2 class="h2">한 번 쓰면 바꿀 때까지 이어지는 명령과, 그 줄에서만 효력이 있는 명령이 있습니다</h2>
 <p class="pd-p">KS&nbsp;B&nbsp;4206의 G코드 표에는 칸이 두 개 있습니다. 하나는 「같은 문자로 표시되는 지령이 올 때까지 유지된다」는 칸이고, 다른 하나는 「지령된 블록 내에만 유효」라는 칸입니다. 블록은 프로그램 한 줄입니다. 앞 칸에는 a, c, j처럼 같은 글자가 붙은 명령끼리 한 무리로 묶여 있습니다.</p>
 <table class="pd-t">
 <thead><tr><th>같은 무리 글자</th><th>명령</th><th>이어지는 방식</th></tr></thead>
@@ -642,7 +643,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sG">
 <div class="eyebrow">자주 보는 G코드</div>
-<div class="h2">움직이는 길, 평면, 이송 단위를 정하는 명령입니다</div>
+<h2 class="h2">움직이는 길, 평면, 이송 단위를 정하는 명령입니다</h2>
 <table class="pd-t">
 <thead><tr><th>코드</th><th>표준의 이름</th><th>하는 일</th></tr></thead>
 <tbody>
@@ -723,7 +724,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sAbs">
 <div class="eyebrow">절대 지령과 증분 지령</div>
-<div class="h2">같은 길도 G90과 G91에 따라 숫자가 달라집니다</div>
+<h2 class="h2">같은 길도 G90과 G91에 따라 숫자가 달라집니다</h2>
 <p class="pd-p">G90(절대 지령)에서는 숫자가 원점에서 잰 자리이고, G91(증분 지령)에서는 숫자가 바로 앞 점에서 더 갈 거리입니다(일반적인 안내). <a href="machining-cnc-1.html">가공 심화 4 「CNC와 G코드 입문」</a>에서 본 절대 좌표와 증분 좌표를 프로그램에서 고르는 명령입니다. 표준은 G90을 「블록 내의 좌표값을 앱설루트 디멘션으로 처리시키는 지령」으로, G91을 「인크리멘털 디멘션으로 처리시키는 지령」으로 정했습니다. 앱설루트는 절대, 인크리멘털은 증분이라는 뜻의 영어이며, 표준 표에도 앱설루트 디멘션과 절대지령, 인크리멘털 디멘션과 증분지령이 함께 적혀 있습니다.</p>
 <table class="pd-t">
 <thead><tr><th>가는 길</th><th>G90(절대 지령)으로 적기</th><th>G91(증분 지령)으로 적기</th></tr></thead>
@@ -740,7 +741,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sM">
 <div class="eyebrow">자주 보는 M코드</div>
-<div class="h2">주축, 쿨런트, 공구 교환, 프로그램 끝을 다루는 명령입니다</div>
+<h2 class="h2">주축, 쿨런트, 공구 교환, 프로그램 끝을 다루는 명령입니다</h2>
 <table class="pd-t">
 <thead><tr><th>코드</th><th>표준의 이름</th><th>하는 일</th></tr></thead>
 <tbody>
@@ -765,7 +766,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sRead">
 <div class="eyebrow">한 줄씩 읽기</div>
-<div class="h2">짧은 보기 프로그램을 한 줄씩 따라가 봅니다</div>
+<h2 class="h2">짧은 보기 프로그램을 한 줄씩 따라가 봅니다</h2>
 <p class="pd-p">아래는 공구가 네모 길을 한 바퀴 도는 보기 프로그램입니다. 실제 가공에 쓰는 프로그램이 아니라 명령의 뜻을 보이려고 만든 것이며, 깊이(Z) 움직임과 공구 고르기는 뺐습니다. 숫자도 보기입니다.</p>
 <table class="pd-t">
 <thead><tr><th>줄</th><th>프로그램</th><th>읽는 법</th></tr></thead>
@@ -872,7 +873,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sDiff">
 <div class="eyebrow">기계마다 다른 까닭</div>
-<div class="h2">표준이 비워 둔 번호가 있고, 그 번호는 기계마다 쓰임이 다릅니다</div>
+<h2 class="h2">표준이 비워 둔 번호가 있고, 그 번호는 기계마다 쓰임이 다릅니다</h2>
 <p class="pd-p">KS&nbsp;B&nbsp;4206에는 뜻을 정하지 않은 번호가 있습니다. 「미지정」 번호는 앞으로 개정할 때 뜻이 정해질 수 있는 번호이고, 「이후에도 지정하지 않음」 번호는 앞으로도 뜻을 정하지 않는 번호입니다(3.3, 3.4). 두 가지 모두 다른 기능에 써도 되지만, 그 경우 「사용한 코드와 그 기능을 포맷 시방에 명기하여야 한다」고 적었습니다. 포맷 시방은 아래 칸에서 풉니다.</p>
 <table class="pd-t">
 <thead><tr><th>표준에서의 자리</th><th>보기</th></tr></thead>
@@ -889,7 +890,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sCare">
 <div class="eyebrow">주의할 점</div>
-<div class="h2">명령 하나를 잘못 읽으면 공구가 생각과 다른 곳으로 갑니다</div>
+<h2 class="h2">명령 하나를 잘못 읽으면 공구가 생각과 다른 곳으로 갑니다</h2>
 <ul class="pd-note">
 <li><b>G00의 길을 먼저 봅니다</b> — G00은 표준의 최대 이송으로 움직이고, 길이 곧은 선이 아닐 수 있습니다. 옮겨 가는 길에 자재나 고정 도구가 없는지 먼저 봅니다(일반적인 안내).</li>
 <li><b>이어지고 있는 명령을 봅니다</b> — 줄을 고치거나 중간부터 시작할 때는 그 위에서 G90·G91, G94·G95, G00·G01 가운데 무엇이 이어지고 있는지 확인합니다(일반적인 안내).</li>
@@ -901,7 +902,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sTry">
 <div class="eyebrow">생각해 보기</div>
-<div class="h2">보기 프로그램을 떠올리며</div>
+<h2 class="h2">보기 프로그램을 떠올리며</h2>
 <p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요.</p>
 <details class="pd-p"><summary class="pd-sum">1. G00과 G01은 무엇이 다를까요?</summary><p class="pd-p">G00은 정한 자리로 빠르게 옮겨 가는 명령이고, 길이 곧은 선이 아닐 수 있습니다. G01은 곧은 길을 따라 F로 정한 이송 속도로 가는 명령이라, 깎으면서 가는 길에 사용합니다.</p></details>
 <details class="pd-p"><summary class="pd-sum">2. 보기 프로그램 5번째 줄 「Y40」에는 G가 없는데 어떻게 움직일까요?</summary><p class="pd-p">4번째 줄의 G01이 같은 무리의 다른 명령이 올 때까지 이어지므로, 곧은 길로 (70, 40)까지 갑니다.</p></details>
@@ -911,7 +912,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sSum">
 <div class="eyebrow">정리</div>
-<div class="h2">이번 글에서 배운 것</div>
+<h2 class="h2">이번 글에서 배운 것</h2>
 <ul class="pd-note">
 <li>G코드는 KS B 4206의 준비 기능, M코드는 보조 기능이며, 글자 G·M 뒤에 숫자 두 자리를 붙여 적습니다.</li>
 <li>G00·G01·G02·G03, G90·G91, G94·G95처럼 같은 무리의 명령은 다른 명령이 올 때까지 이어지고, G04·G92는 적은 줄에서만 효력이 있습니다.</li>
@@ -924,7 +925,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec">
 <div class="eyebrow">참고</div>
-<div class="h2">자료와 그림에 대하여</div>
+<h2 class="h2">자료와 그림에 대하여</h2>
 <ul class="pd-note">
 <li>이 글은 G코드와 M코드를 처음 배우는 분을 위한 교육 자료입니다. 실제 기계를 다룰 때는 그 기계와 제어 장치의 설명서를 먼저 따릅니다.</li>
 <li>G코드와 M코드의 이름, 무리, 정의, 미지정 번호의 쓰임은 한국산업표준 KS B 4206 「수치 제어 공작 기계의 준비 기능(G 기능) 및 보조 기능(M기능)의 부호」(2004년 개정, 2024년 3월 26일 확인) 1절, 3절, 4절, 5절에서 옮겼습니다. 표준 원문은 e나라 표준인증의 기계가독 원문(시범 제공판)에서 읽었습니다. 고시 원문은 이번에 열어 보지 못했고, 기계가독 원문에서 이름 두 개가 겹쳐 적힌 칸(G04 등)은 이름 대신 정의로 적었습니다.</li>
@@ -938,7 +939,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
+<h2 class="h2">채널 안내</h2>
 <div class="chs">
 <a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
 <a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>

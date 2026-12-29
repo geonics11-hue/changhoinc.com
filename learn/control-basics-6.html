@@ -2,8 +2,8 @@
 
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>자동제어 기초 6 — 센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 | 창호종합기계</title>
-<meta content="기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 여섯 번째 글입니다." name="description"/>
+<title>센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 — 자동제어 기초 6 | 창호종합기계</title>
+<meta content="기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다." name="description"/>
 <style>
 
 :root{
@@ -429,17 +429,18 @@ a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
 .mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
 @media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
 </style>
+<meta content="max-image-preview:large" name="robots"/>
 <link href="https://www.changhoinc.com/learn/control-basics-6.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="창호종합기계" property="og:site_name"/>
-<meta content="자동제어 기초 6 — 센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 | 창호종합기계" property="og:title"/>
-<meta content="기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 여섯 번째 글입니다." property="og:description"/>
+<meta content="센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 — 자동제어 기초 6 | 창호종합기계" property="og:title"/>
+<meta content="기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다." property="og:description"/>
 <meta content="https://www.changhoinc.com/learn/control-basics-6.html" property="og:url"/>
 <meta content="https://www.changhoinc.com/learn/img/control-basics-6-sensor.png" property="og:image"/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/control-basics-6.html", "name": "자동제어 기초 6 — 센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 | 창호종합기계", "description": "기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 여섯 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.changhoinc.com/learn/control-basics-6.html#article", "headline": "센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 — 자동제어 기초 6", "description": "기계가 물체를 알아차리는 센서의 원리를 쉬운 말로 정리했습니다. 닿아서 알리는 리밋 스위치, 가까이 오면 알리는 근접 센서, 빛으로 알리는 빛 센서를 견주고, 빛 센서를 놓는 세 가지 방법, 물체가 오면 신호가 켜지는 것과 꺼지는 것, 쓸 때 조심할 점을 다룹니다.", "image": ["https://www.changhoinc.com/learn/img/control-basics-6-sensor.png", "https://www.changhoinc.com/learn/img/control-basics-6-3d.webp"], "datePublished": "2026-12-12T11:40:02+09:00", "dateModified": "2026-12-29T18:55:38+09:00", "inLanguage": "ko-KR", "articleSection": "자동제어", "isAccessibleForFree": true, "mainEntityOfPage": "https://www.changhoinc.com/learn/control-basics-6.html", "author": {"@id": "https://www.changhoinc.com/#organization"}, "publisher": {"@id": "https://www.changhoinc.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.changhoinc.com/"}, {"@type": "ListItem", "position": 2, "name": "기계 배움터", "item": "https://www.changhoinc.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "센서, 닿아서·가까이 와서·빛으로 알아차리는 부품 — 자동제어 기초 6", "item": "https://www.changhoinc.com/learn/control-basics-6.html"}]}, {"@type": "Organization", "@id": "https://www.changhoinc.com/#organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}]}</script>
 <style id="chg-css">
 
 html{scroll-padding-top:112px}
@@ -612,7 +613,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sWhat">
 <div class="eyebrow">센서가 하는 일</div>
-<div class="h2">기계가 알아야 할 것을 신호로 바꿔 보냅니다</div>
+<h2 class="h2">기계가 알아야 할 것을 신호로 바꿔 보냅니다</h2>
 <p class="pd-p"><a href="control-basics-1.html">자동제어 기초 1 「자동제어란」</a>에서 자동 기계는 알아차리기, 판단하기, 움직이기의 세 단계로 움직인다고 보았습니다. 센서는 그 가운데 알아차리기를 담당합니다. KS A 3008에는 「센서」라는 낱말이 없고, 이 일을 하는 부분을 「검출부」라 부르며 「제어대상, 환경 등으로부터 제어에 필요한 신호를 얻어내는 부분」으로 정의합니다.</p>
 <p class="pd-p">표준국어대사전은 센서를 「소리·빛·온도·압력 따위를 검출하는 소자. 또는 그 소자를 갖춘 기계 장치」로 풀이하고(소자는 작은 전기 부품을 말합니다), 같은 말로 「감지기」를 듭니다. 이 글에서는 물체가 어느 자리에 왔는지 알리는 센서만 다룹니다. 물체를 알아차리는 방법에 따라 세 가지로 나누어 봅니다. 그림 1을 보십시오.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1082 362" role="img" aria-label="물체를 알아차리는 세 가지 방법. 왼쪽 리밋 스위치는 움직이는 부분이 레버의 롤러를 눌러야 알린다. 가운데 근접 센서는 쇠로 된 물체가 닿지 않고 센서 앞 가까이 오면 알린다. 오른쪽 빛 센서는 보내는 쪽과 받는 쪽 사이의 빛을 물체가 가리면 알린다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="ct61" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="ct61b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="ct61g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1082" height="362" fill="#fff"/>
@@ -671,7 +672,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sLimit">
 <div class="eyebrow">닿아서 — 리밋 스위치</div>
-<div class="h2">움직이는 부분이 머리를 눌러야 알립니다</div>
+<h2 class="h2">움직이는 부분이 머리를 눌러야 알립니다</h2>
 <p class="pd-p">리밋 스위치는 몸통 위나 옆에 누르는 머리가 달려 있습니다. 레버 끝에 롤러가 달린 머리도 있습니다. 기계의 움직이는 부분이 그 머리를 누르면 안쪽 접점(전기가 이어지고 끊기는 자리)이 붙거나 떨어집니다(일반적인 안내). 표준국어대사전은 리밋 스위치를 엘리베이터나 공작 기계 따위가 작동하다가 「어떤 한계를 넘어서서 위험한 경우에 자동적으로 동작을 멈추게 하기 위하여 쓰는 스위치」로 풀이합니다. 같은 말로 「제한 스위치」를 듭니다. 실제 기계에서는 끝자리에서 멈추게 할 때뿐 아니라 다음 동작을 시작하게 할 때도 사용합니다(일반적인 안내).</p>
 <figure class="ls-catw"><img alt="녹색 뚜껑이 달린 리밋 스위치와 바로 앞의 볼트" loading="lazy" src="img/parts-basics-3-photo-lsbolt-02.webp"/><figcaption><b>사진 1</b> · 코너클램프기에 달린 리밋 스위치입니다. 네모난 몸통의 오른쪽 위로 나온 짧은 막대가 누르는 머리입니다. 움직이는 부분에 달린 볼트가 이 머리를 누르면 신호를 보냅니다. 볼트의 자리를 바꾸면 눌리는 때가 달라집니다.</figcaption></figure>
 <ul class="pd-note">
@@ -683,7 +684,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sProx">
 <div class="eyebrow">가까이 와서 — 근접 센서</div>
-<div class="h2">닿지 않고, 앞으로 가까이 온 물체를 알아차립니다</div>
+<h2 class="h2">닿지 않고, 앞으로 가까이 온 물체를 알아차립니다</h2>
 <p class="pd-p">KS C IEC 60947-5-2는 이 부품을 「근접 스위치」라 부릅니다. 현장에서는 「근접 센서」라고도 부릅니다(일반적인 안내). 표준의 「근접 스위치」에는 빛을 쓰는 광전형도 들어갑니다. 이 글에서는 알아보기 쉽게, 빛을 쓰지 않는 것을 「근접 센서」로, 빛을 쓰는 것을 「빛 센서」로 나누어 부릅니다. 표준국어대사전도 근접 스위치를 「어떤 물체가 접근하는 것만으로도 조작 부분이 동작하도록 만들어진 스위치」로 풀이합니다.</p>
 <p class="pd-p">표준은 근접 스위치를 알아차리는 방법에 따라 여러 형식으로 나눕니다. 그 가운데 기계에서 자주 보는 두 가지를 아래 표에 적었습니다.</p>
 <table class="pd-t" style="table-layout:fixed;width:100%;">
@@ -701,7 +702,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sLight">
 <div class="eyebrow">빛으로 — 빛 센서</div>
-<div class="h2">빛을 가리거나 되비치는 물체를 알아차립니다</div>
+<h2 class="h2">빛을 가리거나 되비치는 물체를 알아차립니다</h2>
 <p class="pd-p">KS C IEC 60947-5-2는 빛을 쓰는 근접 스위치를 「광전형 근접 스위치」라 부르고, 「가시광선 또는 비가시광선을 반사하거나 또는 차단하는 물체를 검출하는」 근접 스위치로 정의합니다. 눈에 보이는 빛이든 보이지 않는 빛이든 쓸 수 있다는 뜻입니다. 현장에서는 「광전 센서」라고도 부릅니다(일반적인 안내).</p>
 <p class="pd-p">빛 센서에는 빛을 보내는 쪽(표준의 말로 「이미터」)과 받는 쪽(「수신기」)이 있습니다. 표준은 둘을 놓는 방법에 따라 세 가지 형식을 정의합니다. 그림 2를 보십시오.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1080 546" role="img" aria-label="빛 센서를 놓는 세 가지 방법. 마주 보기는 보내는 쪽과 받는 쪽을 따로 마주 보게 두고 그 사이를 지나는 물체가 빛을 가리면 알아차린다. 되비침판 쓰기는 보내고 받는 쪽을 한 몸에 두고 맞은편 되비침판이 빛을 되돌려 보내며, 사이를 지나는 물체가 빛을 가리면 알아차린다. 물체에 비친 빛 받기는 물체에 맞아 되돌아온 빛으로 알아차린다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="ct62" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="ct62b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="ct62g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="546" fill="#fff"/>
@@ -769,7 +770,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sOut">
 <div class="eyebrow">켜지는 것과 꺼지는 것</div>
-<div class="h2">물체가 오면 신호가 켜지는 것도, 꺼지는 것도 있습니다</div>
+<h2 class="h2">물체가 오면 신호가 켜지는 것도, 꺼지는 것도 있습니다</h2>
 <p class="pd-p">센서가 보내는 신호(출력)는 물체가 왔을 때 켜지는 것과 꺼지는 것이 있습니다. KS C IEC 60947-5-2는 앞의 것을 「투입 기능」, 뒤의 것을 「차단 기능」으로 정의합니다. 그림 3을 보십시오.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1080 332" role="img" aria-label="센서 출력의 두 가지. 왼쪽 투입 기능은 물체가 없을 때 출력이 꺼져 있고 물체가 있을 때 켜진다. 오른쪽 차단 기능은 물체가 없을 때 출력이 켜져 있고 물체가 있을 때 꺼진다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="ct63" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="ct63b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="ct63g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="332" fill="#fff"/>
 <rect x="20.0" y="16.0" width="510.0" height="300.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
@@ -829,7 +830,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sComp">
 <div class="eyebrow">세 가지 비교하기</div>
-<div class="h2">어느 것이 좋은지가 아니라, 어디에 맞는지가 다릅니다</div>
+<h2 class="h2">어느 것이 좋은지가 아니라, 어디에 맞는지가 다릅니다</h2>
 <table class="pd-t" style="table-layout:fixed;width:100%;">
 <thead><tr><th style="width:24%;white-space:normal!important;">부품</th><th>닿는가 · 무엇을 · 거리 · 조심할 점</th></tr></thead>
 <tbody>
@@ -842,7 +843,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sCare">
 <div class="eyebrow">조심할 점</div>
-<div class="h2">센서가 틀리면 기계도 틀리게 움직입니다</div>
+<h2 class="h2">센서가 틀리면 기계도 틀리게 움직입니다</h2>
 <ul class="pd-note">
 <li><b>센서는 알려 준 것만 전합니다</b> — <a href="control-basics-1.html">자동제어 기초 1 「자동제어란」</a>에서 본 것처럼, 제어 장치는 센서가 보낸 알림대로 판단합니다. 센서가 먼지로 가려지거나 자리가 틀어지면 물체가 있어도 없다고, 없어도 있다고 알릴 수 있습니다(일반적인 안내).</li>
 <li><b>렌즈와 센서 앞을 깨끗이</b> — 빛 센서의 렌즈와 근접 센서의 앞면에 먼지, 기름, 쇳가루가 쌓이지 않게 합니다. 닦을 때는 먼저 아래 「손을 넣기 전에」처럼 전원을 끄고, 그 기계의 설명서에 적힌 방법과 순서를 따릅니다.</li>
@@ -855,7 +856,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sTry">
 <div class="eyebrow">생각해 보기</div>
-<div class="h2">어느 센서일까요, 어떻게 될까요</div>
+<h2 class="h2">어느 센서일까요, 어떻게 될까요</h2>
 <p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요. 문제의 상황은 지어낸 것입니다.</p>
 <details class="pd-p"><summary class="pd-sum">1. 테이블이 끝까지 가면 레버를 눌러 모터를 멈추게 하는 부품이 있습니다. 세 가지 가운데 어느 것일까요?</summary><p class="pd-p">리밋 스위치입니다. 움직이는 부분이 머리(레버)를 눌러야 알립니다.</p></details>
 <details class="pd-p"><summary class="pd-sum">2. 쇠로 된 부품이 닿지 않고 센서 앞 가까이 오면 알림이 나옵니다. 이 센서는 렌즈도 없고 빛도 쏘지 않습니다. 세 가지 가운데 어느 것일까요?</summary><p class="pd-p">근접 센서입니다. 금속을 알아차리는 데는 유도형을 흔히 사용합니다(일반적인 안내).</p></details>
@@ -866,7 +867,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sSum">
 <div class="eyebrow">정리</div>
-<div class="h2">이번 글에서 배운 것</div>
+<h2 class="h2">이번 글에서 배운 것</h2>
 <ul class="pd-note">
 <li>센서는 기계가 알아야 할 것을 신호로 바꿔 보내는 부품입니다. KS A 3008은 이 일을 하는 부분을 검출부라 부릅니다.</li>
 <li>리밋 스위치는 닿아서, 근접 센서는 가까이 와서, 빛 센서는 빛을 가리거나 되비쳐서 물체를 알아차립니다. 표준은 근접 스위치를 접촉 없이 동작하는 위치 스위치로 정의합니다.</li>
@@ -879,7 +880,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">참고</div>
-<div class="h2">자료와 그림에 대하여</div>
+<h2 class="h2">자료와 그림에 대하여</h2>
 <ul class="pd-note">
 <li>이 글은 기계를 처음 배우는 분을 위해 센서의 원리를 정리한 교육 자료입니다. 실제 작업에서는 그 기계의 설명서와 작업장에서 정한 규칙을 먼저 따릅니다. 전기 배선 방법, 전선 가닥 수, 출력 방식의 종류는 다루지 않습니다.</li>
 <li>근접 스위치의 정의와 형식, 동작 거리, 감응 물질, 주변광, 투입 기능과 차단 기능, 광동작식과 암동작식은 한국산업표준 KS C IEC 60947-5-2:2012(2022년 확인) 「근접스위치」 표준의 2절과 4.1절 원문에서 읽고 쉬운 말로 옮겼습니다.</li>
@@ -893,7 +894,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
+<h2 class="h2">채널 안내</h2>
 <div class="chs">
 <a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
 <a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>

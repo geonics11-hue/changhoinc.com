@@ -2,8 +2,8 @@
 
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계</title>
-<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다." name="description"/>
+<title>되먹임(피드백), 재면서 맞추는 원리 — 자동제어 기초 2 | 창호종합기계</title>
+<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다." name="description"/>
 <style>
 
 :root{
@@ -429,17 +429,18 @@ a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
 .mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
 @media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
 </style>
+<meta content="max-image-preview:large" name="robots"/>
 <link href="https://www.changhoinc.com/learn/control-basics-2.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="창호종합기계" property="og:site_name"/>
-<meta content="자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계" property="og:title"/>
-<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다." property="og:description"/>
+<meta content="되먹임(피드백), 재면서 맞추는 원리 — 자동제어 기초 2 | 창호종합기계" property="og:title"/>
+<meta content="재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다." property="og:description"/>
 <meta content="https://www.changhoinc.com/learn/control-basics-2.html" property="og:url"/>
 <meta content="https://www.changhoinc.com/learn/img/control-basics-2-feedback.png" property="og:image"/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/control-basics-2.html", "name": "자동제어 기초 2 — 되먹임(피드백), 재면서 맞추는 원리 | 창호종합기계", "description": "재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다. 기계 배움터 자동제어 과목 두 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.changhoinc.com/learn/control-basics-2.html#article", "headline": "되먹임(피드백), 재면서 맞추는 원리 — 자동제어 기초 2", "description": "재면서 맞추는 되먹임(피드백)의 원리를 쉬운 말로 정리했습니다. 재고 비교하고 고치는 고리, 되먹임이 있을 때와 없을 때의 차이, 켜고 끄기와 차이만큼 고치기, 출렁이는 까닭과 조심할 점을 다룹니다.", "image": ["https://www.changhoinc.com/learn/img/control-basics-2-feedback.png", "https://www.changhoinc.com/learn/img/control-basics-2-3d.webp"], "datePublished": "2026-12-11T06:42:05+09:00", "dateModified": "2026-12-29T18:55:38+09:00", "inLanguage": "ko-KR", "articleSection": "자동제어", "isAccessibleForFree": true, "mainEntityOfPage": "https://www.changhoinc.com/learn/control-basics-2.html", "author": {"@id": "https://www.changhoinc.com/#organization"}, "publisher": {"@id": "https://www.changhoinc.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.changhoinc.com/"}, {"@type": "ListItem", "position": 2, "name": "기계 배움터", "item": "https://www.changhoinc.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "되먹임(피드백), 재면서 맞추는 원리 — 자동제어 기초 2", "item": "https://www.changhoinc.com/learn/control-basics-2.html"}]}, {"@type": "Organization", "@id": "https://www.changhoinc.com/#organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}]}</script>
 <style id="chg-css">
 
 html{scroll-padding-top:112px}
@@ -605,7 +606,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sWhat">
 <div class="eyebrow">되먹임이란</div>
-<div class="h2">결과를 재어 다시 앞으로 돌려보내는 일입니다</div>
+<h2 class="h2">결과를 재어 다시 앞으로 돌려보내는 일입니다</h2>
 <p class="pd-p">샤워 물의 온도를 맞추는 일을 나눠 보면 그림 1과 같습니다. 손으로 물의 온도를 재고(①), 바라는 온도와 비교하고(②), 꼭지를 움직여 고칩니다(③). 고치면 물의 온도가 달라지므로 다시 잽니다. 이렇게 ①에서 시작해 화살표를 따라가면 ①로 돌아오는 고리가 됩니다. 그림의 「목표치」, 「제어량」, 「외란」은 아래 표에서 풀이합니다.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1080 392" role="img" aria-label="되먹임 고리. 바라는 온도와 손으로 잰 온도를 비교하고, 차이에 따라 꼭지를 움직여 고치면 물의 온도가 바뀐다. 그 온도를 다시 재어 비교하는 곳으로 되돌려 보낸다. 밖에서 방해가 들어올 수 있다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc1g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="392" fill="#fff"/>
 <rect x="20.0" y="90.0" width="200.0" height="96.0" rx="8" fill="#fff" stroke="#161a22" stroke-width="2" />
@@ -659,7 +660,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sWith">
 <div class="eyebrow">있을 때와 없을 때</div>
-<div class="h2">되먹임이 있으면 방해가 생겨도 다시 맞춥니다</div>
+<h2 class="h2">되먹임이 있으면 방해가 생겨도 다시 맞춥니다</h2>
 <p class="pd-p">전기난로 두 대를 생각해 봅시다. 하나는 정한 세기로 켜져 있기만 합니다. 다른 하나는 방의 온도를 재면서 세기를 바꿉니다. 두 방의 온도가 처음에는 똑같았습니다. 이때 창문을 조금 열고 그대로 두면 그림 2처럼 달라집니다.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1080 432" role="img" aria-label="두 방의 온도 그래프. 창문을 열면 재지 않는 난로의 방은 온도가 내려가 그대로 남고, 재면서 맞추는 난로의 방은 잠깐 내려갔다가 바라는 온도로 돌아온다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc2g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="432" fill="#fff"/>
 <rect x="20.0" y="16.0" width="510.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
@@ -705,7 +706,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sHow">
 <div class="eyebrow">고치는 방법</div>
-<div class="h2">켜고 끄거나, 차이만큼 고칩니다</div>
+<h2 class="h2">켜고 끄거나, 차이만큼 고칩니다</h2>
 <p class="pd-p">차이를 알았으면 고쳐야 합니다. 고치는 방법 가운데 가장 간단한 두 가지를 알아봅니다.</p>
 <table class="pd-t" style="table-layout:fixed;width:100%;">
 <thead><tr><th style="width:27%;white-space:normal!important;">방법</th><th>이렇게 합니다</th></tr></thead>
@@ -723,7 +724,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sSwing">
 <div class="eyebrow">세게와 약하게</div>
-<div class="h2">너무 세게 고치면 출렁이고, 너무 약하게 고치면 늦습니다</div>
+<h2 class="h2">너무 세게 고치면 출렁이고, 너무 약하게 고치면 늦습니다</h2>
 <p class="pd-p">같은 차이를 보고도 세게 고칠 수도 있고 약하게 고칠 수도 있습니다. 샤워기의 꼭지를 크게 움직이는 사람과 조금씩 움직이는 사람이 있는 것과 같습니다. 같은 차이를 보고 얼마나 크게 고치는가를 이 글에서는 「고치는 세기」라고 부릅니다. 고치는 세기에 따라 온도는 그림 3처럼 다르게 변합니다.</p>
 <figure class="ls-catw"><svg viewBox="0 0 1080 432" role="img" aria-label="고치는 세기에 따른 온도 그래프 세 개. 너무 약하면 바라는 온도에 늦게 닿고, 알맞으면 빨리 맞고 멈추며, 너무 세면 바라는 온도를 지나쳐 위아래로 출렁인다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="cc3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="cc3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="cc3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="432" fill="#fff"/>
 <rect x="20.0" y="16.0" width="320.0" height="400.0" rx="8" fill="#fff" stroke="#c9d1dc" stroke-width="1.8" />
@@ -784,7 +785,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sSafe">
 <div class="eyebrow">조심할 점</div>
-<div class="h2">되먹임은 센서가 잰 값을 그대로 믿습니다</div>
+<h2 class="h2">되먹임은 센서가 잰 값을 그대로 믿습니다</h2>
 <p class="pd-p">되먹임을 하는 장치가 아는 것은 센서가 알려 준 값뿐입니다. 센서가 틀리면 틀린 값에 맞추려고 움직입니다.</p>
 <ul class="pd-note">
 <li><b>센서가 빠지면 멈추지 않을 수 있습니다</b> — 열판의 온도 센서가 빠져 실제보다 낮게 재면, 장치는 「아직 차갑다」고 알고 계속 데울 수 있습니다. 이상을 알아채고 스스로 멈추는 기계도 있지만, 모든 기계가 그렇지는 않습니다.</li>
@@ -797,7 +798,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sTry">
 <div class="eyebrow">생각해 보기</div>
-<div class="h2">되먹임일까요, 왜 그럴까요</div>
+<h2 class="h2">되먹임일까요, 왜 그럴까요</h2>
 <p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요. 문제의 상황은 지어낸 것입니다.</p>
 <details class="pd-p"><summary class="pd-sum">1. 자전거를 타고 하얀 선을 따라 갑니다. 되먹임의 세 가지 일(재기, 비교하기, 고치기)을 찾아보세요.</summary><p class="pd-p">눈으로 자전거의 자리를 보고(재기), 선에서 얼마나 벗어났는지 알고(비교하기), 손잡이를 움직입니다(고치기). 안개가 짙어 선이 보이지 않으면 재지 못하므로 되먹임이 끊깁니다.</p></details>
 <details class="pd-p"><summary class="pd-sum">2. 단추를 누르면 물이 30초 동안 나오고 저절로 멈추는 장치로 물통을 채웁니다. 재면서 맞추는 방식일까요?</summary><p class="pd-p">아닙니다. 정한 시간대로만 움직입니다. 물이 약하게 나오는 날에는 물통이 덜 차도 30초 뒤에 멈춥니다. 물이 얼마나 찼는지 재지 않기 때문입니다.</p></details>
@@ -808,7 +809,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sSum">
 <div class="eyebrow">정리</div>
-<div class="h2">이번 글에서 배운 것</div>
+<h2 class="h2">이번 글에서 배운 것</h2>
 <ul class="pd-note">
 <li>되먹임(피드백)은 결과를 재어 앞으로 되돌려 보내는 일입니다. 재고, 비교하고, 고치기를 되풀이합니다.</li>
 <li>되먹임이 있으면 까닭을 모르는 방해가 생겨도 다시 맞출 수 있습니다. 다만 차이가 생긴 다음에 고칩니다.</li>
@@ -821,7 +822,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">참고</div>
-<div class="h2">자료와 그림에 대하여</div>
+<h2 class="h2">자료와 그림에 대하여</h2>
 <ul class="pd-note">
 <li>이 글은 기계를 처음 배우는 분을 위해 되먹임의 원리를 정리한 교육 자료입니다. 실제 작업에서는 그 기계의 설명서와 작업장에서 정한 규칙을 먼저 따릅니다.</li>
 <li>낱말의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」의 원문을 e나라 표준인증에서 읽고 쉬운 말로 옮겼습니다(2026년 12월 11일 확인). 확인한 낱말은 피드백·피드백 제어·목표치·제어량·제어 편차·외란·개폐 동작·비례 동작·헌팅(난조)입니다.</li>
@@ -833,7 +834,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
+<h2 class="h2">채널 안내</h2>
 <div class="chs">
 <a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
 <a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>

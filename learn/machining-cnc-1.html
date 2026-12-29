@@ -2,8 +2,8 @@
 
 <html lang="ko"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>가공 심화 4 — CNC와 G코드 입문(숫자로 움직이는 공작 기계) | 창호종합기계</title>
-<meta content="CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다. 기계 배움터 가공 심화 네 번째 글입니다." name="description"/>
+<title>CNC와 G코드 입문(숫자로 움직이는 공작 기계) — 가공 심화 4 | 창호종합기계</title>
+<meta content="CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다." name="description"/>
 <style>
 
 :root{
@@ -429,17 +429,18 @@ a.card:hover{border-color:var(--ac);box-shadow:0 8px 20px rgba(22,26,34,.08);}
 .mockbar{background:#2b2f38;color:#ffd9a8;font-size:13px;padding:7px 56px;text-align:center;}
 @media(max-width:760px){.rstep{grid-template-columns:1fr;} .rstep:nth-child(even) .rtx{order:0;} .relgrid{grid-template-columns:1fr;} .mockbar{padding:7px 16px;}}
 </style>
+<meta content="max-image-preview:large" name="robots"/>
 <link href="https://www.changhoinc.com/learn/machining-cnc-1.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="창호종합기계" property="og:site_name"/>
-<meta content="가공 심화 4 — CNC와 G코드 입문(숫자로 움직이는 공작 기계) | 창호종합기계" property="og:title"/>
-<meta content="CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다. 기계 배움터 가공 심화 네 번째 글입니다." property="og:description"/>
+<meta content="CNC와 G코드 입문(숫자로 움직이는 공작 기계) — 가공 심화 4 | 창호종합기계" property="og:title"/>
+<meta content="CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다." property="og:description"/>
 <meta content="https://www.changhoinc.com/learn/machining-cnc-1.html" property="og:url"/>
 <meta content="https://www.changhoinc.com/learn/img/machining-cnc-1-flow.png" property="og:image"/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SVNEP6MSK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4SVNEP6MSK');</script><script src="/js/ch-call.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.changhoinc.com/learn/machining-cnc-1.html", "name": "가공 심화 4 — CNC와 G코드 입문(숫자로 움직이는 공작 기계) | 창호종합기계", "description": "CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다. 기계 배움터 가공 심화 네 번째 글입니다.", "inLanguage": "ko", "publisher": {"@type": "Organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.changhoinc.com/learn/machining-cnc-1.html#article", "headline": "CNC와 G코드 입문(숫자로 움직이는 공작 기계) — 가공 심화 4", "description": "CNC(컴퓨터 수치 제어) 공작 기계가 무엇인지, 도면에서 출발해 기계가 움직이기까지 어떤 단계를 거치는지, X·Y·Z 축의 이름을 어떻게 붙이는지, G코드 프로그램 한 줄이 어떻게 생겼는지를 그림으로 정리했습니다. CNC 기계의 종류와 처음 실행할 때 주의할 점도 담았습니다.", "image": ["https://www.changhoinc.com/learn/img/machining-cnc-1-flow.png", "https://www.changhoinc.com/learn/img/machining-cnc-1-3d.webp"], "datePublished": "2026-12-11T19:54:41+09:00", "dateModified": "2026-12-29T18:55:38+09:00", "inLanguage": "ko-KR", "articleSection": "가공", "isAccessibleForFree": true, "mainEntityOfPage": "https://www.changhoinc.com/learn/machining-cnc-1.html", "author": {"@id": "https://www.changhoinc.com/#organization"}, "publisher": {"@id": "https://www.changhoinc.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.changhoinc.com/"}, {"@type": "ListItem", "position": 2, "name": "기계 배움터", "item": "https://www.changhoinc.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "CNC와 G코드 입문(숫자로 움직이는 공작 기계) — 가공 심화 4", "item": "https://www.changhoinc.com/learn/machining-cnc-1.html"}]}, {"@type": "Organization", "@id": "https://www.changhoinc.com/#organization", "name": "창호종합기계", "url": "https://www.changhoinc.com/"}]}</script>
 <style id="chg-css">
 
 html{scroll-padding-top:112px}
@@ -611,7 +612,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec" id="sWhat">
 <div class="eyebrow">CNC란</div>
-<div class="h2">숫자로 적은 명령에 따라 움직이는 공작 기계입니다</div>
+<h2 class="h2">숫자로 적은 명령에 따라 움직이는 공작 기계입니다</h2>
 <ul class="pd-note">
 <li><b>사전의 뜻</b> — 사전은 수치 제어를 「수치 명령을 사용하여 기계를 제어하거나 작업을 처리하는 기술」로 풀이합니다. 위치, 속도, 힘 같은 명령을 수치로 바꾸고, 그것을 전기 신호의 수(펄스 수)로 바꾸어 공구나 공작대(작업대)의 위치와 속도를 정한다고 덧붙였습니다. 영어 약자로 NC(엔시)라고도 합니다.</li>
 <li><b>표준의 뜻</b> — KS B 0125 「수치 제어 공작기계 — 용어」는 수치 제어를 공구가 지나갈 길과 가공에 필요한 작업을 수치 정보로 지령하는 제어로 정의합니다. 컴퓨터 수치 제어(CNC)는 컴퓨터를 조합해 기본 기능의 일부 또는 전부를 하는 수치 제어로 정의합니다. 오늘날 공작 기계에 붙은 수치 제어 장치는 대부분 컴퓨터가 들어 있는 CNC입니다(일반적인 안내).</li>
@@ -621,7 +622,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sFlow">
 <div class="eyebrow">도면에서 기계까지</div>
-<div class="h2">다섯 단계를 거쳐 공구가 움직입니다</div>
+<h2 class="h2">다섯 단계를 거쳐 공구가 움직입니다</h2>
 <figure class="ls-catw"><svg viewBox="0 0 1080 318" role="img" aria-label="도면에서 CNC 기계가 움직이기까지의 다섯 단계. 도면, 가공 순서 정하기, 프로그램, 제어 장치, 축 모터 순서이고 축 모터가 옮긴 자리를 재어 제어 장치에 알려 준다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="mdA" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="mdAb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="mdAg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="318" fill="#fff"/>
 <rect x="14.0" y="60.0" width="184.0" height="170.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="2" />
 <circle cx="106.0" cy="58.0" r="14.0" fill="#161a22" stroke="#161a22" stroke-width="0" /><text x="106.0" y="63.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">1</text>
@@ -669,7 +670,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sAxis">
 <div class="eyebrow">축의 이름</div>
-<div class="h2">X·Y·Z는 정해진 규칙으로 붙입니다</div>
+<h2 class="h2">X·Y·Z는 정해진 규칙으로 붙입니다</h2>
 <figure class="ls-catw"><svg viewBox="0 0 1080 520" role="img" aria-label="CNC 기계의 축 이름. 주축이 세로인 기계는 주축과 나란한 위쪽이 플러스 Z, 정면에서 보아 오른쪽이 플러스 X, 기둥 쪽 안쪽이 플러스 Y이다. 선반은 주축과 나란히 척에서 심압대 쪽이 플러스 Z, 회전 중심에서 멀어지는 쪽이 플러스 X이다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="mdB" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="mdBb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="mdBg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="520" fill="#fff"/>
 <rect x="12.0" y="12.0" width="522.0" height="470.0" rx="10" fill="#fff" stroke="#c9d1dc" stroke-width="1.6" />
 <text x="273.0" y="48" font-size="19.5" fill="#596fa1" text-anchor="middle" font-weight="800">주축이 세로인 기계(밀링 · 머시닝 센터)</text>
@@ -728,7 +729,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sCode">
 <div class="eyebrow">프로그램 한 줄</div>
-<div class="h2">글자 하나와 숫자가 짝을 이룹니다</div>
+<h2 class="h2">글자 하나와 숫자가 짝을 이룹니다</h2>
 <figure class="ls-catw"><svg viewBox="0 0 1080 450" role="img" aria-label="CNC 프로그램 한 줄의 보기. G01 X120 Y40 F300 은 네 개의 워드로 되어 있고, 각 워드는 어드레스 글자와 숫자로 이루어진다. G는 준비 기능, X와 Y는 가야 할 자리, F는 이송 기능이다" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"><defs><marker id="mdC" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#161a22"/></marker><marker id="mdCb" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#596fa1"/></marker><marker id="mdCg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 Z" fill="#6b7684"/></marker></defs><rect width="1080" height="450" fill="#fff"/>
 <text x="540" y="40" font-size="19" fill="#161a22" text-anchor="middle" font-weight="800">프로그램 한 줄(블록)의 생김새</text>
 <rect x="60.0" y="66.0" width="960.0" height="92.0" rx="10" fill="#f6f8fb" stroke="#161a22" stroke-width="2" />
@@ -785,7 +786,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sKind">
 <div class="eyebrow">CNC 기계의 종류</div>
-<div class="h2">깎는 기계뿐 아니라 자르고 굽히는 기계에도 붙습니다</div>
+<h2 class="h2">깎는 기계뿐 아니라 자르고 굽히는 기계에도 붙습니다</h2>
 <table class="pd-t">
 <thead><tr><th>기계</th><th>하는 일</th></tr></thead>
 <tbody>
@@ -804,7 +805,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sSafe">
 <div class="eyebrow">주의할 점</div>
-<div class="h2">처음 실행하는 프로그램은 확인부터 합니다</div>
+<h2 class="h2">처음 실행하는 프로그램은 확인부터 합니다</h2>
 <ul class="pd-note">
 <li><b>새 프로그램은 확인하고 실행합니다</b> — 숫자 하나가 틀려도 공구가 공작물이나 고정 장치에 부딪칠 수 있습니다. KS B 0125 「수치 제어 공작기계 — 용어」에는 프로그램을 확인하는 운전 방법의 이름이 실려 있습니다. 축을 움직이지 않고 프로그램만 실행해 보는 것(머신 로크), 빠르기를 손으로 정해 공운전(공작물을 깎지 않고 기계만 움직여 보는 것)하는 것(드라이 런)이 있습니다. 단추를 누를 때마다 한 블록씩만 실행하는 것(싱글 블록 운전)도 있습니다. 어떤 방법을 쓸 수 있는지는 그 기계의 설명서를 따릅니다. 공운전할 때는 공구를 공작물에서 충분히 띄우거나 공작물을 떼어 놓고, 낮은 빠르기로 시작합니다(일반적인 안내).</li>
 <li><b>빠르기를 낮춰 시작합니다</b> — 같은 표준은 작업 중에 이송 속도나 주축 속도를 잠깐 바꾸는 기능(오버라이드)과, 이송을 잠시 멈추는 기능(이송 정지)을 적고 있습니다. 첫 가공은 빠르기를 낮추고 이송 정지 단추에 손을 둔 채 지켜보는 것이 좋습니다(일반적인 안내).</li>
@@ -816,7 +817,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sTry">
 <div class="eyebrow">생각해 보기</div>
-<div class="h2">CNC 기계 앞에 선 장면을 떠올리며</div>
+<h2 class="h2">CNC 기계 앞에 선 장면을 떠올리며</h2>
 <p class="pd-p">답을 생각해 본 뒤, 문제를 눌러 확인해 주세요.</p>
 <details class="pd-p"><summary class="pd-sum">1. 손으로 조작하는 기계와 CNC 기계는 공구를 옮기는 방법이 어떻게 다를까요?</summary><p class="pd-p">손으로 조작하는 기계는 작업자가 눈금을 보며 손잡이를 회전시킵니다. CNC 기계는 미리 적어 둔 숫자 명령에 따라 모터가 공구나 작업대를 옮깁니다.</p></details>
 <details class="pd-p"><summary class="pd-sum">2. 주축이 세로인 기계에서 공구를 공작물 쪽으로 내리면, Z 값은 커질까요, 작아질까요?</summary><p class="pd-p">작아집니다. +Z는 공구가 공작물에서 멀어지는 쪽이므로, 공작물 쪽으로 내려가면 Z 값이 줄어듭니다.</p></details>
@@ -826,7 +827,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec" id="sSum">
 <div class="eyebrow">정리</div>
-<div class="h2">이번 글에서 배운 것</div>
+<h2 class="h2">이번 글에서 배운 것</h2>
 <ul class="pd-note">
 <li>CNC는 컴퓨터를 조합한 수치 제어입니다. 숫자로 적은 명령에 따라 모터가 공구나 작업대를 옮깁니다.</li>
 <li>도면, 가공 순서 정하기, 프로그램, 제어 장치, 축 모터의 다섯 단계를 거쳐 공구가 움직이고, 옮긴 자리를 재어 바로잡습니다.</li>
@@ -838,7 +839,7 @@ html{scroll-padding-top:112px}
 </div>
 <div class="sec">
 <div class="eyebrow">참고</div>
-<div class="h2">자료와 그림에 대하여</div>
+<h2 class="h2">자료와 그림에 대하여</h2>
 <ul class="pd-note">
 <li>이 글은 CNC 공작 기계를 처음 배우는 분을 위한 교육 자료입니다. 실제로 다룰 때는 그 기계와 제어 장치의 설명서, 작업장의 안전 수칙을 먼저 따릅니다.</li>
 <li>찾아본 낱말(2026년 12월 11일 확인)은 수치 제어·엔시·공작 기계·선반·밀링 머신·머시닝 센터·좌표·좌표축·캐드·캠·스핀들·펄스입니다. 「CNC」와 「컴퓨터 수치 제어」는 사전에 실려 있지 않아 표준의 정의를 옮겼습니다.</li>
@@ -852,7 +853,7 @@ html{scroll-padding-top:112px}
 
 <div class="sec">
 <div class="eyebrow">Channels</div>
-<div class="h2">채널 안내</div>
+<h2 class="h2">채널 안내</h2>
 <div class="chs">
 <a class="ch" href="tel:055-327-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#1E3A8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M15.6 21A16.6 16.6 0 0 1 3 8.4 3 3 0 0 1 6 5.4h2.1a1 1 0 0 1 1 .86c.1.9.3 1.77.6 2.6a1 1 0 0 1-.24 1.05L8.2 11.2a14 14 0 0 0 4.6 4.6l1.3-1.3a1 1 0 0 1 1.05-.23c.83.3 1.7.5 2.6.6a1 1 0 0 1 .86 1V18a3 3 0 0 1-2.9 3Z"></path></g></svg>전화<span class="cn">055-327-4112</span></a>
 <a class="ch" href="tel:010-4465-4112" rel="noopener" target="_blank"><svg aria-hidden="true" class="ci" focusable="false" height="24" viewbox="0 0 24 24" width="24"><g fill="none" stroke="#334155" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><rect height="19" rx="2.4" width="11" x="6.5" y="2.5"></rect><path d="M11 18.6h2"></path></g></svg>휴대전화<span class="cn">010-4465-4112</span></a>
