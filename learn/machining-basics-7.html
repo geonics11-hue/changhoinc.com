@@ -545,6 +545,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}.c3[data-m=mill] .fl,.c3[data-m=lathe] .fm{display:none!important}
+.c3-pg{margin:0;padding:10px 12px 0 12px;list-style:none;columns:3;column-gap:6px;background:#eef5ff;counter-reset:l}.c3-pg li{counter-increment:l;break-inside:avoid;margin:0 0 4px;border:1px solid #b9c4d8;border-radius:6px;background:#fff;padding:3px 8px;font:700 14px/1.5 ui-monospace,Consolas,monospace;color:#161a22;white-space:nowrap}.c3-pg li::before{content:counter(l);display:inline-block;width:22px;color:#5b6678;font-weight:500}
+.c3-pg li[data-ok]{background:#e3f3e9;border-color:#5aa77a}.c3-pg li[data-on]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3-pg li[data-on]::before{color:#fff}.c3:not(.is-on) .c3-pg{display:none}
+@media(max-width:560px){.c3-pg{columns:2;padding:8px 8px 0}.c3-pg li{font-size:12.5px;padding:3px 5px;letter-spacing:-.03em}.c3-pg li::before{width:18px}.c3 .long dd{font-size:14.5px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 가공 · 기초 7</div><h1>가공 기초 7 — <em>깎기</em>(선반·밀링·엔드밀로 모양을 내는 방법)</h1>
 <div class="ld">창틀에 손잡이를 달려면 손잡이가 들어갈 긴 홈이 필요합니다. 드릴로 뚫은 둥근 구멍만으로는 이런 홈을 만들 수 없습니다. 이 글은 날로 재료를 깎아 모양을 내는 두 기계인 선반과 밀링의 차이를 먼저 봅니다. 이어서 창틀에 많이 쓰는 엔드밀의 생김새, 나아가는 방향에 따라 달라지는 점, 깎는 순서, 잘못되는 까닭, 속 빈 창틀을 깎을 때 볼 것을 차례로 봅니다. 낱말의 뜻은 국립국어원 표준국어대사전에서, 법령은 「산업안전보건기준에 관한 규칙」에서 확인했습니다.</div>
-<div class="pd-jump"><a href="#sDiff">선반과 밀링</a><a href="#sLathe">선반으로 하는 일</a><a href="#sMill">밀링과 엔드밀</a><a href="#sDir">나아가는 방향</a><a href="#sStep">깎는 순서</a><a href="#sBad">잘못되는 까닭</a><a href="#sFrame">창틀을 깎을 때</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sDiff">선반과 밀링</a><a href="#sLathe">선반으로 하는 일</a><a href="#sMill">밀링과 엔드밀</a><a href="#sDir">나아가는 방향</a><a href="#v3d">3D로 움직여 보기</a><a href="#sStep">깎는 순서</a><a href="#sBad">잘못되는 까닭</a><a href="#sFrame">창틀을 깎을 때</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sDiff">
@@ -763,7 +797,7 @@ html{scroll-padding-top:112px}
 <li><b>② 비스듬히 내려가기</b> — 옆으로 옮기면서 조금씩 내려갑니다. 사방이 막힌 홈을 팔 때 사용합니다(일반적인 안내). 이때도 엔드밀 설명서에서 비스듬히 내려가도 되는 날인지 확인합니다(일반적인 안내).</li>
 <li><b>③ 옆에서 들어가기</b> — 열린 가장자리 바깥에서 높이를 맞춘 뒤 들어갑니다. 날에 무리가 가장 적습니다(일반적인 안내).</li>
 <li><b>홈의 안쪽 모서리는 둥글게 남습니다</b> — 엔드밀이 둥글어서, 위에서 본 홈의 안쪽 모서리는 엔드밀 반지름보다 작게 만들 수 없습니다. 지름 8&nbsp;mm 엔드밀이면 모서리에 반지름 4&nbsp;mm의 둥근 자리가 남습니다(일반적인 안내). 네모난 부품을 끼울 자리라면 도면에서 이 점을 먼저 봅니다(일반적인 안내).</li>
-<li><b>날 수와 재료에 맞게 고르기</b> — 날이 몇 개인 것을 고를지, 알루미늄과 PVC에는 무엇이 맞는지는 <a href="../parts/endmill.html">엔드밀 고르는 법</a>에서 볼 수 있습니다. 회전수와 날 재질은 가공 심화 1·2(준비 중)에서 다룹니다.</li>
+<li><b>날 수와 재료에 맞게 고르기</b> — 날이 몇 개인 것을 고를지, 알루미늄과 PVC에는 무엇이 맞는지는 <a href="../parts/endmill.html">엔드밀 고르는 법</a>에서 볼 수 있습니다. 회전수는 <a href="machining-speed-1.html">가공 심화 1 「절삭 속도·회전수 계산」</a>, 날 재질은 <a href="machining-tool-1.html">가공 심화 2 「공구 재질」</a>에서 다룹니다.</li>
 </ul>
 </div>
 <div class="sec" id="sDir">
@@ -800,6 +834,14 @@ html{scroll-padding-top:112px}
 <text x="806.0" y="430" font-size="16" fill="#596fa1" text-anchor="middle" font-weight="800">엔드밀을 앞으로 끄는 힘이 생깁니다</text>
 <text x="976.0" y="277" font-size="15" fill="#6b7684" text-anchor="middle" font-weight="700">아직 안 깎은 곳</text>
 </svg><figcaption>직접 그린 그림 3 · 위에서 본 모습입니다. 엔드밀은 시계 방향으로 회전하면서 오른쪽으로 나아갑니다. 살구색은 날 하나가 한 번에 깎을 곳입니다. 알아보기 쉽게 실제보다 두껍게 그렸습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="위쪽을 자른 엔드밀이 회전하며 공작물 옆면을 깎는 모습을 위에서 본 3D 그림. 날 하나가 깎을 자리가 주황색으로 표시되어 있다" class="c3-poster" height="900" loading="lazy" src="img/machining-basics-7-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="fm long c3-read"><div><dt>공작물이 있는 쪽</dt><dd data-r="s">왼쪽</dd></div><div><dt>날 하나가 깎는 두께</dt><dd data-r="t">얇게 → 두껍게</dd></div><div><dt>엔드밀이 받는 힘</dt><dd data-r="f">뒤로 밂</dd></div></dl><dl class="fl c3-read"><div><dt>날을 넣은 깊이</dt><dd data-r="d">2 mm</dd></div><div><dt>처음 지름</dt><dd data-r="a">30 mm</dd></div><div><dt>깎은 지름</dt><dd data-r="b">아직</dd></div></dl><p aria-live="polite" class="c3-say">「깎기」를 눌러 날 하나가 깎는 두께를 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="기계" role="group"><span>기계</span><button aria-pressed="true" data-k="m" data-v="mill" type="button">밀링(날이 회전)</button><button aria-pressed="false" data-k="m" data-v="lathe" type="button">선반(공작물이 회전)</button></div><div aria-label="가공" role="group"><span>가공</span><button class="m" data-act="cut" type="button">깎기</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="fm" aria-label="방향" role="group"><span>방향</span><button aria-pressed="true" data-k="dir" data-v="up" type="button">마주 깎기</button><button aria-pressed="false" data-k="dir" data-v="down" type="button">따라 깎기</button></div><div class="fm" aria-label="쓰는 기계" role="group"><span>쓰는 기계</span><button aria-pressed="true" data-k="hand" data-v="0" type="button">단단히 고정된 기계</button><button aria-pressed="false" data-k="hand" data-v="1" type="button">손으로 미는 기계</button></div><div class="fl" aria-label="깊이" role="group"><span>깊이</span><button aria-pressed="false" data-k="dep" data-v="1" type="button">1 mm</button><button aria-pressed="true" data-k="dep" data-v="2" type="button">2 mm</button><button aria-pressed="false" data-k="dep" data-v="4" type="button">4 mm</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">깎이는 곳</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 밀링은 엔드밀의 위쪽을 잘라 날이 닿는 자리를 위에서 보인 그림이고, 선반은 앞쪽 위에서 본 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 밀링에서 엔드밀은 시계 방향으로 회전하면서 오른쪽으로 나아갑니다. 주황색 조각은 날 하나가 한 번에 깎을 곳으로, 알아보기 쉽게 실제보다 훨씬 두껍게 그렸습니다. 주황색 화살표는 엔드밀이 앞뒤로 받는 힘의 방향입니다. 선반의 지름은 날을 넣은 깊이의 두 배만큼 줄어듭니다. 치수는 셈을 해 보려고 정한 보기입니다. 덮개는 빼고 그렸습니다. <b>실제 선반에서는 켜기 전에 척 손잡이를 빼고, 길게 나온 부스러기를 손으로 당기지 않습니다.</b> 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <table class="pd-t">
 <thead><tr><th>비교</th><th>마주 깎기(일반적인 안내)</th><th>따라 깎기(일반적인 안내)</th></tr></thead>
 <tbody>
@@ -898,7 +940,7 @@ html{scroll-padding-top:112px}
 <li>손으로 미는 기계에서는 마주 깎기로 시작합니다. 따라 깎기는 엔드밀을 앞으로 끕니다.</li>
 <li>단단히 고정하고, 날을 짧게 끼우고, 얕게 여러 번 깎은 뒤 얇게 다듬습니다.</li>
 <li>속 빈 창틀은 누르는 자리와 깎는 깊이를 먼저 정합니다.</li>
-<li>다음 글은 가공 기초 8 「누르기(프레스·펀칭·벤딩)」(준비 중)입니다.</li>
+<li>다음 글은 <a href="machining-basics-8.html">가공 기초 8 「누르기(프레스·펀칭·벤딩)」</a>입니다.</li>
 </ul>
 </div>
 <div class="sec">
@@ -909,7 +951,7 @@ html{scroll-padding-top:112px}
 <li>찾아본 낱말(2026년 12월 10일 확인)은 선반·밀링·엔드밀·바이트·척·커터·절삭·바이스입니다. 사전은 밀링을 기계 이름인 「밀링 머신」과 같은 말로 싣고 있습니다. 이 글에서는 현장에서 쓰는 대로 그 기계로 깎는 일도 밀링이라고 적었습니다. 「마주 깎기」와 「따라 깎기」는 상향 절삭과 하향 절삭을 쉽게 풀어 적은 말입니다.</li>
 <li>법령은 「산업안전보건기준에 관한 규칙」(2026년 3월 2일 시행) 제32조·제87조·제90조·제92조·제95조입니다. 사업주가 할 일을 정한 조문이며, 보호구를 받거나 착용하라는 지시를 받은 근로자는 착용해야 합니다(제32조 제2항).</li>
 <li>사전과 법령을 옮긴 곳은 본문에 이름을 밝히거나 따옴표로 표시했습니다. 그 밖의 문장, 표, 그림 설명, 깎는 순서와 「생각해 보기」의 내용은 일반적인 안내입니다. 치수는 셈을 해 보려고 정한 값입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 법령은 법제처 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -1022,4 +1064,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/machining-basics-7.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
