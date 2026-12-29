@@ -546,6 +546,39 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-read.long{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-read.four{grid-template-columns:repeat(2,minmax(0,1fr))}.c3-rng{flex-basis:130px}}
+.c3[data-m=tout] .w:not(.w-tout),.c3[data-m=tin] .w:not(.w-tin),.c3[data-m=rule] .w:not(.w-rule),.c3[data-m=eye] .w:not(.w-eye),.c3[data-m=rep] .w:not(.w-rep),.c3[data-m=sq] .w:not(.w-sq),.c3[data-m=pro] .w:not(.w-pro),.c3[data-m=mit] .w:not(.w-mit),.c3[data-m=flip] .w:not(.w-flip),.c3[data-m=set] .w:not(.w-set),.c3[data-m=gap] .w:not(.w-gap),.c3[data-m=flat] .w:not(.w-flat),.c3[data-m=ra] .w:not(.w-ra),.c3[data-m=sym] .w:not(.w-sym),.c3[data-m=lay] .w:not(.w-lay),.c3[data-m=fil] .w:not(.w-fil),.c3[data-m=butt] .w:not(.w-butt){display:none!important}.c3:not(.is-on) .c3-curve{display:none}.c3-rng input{touch-action:pan-y}.c3-cv svg text{font-family:Pretendard,'Noto Sans KR',sans-serif}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 도면 · 심화 4</div><h1>도면 심화 4 — <em>용접 기호</em></h1>
 <div class="ld">부품을 용접으로 붙일 때는 어디를, 어느 쪽에서, 어떤 모양으로, 얼마나 크게 용접할지를 도면에 적어야 합니다. 이것을 글로 다 쓰면 길어지므로, 화살과 가로선에 작은 기호를 붙여 한 번에 나타냅니다. 이 글에서는 용접 기호의 생김새와 기본 기호 10가지, 화살표 쪽과 반대쪽을 구별하는 두 가지 방식을 먼저 봅니다. 이어서 크기·길이 적는 법과 온 둘레·현장 용접 같은 보조 표시를 그림과 연습 문제로 살펴봅니다.</div>
-<div class="pd-jump"><a href="#sWhat">용접 기호의 생김새</a><a href="#sSym">기본 기호</a><a href="#sSide">화살표 쪽과 반대쪽</a><a href="#sAB">두 줄 방식과 한 줄 방식</a><a href="#sSize">크기와 길이</a><a href="#sExtra">보조 표시</a><a href="#sTry">직접 읽어 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">용접 기호의 생김새</a><a href="#sSym">기본 기호</a><a href="#sSide">화살표 쪽과 반대쪽</a><a href="#v3d">3D로 움직여 보기</a><a href="#sAB">두 줄 방식과 한 줄 방식</a><a href="#sSize">크기와 길이</a><a href="#sExtra">보조 표시</a><a href="#sTry">직접 읽어 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -696,6 +729,14 @@ html{scroll-padding-top:112px}
 <line x1="500.0" y1="20.0" x2="500.0" y2="360.0" stroke="#c9d1dc" stroke-width="1" />
 <text x="500.0" y="412.0" font-size="14" fill="#6b7684" text-anchor="middle" font-weight="400">T 이음(밑판에 판을 세워 붙인 것)을 잘라 본 모습 · 파란 삼각형 = 용접부 · 화살은 두 그림 모두 왼쪽 구석을 가리킵니다</text>
 </svg><figcaption>직접 그린 그림 · T 이음(밑판에 판을 세워 붙인 이음)을 잘라 본 모습입니다. 화살은 두 그림 모두 왼쪽 구석을 가리킵니다. 기호가 실선에 붙어 있으면 왼쪽 구석, 점선에 붙어 있으면 오른쪽 구석에 용접합니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="밑판에 세운 판의 왼쪽 구석을 용접하는 3D 그림. 용접 기호의 화살이 왼쪽 구석을 가리키고 삼각형이 실선에 붙어 있다" class="c3-poster" height="900" loading="lazy" src="img/drawing-welding-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read long"><div><dt>기호가 붙은 줄</dt><dd data-r="a">실선</dd></div><div><dt>용접하는 곳</dt><dd data-r="b">화살이 닿은 쪽</dd></div><div><dt>크기</dt><dd data-r="c">a5 = 다리 약 7 mm</dd></div></dl><p aria-live="polite" class="c3-say">기호를 고르고 「기호대로 용접하기」를 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="기호" role="group"><span>기호</span><button aria-pressed="true" data-k="k" data-v="near" type="button">실선에 삼각형</button><button aria-pressed="false" data-k="k" data-v="far" type="button">점선에 삼각형</button><button aria-pressed="false" data-k="k" data-v="both" type="button">양쪽</button><button aria-pressed="false" data-k="k" data-v="round" type="button">온 둘레</button><button aria-pressed="false" data-k="k" data-v="skip" type="button">띄엄띄엄</button><button aria-pressed="false" data-k="k" data-v="butt" type="button">V형 맞대기</button></div><div aria-label="용접" role="group"><span>용접</span><button class="m" data-act="go" type="button">기호대로 용접하기</button><button class="" data-act="new" type="button">처음으로</button></div><div class="w w-fil" aria-label="크기" role="group"><span>크기</span><button aria-pressed="false" data-k="a" data-v="3" type="button">a3</button><button aria-pressed="true" data-k="a" data-v="5" type="button">a5</button><button aria-pressed="false" data-k="a" data-v="7" type="button">a7</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="right" type="button">오른쪽에서</button><button aria-pressed="false" data-view="near" type="button">단면</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 같은 구석을 가리키는 화살이라도 기호에 따라 용접하는 곳이 달라지는 모습입니다. 「온 둘레」는 각관, 「V형 맞대기」는 맞댄 두 판으로 바꿔 보입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 기호는 두 줄 방식(시스템 A)으로 그렸고, 주황색은 눈여겨볼 기호와 용접한 살입니다. 크기와 띄엄띄엄 용접, 온 둘레 용접은 아래 <a href="#sSize">「크기와 길이」</a>와 <a href="#sExtra">「보조 표시」</a>에서 다룹니다. a3·a5·a7의 비율은 맞추었고, 판의 길이는 줄여 그렸습니다. 띄엄띄엄 용접은 길이와 사이의 비율만 맞추었습니다. 양쪽 용접과 맞대기 용접의 순서는 보기입니다. <b>실제 용접은 용접면과 장갑 같은 보호구를 갖추고, 불이 옮겨붙을 것을 치운 곳에서 합니다.</b> 특정 제품을 그린 것이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>실선 쪽 = 화살표 쪽</b> — 기호가 실선에 붙어 있으면 화살이 닿은 쪽을 용접합니다.</li>
 <li><b>점선 쪽 = 반대쪽</b> — 기호가 점선에 붙어 있으면 화살 맞은편을 용접합니다.</li>
@@ -865,7 +906,7 @@ html{scroll-padding-top:112px}
 <div class="eyebrow">참고</div>
 <div class="h2">자료와 그림에 대하여</div>
 <ul class="pd-note">
-<li>이 글의 그림 7장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 교과서·교재의 문장과 그림은 옮기지 않았습니다.</li>
+<li>이 글의 그림 7장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 교과서·교재의 문장과 그림은 옮기지 않았습니다.</li>
 <li>용접 기호는 한국산업표준 KS B ISO 2553(용접과 관련 공정 — 도면에서 기호 표시 — 용접 이음부, 2024년 개정)을 따랐습니다. 이 표준은 국제 표준 ISO 2553:2019와 같은 내용이며, 옛 KS B 0052(용접 기호)를 대체했습니다.</li>
 <li>용접 방법 번호는 국제 표준 ISO 4063을 따랐습니다.</li>
 <li>그림 속 부품의 모양과 치수는 설명을 위해 꾸민 예시입니다. 기호의 굵기와 크기는 대략의 모양입니다.</li>
@@ -980,4 +1021,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/drawing-welding-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

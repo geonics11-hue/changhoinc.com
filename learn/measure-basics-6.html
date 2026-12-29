@@ -546,6 +546,39 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-read.long{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-read.four{grid-template-columns:repeat(2,minmax(0,1fr))}.c3-rng{flex-basis:130px}}
+.c3[data-m=tout] .w:not(.w-tout),.c3[data-m=tin] .w:not(.w-tin),.c3[data-m=rule] .w:not(.w-rule),.c3[data-m=eye] .w:not(.w-eye),.c3[data-m=rep] .w:not(.w-rep),.c3[data-m=sq] .w:not(.w-sq),.c3[data-m=pro] .w:not(.w-pro),.c3[data-m=mit] .w:not(.w-mit),.c3[data-m=flip] .w:not(.w-flip),.c3[data-m=set] .w:not(.w-set),.c3[data-m=gap] .w:not(.w-gap),.c3[data-m=flat] .w:not(.w-flat),.c3[data-m=ra] .w:not(.w-ra),.c3[data-m=sym] .w:not(.w-sym),.c3[data-m=lay] .w:not(.w-lay),.c3[data-m=fil] .w:not(.w-fil),.c3[data-m=butt] .w:not(.w-butt){display:none!important}.c3:not(.is-on) .c3-curve{display:none}.c3-rng input{touch-action:pan-y}.c3-cv svg text{font-family:Pretendard,'Noto Sans KR',sans-serif}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 측정 · 기초 6</div><h1>측정 기초 6 — <em>수평 재기(수준기)</em></h1>
 <div class="ld">기계를 바닥에 설치하거나 작업대·정반(평평하게 다듬은 받침판)을 놓을 때는 윗면이 수평인지 먼저 맞춰야 합니다. 이 글에서는 기울기를 재는 수준기의 부위 이름과 눈금 읽는 법, 수준기를 180° 돌려 두 번 읽어 면의 기울기와 수준기의 영점 어긋남을 나눠 아는 법, 기계를 설치할 때 수평을 맞추는 순서를 정리합니다. 부위 이름, 감도에 따른 종류, 등급과 부르는 이름, 취급할 때 주의할 점은 한국산업표준(KS) KS B 5252 「정밀 수준기」 원문에서 확인했습니다. 어디까지가 표준 내용인지는 맨 아래 「참고」에 적었고, 나머지는 일반적인 안내입니다.</div>
-<div class="pd-jump"><a href="#sSens">감도</a><a href="#sPart">부위 이름·종류</a><a href="#sRead">기포 읽기</a><a href="#sFlip">돌려서 두 번 읽기</a><a href="#sSet">기계 수평 맞추기</a><a href="#sCare">주의·관리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sSens">감도</a><a href="#sPart">부위 이름·종류</a><a href="#sRead">기포 읽기</a><a href="#sFlip">돌려서 두 번 읽기</a><a href="#v3d">3D로 움직여 보기</a><a href="#sSet">기계 수평 맞추기</a><a href="#sCare">주의·관리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sSens">
@@ -874,6 +907,14 @@ html{scroll-padding-top:112px}
 <text x="500" y="414" font-size="16" fill="#596fa1" text-anchor="middle" font-weight="800">영점 어긋남 = (첫째 − 둘째) ÷ 2 = (3 − 1) ÷ 2 = 1칸 · 0이 아니면 영점 확인</text>
 <text x="500" y="452" font-size="13.5" fill="#6b7684" text-anchor="middle" font-weight="600">읽는 사람 눈으로 보아 오른쪽으로 간 칸 = 더하기(+) · 왼쪽 = 빼기(−) · 기울기와 기포 위치는 크게 그렸습니다</text>
 </svg><figcaption>직접 그린 그림 3 · 오른쪽이 조금 높은 면 위에서, 같은 자리에 수준기를 놓고 한 번 읽은 뒤 180° 돌려 다시 읽는 모습입니다. 수준기 한쪽 끝의 「가」 표시로 방향이 바뀐 것을 나타냈습니다. 기울기와 기포 위치는 알아보기 쉽게 크게 그렸습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="오른쪽이 조금 높은 면 위에서 수준기를 180° 돌려 놓고 기포를 읽는 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/measure-basics-6-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="w w-flip c3-read long four"><div><dt>첫째 읽기</dt><dd data-r="a">+3칸</dd></div><div><dt>둘째 읽기</dt><dd data-r="b">돌려서 읽기</dd></div><div><dt>면의 기울기</dt><dd data-r="c">아직</dd></div><div><dt>영점 어긋남</dt><dd data-r="d">아직</dd></div></dl><dl class="w w-set c3-read long"><div><dt>길이 방향</dt><dd data-r="e">재기 전</dd></div><div><dt>폭 방향</dt><dd data-r="g">재기 전</dd></div><div><dt>고정 너트</dt><dd data-r="h">잠그기 전</dd></div></dl><p aria-live="polite" class="c3-say">첫째로 읽은 값을 보고 「180° 돌리기」를 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="해 보기" role="group"><span>해 보기</span><button aria-pressed="true" data-k="m" data-v="flip" type="button">돌려서 두 번 읽기</button><button aria-pressed="false" data-k="m" data-v="set" type="button">기계 수평 맞추기</button></div><div class="w w-flip" aria-label="수준기" role="group"><span>수준기</span><button class="m" data-act="turn" type="button">180° 돌리기</button><button class="" data-act="adj" type="button">영점 조정하기</button></div><div class="w w-flip" aria-label="영점" role="group"><span>영점</span><button aria-pressed="true" data-k="zero" data-v="1" type="button">어긋난 수준기</button><button aria-pressed="false" data-k="zero" data-v="0" type="button">맞는 수준기</button></div><div class="w w-flip" aria-label="면 기울기" role="group"><span>면 기울기</span><label class="c3-rng"><input aria-label="면의 기울기. 오른쪽으로 밀면 오른쪽이 높음" data-k="tilt" max="4" min="-4" step="1" type="range" value="2"/></label></div><div class="w w-set" aria-label="놓는 방향" role="group"><span>놓는 방향</span><button aria-pressed="true" data-k="dirw" data-v="len" type="button">길이 방향</button><button aria-pressed="false" data-k="dirw" data-v="wid" type="button">폭 방향</button></div><div class="w w-set" aria-label="받침" role="group"><span>받침</span><button class="m" data-act="up" type="button">낮은 쪽 볼트 올리기</button><button class="" data-act="nut" type="button">고정 너트 잠그기</button><button class="" data-act="new" type="button">처음으로</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">기포</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 그림 3의 두 번 읽기와 아래 <a href="#sSet">「기계 수평 맞추기」</a>를 해 보는 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 빨간 줄은 수평일 때 기포 양끝이 맞는 기준선이고, 검은 눈금은 그 바깥으로 센 칸입니다. 감도는 0.02 mm/m로 보았고, 기포 길이는 바뀌지 않는 것으로 그려 양끝이 같은 칸 수만큼 움직입니다. 폭 방향에서는 뒤쪽으로 간 칸을 더하기(+)로 셉니다. 면과 기계의 기울기는 아주 크게 그렸습니다. 받침을 올릴 때 다른 방향이 조금 바뀌는 양과, 너트를 잠글 때 틀어지는 양은 보기입니다. <b>실제 기계의 받침을 조절할 때는 전원을 끄고 설명서의 순서를 따릅니다. 기계 밑에 손이나 발을 넣지 않습니다.</b> 특정 제품을 그린 것이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>① 자리 표시</b> — 수준기 양끝 자리를 연필 등으로 면에 표시해 둡니다. 돌린 뒤에도 정확히 같은 자리에 놓기 위해서입니다.</li>
 <li><b>② 첫째 읽기</b> — 읽는 사람 눈으로 보아 기포가 오른쪽으로 간 칸 수를 더하기(+), 왼쪽으로 간 칸 수를 빼기(−)로 적습니다. 수준기를 돌린 뒤에도 이 기준은 바꾸지 않습니다. 그림에서는 +3칸입니다.</li>
@@ -946,7 +987,7 @@ html{scroll-padding-top:112px}
 <li>KS B 5252 「정밀 수준기」는 국가기술표준원 「e나라 표준인증」에서 원문을 열어 확인했습니다(2026년 12월 2일). 확인한 원문은 1995년 개정판이며, 2022년 8월 16일에 다시 확인된 표준입니다. 적용 범위는 한 변의 측정면 길이가 150~300 mm인 정밀 수준기입니다. 이 글에서는 평형·각형 수준기의 뜻, 감도의 뜻과 세 가지 종류(1 m당 4.85 μm라는 참고 값 포함), 부위 이름, 주기포관·부기포관·영점 조절장치·기포실·V홈에 관한 구조 문장, 크기(호칭)와 V홈 각도, A급·B급 2등급과 인접 눈금 오차 허용값, 부르는 이름과 몸통 표시, 취급할 때 주의할 점 네 가지만 옮겼습니다.</li>
 <li>같은 국가표준 목록에서 KS B 5251 「정밀 각형 수준기」(1995년 폐지)와 KS B 3610 「수평기」(2013년 폐지)도 찾았으나, 폐지된 표준이라 이 글에서는 사용하지 않았습니다.</li>
 <li>다음은 표준 조문이 아닌 일반적인 안내입니다. 기포가 높은 쪽으로 움직이는 까닭, 감도를 길이로 바꾸는 계산, 각 부위가 하는 일, 기포 읽는 순서, 180° 돌려 두 번 읽는 계산 방법과 부호 정하는 법, 기계 수평 맞추는 순서, 잴 때 주의할 점 가운데 표준 문장이 아닌 것, 보관·교정, 생각해 보기 1~4번에 붙인 풀이가 여기에 해당합니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준에 실린 그림을 따라 그린 것이 아니고, 특정 측정 도구 상품을 그린 것도 아니며, 그림의 크기는 실제 크기가 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준에 실린 그림을 따라 그린 것이 아니고, 특정 측정 도구 상품을 그린 것도 아니며, 그림의 크기는 실제 크기가 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 표준 목록은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 표준명 「수준기」로 찾을 수 있습니다. 오차와 교정은 <a href="measure-basics-2.html">측정 기초 2 「오차란 무엇인가」</a>, 도(°)와 분(′)은 <a href="measure-basics-5.html">측정 기초 5 「각도 재기(각도기·직각자)」</a>에서 다뤘습니다.</li>
 </ul>
 </div>
@@ -1059,4 +1100,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/measure-basics-6.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
