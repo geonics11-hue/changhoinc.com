@@ -546,6 +546,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35;letter-spacing:-.02em}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-read.long:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3-steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:560px){.c3-steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3[data-m=leak] .w:not(.w-leak),.c3[data-m=live] .w:not(.w-live),.c3[data-m=air] .w:not(.w-air),.c3[data-m=oil] .w:not(.w-oil),.c3[data-m=side] .w:not(.w-side),.c3[data-m=below] .w:not(.w-below),.c3[data-m=wall] .w:not(.w-wall),.c3[data-m=plate] .w:not(.w-plate){display:none!important}.c3 dt i{font-style:normal}.c3[data-m=wall] .nw,.c3:not([data-m=wall]) .ow{display:none}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 안전 · 기초 4</div><h1>안전 기초 4 — <em>압축공기·유압 안전</em></h1>
 <div class="ld">많은 기계가 공기와 기름의 압력으로 움직입니다. 공기압축기가 눌러 담은 공기로 실린더가 자재를 붙잡고, 유압 장치가 기름에 건 압력으로 펀칭기가 구멍을 뚫습니다. 이 글에서는 눌려 담긴 공기와 기름이 사람을 다치게 하는 방식과, 전원을 꺼도 압력이 남는다는 점을 먼저 살펴봅니다. 이어서 법이 정한 막는 방법, 작업자가 지킬 것, 다쳤을 때 할 일을 정리합니다. 법령 내용은 「산업안전보건기준에 관한 규칙」을 바탕으로 했습니다.</div>
-<div class="pd-jump"><a href="#sHow">압력이 다치게 하는 방식</a><a href="#sStored">꺼도 남는 압력</a><a href="#sLaw">법이 정한 막는 방법</a><a href="#sHabit">작업자가 지킬 것</a><a href="#sHelp">다쳤을 때</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sHow">압력이 다치게 하는 방식</a><a href="#sStored">꺼도 남는 압력</a><a href="#v3d">3D로 움직여 보기</a><a href="#sLaw">법이 정한 막는 방법</a><a href="#sHabit">작업자가 지킬 것</a><a href="#sHelp">다쳤을 때</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sHow">
@@ -657,6 +691,14 @@ html{scroll-padding-top:112px}
 <text x="860" y="256" font-size="13" fill="#c0392b" text-anchor="start" font-weight="800">내려올 수</text><text x="860" y="274" font-size="13" fill="#c0392b" text-anchor="start" font-weight="800">있습니다</text>
 <text x="800" y="104" font-size="12.5" fill="#d9a21b" text-anchor="start" font-weight="800">기름 압력</text>
 </svg><figcaption>직접 그린 그림 · 왼쪽은 전원을 끈 공기압축기에 압력이 남은 모습, 오른쪽은 기름 압력으로 받쳐 둔 램이 아래로 내려올 수 있는 모습입니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="공기압축기의 탱크와 실린더를 잘라 속을 본 3D 그림. 탱크 압력계의 바늘은 0인데, 닫힌 밸브 너머의 호스와 실린더에는 파란색 공기가 남아 있다" class="c3-poster" height="900" loading="lazy" src="img/safety-basics-4-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="w w-air c3-read long"><div><dt>전원</dt><dd data-r="a">켜짐</dd></div><div><dt>탱크 쪽 압력</dt><dd data-r="b">0.7 MPa</dd></div><div><dt>실린더 쪽 압력</dt><dd data-r="c">0.7 MPa</dd></div></dl><dl class="w w-oil c3-read long"><div><dt>전원</dt><dd data-r="d">켜짐</dd></div><div><dt>누름판</dt><dd data-r="e">위에 떠 있음</dd></div><div><dt>받치는 것</dt><dd data-r="f">기름 압력뿐</dd></div></dl><p aria-live="polite" class="c3-say">「전원 끄기」를 누르고 압력계의 바늘을 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="힘" role="group"><span>힘</span><button aria-pressed="true" data-k="m" data-v="air" type="button">공기</button><button aria-pressed="false" data-k="m" data-v="oil" type="button">유압</button></div><div aria-label="전원" role="group"><span>전원</span><button class="s" data-act="off" type="button">전원 끄기</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="w w-air" aria-label="가운데 밸브" role="group"><span>가운데 밸브</span><button aria-pressed="true" data-k="v" data-v="1" type="button">열림</button><button aria-pressed="false" data-k="v" data-v="0" type="button">닫힘</button></div><div class="w w-air" aria-label="압력" role="group"><span>압력</span><button class="m" data-act="dt" type="button">탱크 쪽 빼기</button><button class="m" data-act="dc" type="button">실린더 쪽 빼기</button></div><div class="w w-air" aria-label="이음" role="group"><span>이음</span><button class="" data-act="un" type="button">이음 풀기</button></div><div class="w w-oil" aria-label="블록" role="group"><span>블록</span><button aria-pressed="true" data-k="blk" data-v="0" type="button">없음</button><button aria-pressed="false" data-k="blk" data-v="1" type="button">안전블록 받치기</button></div><div class="w w-oil" aria-label="이런 때" role="group"><span>이런 때</span><button class="m" data-act="leak" type="button">기름이 새면</button><button class="m" data-act="touch" type="button">밸브를 건드리면</button><button class="" data-act="lift" type="button">다시 올리기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">압력 남은 곳</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 위 그림의 공기 쪽과 유압 쪽을 움직여 보는 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 탱크와 실린더는 앞쪽을 잘라 속을 보였습니다. 파란색이 진할수록 공기의 압력이 높고, 회색은 압력이 없는 곳이며, 노란색은 누름판을 받치는 기름입니다. 0.7 MPa는 보기로 정한 숫자입니다. 압력을 빼는 밸브의 자리와 빼는 순서는 기계마다 다르며, 이런 밸브가 따로 없는 기계도 있습니다. 기름이 새거나 밸브를 건드린 때에 누름판이 내려오는 빠르기도 기계마다 다릅니다. 압력을 빼면 붙잡혀 있던 자재가 풀려 떨어질 수 있으므로, 자재를 먼저 받쳐 둡니다. 안전블록은 전원을 끄고 잠근 뒤에 세웁니다. 안전블록은 <a href="safety-risk-2.html">안전 심화 2</a>에서, 끄고 잠그는 절차는 <a href="safety-basics-6.html">안전 기초 6</a>에서 더 다룹니다. <b>실제로는 압력이 남은 채로 이음을 풀거나 밸브를 건드려 보지 않습니다. 빼는 방법과 확인하는 방법은 그 기계의 사용 설명서와 작업장 절차를 따릅니다.</b> 원리를 보이려고 단순하게 줄이고 움직임의 빠르기를 바꾸어 그렸으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><img alt="공기 조절 장치. 왼쪽에 압력계와 검은 손잡이, 오른쪽에 기름통이 있고 양쪽에 검은 호스가 꽂혀 있다" loading="lazy" src="img/safety-basics-4-photo-wd3k-air-00.webp"/><figcaption><b>사진 1</b> · 공기로 움직이는 기계의 공기 조절 장치입니다. 왼쪽 앞면의 둥근 압력계가 이 자리에 걸린 압력을 보여 줍니다. 이 바늘이 0이어도 밸브 너머의 호스나 실린더에는 공기가 남아 있을 수 있습니다.</figcaption></figure>
 <ul class="pd-note">
 <li><b>공기: 압축기를 꺼도 남는 압력</b> — 공기압축기를 꺼도 탱크에는 눌린 공기가 남아 있을 수 있습니다. 탱크와 기계 사이의 관과 호스, 실린더 안에도 남을 수 있습니다. 이 상태에서 이음을 풀거나 부품을 빼면, 남아 있던 공기가 한꺼번에 터져 나올 수 있습니다.</li>
@@ -831,7 +873,7 @@ html{scroll-padding-top:112px}
 <li>법령 내용은 고용노동부령 「산업안전보건기준에 관한 규칙」(2026년 3월 2일 시행판) 제20조·제35조·제87조·제92조·제104조·제120조·제261조를 쉬운 말로 옮겨 적었습니다. 조문 원문은 법제처 국가법령정보센터에서 볼 수 있습니다.</li>
 <li>압축공기로 불어 내는 청소의 위험과 대신 쓸 방법은 영국 산업안전청(HSE) 「Engineering — frequently asked questions」를 참고했습니다.</li>
 <li>유압 기름이 피부를 뚫는 위험과 다치는 원인은 영국 산업안전청(HSE) 「High pressure fluid injection hazards」를 참고했습니다.</li>
-<li>이 글의 그림 4장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계를 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내와 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 4장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계를 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내와 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 압축공기로 불어 내는 청소의 위험은 영국 산업안전청(HSE)의 <a href="https://www.hse.gov.uk/engineering/faqs.htm" target="_blank" rel="noopener">「Frequently asked questions」</a> 쪽(압축공기 청소 질문)에서, 유압 기름이 피부를 뚫는 위험은 <a href="https://www.hse.gov.uk/agriculture/topics/machinery/fluid.htm" target="_blank" rel="noopener">「High pressure fluid injection hazards」</a> 쪽에서 원문(영어)을 볼 수 있습니다. 이 글은 공공기관 자료의 사진이나 그림을 옮겨 쓰지 않았습니다.</li>
 </ul>
 </div>
@@ -944,4 +986,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/safety-basics-4.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

@@ -546,6 +546,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35;letter-spacing:-.02em}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-read.long:not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3-steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:560px){.c3-steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.c3[data-m=leak] .w:not(.w-leak),.c3[data-m=live] .w:not(.w-live),.c3[data-m=air] .w:not(.w-air),.c3[data-m=oil] .w:not(.w-oil),.c3[data-m=side] .w:not(.w-side),.c3[data-m=below] .w:not(.w-below),.c3[data-m=wall] .w:not(.w-wall),.c3[data-m=plate] .w:not(.w-plate){display:none!important}.c3 dt i{font-style:normal}.c3[data-m=wall] .nw,.c3:not([data-m=wall]) .ow{display:none}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +606,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 안전 · 심화 3</div><h1>안전 심화 3 — <em>화재·화상(열판·용접)</em></h1>
 <div class="ld">용접이나 쇠를 녹여 자르는 일, 쇠를 달구는 일, 물을 쓰지 않고 숫돌로 갈아내는 일에서는 불꽃과 불티가 튑니다. 이 불티가 주변의 종이·톱밥·기름 묻은 걸레에 옮겨붙으면 불이 나고, 뜨거운 쇠나 열판에 몸이 닿으면 화상을 입습니다. 이 글에서는 우리나라 법령이 「불이 날 수 있는 작업」에 대해 정한 것을 차례로 봅니다. 먼저 탈 것 관리와 작업 전에 챙길 것을, 다음으로 화재감시자와 아크 용접의 감전 막기를, 마지막으로 보호구와 작업자가 지킬 것을 정리합니다. 법령 내용은 「산업안전보건기준에 관한 규칙」을 바탕으로 했습니다.</div>
-<div class="pd-jump"><a href="#sWhat">불이 날 수 있는 작업</a><a href="#sKeep">탈 것 따로 두기</a><a href="#sBefore">작업 전에 챙길 것</a><a href="#sBlanket">용접 방화포</a><a href="#sWatch">화재감시자</a><a href="#sArc">아크 용접 감전 막기</a><a href="#sHot">보호구와 작업자가 지킬 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">불이 날 수 있는 작업</a><a href="#sKeep">탈 것 따로 두기</a><a href="#sBefore">작업 전에 챙길 것</a><a href="#sBlanket">용접 방화포</a><a href="#sWatch">화재감시자</a><a href="#v3d">3D로 움직여 보기</a><a href="#sArc">아크 용접 감전 막기</a><a href="#sHot">보호구와 작업자가 지킬 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -774,6 +808,14 @@ html{scroll-padding-top:112px}
 <text x="150" y="434" font-size="14" fill="#161a22" text-anchor="start" font-weight="600">사업주가 주는 것: 확성기 · 휴대용 조명 기구 · 화재 대피용 마스크 등(제3항)</text>
 <text x="150" y="462" font-size="13.5" fill="#6b7684" text-anchor="start" font-weight="600">다만 같은 장소에서 늘 하는 용접에 경보 설비·소화설비 또는 소화기가 갖추어져 있으면 두지 않을 수 있음</text>
 </svg><figcaption>직접 그린 그림 3 · 기준 규칙 제241조의2 제1항의 세 가지 장소와 화재감시자입니다. 감시자 옆 소화기는 작업 자리에 갖춘 소화 기구의 예입니다. 거리와 크기는 실제 비율이 아닙니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="작업대에서 용접하는 자리의 불티가 바닥으로 튀어, 떨어져 있는 톱밥과 종이 상자까지 굴러가는 3D 그림. 사람은 그리지 않았다" class="c3-poster" height="900" loading="lazy" src="img/safety-risk-3-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="w w-side w-below w-wall c3-read long"><div><dt>용접</dt><dd data-r="a">아직 안 함</dd></div><div><dt>탈 것</dt><dd data-r="b">그대로</dd></div><div><dt><i class="nw">불티</i><i class="ow">쇠 벽</i></dt><dd data-r="c">아직 없음</dd></div></dl><dl class="w w-plate c3-read long"><div><dt>전원</dt><dd data-r="d">켜짐</dd></div><div><dt>겉모습</dt><dd data-r="e">그대로</dd></div><div><dt>온도</dt><dd data-r="f">매우 뜨거움</dd></div></dl><p aria-live="polite" class="c3-say">「용접하기」를 눌러 불티가 어디까지 가는지 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="자리" role="group"><span>자리</span><button aria-pressed="true" data-k="m" data-v="side" type="button">① 둘레</button><button aria-pressed="false" data-k="m" data-v="below" type="button">② 바닥 아래</button><button aria-pressed="false" data-k="m" data-v="wall" type="button">③ 쇠 벽 너머</button><button aria-pressed="false" data-k="m" data-v="plate" type="button">열판</button></div><div class="w w-side w-below w-wall" aria-label="탈 것" role="group"><span>탈 것</span><button aria-pressed="true" data-k="away" data-v="0" type="button">그대로 두기</button><button aria-pressed="false" data-k="away" data-v="1" type="button">치우기</button></div><div class="w w-side w-below" aria-label="방화포" role="group"><span>방화포</span><button aria-pressed="true" data-k="cov" data-v="0" type="button">없음</button><button aria-pressed="false" data-k="cov" data-v="1" type="button">막기</button></div><div class="w w-side w-below w-wall" aria-label="용접" role="group"><span>용접</span><button class="m" data-act="go" type="button">용접하기</button><button class="s" data-act="stop" type="button">멈추기</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="w w-plate" aria-label="전원" role="group"><span>전원</span><button class="s" data-act="hoff" type="button">전원 끄기</button><button class="" data-act="hon" type="button">전원 켜기</button></div><div class="w w-plate" aria-label="색" role="group"><span>색</span><button aria-pressed="true" data-k="tv" data-v="0" type="button">눈에 보이는 대로</button><button aria-pressed="false" data-k="tv" data-v="1" type="button">온도 색으로 보기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">가까이</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · ①·②·③은 위 그림의 세 자리를, 「열판」은 아래 <a href="#sHot">「보호구와 작업자가 지킬 것」</a>에서 다루는 열판을 보인 그림입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 사람은 그리지 않고 용접 도구의 끝만 그렸습니다. 불이 붙기까지의 시간과 불티가 가는 거리는 짧게 줄인 것이며, 11미터의 비율이 아닙니다. ③에서 붉은색은 쇠를 타고 번지는 열을 나타내며, 실제로는 색이 바뀌지 않아도 뜨거울 수 있습니다. 「치우기」와 「막기」는 위 <a href="#sBefore">「작업 전에 챙길 것」</a> 여섯 가지 가운데 일부일 뿐이고, 화재감시자는 따로 그리지 않았습니다. 용접 방화포는 성능인증을 받은 것을 사용합니다. 열판이 식는 시간은 크게 줄였으며, 「식음」도 그림 속의 표시입니다. <b>불이 나면 이 그림처럼 지켜보지 않습니다. 작업장에서 정한 대로 알리고 대피합니다.</b> 원리를 보이려고 단순하게 줄이고 움직임의 빠르기를 바꾸어 그렸으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>두어야 하는 곳은 세 가지입니다</b> — 제1항입니다. ① 작업 자리에서 반경 11미터 안의 건물 구조나 건물 안(열려 있는 부분 포함)에 탈 것이 있는 곳. ② 작업 반경 11미터 안의 바닥 아래쪽에 탈 것이 있는 곳. 그 탈 것이 11미터 넘게 떨어져 있어도 불꽃에 쉽게 불이 붙을 수 있으면 해당합니다. ③ 쇠로 된 칸막이·벽·천장·지붕의 반대쪽에 탈 것이 붙어 있어, 열이 쇠를 타고 전해지거나 퍼져서 불이 붙을 우려가 있는 곳. ③에는 거리 기준이 없습니다.</li>
 <li><b>다만 늘 하는 곳은 두지 않을 수 있습니다</b> — 같은 항 단서입니다. 같은 장소에서 늘 되풀이해서 용접·용단을 할 때 경보용 설비·기구, 소화설비 또는 소화기가 갖추어져 있으면 화재감시자를 지정·배치하지 않을 수 있습니다. 두 조건(늘 하는 같은 장소 · 경보나 소화 장비)이 모두 맞아야 합니다.</li>
@@ -888,7 +930,7 @@ html{scroll-padding-top:112px}
 <li>법령 내용은 「산업안전보건기준에 관한 규칙」 제32조·제82조·제236조·제238조·제239조·제240조·제241조·제241조의2·제244조·제245조·제306조(2026년 3월 2일 시행본 · 고용노동부령 제450호)를 쉬운 말로 옮겨 적었습니다. 조문은 법제처 국가법령정보센터 원문을 읽었습니다. 용접 방화포 개정의 시행일과 취지는 고용노동부 공지(2026년 1월 26일 등록)도 함께 확인했습니다. 정확한 내용은 국가법령정보센터(law.go.kr)에서 확인하십시오.</li>
 <li>가스 용접·용단(산소와 가스통을 쓰는 작업)에 대한 조문(기준 규칙 제233조·제234조)과, 용접할 때 나오는 연기 같은 건강 문제는 이 글에서 다루지 않았습니다.</li>
 <li>불티가 멀리 튈 수 있다는 설명, 자동전격방지기가 하는 일의 설명, 젖은 장갑·낡은 전선에 대한 안내, 「열판 작업의 일반 수칙」은 법 조문이 아닌 일반적인 안내입니다.</li>
-<li>이 글의 그림 4장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계나 상품을 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 4장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 특정 기계나 상품을 그린 것이 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 용접 방화포 성능인증 시행 안내는 <a href="https://moel.go.kr/news/notice/noticeView.do?bbs_seq=20260101036" target="_blank" rel="noopener">고용노동부 공지사항</a>(2026년 1월 26일 등록)에서 볼 수 있습니다. 용접·용단 작업의 화재 예방은 한국산업안전보건공단 <a href="https://portal.kosha.or.kr/" target="_blank" rel="noopener">산업안전포털</a>에서 「용접·용단 작업 시 화재예방에 관한 기술지원규정」(KOSHA GUIDE A-G-14-2026)을 찾아 읽을 수 있습니다. 공단의 기술지원규정은 법령이 아니라 기술적 권고입니다. 이 글은 공단 자료의 사진이나 그림을 옮겨 쓰지 않았습니다.</li>
 </ul>
 </div>
@@ -1001,4 +1043,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/safety-risk-3.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
