@@ -546,6 +546,39 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}.c3-read.long{grid-template-columns:repeat(3,minmax(0,1fr))}.c3-eq{margin:0;padding:10px 12px 0;background:#eef5ff;color:#161a22;font-size:16px;font-weight:800;line-height:1.5;text-align:center;word-break:keep-all;font-variant-numeric:tabular-nums}.c3:not(.is-on) .c3-eq{display:none}@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-eq{font-size:14.5px;padding:8px 8px 0}}
+.c3[data-m=file] .w:not(.w-file),.c3[data-m=mark] .w:not(.w-mark),.c3[data-m=two] .w:not(.w-two),.c3[data-m=in] .w:not(.w-in){display:none!important}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -572,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 가공 · 심화 1</div><h1>가공 심화 1 — <em>절삭 속도·회전수 계산</em>(날의 지름에 맞춰 회전수 정하기)</h1>
 <div class="ld">드릴을 5 mm에서 20 mm로 바꿔 끼우면, 회전수도 바꿔야 합니다. 같은 회전수라도 굵은 날은 바깥쪽이 훨씬 빠르게 움직이기 때문입니다. 이 글은 날 끝이 움직이는 빠르기를 뜻하는 절삭 속도와 1분에 몇 바퀴 도는지를 뜻하는 회전수를 서로 바꿔 계산하는 법을 다룹니다. 곱하기와 나누기만 하면 됩니다. 낱말의 뜻은 국립국어원 표준국어대사전과 한국산업표준에서 확인했습니다. 글에 나오는 절삭 속도와 회전수는 모두 계산 연습을 위해 정한 값입니다.</div>
-<div class="pd-jump"><a href="#sName">뜻</a><a href="#sDia">지름이 크면 빠른 까닭</a><a href="#sEq">계산식</a><a href="#sEx">계산 보기</a><a href="#sDo">계산한 뒤 할 일</a><a href="#sBad">너무 빠르거나 느릴 때</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sName">뜻</a><a href="#sDia">지름이 크면 빠른 까닭</a><a href="#v3d">3D로 움직여 보기</a><a href="#sEq">계산식</a><a href="#sEx">계산 보기</a><a href="#sDo">계산한 뒤 할 일</a><a href="#sBad">너무 빠르거나 느릴 때</a><a href="#sSafe">주의할 점</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sName">
@@ -613,6 +646,14 @@ html{scroll-padding-top:112px}
 <text x="360" y="176" font-size="18" fill="#6b7684" text-anchor="start" font-weight="700">날 끝(주황 점)이 지나간 길을 곧게 편 길이(주황 줄)</text>
 <text x="360" y="424" font-size="20" fill="#161a22" text-anchor="start" font-weight="800">지름이 2배면, 한 바퀴에 지나가는 길도 2배입니다</text>
 </svg><figcaption>직접 그린 그림 1 · 지름 20 mm와 40 mm인 날이 한 바퀴 돌 때 날 끝이 지나간 길을 곧게 폈습니다. 원과 주황 줄의 길이는 같은 비율로 그렸습니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="지름 20 mm와 40 mm인 날을 위에서 본 3D 그림. 한 바퀴 돌 때 날 끝이 지나간 길을 곧게 편 주황 줄이 자 위에 62.8 mm와 125.6 mm로 놓여 있다" class="c3-poster" height="900" loading="lazy" src="img/machining-speed-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read long"><div><dt>뒤쪽 날</dt><dd data-r="a">20 mm · 1,000 rpm</dd></div><div><dt>한 바퀴에 가는 길</dt><dd data-r="b">62.8 mm</dd></div><div><dt>절삭 속도</dt><dd data-r="c">62.8 m/min</dd></div><div><dt>앞쪽 날</dt><dd data-r="d">40 mm · 1,000 rpm</dd></div><div><dt>한 바퀴에 가는 길</dt><dd data-r="e">125.6 mm</dd></div><div><dt>절삭 속도</dt><dd data-r="f">125.6 m/min</dd></div></dl><p class="c3-eq" data-r="q">3.14 × 40 × 1,000 ÷ 1,000 = 125.6 m/min</p><p aria-live="polite" class="c3-say">「돌려 보기」를 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="비교" role="group"><span>비교</span><button aria-pressed="true" data-k="m" data-v="two" type="button">지름이 다른 두 날</button><button aria-pressed="false" data-k="m" data-v="in" type="button">한 드릴의 안과 밖</button></div><div aria-label="해 보기" role="group"><span>해 보기</span><button class="m" data-act="go" type="button">돌려 보기</button><button class="" data-act="reset" type="button">처음으로</button></div><div class="w w-two" aria-label="돌리기" role="group"><span>돌리기</span><button aria-pressed="true" data-k="how" data-v="turn" type="button">한 바퀴씩</button><button aria-pressed="false" data-k="how" data-v="time" type="button">같은 시간 동안</button></div><div class="w w-two" aria-label="앞쪽 날" role="group"><span>앞쪽 날</span><button aria-pressed="false" data-k="D" data-v="10" type="button">10 mm</button><button aria-pressed="false" data-k="D" data-v="20" type="button">20 mm</button><button aria-pressed="true" data-k="D" data-v="40" type="button">40 mm</button></div><div class="w w-two" aria-label="회전수" role="group"><span>회전수</span><button aria-pressed="false" data-k="n" data-v="500" type="button">500</button><button aria-pressed="true" data-k="n" data-v="1000" type="button">1,000</button><button aria-pressed="false" data-k="n" data-v="2000" type="button">2,000</button><button class="" data-act="same" type="button">절삭 속도 같게</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">날 가까이</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 날을 위에서 본 그림이며, 날은 가로로 잘라 단면을 보였습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황 줄은 주황 점이 지나간 길을 곧게 편 것이고, 자의 숫자는 mm입니다. 뒤쪽 날은 지름 20 mm, 1,000 rpm으로 정해 두었고, 앞쪽 날의 지름과 회전수(rpm)를 바꿀 수 있습니다. 「같은 시간 동안」은 0.06초로, 1,000 rpm이면 한 바퀴를 도는 시간입니다. 실제보다 훨씬 느리게 움직입니다. 「한 드릴의 안과 밖」은 지름 20 mm 드릴이 1,000 rpm으로 한 바퀴 도는 모습이며, 아래 <a href="#sEx">「계산 보기」</a>의 「드릴의 한가운데」에서 다룹니다. 이 그림의 지름과 회전수도 모두 계산 연습을 위해 정한 값입니다. <b>실제 작업에서는 날과 기계의 최고 회전수를 넘기지 않습니다.</b> 원리를 보이려고 단순하게 줄이고 움직임을 바꾸어 그렸으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <p class="pd-p">원의 둘레는 지름의 약 3.14배입니다. 사전은 원둘레와 지름의 비를 원주율이라고 하고, 기호 π(파이)로 적습니다. 이 글에서는 3.14로 계산합니다. 1분에 1,000바퀴 돌 때를 비교하면 이렇습니다.</p>
 <table class="pd-t">
 <thead><tr><th>날의 지름</th><th>한 바퀴</th><th>절삭 속도</th></tr></thead>
@@ -790,7 +831,7 @@ html{scroll-padding-top:112px}
 <li>찾아본 낱말(2026년 12월 10일 확인)은 회전수·아르피엠·원주율입니다. 「절삭 속도」는 사전에 표제어로 실려 있지 않아 표준의 설명을 따랐습니다.</li>
 <li>엔드밀의 절삭 속도와 날 수명의 예, 떨림에 대한 내용은 KS B ISO 8688-2 「밀링 커터 공구 수명 시험 ─ 제2부: 엔드 밀링」에서, 선반에서 절삭 속도를 정하는 면은 KS B ISO 3685 「바이트 공구 수명 시험」에서 옮겼습니다. 두 표준 모두 최종 개정·확인일이 2023년 12월 19일로 적힌 것을 e나라 표준인증에서 읽었습니다(2026년 12월 10일).</li>
 <li>사전과 표준을 옮긴 곳은 본문에 이름을 밝히거나 따옴표로 표시했습니다. 계산식은 원의 둘레가 지름의 약 3.14배라는 데서 나온 것이며, 그 밖의 문장과 표, 그림 설명, 주의할 점은 일반적인 안내입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 한국산업표준은 국가기술표준원 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -903,4 +944,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/machining-speed-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
