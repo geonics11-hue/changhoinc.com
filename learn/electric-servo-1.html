@@ -545,6 +545,34 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +599,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 전기 · 심화 3</div><h1>전기 심화 3 — <em>서보 모터</em>(정한 만큼 회전하고 멈추는 모터)</h1>
 <div class="ld">보통 모터는 켜면 회전하고 끄면 멈춥니다. 그런데 CNC 기계는 축을 정해진 자리까지만 보내고, 그 자리에 정확히 세워야 합니다. 이때 사용하는 모터가 서보 모터입니다. 이 글은 서보 모터가 자기가 얼마나 회전했는지 어떻게 아는지, 모터와 함께 일하는 부품은 무슨 일을 하는지, 작업자가 무엇을 조심하는지 정리합니다. <b>모터를 고르거나 설정하거나 전선을 잇는 방법은 다루지 않습니다.</b></div>
-<div class="pd-jump"><a href="#sWhat">서보 모터란</a><a href="#sDiff">보통 모터와 비교하기</a><a href="#sEnc">회전한 양을 세기</a><a href="#sDrive">모자란 만큼 채우기</a><a href="#sHold">멈춘 자리 지키기</a><a href="#sWhere">쓰이는 곳</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">서보 모터란</a><a href="#sDiff">보통 모터와 비교하기</a><a href="#sEnc">회전한 양을 세기</a><a href="#v3d">3D로 움직여 보기</a><a href="#sDrive">모자란 만큼 채우기</a><a href="#sHold">멈춘 자리 지키기</a><a href="#sWhere">쓰이는 곳</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -677,6 +705,14 @@ html{scroll-padding-top:112px}
 <text x="798" y="420" font-size="20" fill="#596fa1" text-anchor="middle" font-weight="800">5</text>
 <path d="M430,392 L450,392 L450,352 L490,352 L490,392 L532,392 L532,352 L572,352 L572,392 L614,392 L614,352 L654,352 L654,392 L696,392 L696,352 L736,352 L736,392 L778,392 L778,352 L818,352 L818,392 L860,392" fill="none" stroke="#9a4b1c" stroke-width="4" stroke-linejoin="round" />
 </svg><figcaption>직접 그린 그림 2 · 한 바퀴를 20칸으로 나눈 보기이며, 주황색이 지나간 칸입니다. 다섯 칸을 지났으면 4분의 1바퀴, 곧 90°를 회전한 것입니다. 실제 엔코더는 이보다 훨씬 잘게 나눕니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="앞쪽 반을 잘라 속을 보인 서보 모터의 3D 그림. 감은 전선 안쪽에서 자석이 붙은 축이 회전하고, 왼쪽 끝에 구멍 난 엔코더 원판이 달려 있다" class="c3-poster" height="900" loading="lazy" src="img/electric-servo-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read"><div><dt>명령</dt><dd data-r="cmd">0칸</dd></div><div><dt>엔코더가 센 칸</dt><dd data-r="cnt">0칸</dd></div><div><dt>남은 칸</dt><dd data-r="left">0칸</dd></div><div><dt>축의 각도</dt><dd data-r="deg">0°</dd></div></dl><p aria-live="polite" class="c3-say">「한 칸」이나 「다섯 칸」을 눌러 축을 회전시켜 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="명령" role="group"><span>명령</span><button class="" data-act="one" type="button">한 칸</button><button class="m" data-act="five" type="button">다섯 칸</button><button class="" data-act="round" type="button">한 바퀴</button><button class="" data-act="home" type="button">처음 자리로</button></div><div aria-label="서보" role="group"><span>서보</span><button aria-pressed="true" data-k="on" data-v="1" type="button">켜짐</button><button aria-pressed="false" data-k="on" data-v="0" type="button">꺼짐</button><button class="" data-act="push" type="button">밖에서 힘 주기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="enc" type="button">엔코더</button><button aria-pressed="false" data-view="rot" type="button">모터 속</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 서보 모터의 몸통과 고정된 부분을 앞쪽 반만 잘라 속을 보인 그림입니다. 회전하는 축과 자석, 엔코더 원판은 자르지 않았습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 원판은 그림 2처럼 한 바퀴를 20칸으로 나눴습니다. 구멍이 빛 앞에 올 때마다 빛이 지나가고, 그 깜빡임을 한 칸으로 셉니다. 실제 엔코더는 훨씬 잘게 나누며, 방향을 알아내는 두 번째 빛은 그리지 않았습니다. 「밖에서 힘 주기」는 밀린 양을 크게 그렸습니다. 실제로는 조금만 밀려도 바로 되밀어 냅니다. <b>실제 축은 멈춰 있어도 갑자기 움직일 수 있으니 손을 넣지 않고, 손으로 밀어 확인하지도 않습니다.</b> 멈춤 장치(브레이크)는 그리지 않았습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <table class="pd-t">
 <thead><tr><th>나눈 칸</th><th>계산</th><th>한 칸의 각도</th></tr></thead>
 <tbody>
@@ -822,7 +858,7 @@ html{scroll-padding-top:112px}
 <li>「DGUV 자료」는 독일의 산재보험 기관(DGUV)이 2021년 8월에 펴낸 위아래 축 안내문 <a href="https://publikationen.dguv.de/widgets/pdf/download/article/4334" target="_blank" rel="noopener">「Gravity-loaded axes: Vertical axes」</a>(FBHM-005, 영어)를 말합니다. 우리나라 법령이 아니라 참고 자료입니다.</li>
 <li>사전의 「인코더」는 자료를 부호로 바꾸는 장치라는 뜻만 싣고 있어, 이 글에서는 현장 말인 「엔코더」로 적었습니다.</li>
 <li>사전 풀이나 법령, 표준을 그대로 옮긴 곳은 따옴표로, 풀어 쓴 곳은 「푼 말」로 표시했습니다. 이름표의 글자, 글 제목, 법령 이름에도 같은 따옴표를 썼습니다. 「일반적인 안내」라고 적은 문장과 표, 계산 보기, 그림 설명, 「생각해 보기」와 「정리」는 사전이나 법령, 표준의 내용이 아닙니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 엔코더의 칸 수와 모양은 실제와 다릅니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 엔코더의 칸 수와 모양은 실제와 다릅니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서, 한국산업표준은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -935,4 +971,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/electric-servo-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

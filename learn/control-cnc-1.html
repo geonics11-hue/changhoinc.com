@@ -545,6 +545,34 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +599,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 자동제어 · 심화 5</div><h1>자동제어 심화 5 — <em>CNC 제어기와 원점</em></h1>
 <div class="ld">CNC 기계의 제어 장치는 프로그램에 적힌 숫자대로 축을 옮깁니다. 그런데 「X 120으로 가라」는 숫자는 어디서부터 잰 120인지 알아야 뜻이 생깁니다. 그 출발점이 원점입니다. <a href="control-servo-1.html">자동제어 심화 4 「서보와 위치 제어」</a>에서는 축을 정한 자리에 세우는 고리를 살펴봤습니다. 이 글에서는 그 자리를 재는 기준을 봅니다. 제어 장치가 하는 일, 운전 방식의 이름, 기계 원점과 공작물 원점, 원점 복귀를 하는 까닭과 흐름, 공구 길이와 높이의 기준, 원점이 어긋났을 때 작업자가 할 일을 차례로 살펴봅니다. 낱말의 뜻은 표준국어대사전과 한국산업표준 KS B 0125 「수치 제어 공작기계 — 용어」, KS A 3008 「자동 제어 용어(일반)」 원문에서 확인해 쉬운 말로 옮겼습니다. 어디에서 찾았는지 밝히지 않은 내용은 일반적인 안내입니다. 프로그램 짜는 법, 기계 설정 값, 전기 배선 방법, 특정 제품의 사용법은 다루지 않습니다.</div>
-<div class="pd-jump"><a href="#sWhat">제어 장치가 하는 일</a><a href="#sMode">운전 방식</a><a href="#sZero">두 가지 원점</a><a href="#sRef">원점 복귀</a><a href="#sTool">공구 길이와 높이</a><a href="#sDo">어긋났을 때</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">제어 장치가 하는 일</a><a href="#sMode">운전 방식</a><a href="#sZero">두 가지 원점</a><a href="#sRef">원점 복귀</a><a href="#v3d">3D로 움직여 보기</a><a href="#sTool">공구 길이와 높이</a><a href="#sDo">어긋났을 때</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -712,6 +740,14 @@ html{scroll-padding-top:112px}
 <text x="725.0" y="378" font-size="13" fill="#6b7684" text-anchor="middle" font-weight="800">축 끝 쪽의 스위치나 검출기 신호를 기준으로 삼는 방식이 흔합니다</text>
 <text x="30" y="420" font-size="13" fill="#6b7684" text-anchor="start" font-weight="800">순서와 화면 안내는 기계마다 다릅니다 · 축이 움직이는 차례와 방향은 설명서를 따릅니다</text>
 </svg><figcaption>직접 그린 그림 2 · 전원을 켠 뒤 축이 자기 위치를 알게 되기까지의 흐름입니다. 이해를 돕기 위해 쉽게 그린 것이며, 실제 순서와 화면 안내는 기계마다 다릅니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="공구를 단 머리가 볼나사를 따라 가로로 움직이는 CNC 기계의 3D 그림. 작업대에 파란 기계 원점과 주황색 공작물 원점이 표시되어 있다" class="c3-poster" height="900" loading="lazy" src="img/control-cnc-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read"><div><dt>전원</dt><dd data-r="pow">꺼짐</dd></div><div><dt>기계 좌표</dt><dd data-r="mx">꺼짐</dd></div><div><dt>기억한 공작물 원점</dt><dd data-r="org">X 320</dd></div><div><dt>공작물 좌표</dt><dd data-r="wx">꺼짐</dd></div></dl><p aria-live="polite" class="c3-say">「켜기」를 눌러 보세요. 이 검출기는 전원을 끄면 세던 숫자를 잊습니다.</p>
+<div class="c3-ctl">
+<div aria-label="검출기" role="group"><span>검출기</span><button aria-pressed="true" data-k="det" data-v="inc" type="button">움직인 만큼 셈(증분)</button><button aria-pressed="false" data-k="det" data-v="abs" type="button">자리를 바로 앎(절대)</button></div><div aria-label="전원" role="group"><span>전원</span><button aria-pressed="false" data-k="pow" data-v="1" type="button">켜기</button><button aria-pressed="true" data-k="pow" data-v="0" type="button">끄기</button></div><div aria-label="움직임" role="group"><span>움직임</span><button class="m" data-act="home" type="button">원점 복귀</button><button class="m" data-act="hole" type="button">구멍 자리로</button></div><div aria-label="공작물" role="group"><span>공작물</span><button aria-pressed="true" data-k="wp" data-v="0" type="button">처음 자리</button><button aria-pressed="false" data-k="wp" data-v="1" type="button">옮겨 고정</button><button class="" data-act="setw" type="button">원점 다시 잡기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="home" type="button">원점 스위치</button><button aria-pressed="false" data-view="work" type="button">공작물</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 공구를 단 머리가 가로(X)로만 움직이는 모습을 그렸습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 파란 띠는 기계 원점에서 공작물 원점까지의 거리, 주황색 띠는 공작물 원점에서 구멍까지의 40입니다. 띠와 숫자는 제어 장치가 기억하는 원점이고, 주황색 핀은 공작물의 실제 모서리입니다. 레퍼런스점과 기계 원점은 같은 자리로 그렸습니다. 증분 쪽은 켤 때마다 원점 복귀를 해야 자리를 압니다. 공작물을 옮겨 고정한 뒤 원점을 다시 잡지 않으면 공구가 옛 자리로 갑니다. 원점을 찾는 순서와 방향은 기계마다 다르며, 숫자는 지어낸 보기입니다. 원점 복귀를 누르면 축이 저절로 움직이니, <b>실제 기계에서는 길목에 손이나 부딪힐 것이 없는지 먼저 봅니다.</b> 공구를 저절로 띄우지 않는 기계도 있으니, 공구가 낮게 있으면 먼저 띄운 뒤 원점 복귀를 합니다. 날의 회전과 구멍 뚫기는 그리지 않았습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <figure class="ls-catw"><img alt="CNC 루터기 터치 화면의 원점복귀 화면에서 손가락으로 모든축원점 단추를 누르는 모습. 왼쪽에 X, Y, Z 기계좌표가 보인다" loading="lazy" src="img/control-cnc-1-photo-home.webp"/><figcaption><b>사진 1</b> · CNC 루터기의 원점 복귀 화면입니다. 축마다 따로 보내는 단추와 모든 축을 함께 보내는 단추가 있고, 왼쪽에 지금 기계좌표가 나옵니다. 누르면 축이 저절로 움직이니, 누르기 전에 길목에 손이나 부딪힐 것이 없는지 먼저 봅니다. 단추 이름과 순서는 기계마다 다릅니다.</figcaption></figure>
 <table class="pd-t" style="table-layout:fixed;width:100%;">
 <thead><tr><th style="width:34%;white-space:normal!important;">검출기</th><th>켤 때(일반적인 안내)</th></tr></thead>
@@ -833,7 +869,7 @@ html{scroll-padding-top:112px}
 <li>수치 제어의 뜻은 한국산업표준 KS A 3008:2025 「자동 제어 용어(일반)」 원문(2026년 12월 12일 열람)의 15에서 읽고 쉬운 말로 옮겼습니다.</li>
 <li>어디에서 찾았는지 밝힌 곳 말고는 모두 일반적인 안내입니다.</li>
 <li>이 글의 문제 상황과 그림 속 숫자는 이해를 돕기 위해 지어낸 것입니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 이해를 돕기 위해 쉽게 그린 것이며, 특정 기계나 제품을 그린 것이 아니고, 표준의 그림을 따라 그리지 않았습니다. 사진 2장은 실제 기계를 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 이해를 돕기 위해 쉽게 그린 것이며, 특정 기계나 제품을 그린 것이 아니고, 표준의 그림을 따라 그리지 않았습니다. 사진 2장은 실제 기계를 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 한국산업표준 원문은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -946,4 +982,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/control-cnc-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
