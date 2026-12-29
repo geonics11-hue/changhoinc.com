@@ -545,6 +545,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}.c3-read .sum{background:#1e3a8a;border-color:#1e3a8a}.c3-read .sum dt,.c3-read .sum dd{color:#fff}.c3[data-q] .c3-read dd{color:#93430a}.c3[data-q] .c3-read .sum dd{color:#fff}
+.c3[data-m=run] .rd,.c3[data-m=read] .rn,.c3[data-k3=none] .bd,.c3[data-k3=dep] .bd,.c3[data-p=light] .bl{display:none!important}.c3-rng input{touch-action:pan-y}
+@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-rng{flex-basis:130px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 측정 · 심화 5</div><h1>측정 심화 5 — <em>3차원 측정 소개</em></h1>
 <div class="ld">캘리퍼스나 마이크로미터는 두 면 사이의 거리를 한 번에 하나씩 잽니다. 구멍의 위치, 여러 구멍 사이의 거리, 둥근 모양이 얼마나 고른지처럼 손 측정기로는 재기 어려운 것은 3차원 측정기로 잽니다. 3차원 측정기는 부품 표면에 점을 찍어 좌표를 읽고, 그 좌표로 모양과 크기를 계산합니다. 이 글에서는 3차원 측정기가 무엇인지, 어떻게 생겼는지, 접촉식과 비접촉식이 어떻게 다른지, 측정을 맡기기 전에 무엇을 준비하는지, 결과지는 어떻게 읽는지를 정리합니다. 이름과 뜻은 한국산업표준 KS B ISO 10360-1(좌표 측정기 용어)에서, 기준 온도는 KS B ISO 1에서 확인했습니다. 어디까지가 표준의 내용인지는 맨 아래 「참고」에 적었고, 나머지는 일반적인 안내입니다.</div>
-<div class="pd-jump"><a href="#sWhat">무엇인가</a><a href="#sBody">생김새</a><a href="#sProbe">접촉식·비접촉식</a><a href="#sPrep">맡기기 전 준비</a><a href="#sReport">결과지 읽기</a><a href="#sCheck">기계 점검</a><a href="#sCare">주의</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">무엇인가</a><a href="#sBody">생김새</a><a href="#sProbe">접촉식·비접촉식</a><a href="#v3d">3D로 움직여 보기</a><a href="#sPrep">맡기기 전 준비</a><a href="#sReport">결과지 읽기</a><a href="#sCheck">기계 점검</a><a href="#sCare">주의</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -685,6 +719,14 @@ html{scroll-padding-top:112px}
 <text x="810" y="420" font-size="14.5" fill="#161a22" text-anchor="middle" font-weight="700">탐침 공이 없으면 반지름을 옮기는 계산이 따로 필요 없을 수 있습니다</text>
 <text x="540" y="460" font-size="13.5" fill="#6b7684" text-anchor="middle" font-weight="600">구조를 쉽게 풀어 그린 것입니다 · 특정 상품의 탐침이나 센서를 그린 것이 아닙니다</text>
 </svg><figcaption>직접 그린 그림 2 · 왼쪽은 탐침 끝의 공을 표면에 대어 재는 접촉식, 오른쪽은 표면에 닿지 않고 빛으로 점을 읽는 비접촉식입니다. 구조를 쉽게 풀어 그린 것입니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="두 다리로 선 틀에 달린 탐침이 부품의 구멍 안쪽을 짚는 3차원 측정기의 3D 그림. 구멍 둘레에 찍은 점과 계산한 원이 표시되어 있다" class="c3-poster" height="900" loading="lazy" src="img/measure-cmm-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="long c3-read"><div><dt>방금 찍은 점</dt><dd data-r="p">없음</dd></div><div><dt>구멍 1</dt><dd data-r="a">아직</dd></div><div><dt>구멍 2</dt><dd data-r="b">아직</dd></div><div><dt>중심 거리</dt><dd data-r="d">두 구멍 모두 재기</dd></div><div><dt>윗면 높이</dt><dd data-r="h">아직</dd></div></dl><p aria-live="polite" class="c3-say">「점 하나 찍기」를 세 번 눌러 구멍의 중심과 지름을 구해 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="점 찍기" role="group"><span>점 찍기</span><button class="m" data-act="one" type="button">점 하나 찍기</button><button class="" data-act="all" type="button">남은 점 모두 찍기</button><button class="" data-act="reset" type="button">모두 지우기</button></div><div aria-label="잴 곳" role="group"><span>잴 곳</span><button aria-pressed="true" data-k="t" data-v="h1" type="button">구멍 1</button><button aria-pressed="false" data-k="t" data-v="h2" type="button">구멍 2</button><button aria-pressed="false" data-k="t" data-v="top" type="button">윗면</button></div><div aria-label="방식" role="group"><span>방식</span><button aria-pressed="true" data-k="p" data-v="ball" type="button">접촉식(탐침)</button><button aria-pressed="false" data-k="p" data-v="light" type="button">비접촉식(빛)</button></div><div class="bl" aria-label="공 반지름" role="group"><span>공 반지름</span><button aria-pressed="true" data-k="fix" data-v="1" type="button">보정함</button><button aria-pressed="false" data-k="fix" data-v="0" type="button">보정 안 함</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="near" type="button">탐침 가까이</button><button aria-pressed="false" data-view="top" type="button">위에서</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 점을 찍어 모양을 계산하는 흐름과, 공의 반지름을 보정하는 까닭을 보이는 그림입니다. <span class="c3-only">단추와 막대로 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 주황색 점은 계산에 쓰는 점, 파란 원과 십자는 계산한 원과 중심입니다. 「보정함」에서 크게 보면 보이는 짙은 점은 공 중심의 자리입니다. 구멍 벽의 점은 잘 보이도록 부품 윗면으로 올려 표시했습니다. 구멍 지름 40.00 mm와 윗면 높이 25.00 mm는 그림 3의 도면 값에, 중심 거리 120.13 mm는 그림 3의 잰 값에 맞춘 보기입니다. 탐침 끝의 공은 지름 6 mm로 보았습니다. 실제로는 점을 더 많이 찍고, 반지름 보정은 장비가 계산합니다. 빛으로 읽는 방식은 아주 간단히 줄여 그렸습니다. <b>측정기가 움직이는 동안에는 측정 공간에 손을 넣지 않습니다.</b> 특정 제품을 그린 것이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>접촉식</b> — 표준은 측정하는 표면과 기계적으로 닿아야 작동하는 방식을 「접촉 프로빙 시스템」이라고 부릅니다. 표준은 막대와 그 끝으로 된 부분을 「측정자」, 측정물에 닿는 끝을 「측정자 팁」이라고 부릅니다. 이 팁이 표면에 닿는 순간의 좌표를 읽습니다.</li>
 <li><b>탐침 끝의 모양</b> — 표준은 측정자 팁이 볼(공), 원통, 원판, 원뿔의 꼭짓점 같은 모양일 수 있다고 적습니다.</li>
@@ -825,7 +867,7 @@ html{scroll-padding-top:112px}
 <li>한국산업표준 KS B ISO 10360-1(좌표 측정기의 인수 시험과 재검증 시험 제1부: 용어, 2024년 12월 27일 개정)은 e나라 표준인증에서 원문을 열어 확인했습니다(2026년 12월 6일). 이 글에서 옮긴 것은 좌표 측정기, 프로빙 시스템, 측정자, 측정 범위, 기계 좌표계와 측정물 좌표계, 프로빙, 이산점 프로빙과 스캐닝, 램, 접촉·비접촉·광학 프로빙 시스템, 측정자 팁의 모양, 보정 전·보정 후 측정점과 팁 수정 벡터, 로터리 테이블, 인수 시험·재검증 시험·중간 점검의 뜻과, 부속서 A(참고)의 형식 이름과 움직이는 방식입니다. 시험 방법과 오차 표기는 원문을 읽지 않아 옮기지 않았습니다.</li>
 <li>한국산업표준 KS B ISO 1(치수를 정할 때 쓰는 표준 기준 온도, 2024년 12월 27일 개정)은 e나라 표준인증에서 원문을 열어 확인했습니다(2026년 12월 6일). 이 글에서 옮긴 것은 표준 기준 온도가 20 ℃로 정해져 있고 따로 적지 않았으면 이 온도를 기준으로 한다는 점, 길이가 온도에 따라 달라지기 때문에 기준 온도를 정한다는 점입니다.</li>
 <li>다음은 표준의 문장이 아닌 일반적인 안내입니다. 손 측정기와 비교한 설명, 세 방향 구조와 형식 생김새의 풀이, 로터리 테이블과 스캐닝의 쓰임새, 인수 시험을 새로 들일 때 한다는 설명, 측정 심화 4의 생각이 적용된다는 설명, 측정실에 두고 전담자가 다룬다는 설명, 어느 방식이 맞는지에 대한 안내, 닦기·도면 표시·옮기기 같은 준비 요령, 결과지 읽는 요령, 맡길 때 물어볼 것, 주의 항목, 생각해 보기 1·2·3·5번 풀이가 여기에 해당합니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준의 그림을 따라 그리지 않았고, 특정 측정기 상품을 그린 것이 아니며, 그림 속 좌표와 결과지 내용은 보기입니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준의 그림을 따라 그리지 않았고, 특정 측정기 상품을 그린 것이 아니며, 그림 속 좌표와 결과지 내용은 보기입니다.</li>
 <li><b>더 볼 자료</b> — 표준의 원문은 <a href="https://standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 표준 번호 「KS B ISO 10360-1」, 「KS B ISO 1」로 찾을 수 있습니다. 측정기의 교정과 기록은 <a href="measure-calib-1.html">측정 심화 4 「측정 기록과 교정」</a>, 오차는 <a href="measure-basics-2.html">측정 기초 2 「오차란 무엇인가」</a>에서 다뤘습니다.</li>
 </ul>
 </div>
@@ -938,4 +980,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/measure-cmm-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>

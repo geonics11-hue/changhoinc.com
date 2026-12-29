@@ -545,6 +545,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-read dd{letter-spacing:-.02em}.c3 .long dd{font-size:16px;white-space:normal;word-break:keep-all;line-height:1.35}.c3-read .sum{background:#1e3a8a;border-color:#1e3a8a}.c3-read .sum dt,.c3-read .sum dd{color:#fff}.c3[data-q] .c3-read dd{color:#93430a}.c3[data-q] .c3-read .sum dd{color:#fff}
+.c3[data-m=run] .rd,.c3[data-m=read] .rn,.c3[data-k3=none] .bd,.c3[data-k3=dep] .bd,.c3[data-p=light] .bl{display:none!important}.c3-rng input{touch-action:pan-y}
+@media(max-width:560px){.c3 .long dd{font-size:14.5px}.c3-rng{flex-basis:130px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 측정 · 심화 1</div><h1>측정 심화 1 — <em>다이얼 게이지(흔들림 재기)</em></h1>
 <div class="ld">다이얼 게이지는 측정자가 밀려 들어간 거리를 바늘로 크게 보여 주어, 0.01 mm처럼 아주 작은 높이 차이를 읽는 측정 도구입니다. 기계를 고칠 때는 축이 돌면서 얼마나 흔들리는지 재는 데 많이 사용합니다. 이 글에서는 부위 이름과 눈금 읽는 법, 받침대에 고정하는 법, 축을 돌려 흔들림을 재는 순서를 정리합니다. 부위 이름, 적용 범위, 바늘이 도는 방향, 오차와 누르는 힘의 허용값, 부르는 이름과 표시는 한국산업표준(KS) KS B 5206 「다이얼 게이지」 원문에서 확인했습니다. 어디까지가 표준 내용인지는 맨 아래 「참고」에 적었고, 나머지는 일반적인 안내입니다.</div>
-<div class="pd-jump"><a href="#sWhat">무엇을 재나</a><a href="#sPart">부위 이름</a><a href="#sRead">눈금 읽기</a><a href="#sMount">받침대에 고정하기</a><a href="#sRun">흔들림 재기</a><a href="#sSpec">오차와 누르는 힘</a><a href="#sCare">주의·관리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">무엇을 재나</a><a href="#sPart">부위 이름</a><a href="#sRead">눈금 읽기</a><a href="#sMount">받침대에 고정하기</a><a href="#sRun">흔들림 재기</a><a href="#v3d">3D로 움직여 보기</a><a href="#sSpec">오차와 누르는 힘</a><a href="#sCare">주의·관리</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -1002,6 +1036,14 @@ html{scroll-padding-top:112px}
 <text x="950" y="430" font-size="14" fill="#161a22" text-anchor="middle" font-weight="800">어긋남 ≈ 흔들림 ÷ 2 = 0.04 mm</text>
 <text x="550" y="540" font-size="13.5" fill="#6b7684" text-anchor="middle" font-weight="600">받침대·V블록 모양은 보기이며 특정 상품이 아닙니다 · 축 단면의 어긋남은 크게 그렸습니다</text>
 </svg><figcaption>직접 그린 그림 3 · 축을 같은 모양의 V블록(V자 홈을 판 받침) 한 쌍에 얹고, 굵은 가운데 부분 윗면에 측정자를 댄 모습입니다. 한 바퀴 돌리는 동안 가장 큰 값과 가장 작은 값의 차가 흔들림입니다. 받침 방법은 보기이며, 기계에 단 채로 재기도 합니다.</figcaption></figure>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="V블록 한 쌍에 얹은 축의 윗면에 다이얼 게이지를 대고 한 바퀴 돌려 흔들림을 재는 3D 그림" class="c3-poster" height="900" loading="lazy" src="img/measure-dial-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="rn c3-read"><div><dt>지금 바늘</dt><dd data-r="n">0.00</dd></div><div><dt>가장 큰 값</dt><dd data-r="h">0.00</dd></div><div><dt>가장 작은 값</dt><dd data-r="l">0.00</dd></div><div class="sum"><dt>흔들림</dt><dd data-r="t">한 바퀴 뒤에</dd></div></dl><dl class="rd long c3-read"><div><dt>② 작은 바늘(단침)</dt><dd data-r="a">2 mm</dd></div><div><dt>③ 긴 바늘(장침)</dt><dd data-r="b">35칸 → 0.35</dd></div><div class="sum"><dt>④ 더한 값</dt><dd data-r="c">2.35 mm</dd></div></dl><p aria-live="polite" class="c3-say">「한 바퀴 돌리기」를 눌러 긴 바늘이 오가는 폭을 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="할 일" role="group"><span>할 일</span><button aria-pressed="true" data-k="m" data-v="run" type="button">흔들림 재기</button><button aria-pressed="false" data-k="m" data-v="read" type="button">눈금 읽기</button></div><div class="rn" aria-label="돌리기" role="group"><span>돌리기</span><button class="m" data-act="turn" type="button">한 바퀴 돌리기</button><label class="c3-rng"><input aria-label="축을 돌린 각도" data-k="ang" max="360" min="0" step="2" type="range" value="0"/></label><button class="" data-act="zero" type="button">0 맞추기</button></div><div class="rn" aria-label="축" role="group"><span>축</span><button aria-pressed="true" data-k="k" data-v="ecc" type="button">중심이 어긋난 축</button><button aria-pressed="false" data-k="k" data-v="bent" type="button">휜 축</button><button aria-pressed="false" data-k="k" data-v="ok" type="button">곧은 축</button></div><div class="rn" aria-label="대는 자리" role="group"><span>대는 자리</span><button aria-pressed="false" data-k="pos" data-v="-1" type="button">왼쪽</button><button aria-pressed="true" data-k="pos" data-v="0" type="button">가운데</button><button aria-pressed="false" data-k="pos" data-v="1" type="button">오른쪽</button></div><div class="rn" aria-label="누르기" role="group"><span>누르기</span><button aria-pressed="true" data-k="pre" data-v="deep" type="button">조금 눌러 두기</button><button aria-pressed="false" data-k="pre" data-v="touch" type="button">겨우 닿게</button></div><div class="rd" aria-label="재는 면" role="group"><span>재는 면</span><button class="" data-act="dn" type="button">−0.01</button><button class="" data-act="up" type="button">+0.01</button><label class="c3-rng"><input aria-label="측정자가 들어간 거리" data-k="v" max="5" min="-0.2" step="0.01" type="range" value="2.35"/></label></div><div class="rd" aria-label="읽기 연습" role="group"><span>읽기 연습</span><button class="m" data-act="quiz" type="button">문제 내기</button><button class="" data-act="ans" type="button" disabled="">답 보기</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="dial" type="button">눈금판</button><button aria-pressed="false" data-view="tip" type="button">닿는 자리</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 그림 3의 흔들림 재기와 그림 2의 눈금 읽기를 해 보는 그림입니다. <span class="c3-only">단추와 막대로 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 이 그림에서는 긴 바늘이 주황색, 작은 바늘이 파란색입니다. 눈금판의 주황색과 파란색 세모는 한계 지침을 빌려 가장 큰 값과 가장 작은 값의 자리를 나타낸 것입니다. 실제 한계 지침은 저절로 움직이지 않습니다. 축의 어긋남과 휨, 측정자가 오르내리는 거리는 알아보기 쉽게 훨씬 크게 그렸고, 바늘이 가리키는 값은 보기로 정했습니다. 「겨우 닿게」는 낮은 자리에서 측정자가 떨어지는 모습입니다. <b>기계에 달린 축은 전원을 끄고 다른 사람이 켜지 못하게 한 뒤, 손으로 천천히 돌리며 잽니다.</b> 특정 제품을 그린 것이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
 <li><b>① 받치기</b> — 축을 V블록 한 쌍에 얹거나 양끝 센터(축 끝의 원뿔 구멍)로 받칩니다. 기계에 달린 축이면 그대로 둡니다. 받치는 두 곳은 같은 지름 부분이어야 합니다.</li>
 <li><b>② 대고 0 맞추기</b> — 재려는 자리에 측정자를 축 중심을 향해 수직으로 대고, 조금 눌러 둔 다음 0을 맞춥니다.</li>
@@ -1073,7 +1115,7 @@ html{scroll-padding-top:112px}
 <li>KS B 5206 「다이얼 게이지」는 국가기술표준원 「e나라 표준인증」에서 원문을 열어 확인했습니다(2026년 12월 2일). 확인한 원문은 2001년 개정판이며, 2026년 11월 20일에 다시 확인된 표준입니다. 이 글에서는 다이얼 게이지의 뜻, 적용 범위(눈금 세 가지·바깥테 지름·재는 범위), 부위 이름, 스템 지름과 측정자 나사·끝 반지름, 0.01 mm 눈금선의 긴 선과 숫자 넣는 간격, 기능(장침이 도는 방향, 바늘 끝과 눈금판의 거리, 측정자 바꿔 끼우기, 바깥테와 클램프, 귓살, 단침), 0.01 mm 눈금·재는 범위 10 mm 이하 게이지의 오차 허용값과 용어 뜻, 0.01 mm 눈금 게이지의 측정력, 부르는 이름과 표시만 옮겼습니다.</li>
 <li>같은 국가표준 목록에서 KS B 5238 「지렛대식 다이얼 테스트 인디케이터」도 찾았습니다. 이 표준은 원문을 읽지 않아 번호와 이름만 적었습니다. KS B 5207 「0.001 mm 눈금 다이얼 게이지」는 2001년에 폐지되어 사용하지 않았습니다.</li>
 <li>다음은 표준 조문이 아닌 일반적인 안내입니다. 현장에서 쓰는 곳, 받침대 고정 구멍이 8 mm인 것이 많다는 설명, 한계 지침과 귓살의 쓰임, 장침 한 바퀴가 1 mm라는 설명, 눈금 읽는 순서와 빼기 쪽 읽는 법, 받침대에 고정하는 방법, 흔들림 재는 순서와 흔들림·중심 어긋남의 관계, 측정력을 무게로 바꾼 값, 주의·관리, 생각해 보기 1~4번에 붙인 풀이가 여기에 해당합니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준에 실린 그림을 따라 그린 것이 아니고, 특정 측정 도구 상품을 그린 것도 아니며, 그림의 크기는 실제 크기가 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준에 실린 그림을 따라 그린 것이 아니고, 특정 측정 도구 상품을 그린 것도 아니며, 그림의 크기는 실제 크기가 아닙니다. 사진 2장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 자가수리 안내 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 표준 목록은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 표준명 「다이얼」로 찾을 수 있습니다. 흔들림 공차는 <a href="drawing-geometric-1.html">도면 심화 3 「모양·위치 공차(기하 공차)」</a>, 오차와 교정은 <a href="measure-basics-2.html">측정 기초 2 「오차란 무엇인가」</a>, 마이크로미터는 <a href="measure-basics-4.html">측정 기초 4 「마이크로미터」</a>에서 다뤘습니다.</li>
 </ul>
 </div>
@@ -1186,4 +1228,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/measure-dial-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
