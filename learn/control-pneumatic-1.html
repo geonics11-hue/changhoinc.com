@@ -181,6 +181,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+@media(max-width:360px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.chs .ch{padding-left:8px;padding-right:8px;}.chs .ch .cn{font-size:13px;overflow-wrap:anywhere;}}
 
 
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
@@ -708,7 +709,7 @@ html{scroll-padding-top:112px}
 <figcaption>직접 그린 3D 그림 · 밸브와 실린더를 길게 반으로 잘라 속을 보인 그림입니다. 막대 끝이 닿는 자리에 끝 스위치를 달았습니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 그림 아래 칸은 지금 동작하는 부품에 불이 켜집니다. 끝 스위치 칸은 눌려서 접점이 바뀐 때 켜집니다. 「고장」은 끝 스위치가 눌려도 접점이 바뀌지 않는 모습입니다. <b>실제 기계의 끝 스위치는 손으로 누르지 않습니다.</b> 코일 둘인 밸브는 시작할 때와 돌아올 때 코일을 잠깐씩만 켭니다. 코일이 둘인 회로에서는 릴레이로 전기를 이어 줄 필요가 없어 릴레이 칸을 뺐습니다. 파란색은 압력이 걸린 공기, 회색은 공기가 밖으로 빠지는 쪽이거나, 공기를 넣지 않은 쪽입니다. <b>실제 기계는 공기를 막아도 압력이 남아 막대가 움직일 수 있습니다.</b> 전선과 단추, 릴레이의 속은 그리지 않았습니다. 원리를 보이려고 단순하게 줄이고 움직임을 느리게 했으며, 특정 제품이 아닙니다.</figcaption>
 </figure>
 <ul class="pd-note">
-<li><b>공기만으로 만든 회로와 비교해 봅니다</b> — <a href="fluid-circuit-1.html#sAuto">유공압 심화 1 「기본 회로」</a>에서는 같은 일을 리밋 밸브로 했습니다. KS B 0120은 리밋 밸브를 이동하는 물체의 위치 확인에 사용하는 기계 조작 변환 밸브로 정의합니다(3608, 정의를 푼 말). 여기서는 그 자리에 전기 접점이 든 끝 스위치가 들어간 것입니다. 끝 스위치 같은 리밋 스위치와, 닿지 않고 알리는 근접 센서는 <a href="control-basics-6.html">자동제어 기초 6 「센서(리밋·근접·빛)」</a>에서 다뤘습니다.</li>
+<li><b>공기만으로 만든 회로와 비교해 봅니다</b> — <a href="fluid-circuit-1.html#sAuto">유공압 심화 1 「기본 회로」</a>에서는 같은 일을 리밋 밸브로 했습니다. KS B 0120은 리밋 밸브를 이동하는 물체의 위치 확인에 사용하는 기계 조작 변환 밸브로 정의합니다(3608, 정의를 푼 말). 여기서는 그 자리에 전기 접점이 든 끝 스위치가 들어간 것입니다. 끝 스위치 같은 리밋 스위치와, 닿지 않고 알리는 근접 센서는 <a href="control-basics-6.html">자동제어 기초 6 「센서」</a>에서 다뤘습니다.</li>
 <li><b>끝 스위치를 b접점으로 넣는 까닭</b> — 끝에 닿았을 때 릴레이 코일의 전기를 끊어야 하기 때문입니다. 정지 단추를 b접점으로 넣는 것과 같은 생각입니다(일반적인 안내).</li>
 <li><b>나오는 도중에 정지 단추를 누르면</b> — 릴레이 코일의 전기가 끊기고 밸브 코일도 꺼집니다. 이 밸브는 공기가 계속 들어오는 동안 스프링 쪽으로 돌아가므로, 실린더는 그 자리에 서지 않고 되돌아옵니다(일반적인 안내). 정지 단추를 누른 뒤에도 막대가 움직일 수 있다는 것을 알아 둡니다.</li>
 <li><b>끝 스위치가 고장 나면</b> — 눌려도 끊기지 않으면 실린더는 나온 채로 멈춰 돌아오지 않습니다. 반대로 늘 끊겨 있으면 시작 단추를 눌러도 실린더가 나오지 않습니다(일반적인 안내). 어느 쪽이든 스위치를 손으로 누르거나, 눌린 채로 묶어 두지 않고 담당자에게 알립니다.</li>

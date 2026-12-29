@@ -181,6 +181,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+@media(max-width:360px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.chs .ch{padding-left:8px;padding-right:8px;}.chs .ch .cn{font-size:13px;overflow-wrap:anywhere;}}
 
 
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
@@ -756,7 +757,7 @@ html{scroll-padding-top:112px}
 <tr><td style="white-space:normal!important;word-break:keep-all;">자리를 바로 아는 쪽(절대, 614)</td><td>전원을 켜면 자기 자리를 바로 압니다. 그래서 켤 때마다 원점 복귀를 하지 않는 기계도 있습니다. 다만 자리를 기억하는 데 전지를 쓰는 기계는 전지가 다 되면 기억이 지워질 수 있습니다. 이 이야기는 <a href="electric-battery-1.html">전기 심화 4 「전지와 기억 유지」</a>에서 다뤘습니다</td></tr>
 </tbody></table>
 <ul class="pd-note">
-<li><b>기준 신호를 찾는 방법</b> — 레퍼런스점을 찾을 때는 축 끝 쪽의 스위치나 검출기 신호를 기준으로 삼는 방식이 흔합니다(일반적인 안내). 이런 스위치와 센서는 <a href="control-basics-6.html">자동제어 기초 6 「센서(리밋·근접·빛)」</a>에서 다뤘습니다. 기계마다 방법이 달라 이 글에서는 자세히 다루지 않습니다.</li>
+<li><b>기준 신호를 찾는 방법</b> — 레퍼런스점을 찾을 때는 축 끝 쪽의 스위치나 검출기 신호를 기준으로 삼는 방식이 흔합니다(일반적인 안내). 이런 스위치와 센서는 <a href="control-basics-6.html">자동제어 기초 6 「센서」</a>에서 다뤘습니다. 기계마다 방법이 달라 이 글에서는 자세히 다루지 않습니다.</li>
 <li><b>어느 축부터 보내는지는 기계가 정합니다</b> — 원점 복귀를 할 때 축이 움직이는 차례와 방향은 기계마다 정해져 있습니다. 설명서와 화면 안내를 따릅니다(일반적인 안내).</li>
 <li><b>보내기 전에 길목을 봅니다</b> — 원점 복귀를 하면 축이 레퍼런스점 쪽으로 저절로 움직입니다. 그 길목에 공구, 공작물, 고정 장치가 부딪힐 것이 없는지 먼저 봅니다. 공구가 공작물 가까이 내려와 있으면 수동 이송으로 먼저 띄운 뒤에 합니다. 이때 축이 공작물에서 멀어지는 쪽인지 확인하고, 가장 작은 단위로 천천히 움직입니다(일반적인 안내).</li>
 <li><b>공구 교환 자리와 구별합니다</b> — KS B 0125는 공구나 팰릿(공작물을 얹는 판)을 바꿀 때 쓰는 고정점을 「기준점 위치」(610)라 따로 부릅니다. 이름이 비슷해도 시동에 쓰는 레퍼런스점(608)과는 쓰임이 다릅니다.</li>

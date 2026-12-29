@@ -181,6 +181,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+@media(max-width:360px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.chs .ch{padding-left:8px;padding-right:8px;}.chs .ch .cn{font-size:13px;overflow-wrap:anywhere;}}
 
 
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
@@ -612,7 +613,7 @@ html{scroll-padding-top:112px}
 <div class="eyebrow">지그가 하는 일</div>
 <div class="h2">자리를 정하고, 그 자리에 잡아 둡니다</div>
 <ul class="pd-note">
-<li><b>사전의 뜻</b> — 사전은 지그를 「기계의 부품을 가공할 때에 그 부품을 일정한 자리에 고정하여 칼날이 닿을 위치를 쉽고 정확하게 정하는 데에 쓰는 보조용 기구」로 풀이합니다. <a href="machining-basics-9.html">가공 기초 9 「붙이기(용접·접합)」</a>에서는 이 풀이의 앞부분만 옮겼습니다.</li>
+<li><b>사전의 뜻</b> — 사전은 지그를 「기계의 부품을 가공할 때에 그 부품을 일정한 자리에 고정하여 칼날이 닿을 위치를 쉽고 정확하게 정하는 데에 쓰는 보조용 기구」로 풀이합니다. <a href="machining-basics-9.html">가공 기초 9 「붙이기」</a>에서는 이 풀이의 앞부분만 옮겼습니다.</li>
 <li><b>두 가지 일</b> — 사전 풀이에는 부품을 일정한 자리에 고정하는 일과 칼날이 닿을 위치를 정하는 일이 함께 들어 있습니다. 칼날이 늘 같은 곳에 닿으려면 공작물이 늘 같은 자리에 놓여야 합니다. 그래서 이 글은 공작물이 놓일 자리를 정하는 일과, 가공하는 동안 그 자리에 잡아 두는 일을 차례로 다룹니다. 자리만 정하고 잡아 두지 않으면 깎거나 뚫는 힘에 밀리고, 잡아 두기만 하고 자리를 정하지 않으면 매번 다른 자리에 고정됩니다(일반적인 안내).</li>
 <li><b>잡아 두는 기구</b> — 사전은 클램프를 「공작물을 공작 기계의 테이블 위에 고정하는 장치」로, 바이스를 「기계 공작에서, 공작물을 끼워 고정하는 기구」로 풀이합니다. 바이스로 고정하는 방법은 <a href="machining-basics-2.html">가공 기초 2 「손다듬질」</a>·<a href="machining-basics-5.html">가공 기초 5 「구멍 뚫기」</a>·<a href="machining-basics-7.html">가공 기초 7 「깎기」</a>에서 다뤘습니다. <a href="machining-plastic-weld-1.html">가공 심화 5 「플라스틱 용접 방식」</a>에서 프로파일(같은 단면으로 길게 뽑은 자재)을 잡던 물림쇠도 같은 일을 합니다.</li>
 <li><b>부르는 이름</b> — 현장에서는 공구가 지나갈 길까지 이끌어 주는 것을 지그라고 부릅니다. 잡아 두기만 하는 것은 고정구라고 나누어 부르기도 합니다(일반적인 안내). 「고정구」는 사전에 실려 있지 않아, 이 글에서는 둘을 합쳐 「지그」라고 적습니다.</li>
@@ -742,7 +743,7 @@ html{scroll-padding-top:112px}
 <ul class="pd-note">
 <li><b>표 읽기</b> — 이 표는 일반적인 안내입니다. 실제 지그는 이 가운데 두세 가지를 합쳐 한 몸으로 만들기도 합니다.</li>
 <li><b>구멍 뚫는 지그</b> — 구멍 자리마다 단단한 통을 박은 판을 공작물에 대고, 그 통 속으로 드릴 날을 넣어 뚫습니다. 날이 통을 따라 들어가므로 금을 긋지 않아도 같은 자리에 뚫립니다(일반적인 안내).</li>
-<li><b>함께 볼 글</b> — 뚫기는 <a href="machining-basics-5.html">가공 기초 5 「구멍 뚫기」</a>, 자르기는 <a href="machining-basics-4.html">가공 기초 4 「자르기」</a>, 붙이기는 <a href="machining-basics-9.html">가공 기초 9 「붙이기(용접·접합)」</a>에서 다뤘습니다.</li>
+<li><b>함께 볼 글</b> — 뚫기는 <a href="machining-basics-5.html">가공 기초 5 「구멍 뚫기」</a>, 자르기는 <a href="machining-basics-4.html">가공 기초 4 「자르기」</a>, 붙이기는 <a href="machining-basics-9.html">가공 기초 9 「붙이기」</a>에서 다뤘습니다.</li>
 <li><b>만들 개수가 적으면 지그를 만들지 않기도 합니다</b> — 지그를 만드는 데도 시간과 비용이 듭니다. 한두 개만 만들 때는 금을 긋고 재어서 맞추는 편이 빠를 수 있습니다. 같은 것을 여러 번 만들수록 지그의 쓸모가 커집니다(일반적인 안내).</li>
 <li><b>정반</b> — 사전은 정반을 「기계 부품의 조립, 검사 따위에 쓰기 위하여 금속으로 만든 두꺼운 평판」으로 풀이합니다. 사전 풀이는 조립·검사용이지만, 용접할 부품을 올려 고정하는 평평한 판도 모양이 같습니다. 구멍이 고르게 뚫린 판은 이런 평판에 구멍을 내어 핀과 클램프로 지그를 짜게 한 것입니다. 용접할 부품을 올려 고정하는 판의 역사는 <a href="../stories/surface-plate-history.html">기계 이야기 「정반의 역사」</a>에서 다뤘습니다.</li>
 </ul>

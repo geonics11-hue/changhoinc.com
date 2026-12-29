@@ -181,6 +181,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+@media(max-width:360px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.chs .ch{padding-left:8px;padding-right:8px;}.chs .ch .cn{font-size:13px;overflow-wrap:anywhere;}}
 
 
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
@@ -678,7 +679,7 @@ html{scroll-padding-top:112px}
 <li><b>표준의 「제어 장치」는 뜻이 더 넓습니다</b> — KS A 3008에서는 검출부, 조절부, 조작부를 모두 묶은 것이 제어 장치입니다. 이 글에서는 쉽게 구별하려고 판단하는 부분만 제어 장치라고 부릅니다.</li>
 <li><b>센서는 정해 준 것만 알아차립니다</b> — 물 높이를 보는 센서는 물이 뜨거운지 모릅니다. 자재가 왔는지 보는 센서는 그 자재가 바른 것인지 모릅니다.</li>
 <li><b>제어 장치는 받은 알림대로 판단합니다</b> — 센서가 고장 나거나 먼지로 가려지면 틀린 알림을 보냅니다. 제어 장치는 틀린 줄 모르고 그대로 판단합니다. 그래서 자동 기계가 이상하게 움직인다고 해서 꼭 제어 장치가 고장 난 것은 아닙니다.</li>
-<li><b>자세한 내용은 다음 글에서 다룹니다</b> — 스위치는 <a href="control-basics-3.html">기초 3 「스위치와 릴레이」</a>, 센서의 종류는 <a href="control-basics-6.html">기초 6 「센서(리밋·근접·빛)」</a>, 프로그램으로 움직이는 제어 장치는 <a href="control-plc-1.html">심화 2 「프로그램으로 움직이는 제어 장치(PLC) 입문」</a>에서 다룹니다. 움직이는 부품은 <a href="fluid-basics-3.html">유공압 기초 3</a>(실린더)과 <a href="electric-basics-6.html">전기 기초 6</a>(모터)에 있습니다.</li>
+<li><b>자세한 내용은 다음 글에서 다룹니다</b> — 스위치는 <a href="control-basics-3.html">기초 3 「스위치와 릴레이」</a>, 센서의 종류는 <a href="control-basics-6.html">기초 6 「센서」</a>, 프로그램으로 움직이는 제어 장치는 <a href="control-plc-1.html">심화 2 「프로그램으로 움직이는 제어 장치(PLC) 입문」</a>에서 다룹니다. 움직이는 부품은 <a href="fluid-basics-3.html">유공압 기초 3</a>(실린더)과 <a href="electric-basics-6.html">전기 기초 6</a>(모터)에 있습니다.</li>
 </ul>
 </div>
 
@@ -696,7 +697,7 @@ html{scroll-padding-top:112px}
 <li><b>한 기계가 두 방식을 함께 사용합니다</b> — PVC 창틀을 녹여 붙이는 용접기는 열판의 온도를 맞추면서, 누르고 녹이고 붙이는 일은 순서대로 합니다.</li>
 <li><b>바라는 값을 목표치라고 합니다</b> — KS A 3008의 이름입니다. 에어컨의 희망 온도가 목표치입니다.</li>
 <li><b>두 방식을 구별하는 질문이 있습니다</b> — 「결과를 재어서 바라는 값에 맞도록 고치는가?」에 「예」라면 재면서 맞추기입니다. 센서가 있어도 다음 단계로 넘어갈 때를 아는 데에만 사용하거나, 정한 시간이 지나면 넘어가는 것은 정한 순서대로 하기입니다.</li>
-<li><b>더 배우려면</b> — 재면서 맞추기는 <a href="control-basics-2.html">기초 2 「되먹임(피드백)」</a>, 순서대로 하기는 <a href="control-basics-4.html">기초 4 「순서대로 움직이기(시퀀스)」</a>에서 다룹니다. 열판 이야기는 <a href="electric-heater-1.html">전기 심화 5 「열판 원리」</a>, 공기로 순서를 만드는 이야기는 <a href="fluid-circuit-1.html">유공압 심화 1 「기본 회로」</a>에 있습니다.</li>
+<li><b>더 배우려면</b> — 재면서 맞추기는 <a href="control-basics-2.html">기초 2 「되먹임(피드백)」</a>, 순서대로 하기는 <a href="control-basics-4.html">기초 4 「순서대로 움직이기(시퀀스)」</a>에서 다룹니다. 열판 이야기는 <a href="electric-heater-1.html">전기 심화 5 「열판(전기로 데우기) 원리」</a>, 공기로 순서를 만드는 이야기는 <a href="fluid-circuit-1.html">유공압 심화 1 「기본 회로」</a>에 있습니다.</li>
 </ul>
 </div>
 

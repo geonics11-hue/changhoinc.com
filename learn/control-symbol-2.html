@@ -181,6 +181,7 @@ body{font-family:'Pretendard','Noto Sans KR',-apple-system,sans-serif;color:var(
  border-color:#d7dfea;}
 .chs .ci{display:block;margin-bottom:2px;}
 @media print{.chs .ch{transition:none;transform:none;box-shadow:none;}}
+@media(max-width:360px){.chs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.chs .ch{padding-left:8px;padding-right:8px;}.chs .ch .cn{font-size:13px;overflow-wrap:anywhere;}}
 
 
 .sizetbl{width:100%;border-collapse:collapse;font-size:15px;border:1px solid #e2e8f0;}
@@ -618,7 +619,7 @@ html{scroll-padding-top:112px}
 <tbody>
 <tr><td style="white-space:normal!important;word-break:keep-all;">릴레이</td><td><a href="control-basics-3.html">자동제어 기초 3 「스위치와 릴레이」</a> · 코일 그림과 짝 찾기</td></tr>
 <tr><td style="white-space:normal!important;word-break:keep-all;">타이머</td><td><a href="control-basics-5.html">자동제어 기초 5 「타이머·카운터」</a> · 코일과 접점에 붙는 「늦게」 표시</td></tr>
-<tr><td style="white-space:normal!important;word-break:keep-all;">센서</td><td><a href="control-basics-6.html">자동제어 기초 6 「센서(리밋·근접·빛)」</a> · 근접 센서와 근접 스위치 그림</td></tr>
+<tr><td style="white-space:normal!important;word-break:keep-all;">센서</td><td><a href="control-basics-6.html">자동제어 기초 6 「센서」</a> · 근접 센서와 근접 스위치 그림</td></tr>
 </tbody></table>
 <ul class="pd-note">
 <li><b>그림은 평소 상태입니다</b> — 이 글의 그림도 기호 1처럼 코일에 전기가 들어가지 않고, 센서 앞에 물체가 없는 평소 상태로 그립니다(일반적인 안내).</li>
@@ -838,7 +839,7 @@ html{scroll-padding-top:112px}
 <tr><td style="white-space:normal!important;word-break:keep-all;">쇠붙이 제어식<br>근접 스위치</td><td>「쇠붙이 접근 시 작동, 상폐 접점이 표시됨.」 — 마름모 표시 앞에 Fe(쇠를 나타내는 글자)가 붙고 b접점과 이어집니다. 평소 이어져 있다가 쇠붙이가 가까이 오면 끊깁니다</td></tr>
 </tbody></table>
 <ul class="pd-note">
-<li><b>센서 출력 두 가지와 짝</b> — 물체가 오면 켜지는 센서와 꺼지는 센서가 있다는 것은 <a href="control-basics-6.html#sOut">자동제어 기초 6 「센서(리밋·근접·빛)」</a>에서 다뤘습니다. 회로도에서는 근접 스위치가 a접점으로 그려졌는지 b접점으로 그려졌는지로 가려 읽습니다(일반적인 안내).</li>
+<li><b>센서 출력 두 가지와 짝</b> — 물체가 오면 켜지는 센서와 꺼지는 센서가 있다는 것은 <a href="control-basics-6.html#sOut">자동제어 기초 6 「센서」</a>에서 다뤘습니다. 회로도에서는 근접 스위치가 a접점으로 그려졌는지 b접점으로 그려졌는지로 가려 읽습니다(일반적인 안내).</li>
 <li><b>리밋 스위치</b> — 닿아서 알리는 리밋 스위치는 접점 막대에 작은 삼각형을 붙여 그립니다. 기호 1에서 다뤘습니다.</li>
 <li><b>빛 센서</b> — 빛으로 알아차리는 센서의 기호는 이번에 KS C IEC 60617에서 이름으로 찾아보았지만 찾지 못했습니다. 그래서 이 글에는 그리지 않았습니다. 빛 센서가 하는 일은 기초 6에서 다뤘습니다. 실제 도면에서는 그 도면의 기호 설명표를 먼저 봅니다.</li>
 <li><b>센서의 글자</b> — KS C 0103의 색인에서 근접 스위치에 해당하는 글자는 찾지 못했습니다. 도면마다 정한 글자가 다를 수 있으니 기호 설명표를 먼저 봅니다(일반적인 안내).</li>
