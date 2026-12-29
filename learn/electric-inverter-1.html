@@ -545,6 +545,40 @@ html{scroll-padding-top:112px}
 @media(max-width:760px){.pd-grid,.pd-dl,.pd-cards{grid-template-columns:1fr}}
 </style>
 <style id="ls-css">.sd-fig{overflow-x:auto;margin:0 0 14px}.sd-fig img{display:block;width:100%;min-width:640px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}.sd-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.sd-photos figure{margin:0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.sd-photos img{display:block;width:100%;height:300px;object-fit:contain;background:#fff}.sd-photos figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.ls-cat img{height:auto!important;max-height:none}.ls-catw{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}.ls-catw img{display:block;width:100%;height:auto}.ls-catw figcaption{font-size:14px;color:#4b5563;padding:8px 12px 10px;line-height:1.5}.sd-photos3{grid-template-columns:repeat(3,1fr)}.sd-photos3 img{height:240px}.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap}@media(max-width:760px){.sd-photos{grid-template-columns:1fr}.sd-photos3{grid-template-columns:1fr 1fr}.sd-photos3 img{height:170px}.pd-t td:first-child,.pd-t th:first-child{white-space:normal}.sd-fig::after{content:"그림은 옆으로 밀어서 보실 수 있습니다";display:block;font-size:12.5px;color:#6b7280;margin-top:4px}}</style>
+<style id="c3-css">.c3{margin:14px 0;border:1px solid #e3e8f0;border-radius:10px;overflow:hidden;background:#fff}
+.c3-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#f7f9fc,#e6ebf3);overflow:hidden}
+.c3-stage canvas,.c3-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-poster{object-fit:contain}.c3-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.c3-stage canvas:active{cursor:grabbing}
+.c3.is-on canvas{opacity:1}.c3.is-on .c3-poster{visibility:hidden}.c3:not(.is-on) .c3-ctl,.c3:not(.is-on) .c3-tool,.c3:not(.is-on) .c3-say,.c3:not(.is-on) .c3-labels,.c3:not(.is-on) .c3-only{display:none}
+.c3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3-labels span{position:absolute;left:0;top:0;background:rgba(255,255,255,.94);color:#161a22;border:1px solid #b9c2d0;border-radius:5px;padding:1px 7px;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.c3-labels span[hidden]{display:none}.c3-labels span[data-tone=e]{color:#93430a;border-color:#e0a070}.c3-labels span[data-tone=a]{color:#1d4aa8;border-color:#9db9ee}
+.c3-say{margin:0;padding:12px 16px;background:#eef5ff;color:#1d3e6e;font-size:16px;font-weight:700;line-height:1.6;min-height:50px;word-break:keep-all}
+.c3-ctl{padding:8px 16px 12px;display:grid;gap:8px}
+.c3-ctl>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c3-ctl span{flex:0 0 44px;font-size:14px;font-weight:800;color:#455166}
+.c3 button{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#161a22;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer}
+.c3 button:hover{border-color:#1e3a8a}.c3 button:focus-visible{outline:3px solid #7fa6f5;outline-offset:2px}
+.c3 button[aria-pressed=true]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.c3 button.e[aria-pressed=true]{background:#b3520c;border-color:#b3520c}
+.c3 button[hidden]{display:none}.c3-tool{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.c3 .c3-tool button{background:rgba(255,255,255,.92);color:#161a22;font-size:14px;padding:6px 11px}.c3 .c3-tool button[aria-pressed=true]{border-color:#1e3a8a;color:#1e3a8a}
+.c3 figcaption{font-size:14px;color:#4b5563;padding:10px 16px 12px;line-height:1.6;border-top:1px solid #eef1f6;word-break:keep-all}
+@media(max-width:560px){.c3-stage{aspect-ratio:8/7}.c3-labels span{font-size:12.5px;padding:0 5px}.c3-say{padding:10px 12px;min-height:97px}.c3-ctl{padding:8px 10px 10px}.c3-ctl span{flex-basis:32px}.c3 button{padding:8px 11px;font-size:14.5px}.c3-view span{display:none}.c3-view button{flex:1 1 auto;padding:8px 7px}.c3-ctl .c3-view,.c3-ctl>div{gap:6px}.c3-tool{right:6px;bottom:6px}}
+@media print{.c3-ctl,.c3-say,.c3-tool,.c3-only{display:none}}
+.c3-read{margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;background:#eef5ff}.c3-read div{border:1px solid #b9c4d8;border-radius:8px;background:#fff;padding:6px 4px;text-align:center;min-width:0}.c3-read dt{font-size:13px;color:#455166;line-height:1.35;word-break:keep-all}.c3-read dd{margin:0;font-size:18px;font-weight:800;color:#161a22;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c3-tr{padding:8px 16px 4px;background:#fff;border-top:1px solid #eef1f6}.c3-tr svg{display:block;width:100%;height:104px;background:#f7f9fc;border:1px solid #e3e8f0;border-width:0 0 1px 1px}.c3-tr p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#455166;font-weight:700}.c3-tr p.c3-tx{margin:3px 0 0;font-weight:500}.c3-tr i{display:inline-block;width:22px;margin-right:5px;vertical-align:4px}@media(max-width:560px){.c3-read{padding:8px 8px 0}.c3-read:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.c3-read dd{font-size:16px}.c3-tr{padding:6px 10px 2px}.c3-tr svg{height:84px}}.c3:not(.is-on) .c3-read,.c3:not(.is-on) .c3-tr{display:none}
+.c3 button:disabled{opacity:.45;cursor:default}.c3-ctl span{flex:0 0 auto!important;min-width:32px;white-space:nowrap}.c3-rng{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;flex:1 1 220px;max-width:460px;min-height:44px}.c3-rng input{flex:1;min-width:0;height:44px;accent-color:#1e3a8a}
+.c3 button.m{border:2px solid #1e3a8a;color:#1e3a8a}.c3 button.s{border-color:#b3261e;color:#b3261e}
+.c3-steps,.c3-lamps{list-style:none;margin:0;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#eef5ff}.c3-lamps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.c3-steps li,.c3-lamps li{border:1px solid #b9c4d8;border-radius:8px;background:#fff;color:#4b5563;font-size:14px;font-weight:700;text-align:center;padding:7px 2px;line-height:1.4;word-break:keep-all}
+.c3-steps li[data-ok]{background:#e3f3e9;border-color:#5aa77a;color:#1d5c39}.c3-steps li[data-on]{outline:3px solid #1e3a8a;outline-offset:-1px}.c3-lamps li[data-on]{background:#b3520c;border-color:#b3520c;color:#fff}
+@media(max-width:560px){.c3-steps li,.c3-lamps li{font-size:13px;letter-spacing:-.03em}.c3-steps,.c3-lamps{padding:8px 8px 0;gap:4px}}.c3:not(.is-on) .c3-steps,.c3:not(.is-on) .c3-lamps,.c3:not(.is-on) .c3-sym{display:none}.c3:has([data-k=type][data-v=sol][aria-pressed=true]) .only1{display:none}
+.c3-sym{background:#fff;border-top:1px solid #e3e8f0}.c3-sym svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.c3-cv svg{height:auto!important;max-width:520px}.c3-dw svg{height:auto!important;max-width:560px;margin:0 auto;background:#fff!important;border:0!important}.c3-dw .t{stroke:#161a22;stroke-width:3}.c3-dw .n{stroke:#161a22;stroke-width:1.2}.c3-dw .fw{fill:#fff}
+.c3-dw svg .male,.c3-dw svg .fem,.c3-dw svg .mate{display:none}.c3[data-w=male] .c3-dw .male,.c3[data-w=fem] .c3-dw .fem,.c3[data-w=mate] .c3-dw .mate{display:inline!important}.c3[data-w=mate] .c3-dw .v2{display:none}.c3-dw svg .mate{transform:translateX(120px)}.c3[data-l=maj] .c3-dw .maj,.c3[data-l=end] .c3-dw .end{stroke:#e06a00}.c3[data-l=min] .c3-dw .min{stroke:#2f62c8}
+.c3[data-m=l] .c3-w,.c3:not([data-m=l]) .c3-l{display:none!important}
+.c3-wv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 12px 2px;border-top:1px solid #eef1f6}.c3-wv p{margin:0 0 4px;font-size:14px;font-weight:700;color:#455166;line-height:1.35;word-break:keep-all}.c3-wv svg{display:block;width:100%;height:74px;background:#f7f9fc;border:1px solid #e3e8f0}.c3:not(.is-on) .c3-wv{display:none}
+.c3[data-m=volt] .fh,.c3:not([data-m=volt]) .fv{display:none!important}
+@media(max-width:560px){.c3-wv{padding:8px 8px 2px;gap:5px}.c3-wv p{font-size:13px;letter-spacing:-.03em}.c3-wv svg{height:60px}}</style>
 <style id="learn-css">.pd-t td:first-child,.pd-t th:first-child{white-space:nowrap!important}details.pd-p{margin:0 0 10px;padding:12px 16px;border:1px solid #e3e8f0;border-radius:9px;background:#fff}details.pd-p p{margin:10px 0 0}</style>
 </head>
 <body>
@@ -571,7 +605,7 @@ html{scroll-padding-top:112px}
 <div class="hero case listhero" style="grid-template-columns:1fr;"><div>
 <div class="ey">기계 배움터 · 전기 · 심화 2</div><h1>전기 심화 2 — <em>인버터</em>(모터 속도를 바꾸는 원리)</h1>
 <div class="ld">공장에 들어오는 전기는 늘 60 Hz이고, 모터의 회전 속도는 이 숫자에 맞춰 거의 정해집니다. 그런데 같은 모터를 천천히, 또는 더 빠르게 회전시키고 싶을 때가 있습니다. 이때 사용하는 장치가 인버터입니다. 이 글은 인버터가 속에서 무슨 일을 하는지, 속도를 바꾸면 모터에 어떤 일이 생기는지, 작업자가 밖에서 무엇을 보고 조심하는지 정리합니다. <b>인버터를 고르거나 설정하거나 전선을 잇는 방법은 다루지 않습니다.</b></div>
-<div class="pd-jump"><a href="#sWhat">인버터란</a><a href="#sSpeed">주파수와 속도</a><a href="#sInside">속에서 하는 일</a><a href="#sVolt">전압도 함께</a><a href="#sGood">쓰는 까닭</a><a href="#sLimit">느리게·빠르게</a><a href="#sPanel">밖에서 보는 것</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
+<div class="pd-jump"><a href="#sWhat">인버터란</a><a href="#sSpeed">주파수와 속도</a><a href="#sInside">속에서 하는 일</a><a href="#v3d">3D로 움직여 보기</a><a href="#sVolt">전압도 함께</a><a href="#sGood">쓰는 까닭</a><a href="#sLimit">느리게·빠르게</a><a href="#sPanel">밖에서 보는 것</a><a href="#sCare">조심할 것</a><a href="#sTry">생각해 보기</a><a href="#sSum">정리</a></div>
 </div></div>
 
 <div class="sec" id="sWhat">
@@ -688,8 +722,16 @@ html{scroll-padding-top:112px}
 <tr><td>2 → 3</td><td>축전기</td><td>「많은 양의 전기를 모으는 장치」(사전). 모았다가 모자랄 때 채워 주어 전압을 고르게 함. 콘덴서라고도 부름</td></tr>
 <tr><td>3 → 4</td><td>전자 스위치 여러 개</td><td>고른 직류를 아주 빠르게 켜고 끊어 새 교류를 만듦. 사전에서 말하는 인버터가 이 부분</td></tr>
 </tbody></table>
+<figure class="c3" id="v3d">
+<div class="c3-stage"><img alt="덮개를 뗀 인버터 속의 3D 그림. 왼쪽부터 정류기, 파란색으로 채워진 축전기 두 개, 전자 스위치 여섯 개가 있고 전선이 오른쪽 모터로 이어져 톱날을 회전시킨다" class="c3-poster" height="900" loading="lazy" src="img/electric-inverter-1-3d.webp" width="1600"/><div class="c3-tool"><button aria-pressed="true" data-names="" type="button">이름표</button><button aria-label="왼쪽으로 돌려 보기" data-turn="-0.35" type="button">◀</button><button aria-label="오른쪽으로 돌려 보기" data-turn="0.35" type="button">▶</button></div></div>
+<dl class="c3-read"><div><dt data-t="f">보내는 주파수</dt><dd data-r="f">0 Hz</dd></div><div><dt data-t="v">보내는 전압</dt><dd data-r="v">0 V</dd></div><div><dt data-t="n">동기 속도</dt><dd data-r="n">0 rpm</dd></div><div><dt data-t="t">회전시키는 힘</dt><dd data-r="t">없음</dd></div><div><dt data-t="q">축전기의 전기</dt><dd data-r="q">가득</dd></div></dl><div class="c3-wv"><div><p>들어온 교류</p><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 240 74"><line stroke="#9aa5b5" x1="0" x2="240" y1="37" y2="37"/><path fill="none" stroke="#b3520c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div><div><p>고른 직류</p><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 240 74"><line stroke="#9aa5b5" x1="0" x2="240" y1="37" y2="37"/><path fill="none" stroke="#a9b4c6" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4 3"/><path fill="none" stroke="#2f62c8" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div><div><p>새로 만든 교류</p><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 240 74"><line stroke="#9aa5b5" x1="0" x2="240" y1="37" y2="37"/><path fill="#e9a263"/><path fill="none" stroke="#161a22" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/></svg></div></div><p aria-live="polite" class="c3-say">주파수를 고르고 「운전」을 눌러 보세요.</p>
+<div class="c3-ctl">
+<div aria-label="전원" role="group"><span>전원</span><button aria-pressed="true" data-k="pow" data-v="1" type="button">켜짐</button><button aria-pressed="false" data-k="pow" data-v="0" type="button">꺼짐</button></div><div aria-label="운전" role="group"><span>운전</span><button class="m" data-act="go" type="button">운전</button><button class="" data-act="slow" type="button">천천히 멈추기</button><button class="" data-act="fast" type="button">급히 멈추기</button><button class="" data-act="reset" type="button">처음으로</button></div><div aria-label="주파수" role="group"><span>주파수</span><button aria-pressed="false" data-k="f" data-v="15" type="button">15 Hz</button><button aria-pressed="false" data-k="f" data-v="30" type="button">30 Hz</button><button aria-pressed="false" data-k="f" data-v="45" type="button">45 Hz</button><button aria-pressed="true" data-k="f" data-v="60" type="button">60 Hz</button><button class="e" aria-pressed="false" data-k="f" data-v="75" type="button">75 Hz</button></div><div aria-label="크게 보기" class="c3-view" role="group"><span>보기</span><button aria-pressed="true" data-view="all" type="button">전체</button><button aria-pressed="false" data-view="inn" type="button">인버터 속</button><button aria-pressed="false" data-view="mot" type="button">모터</button></div>
+</div>
+<figcaption>직접 그린 3D 그림 · 덮개를 떼고 속을 보인 인버터와 380 V, 60 Hz, 4극 모터의 보기입니다. <span class="c3-only">단추를 눌러 움직여 보고, 그림을 옆으로 밀거나 끌어 돌려 볼 수 있습니다.</span> 노란 구슬은 전류의 방향입니다. 들어오는 전선과 나가는 전선에서는 앞뒤로 오가고, 가운데에서는 한쪽으로만 흐릅니다. 구슬이 멈춰 있어도 전기는 들어와 있습니다. 전자 스위치의 밝기는 켜져 있는 시간의 비율이며, 위아래가 동시에 켜지지는 않습니다. 축전기 속의 파란색 높이는 남아 있는 전기의 양입니다. 3D 그림 아래의 물결 그림은 같은 시간 동안 세 물결 가운데 하나만 그린 것이고, 막대는 실제보다 훨씬 성기게 그렸습니다. 점선은 가운데 그림에서는 축전기를 지나기 전의 직류, 오른쪽 그림에서는 새로 만들려는 물결입니다. 초록 등은 전기가 들어와 있다는 표시, 빨간 등은 알람입니다. 75 Hz는 정해진 속도를 넘겼을 때를 보이려는 보기입니다. 축전기의 전기가 빠지는 시간은 기계마다 다르며, 여기서는 짧게 줄였습니다. 전선 색과 부품 자리는 실제와 다르고, 톱날 덮개는 빼고 그렸습니다. <b>실제 인버터의 덮개는 열지 않습니다. 알람이 떠도 직접 지우거나 다시 켜지 않고 담당자에게 알립니다.</b> 움직임은 느리게 했습니다. 원리를 보이려고 단순하게 줄였으며, 특정 제품이 아닙니다.</figcaption>
+</figure>
 <ul class="pd-note">
-<li><b>켜진 시간이 길면 평균 전압이 높아집니다</b> — 4번 그림의 막대는 높이가 모두 같고 폭만 다릅니다. 폭이 넓은 곳은 전기를 오래 보낸 곳, 좁은 곳은 짧게 보낸 곳입니다. 모터의 코일은 전류가 갑자기 바뀌는 것을 막기 때문에, 잘게 끊긴 전기를 보내도 전류는 매끄러운 물결에 가깝게 흐릅니다(일반적인 안내).</li>
+<li><b>켜진 시간이 길면 평균 전압이 높아집니다</b> — 그림 2의 4번 막대는 높이가 모두 같고 폭만 다릅니다. 폭이 넓은 곳은 전기를 오래 보낸 곳, 좁은 곳은 짧게 보낸 곳입니다. 모터의 코일은 전류가 갑자기 바뀌는 것을 막기 때문에, 잘게 끊긴 전기를 보내도 전류는 매끄러운 물결에 가깝게 흐릅니다(일반적인 안내).</li>
 <li><b>1초에 수천 번 넘게 켜고 끊습니다</b> — 미국 에너지부(DOE) 자료는 이렇게 켜고 끊는 빠르기가 대개 2~20 kHz, 곧 1초에 2천 번에서 2만 번이라고 설명합니다(자료의 내용을 푼 말). 인버터로 움직이는 모터에서 「삐」 하는 가는 소리가 나기도 하는 것은 이 때문입니다(일반적인 안내).</li>
 <li><b>움직이는 부품 없이 속도를 바꿉니다</b> — 인버터가 없을 때는 벨트를 거는 바퀴나 톱니바퀴의 크기를 바꿔 속도를 조절하기도 합니다. 인버터는 전기만 바꾸므로 기계를 움직이면서도 속도를 조금씩 바꿀 수 있습니다(일반적인 안내).</li>
 </ul>
@@ -831,7 +873,7 @@ html{scroll-padding-top:112px}
 <li>「미국 에너지부(DOE) 자료」는 2012년 11월에 나온 모터 안내문(Motor Systems Tip Sheet, 영어)을 말합니다. <a href="https://www.energy.gov/sites/prod/files/2014/04/f15/motor_tip_sheet11.pdf" target="_blank" rel="noopener">11호</a>에서 속도와 전력을, <a href="https://www.energy.gov/sites/prod/files/2014/04/f15/motor_tip_sheet14.pdf" target="_blank" rel="noopener">14호</a>에서 느린 속도의 열을, <a href="https://www.energy.gov/sites/prod/files/2014/04/f15/motor_tip_sheet15.pdf" target="_blank" rel="noopener">15호</a>에서 켜고 끊는 빠르기를 확인했습니다.</li>
 <li>60 Hz는 <a href="electric-basics-4.html">전기 기초 4 「교류와 직류」</a>에서 다룬 우리나라 표준 주파수입니다.</li>
 <li>사전 풀이나 법령, 표준을 그대로 옮긴 곳은 따옴표로, 풀어 쓴 곳은 「푼 말」로 표시했습니다. 이름표의 글자, 글 제목, 법령 이름에도 같은 따옴표를 썼습니다. 「일반적인 안내」라고 적은 문장, 계산 보기, 그림 설명, 「생각해 보기」와 「정리」는 사전이나 법령, 표준의 내용이 아닙니다.</li>
-<li>이 글의 그림 3장은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 물결과 막대의 개수는 실제와 다릅니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
+<li>이 글의 그림 3장과 3D 그림은 창호종합기계가 이 글을 위해 직접 그렸습니다. 표준이나 교재의 그림을 따라 그리지 않았으며, 물결과 막대의 개수는 실제와 다릅니다. 사진 1장은 실제 기계와 부품을 찍은 것으로, 창호종합기계의 고객지원 사례 자료에서 골랐습니다.</li>
 <li><b>더 볼 자료</b> — 낱말의 뜻은 국립국어원 <a href="https://stdict.korean.go.kr/" target="_blank" rel="noopener">표준국어대사전</a>에서, 법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서, 한국산업표준은 <a href="https://www.standard.go.kr/" target="_blank" rel="noopener">e나라 표준인증</a>에서 찾을 수 있습니다.</li>
 </ul>
 </div>
@@ -944,4 +986,7 @@ z.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 })();
 </script>
 <!-- ===== /사진 크게 보기 ===== -->
+<script type="module">
+const f=document.getElementById('v3d'),o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();import('./3d/electric-inverter-1.js').catch(()=>{})}},{rootMargin:'600px'});o.observe(f);
+</script>
 </body></html>
