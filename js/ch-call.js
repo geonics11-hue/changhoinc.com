@@ -122,4 +122,9 @@
   f.src = '/js/ch-search.js?v=20261223a';
   f.defer = true;
   document.head.appendChild(f);
+  // 2026-12-30: 제품 쪽 아래 문의 칸에 전화번호만 남기는 간편 견적 칸
+  var q = document.createElement('script');
+  q.src = '/js/ch-quick.js?v=20261230a';
+  q.defer = true;
+  document.head.appendChild(q);
 })();
