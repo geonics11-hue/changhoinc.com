@@ -1,6 +1,7 @@
 /* 제품 쪽 아래 「전화번호만 남기는 간편 견적 칸」 (2026-12-30)
  *  - 제품 쪽(/products/) 맨 아래 문의 칸의 제목 바로 밑에 띄운다. 협력사 쪽(/products/partner/)은 뺀다
  *  - 손님이 적는 것 = 전화번호 하나. 어느 제품인지(쪽 제목)와 쪽 주소는 함께 보낸다
+ *  - 목록 · 고르는 법 쪽에는 「찾으시는 기계나 작업」 한 줄(선택)을 더 띄운다. 메일 제목 = 간편견적 · 제품 · 번호
  *  - 접수가 확인된 뒤에만 구글 애널리틱스에 generate_lead 1건. 전화번호는 싣지 않는다
  *  - 불러오는 곳 = /js/ch-call.js 맨 아래. 내리려면 ON 을 false 로 */
 (function () {
@@ -35,6 +36,8 @@
       '.foot-cta .cq .cq-s{margin-top:10px;font-weight:700;color:#b42318}.foot-cta .cq .cq-s:empty{display:none}' +
       '.foot-cta .cq .cq-n{margin-top:10px;font-size:13px;color:#5c6673}.cq .cq-n a{color:inherit;text-decoration:underline}' +
       '.cq .cq-h{position:absolute;left:-9999px}' +
+      '.cq input[name=want]{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #9aa5b4;border-radius:8px;background:#fff;color:#161a22}' +
+      '.foot-cta .cq .cq-l{margin-bottom:4px;font-size:14px}' +
       '@media(max-width:480px){.cq{padding:18px 16px 16px}.cq-r{flex-direction:column}.cq button{width:100%}}' +
       '@media print{.cq{display:none}}';
     document.head.appendChild(st);
@@ -45,6 +48,8 @@
     f.innerHTML =
       '<p class="cq-t"><label for="cq-phone">전화번호만 남겨 주세요</label></p>' +
       '<p class="cq-m"><b></b> 견적을 안내해 드리겠습니다.</p>' +
+      (one ? '' : '<p class="cq-l"><label for="cq-want">찾으시는 기계나 작업 (안 적으셔도 됩니다)</label></p>' +
+        '<input id="cq-want" name="want" type="text" maxlength="60" autocomplete="off" placeholder="예: 알루미늄 각파이프 구멍">') +
       '<div class="cq-r"><input id="cq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" aria-describedby="cq-s">' +
       '<button type="submit">견적 연락 받기</button></div>' +
       '<input class="cq-h" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -72,6 +77,11 @@
       b.append('phone', inp.value.trim());
       b.append('product', name);
       b.append('page', location.origin + p);
+      var w = f.querySelector('#cq-want'), want = w ? w.value.replace(/\s+/g, ' ').trim() : '';
+      if (want) b.append('want', want);
+      // 메일 제목만 보고 누가 무엇을 물었는지 알 수 있게
+      var num = d.replace(/^(02|0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+      b.append('_subject', '간편견적 · ' + (one ? name : name.slice(0, 30) + ' 목록' + (want ? ' · ' + want.slice(0, 30) : '')) + ' · ' + num);
       b.append('_gotcha', f.querySelector('.cq-h').value);
       var stop = window.AbortController ? new AbortController() : null;
       var late = setTimeout(function () { if (stop) stop.abort(); }, 15000);
