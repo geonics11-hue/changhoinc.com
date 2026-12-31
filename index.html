@@ -280,6 +280,11 @@ body{margin:0;background:#fff}
 .hm .hub>div{background:#fff;border:1px solid #d0d6db;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .hm .hub h3{margin:0;font-size:19px}.hm .hub p{margin:0;font-size:14px;color:#4a535a;flex:1}.hm .hub a{font-size:14px;font-weight:700}
 .hm .rs-sns{margin:12px 0 0;font-size:14px;color:#4a535a}.hm .rs-sns+.rs-sns{margin-top:4px}.hm .rs-sns b{color:#1b1f24;margin-right:4px}.hm .rs-sns a{font-weight:700}
+.hm .op{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:center;background:#fff;border:1px solid #d0d6db;border-radius:12px;padding:18px;margin-top:14px}
+.hm .op-v{position:relative;aspect-ratio:16/9;background:#0d0b0c;border-radius:8px;overflow:hidden}.hm .op-v img,.hm .op-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hm .op-b{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;font:inherit;z-index:2}.hm .op-b span{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:rgba(13,17,22,.78);font-size:15px;font-weight:700}.hm .op-b svg{width:16px;height:16px;fill:#fff}.hm .op-b:hover span{background:#174f75}.hm .op-b:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.hm .op h3{margin:0 0 10px;font-size:22px;line-height:1.4}.hm .op p{margin:0 0 8px;font-size:15.5px;line-height:1.7;color:#3d454c}.hm .op .op-c{margin:12px 0 0;font-size:12.5px;color:#5b646c}
+@media(max-width:834px){.hm .op{grid-template-columns:1fr;gap:14px;padding:12px}.hm .op h3{font-size:19px;margin-bottom:6px}.hm .op p{font-size:14.5px}}
 .hm .ask-say{margin:0 0 14px;padding:10px 14px;background:#eaf3fa;border-radius:8px;font-size:15px;font-weight:700;color:#174f75}.hm .ask-say[hidden]{display:none}
 .hm .ask{padding:26px 32px}.hm .ask-hd{margin-bottom:18px}.hm .form-group textarea{min-height:88px}
 @media(min-width:901px){.hm .tab-panel form{grid-template-columns:repeat(6,1fr)}.hm .form-group{grid-column:span 2}.hm .form-group:has(textarea),.hm .form-submit{grid-column:1/-1}.hm #import-req .form-group:has(textarea){grid-column:span 3}}
@@ -393,6 +398,20 @@ n.querySelector('[data-note]').addEventListener('click',function(){ev('notice_mo
 <div><h3>기계 이야기</h3><p>드릴 · 톱 · 탭 · 프레스가 지금 모습이 된 역사</p><a href="/stories/">이야기 읽기 →</a></div>
 </div>
 <p class="rs-sns">제품 영상과 소식은 <a href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank">유튜브 채널</a>과 <a href="https://blog.naver.com/geonics" rel="noopener" target="_blank">네이버 블로그</a>에도 올립니다.</p>
+<div class="op" id="one-point"><div class="op-v" data-full="/about/img/one-point-261231.mp4" data-loop="/about/img/one-point-loop-261231.mp4"><img src="/about/img/one-point-261231.jpg" alt="별이 가득한 우주 사진의 한 부분" loading="lazy" decoding="async" width="1280" height="720"><button class="op-b" type="button" aria-label="회사 영상 「우주 속 한 점」 보기, 55초"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.6v12.8L14 8z"/></svg>영상 보기 55초</span></button></div>
+<div><h3>우주 속 한 점</h3><p>우주 사진 속 저희 한 점은 별이 아니라 어두운 자리입니다. 그래서 더 마음에 듭니다. 불을 켜는 것이 저희 일이니까요.</p><p>저희가 판매하거나 수입대행한 기계를 수리하고, 보내야 할 때는 다음 기계를 찾아 드립니다.</p><p class="op-c">사진 NASA, STScI, Caltech/IPAC</p></div></div>
+<script>
+/* 2027-01-01 회사 영상 「우주 속 한 점」. 화면에 가까워지면 소리 없는 12초 판만 불러오고, 누르면 본편을 튼다. */
+(function(){var v=document.querySelector('#one-point .op-v');if(!v)return;var b=v.querySelector('.op-b'),l=null,c=navigator.connection||{};
+function mk(src){var e=document.createElement('video');e.setAttribute('playsinline','');e.playsInline=true;e.src=src;return e}
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!calm&&!c.saveData){new IntersectionObserver(function(n){var on=n[n.length-1].isIntersecting;if(!b.parentNode)return;
+if(on&&!l){l=mk(v.getAttribute('data-loop'));l.muted=true;l.loop=true;l.setAttribute('muted','');l.setAttribute('aria-hidden','true');l.style.opacity=0;l.addEventListener('playing',function(){l.style.opacity=1});v.insertBefore(l,b)}
+if(l){if(on){var p=l.play();if(p&&p.catch)p.catch(function(){})}else l.pause()}},{rootMargin:'120px 0px'}).observe(v)}
+b.addEventListener('click',function(){var f=mk(v.getAttribute('data-full'));f.controls=true;f.poster=v.querySelector('img').src;if(l){l.pause();l.remove();l=null}b.remove();v.appendChild(f);var p=f.play();if(p&&p.catch)p.catch(function(){});f.focus();
+try{if(typeof gtag==='function')gtag('event','company_video_play',{video:'one-point'})}catch(e){}});
+})();
+</script>
 <p class="rs-sns" id="about"><b>회사소개</b> 2004년 12월 창업 이래 22년째, 해외 기계 수입대행과 설치 · 수리를 함께 해 왔습니다. <a href="/about/">회사소개 · 연혁 보기 →</a></p>
 </div></section>
 
