@@ -102,6 +102,24 @@
   document.addEventListener('click', handleClick, false);
 })();
 
+/* 창호종합기계 (2026-12-31 나나파파 「권고대로 해」): 쪽 안의 영상 칸을 누르면 video_click 으로 센다.
+ * 싣는 값 = 유튜브 영상 번호. 쪽 주소는 구글 태그가 함께 보낸다. 한 영상 칸은 쪽을 새로 열 때까지 한 번만 센다.
+ * 칸을 누르면 쪽의 재생 코드가 칸 안을 비우므로, 그보다 먼저 듣도록 잡는 단계(true)로 단다.
+ * 각 쪽 html 에 video_click 을 따로 넣지 않는다(두 번 세게 된다). */
+(function () {
+  if (window.__chVideoClick) return;
+  window.__chVideoClick = true;
+  document.addEventListener('click', function (e) {
+    try {
+      if (e.button) return;
+      var v = e.target && e.target.closest && e.target.closest('.vfacade[data-yt]');
+      if (!v || v.__chCounted || typeof window.gtag !== 'function') return;
+      v.__chCounted = true;
+      window.gtag('event', 'video_click', { video_id: v.getAttribute('data-yt') });
+    } catch (err) { /* 재생을 막지 않는다 */ }
+  }, true);
+})();
+
 /* 창호종합기계 (2026-12-05): 사칭 업체 주의 알림 창을 불러온다.
  * 이 파일이 이미 거의 모든 쪽에 들어가 있어서, html 1천여 개를 고치지 않고 여기서 한 번만 부른다.
  * 알림 창을 내리려면 /js/ch-notice.js 안의 ON 을 false 로 바꾸거나 이 몇 줄을 지운다. */

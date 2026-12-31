@@ -634,7 +634,6 @@ a.bc:hover .bt{background:#e6eaf3}
 document.querySelectorAll('.vfacade[data-yt]').forEach(function(el){
 el.addEventListener('click', function(){
 var id = el.getAttribute('data-yt');
-if (typeof window.gtag === 'function') { gtag('event', 'video_click', {video_id: id}); }
 el.innerHTML = '';
 if (el.classList.contains('vshort')) { el.style.aspectRatio = '9 / 16'; } else {
 el.style.aspectRatio = '16 / 9';
