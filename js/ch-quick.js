@@ -11,7 +11,7 @@
   window.__chQuick = true;
   var p = location.pathname;
   if (p.indexOf('/products/') !== 0 || p.indexOf('/products/partner/') === 0) return;
-  var TO = 'https://formspree.io/f/xjyvgryq', TYPE = '간편 견적(전화번호만)';
+  var TO = 'https://formspree.io/f/mdezjwkq', TYPE = '간편 견적(전화번호만)';
 
   function build() {
     var box = document.getElementById('contact'), h1 = document.querySelector('h1');
