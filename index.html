@@ -398,10 +398,10 @@ n.querySelector('[data-note]').addEventListener('click',function(){ev('notice_mo
 <div><h3>기계 이야기</h3><p>드릴 · 톱 · 탭 · 프레스가 지금 모습이 된 역사</p><a href="/stories/">이야기 읽기 →</a></div>
 </div>
 <p class="rs-sns">제품 영상과 소식은 <a href="https://www.youtube.com/@machinelab/videos" rel="noopener" target="_blank">유튜브 채널</a>과 <a href="https://blog.naver.com/geonics" rel="noopener" target="_blank">네이버 블로그</a>에도 올립니다.</p>
-<div class="op" id="one-point"><div class="op-v" data-full="/about/img/one-point-261231.mp4" data-loop="/about/img/one-point-loop-261231.mp4"><img src="/about/img/one-point-261231.jpg" alt="별이 가득한 우주 사진의 한 부분" loading="lazy" decoding="async" width="1280" height="720"><button class="op-b" type="button" aria-label="회사 영상 「우주 속 한 점」 보기, 55초"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.6v12.8L14 8z"/></svg>영상 보기 55초</span></button></div>
-<div><h3>우주 속 한 점</h3><p>우주 사진 속 저희 한 점은 별이 아니라 어두운 자리입니다. 그래서 더 마음에 듭니다. 불을 켜는 것이 저희 일이니까요.</p><p>저희가 판매하거나 수입대행한 기계를 수리하고, 보내야 할 때는 다음 기계를 찾아 드립니다.</p><p class="op-c">사진 NASA, STScI, Caltech/IPAC</p></div></div>
+<div class="op" id="one-point"><div class="op-v" data-full="/about/img/four-points-270101.mp4" data-loop="/about/img/four-points-loop-270101.mp4"><img src="/about/img/four-points-270101.jpg" alt="우주 사진 위에서 선으로 이어진 네 점" loading="lazy" decoding="async" width="1280" height="720"><button class="op-b" type="button" aria-label="회사 영상 「우주 속 네 점」 보기, 63초"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.6v12.8L14 8z"/></svg>영상 보기 63초</span></button></div>
+<div><h3>우주 속 네 점</h3><p>우주 사진 한 장에서 받은 네 점에, 저희가 하는 일 네 가지를 담았습니다. 찾아 들여오고, 켜서 확인하고, 고치고, 보내 드립니다.</p><p>기계가 멈추면 현장도 멈춥니다. 불을 켜는 것이 저희 일입니다. 저희가 판매하거나 수입대행한 기계를 수리합니다.</p><p class="op-c">사진 NASA, STScI, Caltech/IPAC</p></div></div>
 <script>
-/* 2027-01-01 회사 영상 「우주 속 한 점」. 화면에 가까워지면 소리 없는 12초 판만 불러오고, 누르면 본편을 튼다. */
+/* 2027-01-01 회사 영상 「우주 속 네 점」(앞 판 「우주 속 한 점」을 대신함). 화면에 가까워지면 소리 없는 12초 판만 불러오고, 누르면 본편을 튼다. */
 (function(){var v=document.querySelector('#one-point .op-v');if(!v)return;var b=v.querySelector('.op-b'),l=null,c=navigator.connection||{};
 function mk(src){var e=document.createElement('video');e.setAttribute('playsinline','');e.playsInline=true;e.src=src;return e}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -409,7 +409,7 @@ if('IntersectionObserver' in window&&!calm&&!c.saveData){new IntersectionObserve
 if(on&&!l){l=mk(v.getAttribute('data-loop'));l.muted=true;l.loop=true;l.setAttribute('muted','');l.setAttribute('aria-hidden','true');l.style.opacity=0;l.addEventListener('playing',function(){l.style.opacity=1});v.insertBefore(l,b)}
 if(l){if(on){var p=l.play();if(p&&p.catch)p.catch(function(){})}else l.pause()}},{rootMargin:'120px 0px'}).observe(v)}
 b.addEventListener('click',function(){var f=mk(v.getAttribute('data-full'));f.controls=true;f.poster=v.querySelector('img').src;if(l){l.pause();l.remove();l=null}b.remove();v.appendChild(f);var p=f.play();if(p&&p.catch)p.catch(function(){});f.focus();
-try{if(typeof gtag==='function')gtag('event','company_video_play',{video:'one-point'})}catch(e){}});
+try{if(typeof gtag==='function')gtag('event','company_video_play',{video:'four-points'})}catch(e){}});
 })();
 </script>
 <p class="rs-sns" id="about"><b>회사소개</b> 2004년 12월 창업 이래 22년째, 해외 기계 수입대행과 설치 · 수리를 함께 해 왔습니다. <a href="/about/">회사소개 · 연혁 보기 →</a></p>
